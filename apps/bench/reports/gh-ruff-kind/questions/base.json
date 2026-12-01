@@ -3,9 +3,9 @@
  "task": "gh-ruff-kind",
  "variant": "base",
  "scope": "dev",
- "at": "2026-12-01T00:22:53Z",
+ "at": "2026-12-01T01:10:55Z",
  "data_digest": "865d51e55ce9de9ba4444d13c8095bbea63809e744d51454643e940e34075702",
- "evaluation_contract_digest": "d2a3ea13094b073b68a25a4c3af862f9fd85a624bc6c31d4e1a1b01458d762b2",
+ "evaluation_contract_digest": "6e493f8046cf8ac66f2b6345ef8bd2b91f05a7354346dd0f552a8034e25e220d",
  "input_adapter_digest": "755945712d3d93a8fa689034e4b292ad5f7c196d10a31883dee0e2ceae3cb54d",
  "evaluations": [
   {
@@ -8059,6 +8059,611 @@
   },
   {
    "candidate": {
+    "model": "drex-max-1.2@vercel",
+    "variant": "base"
+   },
+   "answered_by": "nace-ai/drex-max-v1.2",
+   "answered_by_all": [
+    "nace-ai/drex-max-v1.2"
+   ],
+   "answered_ids": [
+    "#24481",
+    "#24507",
+    "#24545",
+    "#24549",
+    "#24558",
+    "#24563",
+    "#24599",
+    "#24630",
+    "#24631",
+    "#24658",
+    "#24685",
+    "#24704",
+    "#24713",
+    "#24715",
+    "#24751",
+    "#24785",
+    "#24791",
+    "#24817",
+    "#24827",
+    "#24829",
+    "#24887",
+    "#24914",
+    "#24915",
+    "#24948",
+    "#24970",
+    "#24983",
+    "#24985",
+    "#24986",
+    "#24995",
+    "#25014",
+    "#25025",
+    "#25028",
+    "#25041",
+    "#25047",
+    "#25096",
+    "#25097",
+    "#25105",
+    "#25115",
+    "#25116",
+    "#25138",
+    "#25140",
+    "#25145",
+    "#25150",
+    "#25167",
+    "#25170",
+    "#25173",
+    "#25181",
+    "#25216",
+    "#25232",
+    "#25296",
+    "#25299",
+    "#25303",
+    "#25309",
+    "#25312",
+    "#25364",
+    "#25378",
+    "#25386",
+    "#25392",
+    "#25397",
+    "#25399",
+    "#25412",
+    "#25418",
+    "#25428",
+    "#25436",
+    "#25452",
+    "#25470",
+    "#25535",
+    "#25542",
+    "#25547",
+    "#25550",
+    "#25588",
+    "#25589",
+    "#25630",
+    "#25647",
+    "#25653",
+    "#25809",
+    "#25905",
+    "#25916",
+    "#25926",
+    "#26042",
+    "#26100",
+    "#26138",
+    "#26139",
+    "#26152",
+    "#26160",
+    "#26178",
+    "#26218",
+    "#26278",
+    "#26282",
+    "#26287",
+    "#26347",
+    "#26362",
+    "#26413",
+    "#26449",
+    "#26450",
+    "#26456",
+    "#26480",
+    "#26513",
+    "#26522",
+    "#26524",
+    "#26541",
+    "#26557",
+    "#26624",
+    "#26646",
+    "#26656",
+    "#26657",
+    "#26768",
+    "#26783",
+    "#26817",
+    "#26819",
+    "#26849",
+    "#26850",
+    "#26854",
+    "#26879",
+    "#26920",
+    "#26922",
+    "#26951",
+    "#26954",
+    "#27008",
+    "#27011",
+    "#27022",
+    "#27024",
+    "#27025",
+    "#27026",
+    "#27027",
+    "#27028",
+    "#27039",
+    "#27051",
+    "#27095",
+    "#27107",
+    "#27145",
+    "#27149",
+    "#27151",
+    "#27171",
+    "#27195",
+    "#27216",
+    "#27238",
+    "#27246",
+    "#27304",
+    "#27309",
+    "#27334",
+    "#27369",
+    "#27379",
+    "#27432",
+    "#27445",
+    "#27465",
+    "#27472",
+    "#27495",
+    "#27537",
+    "#27557",
+    "#27578",
+    "#27603",
+    "#27607",
+    "#27631",
+    "#27635",
+    "#27691",
+    "#27733",
+    "#27748",
+    "#27755",
+    "#27775",
+    "#27777",
+    "#27800",
+    "#27870",
+    "#27926",
+    "#27930",
+    "#27979",
+    "#27980",
+    "#27983",
+    "#27998",
+    "#28012",
+    "#28014",
+    "#28018",
+    "#28040",
+    "#28063",
+    "#28097",
+    "#28218",
+    "#28220",
+    "#28248",
+    "#28298",
+    "#28308",
+    "#28321",
+    "#28415",
+    "#28453",
+    "#28480",
+    "#28483",
+    "#28503",
+    "#28512",
+    "#28519",
+    "#28551",
+    "#28567",
+    "#28604",
+    "#28661",
+    "#28675",
+    "#28688",
+    "#28721",
+    "#28773",
+    "#28857",
+    "#28861",
+    "#28866",
+    "#28872",
+    "#28913",
+    "#28922",
+    "#28939",
+    "#28998",
+    "#29030",
+    "#29031",
+    "#29069",
+    "#29070",
+    "#29073",
+    "#29083"
+   ],
+   "n": 210,
+   "probabilities": true,
+   "failures": {
+    "calls": 210,
+    "failed": 0,
+    "unsupported": 0,
+    "data_errors": 0,
+    "unlabeled": 0,
+    "never_asked": 0,
+    "failed_cases": 0,
+    "refused_cases": 0
+   },
+   "split": "stratified k-fold (no test case among these: CV numbers only)",
+   "split_method": "stratified-kfold",
+   "accuracy": {
+    "value": 0.5904761904761905,
+    "interval": [
+     0.5238095238095238,
+     0.6619047619047619
+    ]
+   },
+   "measures": {
+    "macro_f1": {
+     "value": 0.5440891472868217,
+     "interval": null
+    }
+   },
+   "auroc": {
+    "value": 0.866491191651219,
+    "interval": [
+     0.8322481366345491,
+     0.8983233219412847
+    ]
+   },
+   "brier": 0.6723578385965643,
+   "ece": 0.3126925519375034,
+   "selective": [
+    {
+     "target_accuracy": 0.9,
+     "coverage": {
+      "value": 0.08571428571428572,
+      "interval": [
+       0.047619047619047616,
+       0.12857142857142856
+      ]
+     },
+     "accuracy": 0.8333333333333334,
+     "n": 18,
+     "errors": 3,
+     "lower": 0.6233208490401574,
+     "labels_needed": null,
+     "min_probability": 0.9979549211874673
+    }
+   ],
+   "error_loss_threshold": null,
+   "floors": [],
+   "sweep": null,
+   "objective": {
+    "objective": {
+     "name": "coverage",
+     "params": {
+      "target_accuracy": 0.9
+     },
+     "direction": "max",
+     "sets": "min_probability",
+     "unit": "share",
+     "label": "coverage at 90% accuracy",
+     "code_sha256": null
+    },
+    "value": 0.08571428571428572,
+    "interval": [
+     0.047619047619047616,
+     0.12857142857142856
+    ],
+    "rule": {
+     "threshold": null,
+     "min_probability": 0.9979549211874673
+    },
+    "constraint": 0.8333333333333334
+   },
+   "tiebreak": [],
+   "test": null,
+   "high_confidence_errors": [
+    {
+     "id": "#28998",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9986746791345815
+    },
+    {
+     "id": "#28675",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9978721191476836
+    },
+    {
+     "id": "#27379",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9978697528806912
+    },
+    {
+     "id": "#26951",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9976083007138413
+    },
+    {
+     "id": "#27775",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9975609705033825
+    },
+    {
+     "id": "#27369",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9974449564097032
+    },
+    {
+     "id": "#26646",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9968654104281384
+    },
+    {
+     "id": "#26449",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9965154288721081
+    },
+    {
+     "id": "#28040",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9965008001304124
+    },
+    {
+     "id": "#24785",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9964517051039326
+    },
+    {
+     "id": "#27930",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9956563502529003
+    },
+    {
+     "id": "#25550",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9955916225925302
+    },
+    {
+     "id": "#24715",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9947073647219913
+    },
+    {
+     "id": "#27432",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9945974489498176
+    },
+    {
+     "id": "#26522",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.991717884156304
+    },
+    {
+     "id": "#28097",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9915728664841209
+    },
+    {
+     "id": "#26139",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9915562624556046
+    },
+    {
+     "id": "#28519",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9908982554790089
+    },
+    {
+     "id": "#24563",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9907430630430767
+    },
+    {
+     "id": "#27537",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9900415903143697
+    },
+    {
+     "id": "#24887",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9889426466245553
+    },
+    {
+     "id": "#25916",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9870342233392256
+    },
+    {
+     "id": "#24827",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9865052603577878
+    },
+    {
+     "id": "#27334",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9838527731945045
+    },
+    {
+     "id": "#24751",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9835408861240106
+    },
+    {
+     "id": "#27216",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9793034306690245
+    },
+    {
+     "id": "#26524",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9745429723200388
+    },
+    {
+     "id": "#28308",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9745196135120039
+    },
+    {
+     "id": "#28512",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.974149276086824
+    },
+    {
+     "id": "#27304",
+     "label": "documentation",
+     "predicted": "bug",
+     "probability": 0.9734774984406609
+    },
+    {
+     "id": "#28922",
+     "label": "feature",
+     "predicted": "documentation",
+     "probability": 0.965818385362621
+    },
+    {
+     "id": "#27578",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9640236330829214
+    },
+    {
+     "id": "#26362",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9609089418993758
+    },
+    {
+     "id": "#26850",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9591699860970723
+    },
+    {
+     "id": "#27149",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9520608811828234
+    },
+    {
+     "id": "#25041",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9471668964909711
+    },
+    {
+     "id": "#25140",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9465764865657276
+    },
+    {
+     "id": "#26817",
+     "label": "documentation",
+     "predicted": "bug",
+     "probability": 0.9402816575849551
+    },
+    {
+     "id": "#27733",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9341021123606118
+    },
+    {
+     "id": "#28321",
+     "label": "documentation",
+     "predicted": "bug",
+     "probability": 0.9203835116880245
+    },
+    {
+     "id": "#25145",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9173238779661216
+    },
+    {
+     "id": "#27246",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9168532283202018
+    },
+    {
+     "id": "#25399",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9118013010944561
+    },
+    {
+     "id": "#26413",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9043030113307196
+    }
+   ],
+   "calls": {
+    "latency": {
+     "n": 210,
+     "p50_ms": 376.15,
+     "p90_ms": 464.36,
+     "p95_ms": 494.24499999999983,
+     "p99_ms": 591.376,
+     "max_ms": 667.2,
+     "spread": 1.5721813106473481,
+     "retried": 0,
+     "concurrency": [
+      4
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 464.36,
+     "interval": [
+      434.99999999999994,
+      479.96999999999997
+     ]
+    },
+    "throughput": {
+     "per_min": 620.5941203632445,
+     "seconds": 20.303125,
+     "calls": 210,
+     "concurrency": 4,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.14099857142857145,
+    "cost_total_usd": 0.0029609700000000003,
+    "cost_source": "billed",
+    "cost_unknown": 0,
+    "price": null
+   }
+  },
+  {
+   "candidate": {
     "model": "drex-max@openrouter",
     "variant": "base"
    },
@@ -12483,6 +13088,611 @@
     },
     "cost_per_10k_usd": 0.16102,
     "cost_total_usd": 0.0033814199999999996,
+    "cost_source": "billed",
+    "cost_unknown": 0,
+    "price": null
+   }
+  },
+  {
+   "candidate": {
+    "model": "lingdt-fast@openrouter",
+    "variant": "base"
+   },
+   "answered_by": "antdigital/lingdt-decision-fast-1.0-20261126",
+   "answered_by_all": [
+    "antdigital/lingdt-decision-fast-1.0-20261126"
+   ],
+   "answered_ids": [
+    "#24481",
+    "#24507",
+    "#24545",
+    "#24549",
+    "#24558",
+    "#24563",
+    "#24599",
+    "#24630",
+    "#24631",
+    "#24658",
+    "#24685",
+    "#24704",
+    "#24713",
+    "#24715",
+    "#24751",
+    "#24785",
+    "#24791",
+    "#24817",
+    "#24827",
+    "#24829",
+    "#24887",
+    "#24914",
+    "#24915",
+    "#24948",
+    "#24970",
+    "#24983",
+    "#24985",
+    "#24986",
+    "#24995",
+    "#25014",
+    "#25025",
+    "#25028",
+    "#25041",
+    "#25047",
+    "#25096",
+    "#25097",
+    "#25105",
+    "#25115",
+    "#25116",
+    "#25138",
+    "#25140",
+    "#25145",
+    "#25150",
+    "#25167",
+    "#25170",
+    "#25173",
+    "#25181",
+    "#25216",
+    "#25232",
+    "#25296",
+    "#25299",
+    "#25303",
+    "#25309",
+    "#25312",
+    "#25364",
+    "#25378",
+    "#25386",
+    "#25392",
+    "#25397",
+    "#25399",
+    "#25412",
+    "#25418",
+    "#25428",
+    "#25436",
+    "#25452",
+    "#25470",
+    "#25535",
+    "#25542",
+    "#25547",
+    "#25550",
+    "#25588",
+    "#25589",
+    "#25630",
+    "#25647",
+    "#25653",
+    "#25809",
+    "#25905",
+    "#25916",
+    "#25926",
+    "#26042",
+    "#26100",
+    "#26138",
+    "#26139",
+    "#26152",
+    "#26160",
+    "#26178",
+    "#26218",
+    "#26278",
+    "#26282",
+    "#26287",
+    "#26347",
+    "#26362",
+    "#26413",
+    "#26449",
+    "#26450",
+    "#26456",
+    "#26480",
+    "#26513",
+    "#26522",
+    "#26524",
+    "#26541",
+    "#26557",
+    "#26624",
+    "#26646",
+    "#26656",
+    "#26657",
+    "#26768",
+    "#26783",
+    "#26817",
+    "#26819",
+    "#26849",
+    "#26850",
+    "#26854",
+    "#26879",
+    "#26920",
+    "#26922",
+    "#26951",
+    "#26954",
+    "#27008",
+    "#27011",
+    "#27022",
+    "#27024",
+    "#27025",
+    "#27026",
+    "#27027",
+    "#27028",
+    "#27039",
+    "#27051",
+    "#27095",
+    "#27107",
+    "#27145",
+    "#27149",
+    "#27151",
+    "#27171",
+    "#27195",
+    "#27216",
+    "#27238",
+    "#27246",
+    "#27304",
+    "#27309",
+    "#27334",
+    "#27369",
+    "#27379",
+    "#27432",
+    "#27445",
+    "#27465",
+    "#27472",
+    "#27495",
+    "#27537",
+    "#27557",
+    "#27578",
+    "#27603",
+    "#27607",
+    "#27631",
+    "#27635",
+    "#27691",
+    "#27733",
+    "#27748",
+    "#27755",
+    "#27775",
+    "#27777",
+    "#27800",
+    "#27870",
+    "#27926",
+    "#27930",
+    "#27979",
+    "#27980",
+    "#27983",
+    "#27998",
+    "#28012",
+    "#28014",
+    "#28018",
+    "#28040",
+    "#28063",
+    "#28097",
+    "#28218",
+    "#28220",
+    "#28248",
+    "#28298",
+    "#28308",
+    "#28321",
+    "#28415",
+    "#28453",
+    "#28480",
+    "#28483",
+    "#28503",
+    "#28512",
+    "#28519",
+    "#28551",
+    "#28567",
+    "#28604",
+    "#28661",
+    "#28675",
+    "#28688",
+    "#28721",
+    "#28773",
+    "#28857",
+    "#28861",
+    "#28866",
+    "#28872",
+    "#28913",
+    "#28922",
+    "#28939",
+    "#28998",
+    "#29030",
+    "#29031",
+    "#29069",
+    "#29070",
+    "#29073",
+    "#29083"
+   ],
+   "n": 210,
+   "probabilities": true,
+   "failures": {
+    "calls": 210,
+    "failed": 0,
+    "unsupported": 0,
+    "data_errors": 0,
+    "unlabeled": 0,
+    "never_asked": 0,
+    "failed_cases": 0,
+    "refused_cases": 0
+   },
+   "split": "stratified k-fold (no test case among these: CV numbers only)",
+   "split_method": "stratified-kfold",
+   "accuracy": {
+    "value": 0.5714285714285714,
+    "interval": [
+     0.5047619047619047,
+     0.638095238095238
+    ]
+   },
+   "measures": {
+    "macro_f1": {
+     "value": 0.5198305668948934,
+     "interval": null
+    }
+   },
+   "auroc": {
+    "value": 0.7934703409048256,
+    "interval": [
+     0.7534209634565423,
+     0.8395133510337907
+    ]
+   },
+   "brier": 0.7046185690553,
+   "ece": 0.31060865483329125,
+   "selective": [
+    {
+     "target_accuracy": 0.9,
+     "coverage": {
+      "value": 0.20952380952380953,
+      "interval": [
+       0.15714285714285714,
+       0.26666666666666666
+      ]
+     },
+     "accuracy": 0.8636363636363636,
+     "n": 44,
+     "errors": 6,
+     "lower": 0.7484915800651895,
+     "labels_needed": null,
+     "min_probability": 0.9991
+    }
+   ],
+   "error_loss_threshold": null,
+   "floors": [],
+   "sweep": null,
+   "objective": {
+    "objective": {
+     "name": "coverage",
+     "params": {
+      "target_accuracy": 0.9
+     },
+     "direction": "max",
+     "sets": "min_probability",
+     "unit": "share",
+     "label": "coverage at 90% accuracy",
+     "code_sha256": null
+    },
+    "value": 0.20952380952380953,
+    "interval": [
+     0.15714285714285714,
+     0.26666666666666666
+    ],
+    "rule": {
+     "threshold": null,
+     "min_probability": 0.9991
+    },
+    "constraint": 0.8636363636363636
+   },
+   "tiebreak": [],
+   "test": null,
+   "high_confidence_errors": [
+    {
+     "id": "#28308",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 1.0
+    },
+    {
+     "id": "#25916",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9998
+    },
+    {
+     "id": "#28922",
+     "label": "feature",
+     "predicted": "documentation",
+     "probability": 0.9997
+    },
+    {
+     "id": "#25653",
+     "label": "bug",
+     "predicted": "feature",
+     "probability": 0.9991
+    },
+    {
+     "id": "#28861",
+     "label": "bug",
+     "predicted": "feature",
+     "probability": 0.999000099990001
+    },
+    {
+     "id": "#24563",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.999
+    },
+    {
+     "id": "#27870",
+     "label": "bug",
+     "predicted": "question",
+     "probability": 0.9974
+    },
+    {
+     "id": "#26139",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9967996799679968
+    },
+    {
+     "id": "#28675",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9955995599559957
+    },
+    {
+     "id": "#28248",
+     "label": "documentation",
+     "predicted": "bug",
+     "probability": 0.9944
+    },
+    {
+     "id": "#26362",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9944
+    },
+    {
+     "id": "#26850",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9933
+    },
+    {
+     "id": "#27432",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9932
+    },
+    {
+     "id": "#28519",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9924
+    },
+    {
+     "id": "#27607",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9919
+    },
+    {
+     "id": "#24785",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9908009199080092
+    },
+    {
+     "id": "#25535",
+     "label": "bug",
+     "predicted": "question",
+     "probability": 0.9907
+    },
+    {
+     "id": "#26854",
+     "label": "documentation",
+     "predicted": "bug",
+     "probability": 0.9886
+    },
+    {
+     "id": "#28872",
+     "label": "documentation",
+     "predicted": "feature",
+     "probability": 0.9878
+    },
+    {
+     "id": "#28998",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9865
+    },
+    {
+     "id": "#27107",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9863
+    },
+    {
+     "id": "#27027",
+     "label": "bug",
+     "predicted": "feature",
+     "probability": 0.9858014198580142
+    },
+    {
+     "id": "#24751",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9829
+    },
+    {
+     "id": "#24791",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9813
+    },
+    {
+     "id": "#26646",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9736973697369737
+    },
+    {
+     "id": "#24827",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9671967196719672
+    },
+    {
+     "id": "#27998",
+     "label": "feature",
+     "predicted": "question",
+     "probability": 0.9596
+    },
+    {
+     "id": "#27216",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9549
+    },
+    {
+     "id": "#27304",
+     "label": "documentation",
+     "predicted": "bug",
+     "probability": 0.9533
+    },
+    {
+     "id": "#24631",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9529
+    },
+    {
+     "id": "#25028",
+     "label": "documentation",
+     "predicted": "feature",
+     "probability": 0.9525
+    },
+    {
+     "id": "#25140",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.9504049595040496
+    },
+    {
+     "id": "#27379",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9465
+    },
+    {
+     "id": "#26951",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9443055694430558
+    },
+    {
+     "id": "#26522",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9426
+    },
+    {
+     "id": "#25550",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9393
+    },
+    {
+     "id": "#28040",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.9377937793779377
+    },
+    {
+     "id": "#27039",
+     "label": "documentation",
+     "predicted": "feature",
+     "probability": 0.9344934493449345
+    },
+    {
+     "id": "#28218",
+     "label": "bug",
+     "predicted": "question",
+     "probability": 0.9343
+    },
+    {
+     "id": "#27369",
+     "label": "feature",
+     "predicted": "bug",
+     "probability": 0.932
+    },
+    {
+     "id": "#26541",
+     "label": "bug",
+     "predicted": "feature",
+     "probability": 0.9317
+    },
+    {
+     "id": "#26218",
+     "label": "feature",
+     "predicted": "question",
+     "probability": 0.9181918191819182
+    },
+    {
+     "id": "#25145",
+     "label": "question",
+     "predicted": "feature",
+     "probability": 0.916108389161084
+    },
+    {
+     "id": "#24887",
+     "label": "question",
+     "predicted": "bug",
+     "probability": 0.9095
+    }
+   ],
+   "calls": {
+    "latency": {
+     "n": 210,
+     "p50_ms": 1040.4,
+     "p90_ms": 1179.65,
+     "p95_ms": 1239.0299999999997,
+     "p99_ms": 1517.4569999999999,
+     "max_ms": 1687.1,
+     "spread": 1.4585322952710493,
+     "retried": 0,
+     "concurrency": [
+      2
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 1179.65,
+     "interval": [
+      1144.3600000000001,
+      1211.5
+     ]
+    },
+    "throughput": {
+     "per_min": 113.74294635756269,
+     "seconds": 110.7761,
+     "calls": 210,
+     "concurrency": 2,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.0,
+    "cost_total_usd": 0.0,
     "cost_source": "billed",
     "cost_unknown": 0,
     "price": null
@@ -54546,6 +55756,2171 @@
     ]
    }
   ],
+  "drex-max-1.2@vercel": [
+   {
+    "id": "#29073",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.809,
+    "top": [
+     [
+      "bug",
+      0.809
+     ],
+     [
+      "feature",
+      0.174
+     ],
+     [
+      "question",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "#29069",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.527,
+    "top": [
+     [
+      "bug",
+      0.527
+     ],
+     [
+      "feature",
+      0.46
+     ],
+     [
+      "question",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "#28998",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.999,
+    "top": [
+     [
+      "bug",
+      0.999
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28939",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.476,
+    "top": [
+     [
+      "question",
+      0.476
+     ],
+     [
+      "bug",
+      0.347
+     ],
+     [
+      "feature",
+      0.112
+     ]
+    ]
+   },
+   {
+    "id": "#28922",
+    "label": "feature",
+    "answer": "documentation",
+    "right": false,
+    "probability": 0.966,
+    "top": [
+     [
+      "documentation",
+      0.966
+     ],
+     [
+      "feature",
+      0.017
+     ],
+     [
+      "bug",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#28913",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.495,
+    "top": [
+     [
+      "bug",
+      0.495
+     ],
+     [
+      "question",
+      0.33
+     ],
+     [
+      "feature",
+      0.146
+     ]
+    ]
+   },
+   {
+    "id": "#28872",
+    "label": "documentation",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.551,
+    "top": [
+     [
+      "feature",
+      0.551
+     ],
+     [
+      "bug",
+      0.42
+     ],
+     [
+      "question",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "#28773",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.644,
+    "top": [
+     [
+      "feature",
+      0.644
+     ],
+     [
+      "bug",
+      0.342
+     ],
+     [
+      "question",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#28675",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.998,
+    "top": [
+     [
+      "bug",
+      0.998
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "feature",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#28551",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.48,
+    "top": [
+     [
+      "question",
+      0.48
+     ],
+     [
+      "feature",
+      0.366
+     ],
+     [
+      "documentation",
+      0.082
+     ]
+    ]
+   },
+   {
+    "id": "#28519",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.991,
+    "top": [
+     [
+      "feature",
+      0.991
+     ],
+     [
+      "question",
+      0.005
+     ],
+     [
+      "bug",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#28512",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.974,
+    "top": [
+     [
+      "bug",
+      0.974
+     ],
+     [
+      "question",
+      0.014
+     ],
+     [
+      "feature",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#28503",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.859,
+    "top": [
+     [
+      "feature",
+      0.859
+     ],
+     [
+      "bug",
+      0.135
+     ],
+     [
+      "question",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#28483",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.644,
+    "top": [
+     [
+      "question",
+      0.644
+     ],
+     [
+      "bug",
+      0.342
+     ],
+     [
+      "documentation",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#28415",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.674,
+    "top": [
+     [
+      "question",
+      0.674
+     ],
+     [
+      "feature",
+      0.313
+     ],
+     [
+      "documentation",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#28321",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.92,
+    "top": [
+     [
+      "bug",
+      0.92
+     ],
+     [
+      "feature",
+      0.043
+     ],
+     [
+      "question",
+      0.031
+     ]
+    ]
+   },
+   {
+    "id": "#28308",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.975,
+    "top": [
+     [
+      "bug",
+      0.975
+     ],
+     [
+      "question",
+      0.02
+     ],
+     [
+      "documentation",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#28298",
+    "label": "documentation",
+    "answer": "documentation",
+    "right": true,
+    "probability": 0.864,
+    "top": [
+     [
+      "documentation",
+      0.864
+     ],
+     [
+      "bug",
+      0.082
+     ],
+     [
+      "feature",
+      0.044
+     ]
+    ]
+   },
+   {
+    "id": "#28248",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.882,
+    "top": [
+     [
+      "bug",
+      0.882
+     ],
+     [
+      "feature",
+      0.105
+     ],
+     [
+      "question",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "#28097",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.992,
+    "top": [
+     [
+      "feature",
+      0.992
+     ],
+     [
+      "question",
+      0.006
+     ],
+     [
+      "bug",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#28040",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.997,
+    "top": [
+     [
+      "bug",
+      0.997
+     ],
+     [
+      "feature",
+      0.002
+     ],
+     [
+      "question",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27998",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.858,
+    "top": [
+     [
+      "bug",
+      0.858
+     ],
+     [
+      "feature",
+      0.128
+     ],
+     [
+      "question",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "#27930",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.996,
+    "top": [
+     [
+      "bug",
+      0.996
+     ],
+     [
+      "question",
+      0.002
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27775",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.998,
+    "top": [
+     [
+      "bug",
+      0.998
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27733",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.934,
+    "top": [
+     [
+      "bug",
+      0.934
+     ],
+     [
+      "feature",
+      0.049
+     ],
+     [
+      "question",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "#27635",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.871,
+    "top": [
+     [
+      "bug",
+      0.871
+     ],
+     [
+      "feature",
+      0.114
+     ],
+     [
+      "question",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "#27607",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.743,
+    "top": [
+     [
+      "bug",
+      0.743
+     ],
+     [
+      "documentation",
+      0.229
+     ],
+     [
+      "question",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "#27578",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.964,
+    "top": [
+     [
+      "bug",
+      0.964
+     ],
+     [
+      "feature",
+      0.022
+     ],
+     [
+      "question",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "#27557",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.768,
+    "top": [
+     [
+      "feature",
+      0.768
+     ],
+     [
+      "bug",
+      0.138
+     ],
+     [
+      "question",
+      0.088
+     ]
+    ]
+   },
+   {
+    "id": "#27537",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.99,
+    "top": [
+     [
+      "bug",
+      0.99
+     ],
+     [
+      "feature",
+      0.007
+     ],
+     [
+      "question",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#27495",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.663,
+    "top": [
+     [
+      "bug",
+      0.663
+     ],
+     [
+      "feature",
+      0.322
+     ],
+     [
+      "question",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "#27465",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.767,
+    "top": [
+     [
+      "feature",
+      0.767
+     ],
+     [
+      "bug",
+      0.207
+     ],
+     [
+      "documentation",
+      0.014
+     ]
+    ]
+   },
+   {
+    "id": "#27445",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.54,
+    "top": [
+     [
+      "bug",
+      0.54
+     ],
+     [
+      "question",
+      0.229
+     ],
+     [
+      "feature",
+      0.219
+     ]
+    ]
+   },
+   {
+    "id": "#27432",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.995,
+    "top": [
+     [
+      "bug",
+      0.995
+     ],
+     [
+      "question",
+      0.004
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27379",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.998,
+    "top": [
+     [
+      "bug",
+      0.998
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27369",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.997,
+    "top": [
+     [
+      "bug",
+      0.997
+     ],
+     [
+      "feature",
+      0.002
+     ],
+     [
+      "question",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27334",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.984,
+    "top": [
+     [
+      "bug",
+      0.984
+     ],
+     [
+      "question",
+      0.009
+     ],
+     [
+      "feature",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#27304",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.973,
+    "top": [
+     [
+      "bug",
+      0.973
+     ],
+     [
+      "feature",
+      0.015
+     ],
+     [
+      "question",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#27246",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.917,
+    "top": [
+     [
+      "feature",
+      0.917
+     ],
+     [
+      "question",
+      0.064
+     ],
+     [
+      "bug",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "#27216",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.979,
+    "top": [
+     [
+      "bug",
+      0.979
+     ],
+     [
+      "documentation",
+      0.01
+     ],
+     [
+      "feature",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "#27195",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.58,
+    "top": [
+     [
+      "feature",
+      0.58
+     ],
+     [
+      "bug",
+      0.386
+     ],
+     [
+      "question",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": "#27149",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.952,
+    "top": [
+     [
+      "bug",
+      0.952
+     ],
+     [
+      "feature",
+      0.04
+     ],
+     [
+      "question",
+      0.005
+     ]
+    ]
+   },
+   {
+    "id": "#27145",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.846,
+    "top": [
+     [
+      "bug",
+      0.846
+     ],
+     [
+      "question",
+      0.077
+     ],
+     [
+      "feature",
+      0.07
+     ]
+    ]
+   },
+   {
+    "id": "#27107",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.846,
+    "top": [
+     [
+      "bug",
+      0.846
+     ],
+     [
+      "documentation",
+      0.132
+     ],
+     [
+      "question",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "#27095",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.689,
+    "top": [
+     [
+      "bug",
+      0.689
+     ],
+     [
+      "feature",
+      0.279
+     ],
+     [
+      "question",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "#27051",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.723,
+    "top": [
+     [
+      "feature",
+      0.723
+     ],
+     [
+      "documentation",
+      0.142
+     ],
+     [
+      "question",
+      0.075
+     ]
+    ]
+   },
+   {
+    "id": "#27039",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.637,
+    "top": [
+     [
+      "bug",
+      0.637
+     ],
+     [
+      "feature",
+      0.27
+     ],
+     [
+      "documentation",
+      0.069
+     ]
+    ]
+   },
+   {
+    "id": "#27011",
+    "label": "feature",
+    "answer": "documentation",
+    "right": false,
+    "probability": 0.575,
+    "top": [
+     [
+      "documentation",
+      0.575
+     ],
+     [
+      "feature",
+      0.383
+     ],
+     [
+      "bug",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": "#26951",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.998,
+    "top": [
+     [
+      "bug",
+      0.998
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "feature",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#26854",
+    "label": "documentation",
+    "answer": "question",
+    "right": false,
+    "probability": 0.412,
+    "top": [
+     [
+      "question",
+      0.412
+     ],
+     [
+      "bug",
+      0.377
+     ],
+     [
+      "documentation",
+      0.2
+     ]
+    ]
+   },
+   {
+    "id": "#26850",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.959,
+    "top": [
+     [
+      "feature",
+      0.959
+     ],
+     [
+      "bug",
+      0.027
+     ],
+     [
+      "question",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "#26817",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.94,
+    "top": [
+     [
+      "bug",
+      0.94
+     ],
+     [
+      "question",
+      0.052
+     ],
+     [
+      "documentation",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#26783",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.885,
+    "top": [
+     [
+      "question",
+      0.885
+     ],
+     [
+      "feature",
+      0.092
+     ],
+     [
+      "bug",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "#26646",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.997,
+    "top": [
+     [
+      "bug",
+      0.997
+     ],
+     [
+      "question",
+      0.002
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#26524",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.975,
+    "top": [
+     [
+      "bug",
+      0.975
+     ],
+     [
+      "question",
+      0.021
+     ],
+     [
+      "documentation",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#26522",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.992,
+    "top": [
+     [
+      "bug",
+      0.992
+     ],
+     [
+      "question",
+      0.004
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#26449",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.997,
+    "top": [
+     [
+      "bug",
+      0.997
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#26413",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.904,
+    "top": [
+     [
+      "bug",
+      0.904
+     ],
+     [
+      "question",
+      0.082
+     ],
+     [
+      "feature",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "#26362",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.961,
+    "top": [
+     [
+      "bug",
+      0.961
+     ],
+     [
+      "question",
+      0.032
+     ],
+     [
+      "documentation",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#26278",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.705,
+    "top": [
+     [
+      "bug",
+      0.705
+     ],
+     [
+      "question",
+      0.249
+     ],
+     [
+      "feature",
+      0.036
+     ]
+    ]
+   },
+   {
+    "id": "#26218",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.826,
+    "top": [
+     [
+      "bug",
+      0.826
+     ],
+     [
+      "feature",
+      0.142
+     ],
+     [
+      "question",
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "#26178",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.679,
+    "top": [
+     [
+      "bug",
+      0.679
+     ],
+     [
+      "feature",
+      0.301
+     ],
+     [
+      "question",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "#26160",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.739,
+    "top": [
+     [
+      "feature",
+      0.739
+     ],
+     [
+      "bug",
+      0.208
+     ],
+     [
+      "question",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "#26139",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.992,
+    "top": [
+     [
+      "bug",
+      0.992
+     ],
+     [
+      "question",
+      0.004
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#26138",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.818,
+    "top": [
+     [
+      "bug",
+      0.818
+     ],
+     [
+      "feature",
+      0.161
+     ],
+     [
+      "question",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "#25916",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.987,
+    "top": [
+     [
+      "bug",
+      0.987
+     ],
+     [
+      "feature",
+      0.01
+     ],
+     [
+      "question",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#25809",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.547,
+    "top": [
+     [
+      "question",
+      0.547
+     ],
+     [
+      "feature",
+      0.417
+     ],
+     [
+      "documentation",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "#25588",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.792,
+    "top": [
+     [
+      "bug",
+      0.792
+     ],
+     [
+      "feature",
+      0.195
+     ],
+     [
+      "question",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "#25550",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.996,
+    "top": [
+     [
+      "bug",
+      0.996
+     ],
+     [
+      "question",
+      0.002
+     ],
+     [
+      "feature",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#25436",
+    "label": "documentation",
+    "answer": "documentation",
+    "right": true,
+    "probability": 0.808,
+    "top": [
+     [
+      "documentation",
+      0.808
+     ],
+     [
+      "bug",
+      0.182
+     ],
+     [
+      "question",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#25428",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.506,
+    "top": [
+     [
+      "bug",
+      0.506
+     ],
+     [
+      "question",
+      0.483
+     ],
+     [
+      "documentation",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "#25418",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.689,
+    "top": [
+     [
+      "bug",
+      0.689
+     ],
+     [
+      "question",
+      0.17
+     ],
+     [
+      "feature",
+      0.129
+     ]
+    ]
+   },
+   {
+    "id": "#25412",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.864,
+    "top": [
+     [
+      "bug",
+      0.864
+     ],
+     [
+      "question",
+      0.129
+     ],
+     [
+      "documentation",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#25399",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.912,
+    "top": [
+     [
+      "bug",
+      0.912
+     ],
+     [
+      "feature",
+      0.044
+     ],
+     [
+      "question",
+      0.04
+     ]
+    ]
+   },
+   {
+    "id": "#25392",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.587,
+    "top": [
+     [
+      "bug",
+      0.587
+     ],
+     [
+      "question",
+      0.374
+     ],
+     [
+      "feature",
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "#25378",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.869,
+    "top": [
+     [
+      "bug",
+      0.869
+     ],
+     [
+      "feature",
+      0.124
+     ],
+     [
+      "question",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#25312",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.79,
+    "top": [
+     [
+      "bug",
+      0.79
+     ],
+     [
+      "question",
+      0.186
+     ],
+     [
+      "feature",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "#25299",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.767,
+    "top": [
+     [
+      "feature",
+      0.767
+     ],
+     [
+      "question",
+      0.197
+     ],
+     [
+      "bug",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "#25181",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.684,
+    "top": [
+     [
+      "feature",
+      0.684
+     ],
+     [
+      "question",
+      0.29
+     ],
+     [
+      "bug",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "#25173",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.48,
+    "top": [
+     [
+      "bug",
+      0.48
+     ],
+     [
+      "feature",
+      0.48
+     ],
+     [
+      "question",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "#25167",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.8,
+    "top": [
+     [
+      "bug",
+      0.8
+     ],
+     [
+      "question",
+      0.172
+     ],
+     [
+      "feature",
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "#25145",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.917,
+    "top": [
+     [
+      "feature",
+      0.917
+     ],
+     [
+      "bug",
+      0.076
+     ],
+     [
+      "question",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#25140",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.947,
+    "top": [
+     [
+      "feature",
+      0.947
+     ],
+     [
+      "question",
+      0.046
+     ],
+     [
+      "bug",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "#25041",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.947,
+    "top": [
+     [
+      "bug",
+      0.947
+     ],
+     [
+      "feature",
+      0.048
+     ],
+     [
+      "question",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#24986",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.804,
+    "top": [
+     [
+      "bug",
+      0.804
+     ],
+     [
+      "feature",
+      0.181
+     ],
+     [
+      "question",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#24985",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.49,
+    "top": [
+     [
+      "bug",
+      0.49
+     ],
+     [
+      "feature",
+      0.49
+     ],
+     [
+      "documentation",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "#24970",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.857,
+    "top": [
+     [
+      "bug",
+      0.857
+     ],
+     [
+      "question",
+      0.134
+     ],
+     [
+      "documentation",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "#24914",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.541,
+    "top": [
+     [
+      "question",
+      0.541
+     ],
+     [
+      "feature",
+      0.229
+     ],
+     [
+      "bug",
+      0.219
+     ]
+    ]
+   },
+   {
+    "id": "#24887",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.989,
+    "top": [
+     [
+      "bug",
+      0.989
+     ],
+     [
+      "question",
+      0.006
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#24829",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.624,
+    "top": [
+     [
+      "bug",
+      0.624
+     ],
+     [
+      "question",
+      0.289
+     ],
+     [
+      "feature",
+      0.068
+     ]
+    ]
+   },
+   {
+    "id": "#24827",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.987,
+    "top": [
+     [
+      "bug",
+      0.987
+     ],
+     [
+      "feature",
+      0.009
+     ],
+     [
+      "question",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#24817",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.771,
+    "top": [
+     [
+      "bug",
+      0.771
+     ],
+     [
+      "feature",
+      0.208
+     ],
+     [
+      "question",
+      0.016
+     ]
+    ]
+   },
+   {
+    "id": "#24791",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.8,
+    "top": [
+     [
+      "feature",
+      0.8
+     ],
+     [
+      "question",
+      0.1
+     ],
+     [
+      "bug",
+      0.096
+     ]
+    ]
+   },
+   {
+    "id": "#24785",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.996,
+    "top": [
+     [
+      "bug",
+      0.996
+     ],
+     [
+      "feature",
+      0.002
+     ],
+     [
+      "question",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#24751",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.984,
+    "top": [
+     [
+      "bug",
+      0.984
+     ],
+     [
+      "feature",
+      0.013
+     ],
+     [
+      "question",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#24715",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.995,
+    "top": [
+     [
+      "bug",
+      0.995
+     ],
+     [
+      "feature",
+      0.003
+     ],
+     [
+      "question",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#24685",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.704,
+    "top": [
+     [
+      "question",
+      0.704
+     ],
+     [
+      "bug",
+      0.285
+     ],
+     [
+      "documentation",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "#24631",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.601,
+    "top": [
+     [
+      "question",
+      0.601
+     ],
+     [
+      "bug",
+      0.382
+     ],
+     [
+      "documentation",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "#24599",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.794,
+    "top": [
+     [
+      "feature",
+      0.794
+     ],
+     [
+      "bug",
+      0.196
+     ],
+     [
+      "question",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#24563",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.991,
+    "top": [
+     [
+      "bug",
+      0.991
+     ],
+     [
+      "feature",
+      0.006
+     ],
+     [
+      "documentation",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#24558",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.646,
+    "top": [
+     [
+      "bug",
+      0.646
+     ],
+     [
+      "feature",
+      0.343
+     ],
+     [
+      "question",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#24549",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.851,
+    "top": [
+     [
+      "bug",
+      0.851
+     ],
+     [
+      "question",
+      0.133
+     ],
+     [
+      "feature",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "#24481",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.571,
+    "top": [
+     [
+      "bug",
+      0.571
+     ],
+     [
+      "feature",
+      0.416
+     ],
+     [
+      "question",
+      0.009
+     ]
+    ]
+   }
+  ],
   "drex-max@openrouter": [
    {
     "id": "#29073",
@@ -76755,6 +80130,2591 @@
      [
       "bug",
       0.203
+     ]
+    ]
+   }
+  ],
+  "lingdt-fast@openrouter": [
+   {
+    "id": "#29070",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.785,
+    "top": [
+     [
+      "bug",
+      0.785
+     ],
+     [
+      "feature",
+      0.19
+     ],
+     [
+      "question",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "#29069",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.668,
+    "top": [
+     [
+      "feature",
+      0.668
+     ],
+     [
+      "bug",
+      0.309
+     ],
+     [
+      "question",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "#28998",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.987,
+    "top": [
+     [
+      "bug",
+      0.987
+     ],
+     [
+      "question",
+      0.009
+     ],
+     [
+      "feature",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#28939",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.72,
+    "top": [
+     [
+      "feature",
+      0.72
+     ],
+     [
+      "question",
+      0.269
+     ],
+     [
+      "bug",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#28922",
+    "label": "feature",
+    "answer": "documentation",
+    "right": false,
+    "probability": 1.0,
+    "top": [
+     [
+      "documentation",
+      1.0
+     ],
+     [
+      "bug",
+      0.0
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28872",
+    "label": "documentation",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.988,
+    "top": [
+     [
+      "feature",
+      0.988
+     ],
+     [
+      "question",
+      0.009
+     ],
+     [
+      "bug",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#28866",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.628,
+    "top": [
+     [
+      "question",
+      0.628
+     ],
+     [
+      "feature",
+      0.37
+     ],
+     [
+      "documentation",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#28861",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.999,
+    "top": [
+     [
+      "feature",
+      0.999
+     ],
+     [
+      "bug",
+      0.0
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28721",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.775,
+    "top": [
+     [
+      "bug",
+      0.775
+     ],
+     [
+      "question",
+      0.221
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#28675",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.996,
+    "top": [
+     [
+      "bug",
+      0.996
+     ],
+     [
+      "feature",
+      0.004
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28567",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.669,
+    "top": [
+     [
+      "feature",
+      0.669
+     ],
+     [
+      "question",
+      0.33
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28551",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.623,
+    "top": [
+     [
+      "question",
+      0.623
+     ],
+     [
+      "documentation",
+      0.289
+     ],
+     [
+      "feature",
+      0.081
+     ]
+    ]
+   },
+   {
+    "id": "#28519",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.992,
+    "top": [
+     [
+      "feature",
+      0.992
+     ],
+     [
+      "question",
+      0.008
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28512",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.701,
+    "top": [
+     [
+      "bug",
+      0.701
+     ],
+     [
+      "question",
+      0.286
+     ],
+     [
+      "feature",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "#28503",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.484,
+    "top": [
+     [
+      "feature",
+      0.484
+     ],
+     [
+      "documentation",
+      0.298
+     ],
+     [
+      "question",
+      0.216
+     ]
+    ]
+   },
+   {
+    "id": "#28415",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.85,
+    "top": [
+     [
+      "feature",
+      0.85
+     ],
+     [
+      "question",
+      0.106
+     ],
+     [
+      "documentation",
+      0.043
+     ]
+    ]
+   },
+   {
+    "id": "#28321",
+    "label": "documentation",
+    "answer": "question",
+    "right": false,
+    "probability": 0.465,
+    "top": [
+     [
+      "question",
+      0.465
+     ],
+     [
+      "feature",
+      0.455
+     ],
+     [
+      "bug",
+      0.079
+     ]
+    ]
+   },
+   {
+    "id": "#28308",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 1.0,
+    "top": [
+     [
+      "bug",
+      1.0
+     ],
+     [
+      "question",
+      0.0
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#28248",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.994,
+    "top": [
+     [
+      "bug",
+      0.994
+     ],
+     [
+      "question",
+      0.003
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#28220",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.895,
+    "top": [
+     [
+      "feature",
+      0.895
+     ],
+     [
+      "documentation",
+      0.073
+     ],
+     [
+      "question",
+      0.031
+     ]
+    ]
+   },
+   {
+    "id": "#28218",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.934,
+    "top": [
+     [
+      "question",
+      0.934
+     ],
+     [
+      "feature",
+      0.044
+     ],
+     [
+      "bug",
+      0.017
+     ]
+    ]
+   },
+   {
+    "id": "#28097",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.856,
+    "top": [
+     [
+      "question",
+      0.856
+     ],
+     [
+      "feature",
+      0.13
+     ],
+     [
+      "documentation",
+      0.014
+     ]
+    ]
+   },
+   {
+    "id": "#28040",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.938,
+    "top": [
+     [
+      "bug",
+      0.938
+     ],
+     [
+      "question",
+      0.03
+     ],
+     [
+      "feature",
+      0.03
+     ]
+    ]
+   },
+   {
+    "id": "#28014",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.604,
+    "top": [
+     [
+      "bug",
+      0.604
+     ],
+     [
+      "question",
+      0.386
+     ],
+     [
+      "feature",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#28012",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.618,
+    "top": [
+     [
+      "question",
+      0.618
+     ],
+     [
+      "feature",
+      0.346
+     ],
+     [
+      "bug",
+      0.036
+     ]
+    ]
+   },
+   {
+    "id": "#27998",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.96,
+    "top": [
+     [
+      "question",
+      0.96
+     ],
+     [
+      "feature",
+      0.024
+     ],
+     [
+      "bug",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "#27979",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.783,
+    "top": [
+     [
+      "bug",
+      0.783
+     ],
+     [
+      "question",
+      0.155
+     ],
+     [
+      "feature",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "#27930",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.796,
+    "top": [
+     [
+      "bug",
+      0.796
+     ],
+     [
+      "question",
+      0.149
+     ],
+     [
+      "feature",
+      0.055
+     ]
+    ]
+   },
+   {
+    "id": "#27870",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.997,
+    "top": [
+     [
+      "question",
+      0.997
+     ],
+     [
+      "feature",
+      0.002
+     ],
+     [
+      "bug",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27777",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.713,
+    "top": [
+     [
+      "question",
+      0.713
+     ],
+     [
+      "bug",
+      0.175
+     ],
+     [
+      "feature",
+      0.107
+     ]
+    ]
+   },
+   {
+    "id": "#27775",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.755,
+    "top": [
+     [
+      "bug",
+      0.755
+     ],
+     [
+      "question",
+      0.128
+     ],
+     [
+      "feature",
+      0.117
+     ]
+    ]
+   },
+   {
+    "id": "#27755",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.895,
+    "top": [
+     [
+      "bug",
+      0.895
+     ],
+     [
+      "feature",
+      0.067
+     ],
+     [
+      "question",
+      0.036
+     ]
+    ]
+   },
+   {
+    "id": "#27733",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.74,
+    "top": [
+     [
+      "question",
+      0.74
+     ],
+     [
+      "feature",
+      0.193
+     ],
+     [
+      "bug",
+      0.056
+     ]
+    ]
+   },
+   {
+    "id": "#27635",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.512,
+    "top": [
+     [
+      "question",
+      0.512
+     ],
+     [
+      "bug",
+      0.243
+     ],
+     [
+      "feature",
+      0.233
+     ]
+    ]
+   },
+   {
+    "id": "#27631",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.731,
+    "top": [
+     [
+      "bug",
+      0.731
+     ],
+     [
+      "feature",
+      0.236
+     ],
+     [
+      "question",
+      0.033
+     ]
+    ]
+   },
+   {
+    "id": "#27607",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.992,
+    "top": [
+     [
+      "bug",
+      0.992
+     ],
+     [
+      "question",
+      0.008
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#27578",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.876,
+    "top": [
+     [
+      "bug",
+      0.876
+     ],
+     [
+      "feature",
+      0.12
+     ],
+     [
+      "question",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#27557",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.579,
+    "top": [
+     [
+      "question",
+      0.579
+     ],
+     [
+      "feature",
+      0.417
+     ],
+     [
+      "documentation",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#27537",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.749,
+    "top": [
+     [
+      "bug",
+      0.749
+     ],
+     [
+      "feature",
+      0.249
+     ],
+     [
+      "question",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#27495",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.717,
+    "top": [
+     [
+      "feature",
+      0.717
+     ],
+     [
+      "question",
+      0.279
+     ],
+     [
+      "bug",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#27465",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.638,
+    "top": [
+     [
+      "feature",
+      0.638
+     ],
+     [
+      "question",
+      0.281
+     ],
+     [
+      "bug",
+      0.077
+     ]
+    ]
+   },
+   {
+    "id": "#27445",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.771,
+    "top": [
+     [
+      "question",
+      0.771
+     ],
+     [
+      "feature",
+      0.226
+     ],
+     [
+      "documentation",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#27432",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.993,
+    "top": [
+     [
+      "bug",
+      0.993
+     ],
+     [
+      "question",
+      0.004
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#27379",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.947,
+    "top": [
+     [
+      "bug",
+      0.947
+     ],
+     [
+      "feature",
+      0.048
+     ],
+     [
+      "question",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "#27369",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.932,
+    "top": [
+     [
+      "bug",
+      0.932
+     ],
+     [
+      "feature",
+      0.043
+     ],
+     [
+      "question",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "#27334",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.762,
+    "top": [
+     [
+      "bug",
+      0.762
+     ],
+     [
+      "question",
+      0.238
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27304",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.953,
+    "top": [
+     [
+      "bug",
+      0.953
+     ],
+     [
+      "feature",
+      0.033
+     ],
+     [
+      "question",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#27246",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.653,
+    "top": [
+     [
+      "feature",
+      0.653
+     ],
+     [
+      "question",
+      0.347
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#27216",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.955,
+    "top": [
+     [
+      "bug",
+      0.955
+     ],
+     [
+      "feature",
+      0.021
+     ],
+     [
+      "documentation",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "#27195",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.784,
+    "top": [
+     [
+      "feature",
+      0.784
+     ],
+     [
+      "question",
+      0.215
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#27149",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.679,
+    "top": [
+     [
+      "bug",
+      0.679
+     ],
+     [
+      "question",
+      0.271
+     ],
+     [
+      "feature",
+      0.048
+     ]
+    ]
+   },
+   {
+    "id": "#27107",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.986,
+    "top": [
+     [
+      "bug",
+      0.986
+     ],
+     [
+      "question",
+      0.011
+     ],
+     [
+      "documentation",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#27095",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.835,
+    "top": [
+     [
+      "question",
+      0.835
+     ],
+     [
+      "feature",
+      0.144
+     ],
+     [
+      "documentation",
+      0.019
+     ]
+    ]
+   },
+   {
+    "id": "#27051",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.668,
+    "top": [
+     [
+      "feature",
+      0.668
+     ],
+     [
+      "question",
+      0.152
+     ],
+     [
+      "documentation",
+      0.109
+     ]
+    ]
+   },
+   {
+    "id": "#27039",
+    "label": "documentation",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.934,
+    "top": [
+     [
+      "feature",
+      0.934
+     ],
+     [
+      "question",
+      0.06
+     ],
+     [
+      "documentation",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "#27028",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.876,
+    "top": [
+     [
+      "feature",
+      0.876
+     ],
+     [
+      "question",
+      0.122
+     ],
+     [
+      "bug",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#27027",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.986,
+    "top": [
+     [
+      "feature",
+      0.986
+     ],
+     [
+      "bug",
+      0.014
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#27026",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.823,
+    "top": [
+     [
+      "feature",
+      0.823
+     ],
+     [
+      "question",
+      0.129
+     ],
+     [
+      "bug",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "#27025",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.857,
+    "top": [
+     [
+      "bug",
+      0.857
+     ],
+     [
+      "question",
+      0.094
+     ],
+     [
+      "feature",
+      0.049
+     ]
+    ]
+   },
+   {
+    "id": "#27024",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.591,
+    "top": [
+     [
+      "bug",
+      0.591
+     ],
+     [
+      "feature",
+      0.394
+     ],
+     [
+      "question",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "#27022",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.489,
+    "top": [
+     [
+      "bug",
+      0.489
+     ],
+     [
+      "feature",
+      0.403
+     ],
+     [
+      "question",
+      0.106
+     ]
+    ]
+   },
+   {
+    "id": "#27011",
+    "label": "feature",
+    "answer": "documentation",
+    "right": false,
+    "probability": 0.843,
+    "top": [
+     [
+      "documentation",
+      0.843
+     ],
+     [
+      "feature",
+      0.128
+     ],
+     [
+      "question",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": "#27008",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.585,
+    "top": [
+     [
+      "feature",
+      0.585
+     ],
+     [
+      "bug",
+      0.301
+     ],
+     [
+      "question",
+      0.111
+     ]
+    ]
+   },
+   {
+    "id": "#26951",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.944,
+    "top": [
+     [
+      "bug",
+      0.944
+     ],
+     [
+      "feature",
+      0.052
+     ],
+     [
+      "question",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#26920",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.597,
+    "top": [
+     [
+      "feature",
+      0.597
+     ],
+     [
+      "bug",
+      0.364
+     ],
+     [
+      "question",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "#26854",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.989,
+    "top": [
+     [
+      "bug",
+      0.989
+     ],
+     [
+      "question",
+      0.011
+     ],
+     [
+      "documentation",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#26850",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.993,
+    "top": [
+     [
+      "feature",
+      0.993
+     ],
+     [
+      "question",
+      0.007
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#26817",
+    "label": "documentation",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.743,
+    "top": [
+     [
+      "feature",
+      0.743
+     ],
+     [
+      "bug",
+      0.164
+     ],
+     [
+      "question",
+      0.093
+     ]
+    ]
+   },
+   {
+    "id": "#26783",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.888,
+    "top": [
+     [
+      "question",
+      0.888
+     ],
+     [
+      "feature",
+      0.111
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#26646",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.974,
+    "top": [
+     [
+      "bug",
+      0.974
+     ],
+     [
+      "feature",
+      0.018
+     ],
+     [
+      "question",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "#26541",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.932,
+    "top": [
+     [
+      "feature",
+      0.932
+     ],
+     [
+      "question",
+      0.04
+     ],
+     [
+      "bug",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "#26524",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.841,
+    "top": [
+     [
+      "question",
+      0.841
+     ],
+     [
+      "bug",
+      0.129
+     ],
+     [
+      "feature",
+      0.03
+     ]
+    ]
+   },
+   {
+    "id": "#26522",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.943,
+    "top": [
+     [
+      "bug",
+      0.943
+     ],
+     [
+      "feature",
+      0.043
+     ],
+     [
+      "question",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "#26480",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.865,
+    "top": [
+     [
+      "bug",
+      0.865
+     ],
+     [
+      "question",
+      0.127
+     ],
+     [
+      "feature",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "#26449",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.733,
+    "top": [
+     [
+      "bug",
+      0.733
+     ],
+     [
+      "question",
+      0.25
+     ],
+     [
+      "feature",
+      0.016
+     ]
+    ]
+   },
+   {
+    "id": "#26413",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.809,
+    "top": [
+     [
+      "feature",
+      0.809
+     ],
+     [
+      "question",
+      0.183
+     ],
+     [
+      "bug",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "#26362",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.994,
+    "top": [
+     [
+      "bug",
+      0.994
+     ],
+     [
+      "question",
+      0.005
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#26287",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.527,
+    "top": [
+     [
+      "question",
+      0.527
+     ],
+     [
+      "bug",
+      0.463
+     ],
+     [
+      "feature",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#26282",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.725,
+    "top": [
+     [
+      "question",
+      0.725
+     ],
+     [
+      "feature",
+      0.132
+     ],
+     [
+      "bug",
+      0.093
+     ]
+    ]
+   },
+   {
+    "id": "#26218",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.918,
+    "top": [
+     [
+      "question",
+      0.918
+     ],
+     [
+      "feature",
+      0.071
+     ],
+     [
+      "bug",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#26178",
+    "label": "documentation",
+    "answer": "question",
+    "right": false,
+    "probability": 0.469,
+    "top": [
+     [
+      "question",
+      0.469
+     ],
+     [
+      "feature",
+      0.26
+     ],
+     [
+      "documentation",
+      0.258
+     ]
+    ]
+   },
+   {
+    "id": "#26160",
+    "label": "feature",
+    "answer": "question",
+    "right": false,
+    "probability": 0.872,
+    "top": [
+     [
+      "question",
+      0.872
+     ],
+     [
+      "feature",
+      0.127
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#26139",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.997,
+    "top": [
+     [
+      "bug",
+      0.997
+     ],
+     [
+      "question",
+      0.003
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#26138",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.664,
+    "top": [
+     [
+      "question",
+      0.664
+     ],
+     [
+      "feature",
+      0.332
+     ],
+     [
+      "documentation",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#25916",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 1.0,
+    "top": [
+     [
+      "feature",
+      1.0
+     ],
+     [
+      "bug",
+      0.0
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#25905",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.78,
+    "top": [
+     [
+      "feature",
+      0.78
+     ],
+     [
+      "bug",
+      0.216
+     ],
+     [
+      "question",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#25809",
+    "label": "question",
+    "answer": "documentation",
+    "right": false,
+    "probability": 0.761,
+    "top": [
+     [
+      "documentation",
+      0.761
+     ],
+     [
+      "question",
+      0.236
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#25653",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.999,
+    "top": [
+     [
+      "feature",
+      0.999
+     ],
+     [
+      "question",
+      0.001
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#25588",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.709,
+    "top": [
+     [
+      "feature",
+      0.709
+     ],
+     [
+      "question",
+      0.261
+     ],
+     [
+      "bug",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "#25550",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.939,
+    "top": [
+     [
+      "bug",
+      0.939
+     ],
+     [
+      "question",
+      0.056
+     ],
+     [
+      "feature",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#25535",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.991,
+    "top": [
+     [
+      "question",
+      0.991
+     ],
+     [
+      "bug",
+      0.005
+     ],
+     [
+      "feature",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#25470",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.843,
+    "top": [
+     [
+      "feature",
+      0.843
+     ],
+     [
+      "question",
+      0.132
+     ],
+     [
+      "bug",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "#25436",
+    "label": "documentation",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.787,
+    "top": [
+     [
+      "bug",
+      0.787
+     ],
+     [
+      "question",
+      0.163
+     ],
+     [
+      "documentation",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "#25428",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.692,
+    "top": [
+     [
+      "question",
+      0.692
+     ],
+     [
+      "bug",
+      0.307
+     ],
+     [
+      "feature",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#25418",
+    "label": "bug",
+    "answer": "question",
+    "right": false,
+    "probability": 0.584,
+    "top": [
+     [
+      "question",
+      0.584
+     ],
+     [
+      "bug",
+      0.415
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#25412",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.811,
+    "top": [
+     [
+      "question",
+      0.811
+     ],
+     [
+      "bug",
+      0.189
+     ],
+     [
+      "documentation",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#25399",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.727,
+    "top": [
+     [
+      "bug",
+      0.727
+     ],
+     [
+      "question",
+      0.27
+     ],
+     [
+      "feature",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#25392",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.567,
+    "top": [
+     [
+      "bug",
+      0.567
+     ],
+     [
+      "question",
+      0.255
+     ],
+     [
+      "feature",
+      0.116
+     ]
+    ]
+   },
+   {
+    "id": "#25386",
+    "label": "bug",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.719,
+    "top": [
+     [
+      "feature",
+      0.719
+     ],
+     [
+      "question",
+      0.266
+     ],
+     [
+      "bug",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "#25309",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.797,
+    "top": [
+     [
+      "bug",
+      0.797
+     ],
+     [
+      "feature",
+      0.195
+     ],
+     [
+      "question",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#25299",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.633,
+    "top": [
+     [
+      "feature",
+      0.633
+     ],
+     [
+      "question",
+      0.344
+     ],
+     [
+      "documentation",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "#25181",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.608,
+    "top": [
+     [
+      "feature",
+      0.608
+     ],
+     [
+      "question",
+      0.386
+     ],
+     [
+      "documentation",
+      0.005
+     ]
+    ]
+   },
+   {
+    "id": "#25170",
+    "label": "feature",
+    "answer": "feature",
+    "right": true,
+    "probability": 0.653,
+    "top": [
+     [
+      "feature",
+      0.653
+     ],
+     [
+      "question",
+      0.347
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#25167",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.564,
+    "top": [
+     [
+      "question",
+      0.564
+     ],
+     [
+      "feature",
+      0.419
+     ],
+     [
+      "bug",
+      0.017
+     ]
+    ]
+   },
+   {
+    "id": "#25145",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.916,
+    "top": [
+     [
+      "feature",
+      0.916
+     ],
+     [
+      "bug",
+      0.076
+     ],
+     [
+      "question",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "#25140",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.95,
+    "top": [
+     [
+      "feature",
+      0.95
+     ],
+     [
+      "question",
+      0.049
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#25097",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.476,
+    "top": [
+     [
+      "bug",
+      0.476
+     ],
+     [
+      "feature",
+      0.315
+     ],
+     [
+      "question",
+      0.194
+     ]
+    ]
+   },
+   {
+    "id": "#25041",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.803,
+    "top": [
+     [
+      "bug",
+      0.803
+     ],
+     [
+      "feature",
+      0.196
+     ],
+     [
+      "question",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": "#25028",
+    "label": "documentation",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.953,
+    "top": [
+     [
+      "feature",
+      0.953
+     ],
+     [
+      "question",
+      0.031
+     ],
+     [
+      "documentation",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "#24970",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.676,
+    "top": [
+     [
+      "question",
+      0.676
+     ],
+     [
+      "bug",
+      0.322
+     ],
+     [
+      "feature",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "#24915",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.885,
+    "top": [
+     [
+      "bug",
+      0.885
+     ],
+     [
+      "question",
+      0.082
+     ],
+     [
+      "feature",
+      0.032
+     ]
+    ]
+   },
+   {
+    "id": "#24914",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.894,
+    "top": [
+     [
+      "feature",
+      0.894
+     ],
+     [
+      "question",
+      0.087
+     ],
+     [
+      "bug",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "#24887",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.909,
+    "top": [
+     [
+      "bug",
+      0.909
+     ],
+     [
+      "feature",
+      0.077
+     ],
+     [
+      "question",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "#24827",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.967,
+    "top": [
+     [
+      "bug",
+      0.967
+     ],
+     [
+      "feature",
+      0.03
+     ],
+     [
+      "question",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "#24817",
+    "label": "question",
+    "answer": "question",
+    "right": true,
+    "probability": 0.649,
+    "top": [
+     [
+      "question",
+      0.649
+     ],
+     [
+      "feature",
+      0.311
+     ],
+     [
+      "bug",
+      0.038
+     ]
+    ]
+   },
+   {
+    "id": "#24791",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.981,
+    "top": [
+     [
+      "feature",
+      0.981
+     ],
+     [
+      "question",
+      0.019
+     ],
+     [
+      "bug",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#24785",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.991,
+    "top": [
+     [
+      "bug",
+      0.991
+     ],
+     [
+      "question",
+      0.005
+     ],
+     [
+      "feature",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": "#24751",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.983,
+    "top": [
+     [
+      "bug",
+      0.983
+     ],
+     [
+      "feature",
+      0.017
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#24715",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.532,
+    "top": [
+     [
+      "bug",
+      0.532
+     ],
+     [
+      "feature",
+      0.359
+     ],
+     [
+      "question",
+      0.107
+     ]
+    ]
+   },
+   {
+    "id": "#24704",
+    "label": "bug",
+    "answer": "bug",
+    "right": true,
+    "probability": 0.846,
+    "top": [
+     [
+      "bug",
+      0.846
+     ],
+     [
+      "question",
+      0.137
+     ],
+     [
+      "feature",
+      0.017
+     ]
+    ]
+   },
+   {
+    "id": "#24631",
+    "label": "question",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.953,
+    "top": [
+     [
+      "bug",
+      0.953
+     ],
+     [
+      "question",
+      0.035
+     ],
+     [
+      "feature",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "#24563",
+    "label": "feature",
+    "answer": "bug",
+    "right": false,
+    "probability": 0.999,
+    "top": [
+     [
+      "bug",
+      0.999
+     ],
+     [
+      "documentation",
+      0.001
+     ],
+     [
+      "question",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": "#24481",
+    "label": "question",
+    "answer": "feature",
+    "right": false,
+    "probability": 0.865,
+    "top": [
+     [
+      "feature",
+      0.865
+     ],
+     [
+      "question",
+      0.135
+     ],
+     [
+      "bug",
+      0.0
      ]
     ]
    }
@@ -101864,6 +107824,837 @@
    "selection_unavailable": null,
    "unavailable": null
   },
+  "drex-max-1.2@vercel": {
+   "scope": "dev",
+   "rule": "out-of-fold",
+   "n": 210,
+   "raw_value": 1.0,
+   "cv_value": 0.08571428571428572,
+   "threshold_sweep": [],
+   "distribution": [],
+   "calibration": [],
+   "selection_sweep": [
+    {
+     "min_probability": 0.0,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.01,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.02,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.03,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.04,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.05,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.06,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.07,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.08,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.09,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.1,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.11,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.12,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.13,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.14,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.15,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.16,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.17,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.18,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.19,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.2,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.21,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.22,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.23,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.24,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.25,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.26,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.27,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.28,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.29,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.3,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.31,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.32,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.33,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.34,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.35000000000000003,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.36,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.37,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.38,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.39,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.4,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.41000000000000003,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5904761904761905,
+     "accepted": 210,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.42,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.5933014354066986,
+     "accepted": 209,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.43,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.5933014354066986,
+     "accepted": 209,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.44,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.5933014354066986,
+     "accepted": 209,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.45,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.5933014354066986,
+     "accepted": 209,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.46,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.5933014354066986,
+     "accepted": 209,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.47000000000000003,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.5933014354066986,
+     "accepted": 209,
+     "correct": 124,
+     "total": 210
+    },
+    {
+     "min_probability": 0.48,
+     "coverage": 0.9857142857142858,
+     "sure_accuracy": 0.5942028985507246,
+     "accepted": 207,
+     "correct": 123,
+     "total": 210
+    },
+    {
+     "min_probability": 0.49,
+     "coverage": 0.9761904761904762,
+     "sure_accuracy": 0.6,
+     "accepted": 205,
+     "correct": 123,
+     "total": 210
+    },
+    {
+     "min_probability": 0.5,
+     "coverage": 0.9714285714285714,
+     "sure_accuracy": 0.6029411764705882,
+     "accepted": 204,
+     "correct": 123,
+     "total": 210
+    },
+    {
+     "min_probability": 0.51,
+     "coverage": 0.9666666666666667,
+     "sure_accuracy": 0.6059113300492611,
+     "accepted": 203,
+     "correct": 123,
+     "total": 210
+    },
+    {
+     "min_probability": 0.52,
+     "coverage": 0.9666666666666667,
+     "sure_accuracy": 0.6059113300492611,
+     "accepted": 203,
+     "correct": 123,
+     "total": 210
+    },
+    {
+     "min_probability": 0.53,
+     "coverage": 0.9619047619047619,
+     "sure_accuracy": 0.6089108910891089,
+     "accepted": 202,
+     "correct": 123,
+     "total": 210
+    },
+    {
+     "min_probability": 0.54,
+     "coverage": 0.9571428571428572,
+     "sure_accuracy": 0.6069651741293532,
+     "accepted": 201,
+     "correct": 122,
+     "total": 210
+    },
+    {
+     "min_probability": 0.55,
+     "coverage": 0.9476190476190476,
+     "sure_accuracy": 0.6030150753768844,
+     "accepted": 199,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.56,
+     "coverage": 0.9428571428571428,
+     "sure_accuracy": 0.6060606060606061,
+     "accepted": 198,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.5700000000000001,
+     "coverage": 0.9428571428571428,
+     "sure_accuracy": 0.6060606060606061,
+     "accepted": 198,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.58,
+     "coverage": 0.9285714285714286,
+     "sure_accuracy": 0.6153846153846154,
+     "accepted": 195,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.59,
+     "coverage": 0.9238095238095239,
+     "sure_accuracy": 0.6185567010309279,
+     "accepted": 194,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.6,
+     "coverage": 0.9238095238095239,
+     "sure_accuracy": 0.6185567010309279,
+     "accepted": 194,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.61,
+     "coverage": 0.919047619047619,
+     "sure_accuracy": 0.616580310880829,
+     "accepted": 193,
+     "correct": 119,
+     "total": 210
+    },
+    {
+     "min_probability": 0.62,
+     "coverage": 0.919047619047619,
+     "sure_accuracy": 0.616580310880829,
+     "accepted": 193,
+     "correct": 119,
+     "total": 210
+    },
+    {
+     "min_probability": 0.63,
+     "coverage": 0.9142857142857143,
+     "sure_accuracy": 0.6197916666666666,
+     "accepted": 192,
+     "correct": 119,
+     "total": 210
+    },
+    {
+     "min_probability": 0.64,
+     "coverage": 0.9095238095238095,
+     "sure_accuracy": 0.6230366492146597,
+     "accepted": 191,
+     "correct": 119,
+     "total": 210
+    },
+    {
+     "min_probability": 0.65,
+     "coverage": 0.8952380952380953,
+     "sure_accuracy": 0.6223404255319149,
+     "accepted": 188,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.66,
+     "coverage": 0.8952380952380953,
+     "sure_accuracy": 0.6223404255319149,
+     "accepted": 188,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.67,
+     "coverage": 0.8904761904761904,
+     "sure_accuracy": 0.6256684491978609,
+     "accepted": 187,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.68,
+     "coverage": 0.8809523809523809,
+     "sure_accuracy": 0.6270270270270271,
+     "accepted": 185,
+     "correct": 116,
+     "total": 210
+    },
+    {
+     "min_probability": 0.6900000000000001,
+     "coverage": 0.8666666666666667,
+     "sure_accuracy": 0.6263736263736264,
+     "accepted": 182,
+     "correct": 114,
+     "total": 210
+    },
+    {
+     "min_probability": 0.7000000000000001,
+     "coverage": 0.8666666666666667,
+     "sure_accuracy": 0.6263736263736264,
+     "accepted": 182,
+     "correct": 114,
+     "total": 210
+    },
+    {
+     "min_probability": 0.71,
+     "coverage": 0.8571428571428571,
+     "sure_accuracy": 0.6277777777777778,
+     "accepted": 180,
+     "correct": 113,
+     "total": 210
+    },
+    {
+     "min_probability": 0.72,
+     "coverage": 0.8571428571428571,
+     "sure_accuracy": 0.6277777777777778,
+     "accepted": 180,
+     "correct": 113,
+     "total": 210
+    },
+    {
+     "min_probability": 0.73,
+     "coverage": 0.8523809523809524,
+     "sure_accuracy": 0.6256983240223464,
+     "accepted": 179,
+     "correct": 112,
+     "total": 210
+    },
+    {
+     "min_probability": 0.74,
+     "coverage": 0.8476190476190476,
+     "sure_accuracy": 0.6235955056179775,
+     "accepted": 178,
+     "correct": 111,
+     "total": 210
+    },
+    {
+     "min_probability": 0.75,
+     "coverage": 0.8428571428571429,
+     "sure_accuracy": 0.6271186440677966,
+     "accepted": 177,
+     "correct": 111,
+     "total": 210
+    },
+    {
+     "min_probability": 0.76,
+     "coverage": 0.8428571428571429,
+     "sure_accuracy": 0.6271186440677966,
+     "accepted": 177,
+     "correct": 111,
+     "total": 210
+    },
+    {
+     "min_probability": 0.77,
+     "coverage": 0.8285714285714286,
+     "sure_accuracy": 0.632183908045977,
+     "accepted": 174,
+     "correct": 110,
+     "total": 210
+    },
+    {
+     "min_probability": 0.78,
+     "coverage": 0.8238095238095238,
+     "sure_accuracy": 0.6358381502890174,
+     "accepted": 173,
+     "correct": 110,
+     "total": 210
+    },
+    {
+     "min_probability": 0.79,
+     "coverage": 0.8238095238095238,
+     "sure_accuracy": 0.6358381502890174,
+     "accepted": 173,
+     "correct": 110,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8,
+     "coverage": 0.8,
+     "sure_accuracy": 0.6488095238095238,
+     "accepted": 168,
+     "correct": 109,
+     "total": 210
+    },
+    {
+     "min_probability": 0.81,
+     "coverage": 0.7857142857142857,
+     "sure_accuracy": 0.6545454545454545,
+     "accepted": 165,
+     "correct": 108,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8200000000000001,
+     "coverage": 0.780952380952381,
+     "sure_accuracy": 0.6585365853658537,
+     "accepted": 164,
+     "correct": 108,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8300000000000001,
+     "coverage": 0.7761904761904762,
+     "sure_accuracy": 0.6625766871165644,
+     "accepted": 163,
+     "correct": 108,
+     "total": 210
+    },
+    {
+     "min_probability": 0.84,
+     "coverage": 0.7761904761904762,
+     "sure_accuracy": 0.6625766871165644,
+     "accepted": 163,
+     "correct": 108,
+     "total": 210
+    },
+    {
+     "min_probability": 0.85,
+     "coverage": 0.7666666666666667,
+     "sure_accuracy": 0.6708074534161491,
+     "accepted": 161,
+     "correct": 108,
+     "total": 210
+    },
+    {
+     "min_probability": 0.86,
+     "coverage": 0.7476190476190476,
+     "sure_accuracy": 0.6878980891719745,
+     "accepted": 157,
+     "correct": 108,
+     "total": 210
+    },
+    {
+     "min_probability": 0.87,
+     "coverage": 0.7333333333333333,
+     "sure_accuracy": 0.6948051948051948,
+     "accepted": 154,
+     "correct": 107,
+     "total": 210
+    },
+    {
+     "min_probability": 0.88,
+     "coverage": 0.7285714285714285,
+     "sure_accuracy": 0.6993464052287581,
+     "accepted": 153,
+     "correct": 107,
+     "total": 210
+    },
+    {
+     "min_probability": 0.89,
+     "coverage": 0.719047619047619,
+     "sure_accuracy": 0.7086092715231788,
+     "accepted": 151,
+     "correct": 107,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9,
+     "coverage": 0.719047619047619,
+     "sure_accuracy": 0.7086092715231788,
+     "accepted": 151,
+     "correct": 107,
+     "total": 210
+    },
+    {
+     "min_probability": 0.91,
+     "coverage": 0.7047619047619048,
+     "sure_accuracy": 0.7094594594594594,
+     "accepted": 148,
+     "correct": 105,
+     "total": 210
+    },
+    {
+     "min_probability": 0.92,
+     "coverage": 0.6857142857142857,
+     "sure_accuracy": 0.7222222222222222,
+     "accepted": 144,
+     "correct": 104,
+     "total": 210
+    },
+    {
+     "min_probability": 0.93,
+     "coverage": 0.680952380952381,
+     "sure_accuracy": 0.7272727272727273,
+     "accepted": 143,
+     "correct": 104,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9400000000000001,
+     "coverage": 0.6714285714285714,
+     "sure_accuracy": 0.7304964539007093,
+     "accepted": 141,
+     "correct": 103,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9500000000000001,
+     "coverage": 0.6476190476190476,
+     "sure_accuracy": 0.7426470588235294,
+     "accepted": 136,
+     "correct": 101,
+     "total": 210
+    },
+    {
+     "min_probability": 0.96,
+     "coverage": 0.6285714285714286,
+     "sure_accuracy": 0.75,
+     "accepted": 132,
+     "correct": 99,
+     "total": 210
+    },
+    {
+     "min_probability": 0.97,
+     "coverage": 0.5904761904761905,
+     "sure_accuracy": 0.7580645161290323,
+     "accepted": 124,
+     "correct": 94,
+     "total": 210
+    },
+    {
+     "min_probability": 0.98,
+     "coverage": 0.5,
+     "sure_accuracy": 0.7619047619047619,
+     "accepted": 105,
+     "correct": 80,
+     "total": 210
+    },
+    {
+     "min_probability": 0.99,
+     "coverage": 0.4142857142857143,
+     "sure_accuracy": 0.7701149425287356,
+     "accepted": 87,
+     "correct": 67,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9979549211874673,
+     "coverage": 0.06666666666666667,
+     "sure_accuracy": 0.9285714285714286,
+     "accepted": 14,
+     "correct": 13,
+     "total": 210
+    },
+    {
+     "min_probability": 1.0,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 210
+    }
+   ],
+   "selection_basis": "selected-answer probability",
+   "selection_unavailable": null,
+   "unavailable": null
+  },
   "drex-max@openrouter": {
    "scope": "dev",
    "rule": "out-of-fold",
@@ -108497,6 +115288,837 @@
      "sure_accuracy": null,
      "accepted": 0,
      "correct": 0,
+     "total": 210
+    }
+   ],
+   "selection_basis": "selected-answer probability",
+   "selection_unavailable": null,
+   "unavailable": null
+  },
+  "lingdt-fast@openrouter": {
+   "scope": "dev",
+   "rule": "out-of-fold",
+   "n": 210,
+   "raw_value": 1.0,
+   "cv_value": 0.20952380952380953,
+   "threshold_sweep": [],
+   "distribution": [],
+   "calibration": [],
+   "selection_sweep": [
+    {
+     "min_probability": 0.0,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.01,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.02,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.03,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.04,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.05,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.06,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.07,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.08,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.09,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.1,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.11,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.12,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.13,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.14,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.15,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.16,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.17,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.18,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.19,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.2,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.21,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.22,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.23,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.24,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.25,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.26,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.27,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.28,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.29,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.3,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.31,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.32,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.33,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.34,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.35000000000000003,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.36,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.37,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.38,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.39,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.4,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.41000000000000003,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.42,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.43,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.44,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.45,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.46,
+     "coverage": 1.0,
+     "sure_accuracy": 0.5714285714285714,
+     "accepted": 210,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.47000000000000003,
+     "coverage": 0.9904761904761905,
+     "sure_accuracy": 0.5769230769230769,
+     "accepted": 208,
+     "correct": 120,
+     "total": 210
+    },
+    {
+     "min_probability": 0.48,
+     "coverage": 0.9857142857142858,
+     "sure_accuracy": 0.5748792270531401,
+     "accepted": 207,
+     "correct": 119,
+     "total": 210
+    },
+    {
+     "min_probability": 0.49,
+     "coverage": 0.9761904761904762,
+     "sure_accuracy": 0.5756097560975609,
+     "accepted": 205,
+     "correct": 118,
+     "total": 210
+    },
+    {
+     "min_probability": 0.5,
+     "coverage": 0.9761904761904762,
+     "sure_accuracy": 0.5756097560975609,
+     "accepted": 205,
+     "correct": 118,
+     "total": 210
+    },
+    {
+     "min_probability": 0.51,
+     "coverage": 0.9761904761904762,
+     "sure_accuracy": 0.5756097560975609,
+     "accepted": 205,
+     "correct": 118,
+     "total": 210
+    },
+    {
+     "min_probability": 0.52,
+     "coverage": 0.9714285714285714,
+     "sure_accuracy": 0.5735294117647058,
+     "accepted": 204,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.53,
+     "coverage": 0.9666666666666667,
+     "sure_accuracy": 0.5763546798029556,
+     "accepted": 203,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.54,
+     "coverage": 0.9619047619047619,
+     "sure_accuracy": 0.5792079207920792,
+     "accepted": 202,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.55,
+     "coverage": 0.9619047619047619,
+     "sure_accuracy": 0.5792079207920792,
+     "accepted": 202,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.56,
+     "coverage": 0.9619047619047619,
+     "sure_accuracy": 0.5792079207920792,
+     "accepted": 202,
+     "correct": 117,
+     "total": 210
+    },
+    {
+     "min_probability": 0.5700000000000001,
+     "coverage": 0.9523809523809523,
+     "sure_accuracy": 0.58,
+     "accepted": 200,
+     "correct": 116,
+     "total": 210
+    },
+    {
+     "min_probability": 0.58,
+     "coverage": 0.9476190476190476,
+     "sure_accuracy": 0.5778894472361809,
+     "accepted": 199,
+     "correct": 115,
+     "total": 210
+    },
+    {
+     "min_probability": 0.59,
+     "coverage": 0.9380952380952381,
+     "sure_accuracy": 0.583756345177665,
+     "accepted": 197,
+     "correct": 115,
+     "total": 210
+    },
+    {
+     "min_probability": 0.6,
+     "coverage": 0.9285714285714286,
+     "sure_accuracy": 0.5846153846153846,
+     "accepted": 195,
+     "correct": 114,
+     "total": 210
+    },
+    {
+     "min_probability": 0.61,
+     "coverage": 0.919047619047619,
+     "sure_accuracy": 0.5803108808290155,
+     "accepted": 193,
+     "correct": 112,
+     "total": 210
+    },
+    {
+     "min_probability": 0.62,
+     "coverage": 0.9142857142857143,
+     "sure_accuracy": 0.5833333333333334,
+     "accepted": 192,
+     "correct": 112,
+     "total": 210
+    },
+    {
+     "min_probability": 0.63,
+     "coverage": 0.9047619047619048,
+     "sure_accuracy": 0.5894736842105263,
+     "accepted": 190,
+     "correct": 112,
+     "total": 210
+    },
+    {
+     "min_probability": 0.64,
+     "coverage": 0.8952380952380953,
+     "sure_accuracy": 0.5904255319148937,
+     "accepted": 188,
+     "correct": 111,
+     "total": 210
+    },
+    {
+     "min_probability": 0.65,
+     "coverage": 0.8904761904761904,
+     "sure_accuracy": 0.5882352941176471,
+     "accepted": 187,
+     "correct": 110,
+     "total": 210
+    },
+    {
+     "min_probability": 0.66,
+     "coverage": 0.8809523809523809,
+     "sure_accuracy": 0.5891891891891892,
+     "accepted": 185,
+     "correct": 109,
+     "total": 210
+    },
+    {
+     "min_probability": 0.67,
+     "coverage": 0.861904761904762,
+     "sure_accuracy": 0.580110497237569,
+     "accepted": 181,
+     "correct": 105,
+     "total": 210
+    },
+    {
+     "min_probability": 0.68,
+     "coverage": 0.8523809523809524,
+     "sure_accuracy": 0.5810055865921788,
+     "accepted": 179,
+     "correct": 104,
+     "total": 210
+    },
+    {
+     "min_probability": 0.6900000000000001,
+     "coverage": 0.8523809523809524,
+     "sure_accuracy": 0.5810055865921788,
+     "accepted": 179,
+     "correct": 104,
+     "total": 210
+    },
+    {
+     "min_probability": 0.7000000000000001,
+     "coverage": 0.8476190476190476,
+     "sure_accuracy": 0.5786516853932584,
+     "accepted": 178,
+     "correct": 103,
+     "total": 210
+    },
+    {
+     "min_probability": 0.71,
+     "coverage": 0.8380952380952381,
+     "sure_accuracy": 0.5795454545454546,
+     "accepted": 176,
+     "correct": 102,
+     "total": 210
+    },
+    {
+     "min_probability": 0.72,
+     "coverage": 0.8238095238095238,
+     "sure_accuracy": 0.5838150289017341,
+     "accepted": 173,
+     "correct": 101,
+     "total": 210
+    },
+    {
+     "min_probability": 0.73,
+     "coverage": 0.8095238095238095,
+     "sure_accuracy": 0.5941176470588235,
+     "accepted": 170,
+     "correct": 101,
+     "total": 210
+    },
+    {
+     "min_probability": 0.74,
+     "coverage": 0.8,
+     "sure_accuracy": 0.5952380952380952,
+     "accepted": 168,
+     "correct": 100,
+     "total": 210
+    },
+    {
+     "min_probability": 0.75,
+     "coverage": 0.7857142857142857,
+     "sure_accuracy": 0.6060606060606061,
+     "accepted": 165,
+     "correct": 100,
+     "total": 210
+    },
+    {
+     "min_probability": 0.76,
+     "coverage": 0.780952380952381,
+     "sure_accuracy": 0.6097560975609756,
+     "accepted": 164,
+     "correct": 100,
+     "total": 210
+    },
+    {
+     "min_probability": 0.77,
+     "coverage": 0.7714285714285715,
+     "sure_accuracy": 0.6172839506172839,
+     "accepted": 162,
+     "correct": 100,
+     "total": 210
+    },
+    {
+     "min_probability": 0.78,
+     "coverage": 0.7571428571428571,
+     "sure_accuracy": 0.6226415094339622,
+     "accepted": 159,
+     "correct": 99,
+     "total": 210
+    },
+    {
+     "min_probability": 0.79,
+     "coverage": 0.7380952380952381,
+     "sure_accuracy": 0.6258064516129033,
+     "accepted": 155,
+     "correct": 97,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8,
+     "coverage": 0.7285714285714285,
+     "sure_accuracy": 0.6274509803921569,
+     "accepted": 153,
+     "correct": 96,
+     "total": 210
+    },
+    {
+     "min_probability": 0.81,
+     "coverage": 0.719047619047619,
+     "sure_accuracy": 0.6357615894039735,
+     "accepted": 151,
+     "correct": 96,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8200000000000001,
+     "coverage": 0.7142857142857143,
+     "sure_accuracy": 0.6333333333333333,
+     "accepted": 150,
+     "correct": 95,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8300000000000001,
+     "coverage": 0.7095238095238096,
+     "sure_accuracy": 0.6375838926174496,
+     "accepted": 149,
+     "correct": 95,
+     "total": 210
+    },
+    {
+     "min_probability": 0.84,
+     "coverage": 0.7047619047619048,
+     "sure_accuracy": 0.6418918918918919,
+     "accepted": 148,
+     "correct": 95,
+     "total": 210
+    },
+    {
+     "min_probability": 0.85,
+     "coverage": 0.6857142857142857,
+     "sure_accuracy": 0.6458333333333334,
+     "accepted": 144,
+     "correct": 93,
+     "total": 210
+    },
+    {
+     "min_probability": 0.86,
+     "coverage": 0.6714285714285714,
+     "sure_accuracy": 0.6453900709219859,
+     "accepted": 141,
+     "correct": 91,
+     "total": 210
+    },
+    {
+     "min_probability": 0.87,
+     "coverage": 0.6619047619047619,
+     "sure_accuracy": 0.6474820143884892,
+     "accepted": 139,
+     "correct": 90,
+     "total": 210
+    },
+    {
+     "min_probability": 0.88,
+     "coverage": 0.6476190476190476,
+     "sure_accuracy": 0.6617647058823529,
+     "accepted": 136,
+     "correct": 90,
+     "total": 210
+    },
+    {
+     "min_probability": 0.89,
+     "coverage": 0.638095238095238,
+     "sure_accuracy": 0.664179104477612,
+     "accepted": 134,
+     "correct": 89,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9,
+     "coverage": 0.6238095238095238,
+     "sure_accuracy": 0.6641221374045801,
+     "accepted": 131,
+     "correct": 87,
+     "total": 210
+    },
+    {
+     "min_probability": 0.91,
+     "coverage": 0.6190476190476191,
+     "sure_accuracy": 0.6692307692307692,
+     "accepted": 130,
+     "correct": 87,
+     "total": 210
+    },
+    {
+     "min_probability": 0.92,
+     "coverage": 0.5952380952380952,
+     "sure_accuracy": 0.672,
+     "accepted": 125,
+     "correct": 84,
+     "total": 210
+    },
+    {
+     "min_probability": 0.93,
+     "coverage": 0.5952380952380952,
+     "sure_accuracy": 0.672,
+     "accepted": 125,
+     "correct": 84,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9400000000000001,
+     "coverage": 0.5666666666666667,
+     "sure_accuracy": 0.7058823529411765,
+     "accepted": 119,
+     "correct": 84,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9500000000000001,
+     "coverage": 0.5238095238095238,
+     "sure_accuracy": 0.7090909090909091,
+     "accepted": 110,
+     "correct": 78,
+     "total": 210
+    },
+    {
+     "min_probability": 0.96,
+     "coverage": 0.48095238095238096,
+     "sure_accuracy": 0.7425742574257426,
+     "accepted": 101,
+     "correct": 75,
+     "total": 210
+    },
+    {
+     "min_probability": 0.97,
+     "coverage": 0.4714285714285714,
+     "sure_accuracy": 0.7474747474747475,
+     "accepted": 99,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.98,
+     "coverage": 0.44761904761904764,
+     "sure_accuracy": 0.7446808510638298,
+     "accepted": 94,
+     "correct": 70,
+     "total": 210
+    },
+    {
+     "min_probability": 0.99,
+     "coverage": 0.36666666666666664,
+     "sure_accuracy": 0.7792207792207793,
+     "accepted": 77,
+     "correct": 60,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9991,
+     "coverage": 0.19047619047619047,
+     "sure_accuracy": 0.9,
+     "accepted": 40,
+     "correct": 36,
+     "total": 210
+    },
+    {
+     "min_probability": 1.0,
+     "coverage": 0.08095238095238096,
+     "sure_accuracy": 0.9411764705882353,
+     "accepted": 17,
+     "correct": 16,
      "total": 210
     }
    ],

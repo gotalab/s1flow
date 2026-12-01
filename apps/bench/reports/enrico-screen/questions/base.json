@@ -3,9 +3,9 @@
  "task": "enrico-screen",
  "variant": "base",
  "scope": "dev",
- "at": "2026-12-01T00:21:56Z",
+ "at": "2026-12-01T01:09:54Z",
  "data_digest": "24664965e4132e85f7fd24c514cb8ca7876ae0d66fef0d10032a297aec593694",
- "evaluation_contract_digest": "8856ed94d5870f4a0564f13ad3f0d3a8e609d427996f13f75c7f90314f7d0df3",
+ "evaluation_contract_digest": "4277bd73c843607c45e42c6143c21ff368263d22c1f324ded1885542083a7991",
  "input_adapter_digest": "4338dab50f4577fd0b6ecca3a3b3ab21f501e9248cfaf0a383004beb933dead9",
  "evaluations": [
   {
@@ -4291,6 +4291,309 @@
     "throughput": {
      "per_min": 331.32381614038235,
      "seconds": 27.888125,
+     "calls": 154,
+     "concurrency": 4,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.23099999999999998,
+    "cost_total_usd": 0.0035573999999999996,
+    "cost_source": "billed",
+    "cost_unknown": 0,
+    "price": null
+   }
+  },
+  {
+   "candidate": {
+    "model": "drex-max-1.2@vercel",
+    "variant": "base"
+   },
+   "answered_by": "nace-ai/drex-max-v1.2",
+   "answered_by_all": [
+    "nace-ai/drex-max-v1.2"
+   ],
+   "answered_ids": [
+    "rico-10183",
+    "rico-10522",
+    "rico-10538",
+    "rico-11231",
+    "rico-11507",
+    "rico-12581",
+    "rico-1281",
+    "rico-12921",
+    "rico-13189",
+    "rico-14285",
+    "rico-15668",
+    "rico-16254",
+    "rico-16312",
+    "rico-16347",
+    "rico-16717",
+    "rico-16741",
+    "rico-16946",
+    "rico-17346",
+    "rico-17767",
+    "rico-18483",
+    "rico-18975",
+    "rico-19094",
+    "rico-19342",
+    "rico-19413",
+    "rico-19758",
+    "rico-1996",
+    "rico-20164",
+    "rico-20437",
+    "rico-21050",
+    "rico-21413",
+    "rico-21753",
+    "rico-22173",
+    "rico-22730",
+    "rico-22748",
+    "rico-23622",
+    "rico-24196",
+    "rico-24269",
+    "rico-2477",
+    "rico-24777",
+    "rico-24880",
+    "rico-24965",
+    "rico-25255",
+    "rico-2526",
+    "rico-25581",
+    "rico-2559",
+    "rico-27717",
+    "rico-2778",
+    "rico-27800",
+    "rico-27884",
+    "rico-29704",
+    "rico-30259",
+    "rico-30542",
+    "rico-30767",
+    "rico-30780",
+    "rico-30929",
+    "rico-33303",
+    "rico-33614",
+    "rico-33763",
+    "rico-34218",
+    "rico-3462",
+    "rico-34744",
+    "rico-35573",
+    "rico-35591",
+    "rico-36434",
+    "rico-37073",
+    "rico-37081",
+    "rico-3722",
+    "rico-37266",
+    "rico-37309",
+    "rico-37376",
+    "rico-37922",
+    "rico-38554",
+    "rico-39118",
+    "rico-3942",
+    "rico-4008",
+    "rico-40361",
+    "rico-40617",
+    "rico-40907",
+    "rico-41068",
+    "rico-41292",
+    "rico-41458",
+    "rico-41845",
+    "rico-4211",
+    "rico-42545",
+    "rico-43798",
+    "rico-44114",
+    "rico-45450",
+    "rico-45521",
+    "rico-46146",
+    "rico-46705",
+    "rico-4717",
+    "rico-47319",
+    "rico-47646",
+    "rico-47705",
+    "rico-48236",
+    "rico-48322",
+    "rico-48733",
+    "rico-48765",
+    "rico-501",
+    "rico-51320",
+    "rico-51422",
+    "rico-52193",
+    "rico-52658",
+    "rico-53065",
+    "rico-5429",
+    "rico-54536",
+    "rico-55312",
+    "rico-56790",
+    "rico-57024",
+    "rico-57450",
+    "rico-58038",
+    "rico-58529",
+    "rico-58958",
+    "rico-5915",
+    "rico-59376",
+    "rico-59417",
+    "rico-59455",
+    "rico-59635",
+    "rico-6068",
+    "rico-61045",
+    "rico-61217",
+    "rico-61416",
+    "rico-62483",
+    "rico-62574",
+    "rico-63183",
+    "rico-63461",
+    "rico-63576",
+    "rico-63658",
+    "rico-6401",
+    "rico-65206",
+    "rico-65259",
+    "rico-65338",
+    "rico-65877",
+    "rico-65887",
+    "rico-66006",
+    "rico-66373",
+    "rico-66995",
+    "rico-67717",
+    "rico-67912",
+    "rico-68494",
+    "rico-68572",
+    "rico-68720",
+    "rico-6918",
+    "rico-69485",
+    "rico-69542",
+    "rico-69718",
+    "rico-69720",
+    "rico-69845",
+    "rico-70174",
+    "rico-71299",
+    "rico-71700",
+    "rico-72186",
+    "rico-7470",
+    "rico-9152"
+   ],
+   "n": 154,
+   "probabilities": true,
+   "failures": {
+    "calls": 154,
+    "failed": 0,
+    "unsupported": 0,
+    "data_errors": 0,
+    "unlabeled": 0,
+    "never_asked": 0,
+    "failed_cases": 0,
+    "refused_cases": 0
+   },
+   "split": "stratified k-fold (no test case among these: CV numbers only)",
+   "split_method": "stratified-kfold",
+   "accuracy": {
+    "value": 0.7142857142857143,
+    "interval": [
+     0.6363636363636364,
+     0.7857142857142857
+    ]
+   },
+   "measures": {
+    "macro_f1": {
+     "value": 0.7178443138388959,
+     "interval": null
+    }
+   },
+   "auroc": {
+    "value": 0.9848724516320759,
+    "interval": [
+     0.9747582775003722,
+     0.9911701077385503
+    ]
+   },
+   "brier": 0.37758697837959565,
+   "ece": 0.0637694508960676,
+   "selective": [
+    {
+     "target_accuracy": 0.9,
+     "coverage": {
+      "value": 0.6038961038961039,
+      "interval": [
+       0.525974025974026,
+       0.6818181818181818
+      ]
+     },
+     "accuracy": 0.8924731182795699,
+     "n": 93,
+     "errors": 10,
+     "lower": 0.8244377499887532,
+     "labels_needed": null,
+     "min_probability": 0.600429809748187
+    }
+   ],
+   "error_loss_threshold": null,
+   "floors": [],
+   "sweep": null,
+   "objective": {
+    "objective": {
+     "name": "coverage",
+     "params": {
+      "target_accuracy": 0.9
+     },
+     "direction": "max",
+     "sets": "min_probability",
+     "unit": "share",
+     "label": "coverage at 90% accuracy",
+     "code_sha256": null
+    },
+    "value": 0.6038961038961039,
+    "interval": [
+     0.525974025974026,
+     0.6818181818181818
+    ],
+    "rule": {
+     "threshold": null,
+     "min_probability": 0.600429809748187
+    },
+    "constraint": 0.8924731182795699
+   },
+   "tiebreak": [
+    {
+     "objective": {
+      "name": "accuracy",
+      "params": {},
+      "direction": "max",
+      "sets": null,
+      "unit": "share",
+      "label": "accuracy (all)",
+      "code_sha256": null
+     },
+     "value": 0.7142857142857143,
+     "interval": [
+      0.6363636363636364,
+      0.7857142857142857
+     ],
+     "rule": null,
+     "constraint": null
+    }
+   ],
+   "test": null,
+   "high_confidence_errors": [],
+   "calls": {
+    "latency": {
+     "n": 154,
+     "p50_ms": 708.1500000000001,
+     "p90_ms": 893.5100000000002,
+     "p95_ms": 1040.2399999999998,
+     "p99_ms": 1209.3949999999998,
+     "max_ms": 1360.0,
+     "spread": 1.7078232012991592,
+     "retried": 0,
+     "concurrency": [
+      4
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 893.5100000000002,
+     "interval": [
+      860.387,
+      995.5
+     ]
+    },
+    "throughput": {
+     "per_min": 332.41206504699727,
+     "seconds": 27.796825000000002,
      "calls": 154,
      "concurrency": 4,
      "measured": false
@@ -45266,6 +45569,2507 @@
     ]
    }
   ],
+  "drex-max-1.2@vercel": [
+   {
+    "id": "rico-10183",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.394,
+    "top": [
+     [
+      "bare",
+      0.394
+     ],
+     [
+      "other",
+      0.315
+     ],
+     [
+      "login",
+      0.16
+     ]
+    ]
+   },
+   {
+    "id": "rico-12581",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.427,
+    "top": [
+     [
+      "bare",
+      0.427
+     ],
+     [
+      "maps",
+      0.427
+     ],
+     [
+      "other",
+      0.067
+     ]
+    ]
+   },
+   {
+    "id": "rico-16946",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.661,
+    "top": [
+     [
+      "bare",
+      0.661
+     ],
+     [
+      "other",
+      0.178
+     ],
+     [
+      "gallery",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "rico-34744",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.805,
+    "top": [
+     [
+      "bare",
+      0.805
+     ],
+     [
+      "other",
+      0.092
+     ],
+     [
+      "list",
+      0.045
+     ]
+    ]
+   },
+   {
+    "id": "rico-47705",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.654,
+    "top": [
+     [
+      "bare",
+      0.654
+     ],
+     [
+      "search",
+      0.154
+     ],
+     [
+      "other",
+      0.103
+     ]
+    ]
+   },
+   {
+    "id": "rico-53065",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.409,
+    "top": [
+     [
+      "bare",
+      0.409
+     ],
+     [
+      "profile",
+      0.273
+     ],
+     [
+      "other",
+      0.121
+     ]
+    ]
+   },
+   {
+    "id": "rico-55312",
+    "label": "bare",
+    "answer": "other",
+    "right": false,
+    "probability": 0.378,
+    "top": [
+     [
+      "other",
+      0.378
+     ],
+     [
+      "bare",
+      0.263
+     ],
+     [
+      "gallery",
+      0.102
+     ]
+    ]
+   },
+   {
+    "id": "rico-58038",
+    "label": "bare",
+    "answer": "bare",
+    "right": true,
+    "probability": 0.687,
+    "top": [
+     [
+      "bare",
+      0.687
+     ],
+     [
+      "other",
+      0.212
+     ],
+     [
+      "settings",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "rico-30542",
+    "label": "calculator",
+    "answer": "other",
+    "right": false,
+    "probability": 0.721,
+    "top": [
+     [
+      "other",
+      0.721
+     ],
+     [
+      "calculator",
+      0.118
+     ],
+     [
+      "list",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "rico-40907",
+    "label": "calculator",
+    "answer": "tutorial",
+    "right": false,
+    "probability": 0.323,
+    "top": [
+     [
+      "tutorial",
+      0.323
+     ],
+     [
+      "calculator",
+      0.295
+     ],
+     [
+      "login",
+      0.157
+     ]
+    ]
+   },
+   {
+    "id": "rico-44114",
+    "label": "calculator",
+    "answer": "calculator",
+    "right": true,
+    "probability": 0.581,
+    "top": [
+     [
+      "calculator",
+      0.581
+     ],
+     [
+      "login",
+      0.196
+     ],
+     [
+      "other",
+      0.073
+     ]
+    ]
+   },
+   {
+    "id": "rico-5915",
+    "label": "camera",
+    "answer": "camera",
+    "right": true,
+    "probability": 0.819,
+    "top": [
+     [
+      "camera",
+      0.819
+     ],
+     [
+      "bare",
+      0.102
+     ],
+     [
+      "mediaplayer",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "rico-17346",
+    "label": "camera",
+    "answer": "other",
+    "right": false,
+    "probability": 0.333,
+    "top": [
+     [
+      "other",
+      0.333
+     ],
+     [
+      "camera",
+      0.319
+     ],
+     [
+      "news",
+      0.108
+     ]
+    ]
+   },
+   {
+    "id": "rico-47646",
+    "label": "camera",
+    "answer": "camera",
+    "right": true,
+    "probability": 0.837,
+    "top": [
+     [
+      "camera",
+      0.837
+     ],
+     [
+      "bare",
+      0.096
+     ],
+     [
+      "mediaplayer",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "rico-3722",
+    "label": "chat",
+    "answer": "chat",
+    "right": true,
+    "probability": 0.72,
+    "top": [
+     [
+      "chat",
+      0.72
+     ],
+     [
+      "list",
+      0.103
+     ],
+     [
+      "bare",
+      0.079
+     ]
+    ]
+   },
+   {
+    "id": "rico-18483",
+    "label": "chat",
+    "answer": "news",
+    "right": false,
+    "probability": 0.515,
+    "top": [
+     [
+      "news",
+      0.515
+     ],
+     [
+      "list",
+      0.25
+     ],
+     [
+      "other",
+      0.145
+     ]
+    ]
+   },
+   {
+    "id": "rico-20164",
+    "label": "chat",
+    "answer": "chat",
+    "right": true,
+    "probability": 0.307,
+    "top": [
+     [
+      "chat",
+      0.307
+     ],
+     [
+      "list",
+      0.234
+     ],
+     [
+      "other",
+      0.156
+     ]
+    ]
+   },
+   {
+    "id": "rico-29704",
+    "label": "chat",
+    "answer": "chat",
+    "right": true,
+    "probability": 0.407,
+    "top": [
+     [
+      "chat",
+      0.407
+     ],
+     [
+      "list",
+      0.31
+     ],
+     [
+      "other",
+      0.115
+     ]
+    ]
+   },
+   {
+    "id": "rico-30259",
+    "label": "chat",
+    "answer": "chat",
+    "right": true,
+    "probability": 0.556,
+    "top": [
+     [
+      "chat",
+      0.556
+     ],
+     [
+      "other",
+      0.246
+     ],
+     [
+      "list",
+      0.042
+     ]
+    ]
+   },
+   {
+    "id": "rico-30767",
+    "label": "chat",
+    "answer": "chat",
+    "right": true,
+    "probability": 0.442,
+    "top": [
+     [
+      "chat",
+      0.442
+     ],
+     [
+      "list",
+      0.257
+     ],
+     [
+      "bare",
+      0.087
+     ]
+    ]
+   },
+   {
+    "id": "rico-40361",
+    "label": "chat",
+    "answer": "other",
+    "right": false,
+    "probability": 0.543,
+    "top": [
+     [
+      "other",
+      0.543
+     ],
+     [
+      "chat",
+      0.175
+     ],
+     [
+      "mediaplayer",
+      0.128
+     ]
+    ]
+   },
+   {
+    "id": "rico-65259",
+    "label": "chat",
+    "answer": "tutorial",
+    "right": false,
+    "probability": 0.63,
+    "top": [
+     [
+      "tutorial",
+      0.63
+     ],
+     [
+      "chat",
+      0.292
+     ],
+     [
+      "other",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "rico-24196",
+    "label": "editor",
+    "answer": "bare",
+    "right": false,
+    "probability": 0.284,
+    "top": [
+     [
+      "bare",
+      0.284
+     ],
+     [
+      "gallery",
+      0.248
+     ],
+     [
+      "other",
+      0.248
+     ]
+    ]
+   },
+   {
+    "id": "rico-35573",
+    "label": "editor",
+    "answer": "other",
+    "right": false,
+    "probability": 0.367,
+    "top": [
+     [
+      "other",
+      0.367
+     ],
+     [
+      "bare",
+      0.307
+     ],
+     [
+      "editor",
+      0.178
+     ]
+    ]
+   },
+   {
+    "id": "rico-37266",
+    "label": "editor",
+    "answer": "editor",
+    "right": true,
+    "probability": 0.866,
+    "top": [
+     [
+      "editor",
+      0.866
+     ],
+     [
+      "bare",
+      0.038
+     ],
+     [
+      "other",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "rico-38554",
+    "label": "editor",
+    "answer": "gallery",
+    "right": false,
+    "probability": 0.376,
+    "top": [
+     [
+      "gallery",
+      0.376
+     ],
+     [
+      "list",
+      0.25
+     ],
+     [
+      "editor",
+      0.127
+     ]
+    ]
+   },
+   {
+    "id": "rico-69485",
+    "label": "editor",
+    "answer": "editor",
+    "right": true,
+    "probability": 0.389,
+    "top": [
+     [
+      "editor",
+      0.389
+     ],
+     [
+      "other",
+      0.372
+     ],
+     [
+      "bare",
+      0.073
+     ]
+    ]
+   },
+   {
+    "id": "rico-69720",
+    "label": "editor",
+    "answer": "editor",
+    "right": true,
+    "probability": 0.619,
+    "top": [
+     [
+      "editor",
+      0.619
+     ],
+     [
+      "other",
+      0.3
+     ],
+     [
+      "bare",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "rico-10538",
+    "label": "form",
+    "answer": "form",
+    "right": true,
+    "probability": 0.448,
+    "top": [
+     [
+      "form",
+      0.448
+     ],
+     [
+      "other",
+      0.391
+     ],
+     [
+      "list",
+      0.051
+     ]
+    ]
+   },
+   {
+    "id": "rico-16312",
+    "label": "form",
+    "answer": "form",
+    "right": true,
+    "probability": 0.613,
+    "top": [
+     [
+      "form",
+      0.613
+     ],
+     [
+      "bare",
+      0.11
+     ],
+     [
+      "search",
+      0.092
+     ]
+    ]
+   },
+   {
+    "id": "rico-24880",
+    "label": "form",
+    "answer": "form",
+    "right": true,
+    "probability": 0.886,
+    "top": [
+     [
+      "form",
+      0.886
+     ],
+     [
+      "login",
+      0.081
+     ],
+     [
+      "profile",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "rico-24965",
+    "label": "form",
+    "answer": "login",
+    "right": false,
+    "probability": 0.658,
+    "top": [
+     [
+      "login",
+      0.658
+     ],
+     [
+      "form",
+      0.155
+     ],
+     [
+      "other",
+      0.124
+     ]
+    ]
+   },
+   {
+    "id": "rico-37081",
+    "label": "form",
+    "answer": "other",
+    "right": false,
+    "probability": 0.39,
+    "top": [
+     [
+      "other",
+      0.39
+     ],
+     [
+      "form",
+      0.227
+     ],
+     [
+      "bare",
+      0.189
+     ]
+    ]
+   },
+   {
+    "id": "rico-57024",
+    "label": "form",
+    "answer": "calculator",
+    "right": false,
+    "probability": 0.428,
+    "top": [
+     [
+      "calculator",
+      0.428
+     ],
+     [
+      "form",
+      0.428
+     ],
+     [
+      "other",
+      0.08
+     ]
+    ]
+   },
+   {
+    "id": "rico-59455",
+    "label": "form",
+    "answer": "login",
+    "right": false,
+    "probability": 0.478,
+    "top": [
+     [
+      "login",
+      0.478
+     ],
+     [
+      "form",
+      0.399
+     ],
+     [
+      "modal",
+      0.052
+     ]
+    ]
+   },
+   {
+    "id": "rico-65877",
+    "label": "form",
+    "answer": "form",
+    "right": true,
+    "probability": 0.73,
+    "top": [
+     [
+      "form",
+      0.73
+     ],
+     [
+      "login",
+      0.215
+     ],
+     [
+      "other",
+      0.014
+     ]
+    ]
+   },
+   {
+    "id": "rico-2559",
+    "label": "gallery",
+    "answer": "gallery",
+    "right": true,
+    "probability": 0.529,
+    "top": [
+     [
+      "gallery",
+      0.529
+     ],
+     [
+      "search",
+      0.171
+     ],
+     [
+      "other",
+      0.136
+     ]
+    ]
+   },
+   {
+    "id": "rico-22748",
+    "label": "gallery",
+    "answer": "other",
+    "right": false,
+    "probability": 0.487,
+    "top": [
+     [
+      "other",
+      0.487
+     ],
+     [
+      "gallery",
+      0.355
+     ],
+     [
+      "list",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "rico-36434",
+    "label": "gallery",
+    "answer": "gallery",
+    "right": true,
+    "probability": 0.763,
+    "top": [
+     [
+      "gallery",
+      0.763
+     ],
+     [
+      "profile",
+      0.164
+     ],
+     [
+      "other",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "rico-37073",
+    "label": "gallery",
+    "answer": "form",
+    "right": false,
+    "probability": 0.45,
+    "top": [
+     [
+      "form",
+      0.45
+     ],
+     [
+      "other",
+      0.261
+     ],
+     [
+      "gallery",
+      0.182
+     ]
+    ]
+   },
+   {
+    "id": "rico-48765",
+    "label": "gallery",
+    "answer": "gallery",
+    "right": true,
+    "probability": 0.637,
+    "top": [
+     [
+      "gallery",
+      0.637
+     ],
+     [
+      "bare",
+      0.15
+     ],
+     [
+      "editor",
+      0.063
+     ]
+    ]
+   },
+   {
+    "id": "rico-51320",
+    "label": "gallery",
+    "answer": "list",
+    "right": false,
+    "probability": 0.297,
+    "top": [
+     [
+      "list",
+      0.297
+     ],
+     [
+      "gallery",
+      0.237
+     ],
+     [
+      "other",
+      0.181
+     ]
+    ]
+   },
+   {
+    "id": "rico-66006",
+    "label": "gallery",
+    "answer": "gallery",
+    "right": true,
+    "probability": 0.49,
+    "top": [
+     [
+      "gallery",
+      0.49
+     ],
+     [
+      "other",
+      0.285
+     ],
+     [
+      "news",
+      0.077
+     ]
+    ]
+   },
+   {
+    "id": "rico-69542",
+    "label": "gallery",
+    "answer": "bare",
+    "right": false,
+    "probability": 0.339,
+    "top": [
+     [
+      "bare",
+      0.339
+     ],
+     [
+      "mediaplayer",
+      0.206
+     ],
+     [
+      "other",
+      0.144
+     ]
+    ]
+   },
+   {
+    "id": "rico-2778",
+    "label": "list",
+    "answer": "form",
+    "right": false,
+    "probability": 0.407,
+    "top": [
+     [
+      "form",
+      0.407
+     ],
+     [
+      "list",
+      0.259
+     ],
+     [
+      "other",
+      0.126
+     ]
+    ]
+   },
+   {
+    "id": "rico-3942",
+    "label": "list",
+    "answer": "list",
+    "right": true,
+    "probability": 0.528,
+    "top": [
+     [
+      "list",
+      0.528
+     ],
+     [
+      "news",
+      0.268
+     ],
+     [
+      "other",
+      0.076
+     ]
+    ]
+   },
+   {
+    "id": "rico-9152",
+    "label": "list",
+    "answer": "chat",
+    "right": false,
+    "probability": 0.592,
+    "top": [
+     [
+      "chat",
+      0.592
+     ],
+     [
+      "list",
+      0.191
+     ],
+     [
+      "news",
+      0.111
+     ]
+    ]
+   },
+   {
+    "id": "rico-52193",
+    "label": "list",
+    "answer": "list",
+    "right": true,
+    "probability": 0.59,
+    "top": [
+     [
+      "list",
+      0.59
+     ],
+     [
+      "other",
+      0.166
+     ],
+     [
+      "menu",
+      0.077
+     ]
+    ]
+   },
+   {
+    "id": "rico-54536",
+    "label": "list",
+    "answer": "menu",
+    "right": false,
+    "probability": 0.774,
+    "top": [
+     [
+      "menu",
+      0.774
+     ],
+     [
+      "list",
+      0.092
+     ],
+     [
+      "modal",
+      0.041
+     ]
+    ]
+   },
+   {
+    "id": "rico-61045",
+    "label": "list",
+    "answer": "settings",
+    "right": false,
+    "probability": 0.633,
+    "top": [
+     [
+      "settings",
+      0.633
+     ],
+     [
+      "bare",
+      0.187
+     ],
+     [
+      "list",
+      0.095
+     ]
+    ]
+   },
+   {
+    "id": "rico-67717",
+    "label": "list",
+    "answer": "list",
+    "right": true,
+    "probability": 0.687,
+    "top": [
+     [
+      "list",
+      0.687
+     ],
+     [
+      "other",
+      0.148
+     ],
+     [
+      "news",
+      0.055
+     ]
+    ]
+   },
+   {
+    "id": "rico-71299",
+    "label": "list",
+    "answer": "list",
+    "right": true,
+    "probability": 0.822,
+    "top": [
+     [
+      "list",
+      0.822
+     ],
+     [
+      "other",
+      0.06
+     ],
+     [
+      "news",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": "rico-16254",
+    "label": "login",
+    "answer": "login",
+    "right": true,
+    "probability": 0.892,
+    "top": [
+     [
+      "login",
+      0.892
+     ],
+     [
+      "form",
+      0.036
+     ],
+     [
+      "profile",
+      0.033
+     ]
+    ]
+   },
+   {
+    "id": "rico-19413",
+    "label": "login",
+    "answer": "login",
+    "right": true,
+    "probability": 0.383,
+    "top": [
+     [
+      "login",
+      0.383
+     ],
+     [
+      "search",
+      0.148
+     ],
+     [
+      "bare",
+      0.142
+     ]
+    ]
+   },
+   {
+    "id": "rico-21753",
+    "label": "login",
+    "answer": "login",
+    "right": true,
+    "probability": 0.722,
+    "top": [
+     [
+      "login",
+      0.722
+     ],
+     [
+      "tutorial",
+      0.178
+     ],
+     [
+      "other",
+      0.033
+     ]
+    ]
+   },
+   {
+    "id": "rico-33614",
+    "label": "login",
+    "answer": "login",
+    "right": true,
+    "probability": 0.612,
+    "top": [
+     [
+      "login",
+      0.612
+     ],
+     [
+      "other",
+      0.216
+     ],
+     [
+      "tutorial",
+      0.07
+     ]
+    ]
+   },
+   {
+    "id": "rico-47319",
+    "label": "login",
+    "answer": "login",
+    "right": true,
+    "probability": 0.601,
+    "top": [
+     [
+      "login",
+      0.601
+     ],
+     [
+      "tutorial",
+      0.279
+     ],
+     [
+      "form",
+      0.079
+     ]
+    ]
+   },
+   {
+    "id": "rico-66995",
+    "label": "login",
+    "answer": "login",
+    "right": true,
+    "probability": 0.407,
+    "top": [
+     [
+      "login",
+      0.407
+     ],
+     [
+      "other",
+      0.284
+     ],
+     [
+      "bare",
+      0.198
+     ]
+    ]
+   },
+   {
+    "id": "rico-4008",
+    "label": "maps",
+    "answer": "maps",
+    "right": true,
+    "probability": 0.885,
+    "top": [
+     [
+      "maps",
+      0.885
+     ],
+     [
+      "form",
+      0.056
+     ],
+     [
+      "tutorial",
+      0.016
+     ]
+    ]
+   },
+   {
+    "id": "rico-48236",
+    "label": "maps",
+    "answer": "maps",
+    "right": true,
+    "probability": 0.758,
+    "top": [
+     [
+      "maps",
+      0.758
+     ],
+     [
+      "other",
+      0.178
+     ],
+     [
+      "bare",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "rico-19094",
+    "label": "mediaplayer",
+    "answer": "mediaplayer",
+    "right": true,
+    "probability": 0.437,
+    "top": [
+     [
+      "mediaplayer",
+      0.437
+     ],
+     [
+      "news",
+      0.232
+     ],
+     [
+      "other",
+      0.118
+     ]
+    ]
+   },
+   {
+    "id": "rico-20437",
+    "label": "mediaplayer",
+    "answer": "mediaplayer",
+    "right": true,
+    "probability": 0.6,
+    "top": [
+     [
+      "mediaplayer",
+      0.6
+     ],
+     [
+      "list",
+      0.305
+     ],
+     [
+      "other",
+      0.028
+     ]
+    ]
+   },
+   {
+    "id": "rico-30780",
+    "label": "mediaplayer",
+    "answer": "news",
+    "right": false,
+    "probability": 0.431,
+    "top": [
+     [
+      "news",
+      0.431
+     ],
+     [
+      "list",
+      0.262
+     ],
+     [
+      "other",
+      0.116
+     ]
+    ]
+   },
+   {
+    "id": "rico-35591",
+    "label": "mediaplayer",
+    "answer": "gallery",
+    "right": false,
+    "probability": 0.791,
+    "top": [
+     [
+      "gallery",
+      0.791
+     ],
+     [
+      "other",
+      0.066
+     ],
+     [
+      "bare",
+      0.037
+     ]
+    ]
+   },
+   {
+    "id": "rico-41458",
+    "label": "mediaplayer",
+    "answer": "mediaplayer",
+    "right": true,
+    "probability": 0.849,
+    "top": [
+     [
+      "mediaplayer",
+      0.849
+     ],
+     [
+      "other",
+      0.062
+     ],
+     [
+      "bare",
+      0.051
+     ]
+    ]
+   },
+   {
+    "id": "rico-56790",
+    "label": "mediaplayer",
+    "answer": "other",
+    "right": false,
+    "probability": 0.578,
+    "top": [
+     [
+      "other",
+      0.578
+     ],
+     [
+      "mediaplayer",
+      0.104
+     ],
+     [
+      "settings",
+      0.083
+     ]
+    ]
+   },
+   {
+    "id": "rico-6068",
+    "label": "menu",
+    "answer": "menu",
+    "right": true,
+    "probability": 0.777,
+    "top": [
+     [
+      "menu",
+      0.777
+     ],
+     [
+      "list",
+      0.111
+     ],
+     [
+      "other",
+      0.039
+     ]
+    ]
+   },
+   {
+    "id": "rico-24269",
+    "label": "menu",
+    "answer": "menu",
+    "right": true,
+    "probability": 0.899,
+    "top": [
+     [
+      "menu",
+      0.899
+     ],
+     [
+      "settings",
+      0.042
+     ],
+     [
+      "list",
+      0.026
+     ]
+    ]
+   },
+   {
+    "id": "rico-37376",
+    "label": "menu",
+    "answer": "list",
+    "right": false,
+    "probability": 0.324,
+    "top": [
+     [
+      "list",
+      0.324
+     ],
+     [
+      "menu",
+      0.309
+     ],
+     [
+      "other",
+      0.1
+     ]
+    ]
+   },
+   {
+    "id": "rico-43798",
+    "label": "menu",
+    "answer": "menu",
+    "right": true,
+    "probability": 0.42,
+    "top": [
+     [
+      "menu",
+      0.42
+     ],
+     [
+      "list",
+      0.234
+     ],
+     [
+      "other",
+      0.186
+     ]
+    ]
+   },
+   {
+    "id": "rico-501",
+    "label": "modal",
+    "answer": "modal",
+    "right": true,
+    "probability": 0.649,
+    "top": [
+     [
+      "modal",
+      0.649
+     ],
+     [
+      "login",
+      0.288
+     ],
+     [
+      "tutorial",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "rico-4717",
+    "label": "modal",
+    "answer": "modal",
+    "right": true,
+    "probability": 0.829,
+    "top": [
+     [
+      "modal",
+      0.829
+     ],
+     [
+      "settings",
+      0.136
+     ],
+     [
+      "form",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "rico-37309",
+    "label": "modal",
+    "answer": "modal",
+    "right": true,
+    "probability": 0.754,
+    "top": [
+     [
+      "modal",
+      0.754
+     ],
+     [
+      "other",
+      0.069
+     ],
+     [
+      "profile",
+      0.06
+     ]
+    ]
+   },
+   {
+    "id": "rico-61416",
+    "label": "modal",
+    "answer": "modal",
+    "right": true,
+    "probability": 0.51,
+    "top": [
+     [
+      "modal",
+      0.51
+     ],
+     [
+      "login",
+      0.372
+     ],
+     [
+      "other",
+      0.042
+     ]
+    ]
+   },
+   {
+    "id": "rico-66373",
+    "label": "modal",
+    "answer": "profile",
+    "right": false,
+    "probability": 0.711,
+    "top": [
+     [
+      "profile",
+      0.711
+     ],
+     [
+      "modal",
+      0.111
+     ],
+     [
+      "tutorial",
+      0.102
+     ]
+    ]
+   },
+   {
+    "id": "rico-6401",
+    "label": "news",
+    "answer": "news",
+    "right": true,
+    "probability": 0.435,
+    "top": [
+     [
+      "news",
+      0.435
+     ],
+     [
+      "other",
+      0.193
+     ],
+     [
+      "gallery",
+      0.128
+     ]
+    ]
+   },
+   {
+    "id": "rico-21413",
+    "label": "news",
+    "answer": "news",
+    "right": true,
+    "probability": 0.895,
+    "top": [
+     [
+      "news",
+      0.895
+     ],
+     [
+      "list",
+      0.043
+     ],
+     [
+      "other",
+      0.03
+     ]
+    ]
+   },
+   {
+    "id": "rico-59635",
+    "label": "news",
+    "answer": "news",
+    "right": true,
+    "probability": 0.896,
+    "top": [
+     [
+      "news",
+      0.896
+     ],
+     [
+      "list",
+      0.04
+     ],
+     [
+      "bare",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "rico-68494",
+    "label": "news",
+    "answer": "news",
+    "right": true,
+    "probability": 0.678,
+    "top": [
+     [
+      "news",
+      0.678
+     ],
+     [
+      "list",
+      0.2
+     ],
+     [
+      "other",
+      0.074
+     ]
+    ]
+   },
+   {
+    "id": "rico-71700",
+    "label": "news",
+    "answer": "maps",
+    "right": false,
+    "probability": 0.442,
+    "top": [
+     [
+      "maps",
+      0.442
+     ],
+     [
+      "news",
+      0.337
+     ],
+     [
+      "bare",
+      0.087
+     ]
+    ]
+   },
+   {
+    "id": "rico-14285",
+    "label": "other",
+    "answer": "other",
+    "right": true,
+    "probability": 0.856,
+    "top": [
+     [
+      "other",
+      0.856
+     ],
+     [
+      "bare",
+      0.036
+     ],
+     [
+      "settings",
+      0.03
+     ]
+    ]
+   },
+   {
+    "id": "rico-24777",
+    "label": "other",
+    "answer": "other",
+    "right": true,
+    "probability": 0.628,
+    "top": [
+     [
+      "other",
+      0.628
+     ],
+     [
+      "menu",
+      0.066
+     ],
+     [
+      "editor",
+      0.042
+     ]
+    ]
+   },
+   {
+    "id": "rico-25255",
+    "label": "other",
+    "answer": "other",
+    "right": true,
+    "probability": 0.395,
+    "top": [
+     [
+      "other",
+      0.395
+     ],
+     [
+      "news",
+      0.24
+     ],
+     [
+      "list",
+      0.175
+     ]
+    ]
+   },
+   {
+    "id": "rico-27717",
+    "label": "other",
+    "answer": "other",
+    "right": true,
+    "probability": 0.707,
+    "top": [
+     [
+      "other",
+      0.707
+     ],
+     [
+      "maps",
+      0.092
+     ],
+     [
+      "gallery",
+      0.081
+     ]
+    ]
+   },
+   {
+    "id": "rico-39118",
+    "label": "other",
+    "answer": "news",
+    "right": false,
+    "probability": 0.498,
+    "top": [
+     [
+      "news",
+      0.498
+     ],
+     [
+      "list",
+      0.265
+     ],
+     [
+      "other",
+      0.161
+     ]
+    ]
+   },
+   {
+    "id": "rico-45450",
+    "label": "other",
+    "answer": "other",
+    "right": true,
+    "probability": 0.333,
+    "top": [
+     [
+      "other",
+      0.333
+     ],
+     [
+      "tutorial",
+      0.278
+     ],
+     [
+      "bare",
+      0.203
+     ]
+    ]
+   },
+   {
+    "id": "rico-52658",
+    "label": "other",
+    "answer": "camera",
+    "right": false,
+    "probability": 0.538,
+    "top": [
+     [
+      "camera",
+      0.538
+     ],
+     [
+      "other",
+      0.182
+     ],
+     [
+      "menu",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "rico-69718",
+    "label": "other",
+    "answer": "news",
+    "right": false,
+    "probability": 0.368,
+    "top": [
+     [
+      "news",
+      0.368
+     ],
+     [
+      "modal",
+      0.268
+     ],
+     [
+      "menu",
+      0.095
+     ]
+    ]
+   },
+   {
+    "id": "rico-1281",
+    "label": "profile",
+    "answer": "profile",
+    "right": true,
+    "probability": 0.891,
+    "top": [
+     [
+      "profile",
+      0.891
+     ],
+     [
+      "other",
+      0.049
+     ],
+     [
+      "bare",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "rico-19342",
+    "label": "profile",
+    "answer": "other",
+    "right": false,
+    "probability": 0.333,
+    "top": [
+     [
+      "other",
+      0.333
+     ],
+     [
+      "profile",
+      0.203
+     ],
+     [
+      "news",
+      0.155
+     ]
+    ]
+   },
+   {
+    "id": "rico-37922",
+    "label": "profile",
+    "answer": "form",
+    "right": false,
+    "probability": 0.892,
+    "top": [
+     [
+      "form",
+      0.892
+     ],
+     [
+      "modal",
+      0.033
+     ],
+     [
+      "profile",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "rico-65338",
+    "label": "profile",
+    "answer": "profile",
+    "right": true,
+    "probability": 0.715,
+    "top": [
+     [
+      "profile",
+      0.715
+     ],
+     [
+      "other",
+      0.147
+     ],
+     [
+      "list",
+      0.032
+     ]
+    ]
+   },
+   {
+    "id": "rico-6918",
+    "label": "search",
+    "answer": "list",
+    "right": false,
+    "probability": 0.417,
+    "top": [
+     [
+      "list",
+      0.417
+     ],
+     [
+      "search",
+      0.254
+     ],
+     [
+      "other",
+      0.147
+     ]
+    ]
+   },
+   {
+    "id": "rico-11231",
+    "label": "search",
+    "answer": "other",
+    "right": false,
+    "probability": 0.322,
+    "top": [
+     [
+      "other",
+      0.322
+     ],
+     [
+      "form",
+      0.294
+     ],
+     [
+      "login",
+      0.119
+     ]
+    ]
+   },
+   {
+    "id": "rico-12921",
+    "label": "search",
+    "answer": "news",
+    "right": false,
+    "probability": 0.368,
+    "top": [
+     [
+      "news",
+      0.368
+     ],
+     [
+      "other",
+      0.256
+     ],
+     [
+      "search",
+      0.156
+     ]
+    ]
+   },
+   {
+    "id": "rico-16347",
+    "label": "search",
+    "answer": "search",
+    "right": true,
+    "probability": 0.721,
+    "top": [
+     [
+      "search",
+      0.721
+     ],
+     [
+      "bare",
+      0.108
+     ],
+     [
+      "other",
+      0.069
+     ]
+    ]
+   },
+   {
+    "id": "rico-22730",
+    "label": "search",
+    "answer": "other",
+    "right": false,
+    "probability": 0.364,
+    "top": [
+     [
+      "other",
+      0.364
+     ],
+     [
+      "gallery",
+      0.221
+     ],
+     [
+      "search",
+      0.141
+     ]
+    ]
+   },
+   {
+    "id": "rico-41845",
+    "label": "search",
+    "answer": "form",
+    "right": false,
+    "probability": 0.493,
+    "top": [
+     [
+      "form",
+      0.493
+     ],
+     [
+      "search",
+      0.343
+     ],
+     [
+      "other",
+      0.064
+     ]
+    ]
+   },
+   {
+    "id": "rico-59376",
+    "label": "search",
+    "answer": "search",
+    "right": true,
+    "probability": 0.685,
+    "top": [
+     [
+      "search",
+      0.685
+     ],
+     [
+      "login",
+      0.089
+     ],
+     [
+      "other",
+      0.071
+     ]
+    ]
+   },
+   {
+    "id": "rico-67912",
+    "label": "search",
+    "answer": "bare",
+    "right": false,
+    "probability": 0.453,
+    "top": [
+     [
+      "bare",
+      0.453
+     ],
+     [
+      "search",
+      0.23
+     ],
+     [
+      "form",
+      0.134
+     ]
+    ]
+   },
+   {
+    "id": "rico-3462",
+    "label": "settings",
+    "answer": "settings",
+    "right": true,
+    "probability": 0.781,
+    "top": [
+     [
+      "settings",
+      0.781
+     ],
+     [
+      "list",
+      0.078
+     ],
+     [
+      "form",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "rico-48733",
+    "label": "settings",
+    "answer": "modal",
+    "right": false,
+    "probability": 0.482,
+    "top": [
+     [
+      "modal",
+      0.482
+     ],
+     [
+      "settings",
+      0.234
+     ],
+     [
+      "menu",
+      0.178
+     ]
+    ]
+   },
+   {
+    "id": "rico-62574",
+    "label": "settings",
+    "answer": "settings",
+    "right": true,
+    "probability": 0.487,
+    "top": [
+     [
+      "settings",
+      0.487
+     ],
+     [
+      "list",
+      0.247
+     ],
+     [
+      "other",
+      0.15
+     ]
+    ]
+   },
+   {
+    "id": "rico-69845",
+    "label": "settings",
+    "answer": "modal",
+    "right": false,
+    "probability": 0.519,
+    "top": [
+     [
+      "modal",
+      0.519
+     ],
+     [
+      "settings",
+      0.362
+     ],
+     [
+      "editor",
+      0.033
+     ]
+    ]
+   },
+   {
+    "id": "rico-2526",
+    "label": "terms",
+    "answer": "terms",
+    "right": true,
+    "probability": 0.359,
+    "top": [
+     [
+      "terms",
+      0.359
+     ],
+     [
+      "other",
+      0.299
+     ],
+     [
+      "profile",
+      0.191
+     ]
+    ]
+   },
+   {
+    "id": "rico-15668",
+    "label": "terms",
+    "answer": "other",
+    "right": false,
+    "probability": 0.567,
+    "top": [
+     [
+      "other",
+      0.567
+     ],
+     [
+      "bare",
+      0.183
+     ],
+     [
+      "terms",
+      0.116
+     ]
+    ]
+   },
+   {
+    "id": "rico-25581",
+    "label": "terms",
+    "answer": "terms",
+    "right": true,
+    "probability": 0.893,
+    "top": [
+     [
+      "terms",
+      0.893
+     ],
+     [
+      "modal",
+      0.074
+     ],
+     [
+      "other",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "rico-41068",
+    "label": "terms",
+    "answer": "modal",
+    "right": false,
+    "probability": 0.698,
+    "top": [
+     [
+      "modal",
+      0.698
+     ],
+     [
+      "terms",
+      0.143
+     ],
+     [
+      "other",
+      0.066
+     ]
+    ]
+   },
+   {
+    "id": "rico-41292",
+    "label": "terms",
+    "answer": "terms",
+    "right": true,
+    "probability": 0.846,
+    "top": [
+     [
+      "terms",
+      0.846
+     ],
+     [
+      "modal",
+      0.121
+     ],
+     [
+      "other",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "rico-46146",
+    "label": "terms",
+    "answer": "terms",
+    "right": true,
+    "probability": 0.799,
+    "top": [
+     [
+      "terms",
+      0.799
+     ],
+     [
+      "other",
+      0.083
+     ],
+     [
+      "profile",
+      0.073
+     ]
+    ]
+   },
+   {
+    "id": "rico-68720",
+    "label": "terms",
+    "answer": "terms",
+    "right": true,
+    "probability": 0.859,
+    "top": [
+     [
+      "terms",
+      0.859
+     ],
+     [
+      "other",
+      0.09
+     ],
+     [
+      "profile",
+      0.014
+     ]
+    ]
+   },
+   {
+    "id": "rico-2477",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.346,
+    "top": [
+     [
+      "tutorial",
+      0.346
+     ],
+     [
+      "other",
+      0.192
+     ],
+     [
+      "login",
+      0.168
+     ]
+    ]
+   },
+   {
+    "id": "rico-27800",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.624,
+    "top": [
+     [
+      "tutorial",
+      0.624
+     ],
+     [
+      "other",
+      0.134
+     ],
+     [
+      "settings",
+      0.075
+     ]
+    ]
+   },
+   {
+    "id": "rico-33303",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.745,
+    "top": [
+     [
+      "tutorial",
+      0.745
+     ],
+     [
+      "other",
+      0.14
+     ],
+     [
+      "bare",
+      0.052
+     ]
+    ]
+   },
+   {
+    "id": "rico-40617",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.584,
+    "top": [
+     [
+      "tutorial",
+      0.584
+     ],
+     [
+      "terms",
+      0.207
+     ],
+     [
+      "other",
+      0.076
+     ]
+    ]
+   },
+   {
+    "id": "rico-63183",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.787,
+    "top": [
+     [
+      "tutorial",
+      0.787
+     ],
+     [
+      "other",
+      0.082
+     ],
+     [
+      "list",
+      0.028
+     ]
+    ]
+   },
+   {
+    "id": "rico-63576",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.838,
+    "top": [
+     [
+      "tutorial",
+      0.838
+     ],
+     [
+      "search",
+      0.1
+     ],
+     [
+      "other",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "rico-63658",
+    "label": "tutorial",
+    "answer": "tutorial",
+    "right": true,
+    "probability": 0.306,
+    "top": [
+     [
+      "tutorial",
+      0.306
+     ],
+     [
+      "camera",
+      0.213
+     ],
+     [
+      "profile",
+      0.195
+     ]
+    ]
+   },
+   {
+    "id": "rico-65206",
+    "label": "tutorial",
+    "answer": "bare",
+    "right": false,
+    "probability": 0.393,
+    "top": [
+     [
+      "bare",
+      0.393
+     ],
+     [
+      "other",
+      0.286
+     ],
+     [
+      "list",
+      0.062
+     ]
+    ]
+   }
+  ],
   "drex-max@openrouter": [
    {
     "id": "rico-10183",
@@ -85122,6 +87926,837 @@
      "sure_accuracy": 1.0,
      "accepted": 7,
      "correct": 7,
+     "total": 154
+    },
+    {
+     "min_probability": 0.97,
+     "coverage": 0.025974025974025976,
+     "sure_accuracy": 1.0,
+     "accepted": 4,
+     "correct": 4,
+     "total": 154
+    },
+    {
+     "min_probability": 0.98,
+     "coverage": 0.012987012987012988,
+     "sure_accuracy": 1.0,
+     "accepted": 2,
+     "correct": 2,
+     "total": 154
+    },
+    {
+     "min_probability": 0.99,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 154
+    },
+    {
+     "min_probability": 1.0,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 154
+    }
+   ],
+   "selection_basis": "selected-answer probability",
+   "selection_unavailable": null,
+   "unavailable": null
+  },
+  "drex-max-1.2@vercel": {
+   "scope": "dev",
+   "rule": "out-of-fold",
+   "n": 154,
+   "raw_value": 1.0,
+   "cv_value": 0.6038961038961039,
+   "threshold_sweep": [],
+   "distribution": [],
+   "calibration": [],
+   "selection_sweep": [
+    {
+     "min_probability": 0.0,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.01,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.02,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.03,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.04,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.05,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.06,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.07,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.08,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.09,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.1,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.11,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.12,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.13,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.14,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.15,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.16,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.17,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.18,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.19,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.2,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.21,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.22,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.23,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.24,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.25,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.26,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.27,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.28,
+     "coverage": 1.0,
+     "sure_accuracy": 0.7142857142857143,
+     "accepted": 154,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.29,
+     "coverage": 0.9935064935064936,
+     "sure_accuracy": 0.7189542483660131,
+     "accepted": 153,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.3,
+     "coverage": 0.987012987012987,
+     "sure_accuracy": 0.7236842105263158,
+     "accepted": 152,
+     "correct": 110,
+     "total": 154
+    },
+    {
+     "min_probability": 0.31,
+     "coverage": 0.974025974025974,
+     "sure_accuracy": 0.72,
+     "accepted": 150,
+     "correct": 108,
+     "total": 154
+    },
+    {
+     "min_probability": 0.32,
+     "coverage": 0.974025974025974,
+     "sure_accuracy": 0.72,
+     "accepted": 150,
+     "correct": 108,
+     "total": 154
+    },
+    {
+     "min_probability": 0.33,
+     "coverage": 0.9545454545454546,
+     "sure_accuracy": 0.7346938775510204,
+     "accepted": 147,
+     "correct": 108,
+     "total": 154
+    },
+    {
+     "min_probability": 0.34,
+     "coverage": 0.9285714285714286,
+     "sure_accuracy": 0.7482517482517482,
+     "accepted": 143,
+     "correct": 107,
+     "total": 154
+    },
+    {
+     "min_probability": 0.35000000000000003,
+     "coverage": 0.922077922077922,
+     "sure_accuracy": 0.7464788732394366,
+     "accepted": 142,
+     "correct": 106,
+     "total": 154
+    },
+    {
+     "min_probability": 0.36,
+     "coverage": 0.9155844155844156,
+     "sure_accuracy": 0.7446808510638298,
+     "accepted": 141,
+     "correct": 105,
+     "total": 154
+    },
+    {
+     "min_probability": 0.37,
+     "coverage": 0.8896103896103896,
+     "sure_accuracy": 0.7664233576642335,
+     "accepted": 137,
+     "correct": 105,
+     "total": 154
+    },
+    {
+     "min_probability": 0.38,
+     "coverage": 0.8766233766233766,
+     "sure_accuracy": 0.7777777777777778,
+     "accepted": 135,
+     "correct": 105,
+     "total": 154
+    },
+    {
+     "min_probability": 0.39,
+     "coverage": 0.8636363636363636,
+     "sure_accuracy": 0.7744360902255639,
+     "accepted": 133,
+     "correct": 103,
+     "total": 154
+    },
+    {
+     "min_probability": 0.4,
+     "coverage": 0.8376623376623377,
+     "sure_accuracy": 0.7829457364341085,
+     "accepted": 129,
+     "correct": 101,
+     "total": 154
+    },
+    {
+     "min_probability": 0.41000000000000003,
+     "coverage": 0.8116883116883117,
+     "sure_accuracy": 0.784,
+     "accepted": 125,
+     "correct": 98,
+     "total": 154
+    },
+    {
+     "min_probability": 0.42,
+     "coverage": 0.8051948051948052,
+     "sure_accuracy": 0.7903225806451613,
+     "accepted": 124,
+     "correct": 98,
+     "total": 154
+    },
+    {
+     "min_probability": 0.43,
+     "coverage": 0.7857142857142857,
+     "sure_accuracy": 0.7933884297520661,
+     "accepted": 121,
+     "correct": 96,
+     "total": 154
+    },
+    {
+     "min_probability": 0.44,
+     "coverage": 0.7662337662337663,
+     "sure_accuracy": 0.7966101694915254,
+     "accepted": 118,
+     "correct": 94,
+     "total": 154
+    },
+    {
+     "min_probability": 0.45,
+     "coverage": 0.7402597402597403,
+     "sure_accuracy": 0.8070175438596491,
+     "accepted": 114,
+     "correct": 92,
+     "total": 154
+    },
+    {
+     "min_probability": 0.46,
+     "coverage": 0.7337662337662337,
+     "sure_accuracy": 0.8141592920353983,
+     "accepted": 113,
+     "correct": 92,
+     "total": 154
+    },
+    {
+     "min_probability": 0.47000000000000003,
+     "coverage": 0.7337662337662337,
+     "sure_accuracy": 0.8141592920353983,
+     "accepted": 113,
+     "correct": 92,
+     "total": 154
+    },
+    {
+     "min_probability": 0.48,
+     "coverage": 0.7272727272727273,
+     "sure_accuracy": 0.8214285714285714,
+     "accepted": 112,
+     "correct": 92,
+     "total": 154
+    },
+    {
+     "min_probability": 0.49,
+     "coverage": 0.7012987012987013,
+     "sure_accuracy": 0.8333333333333334,
+     "accepted": 108,
+     "correct": 90,
+     "total": 154
+    },
+    {
+     "min_probability": 0.5,
+     "coverage": 0.6883116883116883,
+     "sure_accuracy": 0.8490566037735849,
+     "accepted": 106,
+     "correct": 90,
+     "total": 154
+    },
+    {
+     "min_probability": 0.51,
+     "coverage": 0.6818181818181818,
+     "sure_accuracy": 0.8476190476190476,
+     "accepted": 105,
+     "correct": 89,
+     "total": 154
+    },
+    {
+     "min_probability": 0.52,
+     "coverage": 0.6688311688311688,
+     "sure_accuracy": 0.8640776699029126,
+     "accepted": 103,
+     "correct": 89,
+     "total": 154
+    },
+    {
+     "min_probability": 0.53,
+     "coverage": 0.6558441558441559,
+     "sure_accuracy": 0.8613861386138614,
+     "accepted": 101,
+     "correct": 87,
+     "total": 154
+    },
+    {
+     "min_probability": 0.54,
+     "coverage": 0.6493506493506493,
+     "sure_accuracy": 0.87,
+     "accepted": 100,
+     "correct": 87,
+     "total": 154
+    },
+    {
+     "min_probability": 0.55,
+     "coverage": 0.6428571428571429,
+     "sure_accuracy": 0.8787878787878788,
+     "accepted": 99,
+     "correct": 87,
+     "total": 154
+    },
+    {
+     "min_probability": 0.56,
+     "coverage": 0.6363636363636364,
+     "sure_accuracy": 0.8775510204081632,
+     "accepted": 98,
+     "correct": 86,
+     "total": 154
+    },
+    {
+     "min_probability": 0.5700000000000001,
+     "coverage": 0.6298701298701299,
+     "sure_accuracy": 0.8865979381443299,
+     "accepted": 97,
+     "correct": 86,
+     "total": 154
+    },
+    {
+     "min_probability": 0.58,
+     "coverage": 0.6233766233766234,
+     "sure_accuracy": 0.8958333333333334,
+     "accepted": 96,
+     "correct": 86,
+     "total": 154
+    },
+    {
+     "min_probability": 0.59,
+     "coverage": 0.6038961038961039,
+     "sure_accuracy": 0.8924731182795699,
+     "accepted": 93,
+     "correct": 83,
+     "total": 154
+    },
+    {
+     "min_probability": 0.6,
+     "coverage": 0.5974025974025974,
+     "sure_accuracy": 0.9021739130434783,
+     "accepted": 92,
+     "correct": 83,
+     "total": 154
+    },
+    {
+     "min_probability": 0.600429809748187,
+     "coverage": 0.5974025974025974,
+     "sure_accuracy": 0.9021739130434783,
+     "accepted": 92,
+     "correct": 83,
+     "total": 154
+    },
+    {
+     "min_probability": 0.61,
+     "coverage": 0.5844155844155844,
+     "sure_accuracy": 0.9,
+     "accepted": 90,
+     "correct": 81,
+     "total": 154
+    },
+    {
+     "min_probability": 0.62,
+     "coverage": 0.564935064935065,
+     "sure_accuracy": 0.896551724137931,
+     "accepted": 87,
+     "correct": 78,
+     "total": 154
+    },
+    {
+     "min_probability": 0.63,
+     "coverage": 0.551948051948052,
+     "sure_accuracy": 0.8941176470588236,
+     "accepted": 85,
+     "correct": 76,
+     "total": 154
+    },
+    {
+     "min_probability": 0.64,
+     "coverage": 0.5324675324675324,
+     "sure_accuracy": 0.9146341463414634,
+     "accepted": 82,
+     "correct": 75,
+     "total": 154
+    },
+    {
+     "min_probability": 0.65,
+     "coverage": 0.525974025974026,
+     "sure_accuracy": 0.9135802469135802,
+     "accepted": 81,
+     "correct": 74,
+     "total": 154
+    },
+    {
+     "min_probability": 0.66,
+     "coverage": 0.512987012987013,
+     "sure_accuracy": 0.9240506329113924,
+     "accepted": 79,
+     "correct": 73,
+     "total": 154
+    },
+    {
+     "min_probability": 0.67,
+     "coverage": 0.5064935064935064,
+     "sure_accuracy": 0.9230769230769231,
+     "accepted": 78,
+     "correct": 72,
+     "total": 154
+    },
+    {
+     "min_probability": 0.68,
+     "coverage": 0.5,
+     "sure_accuracy": 0.922077922077922,
+     "accepted": 77,
+     "correct": 71,
+     "total": 154
+    },
+    {
+     "min_probability": 0.6900000000000001,
+     "coverage": 0.4805194805194805,
+     "sure_accuracy": 0.918918918918919,
+     "accepted": 74,
+     "correct": 68,
+     "total": 154
+    },
+    {
+     "min_probability": 0.7000000000000001,
+     "coverage": 0.474025974025974,
+     "sure_accuracy": 0.9315068493150684,
+     "accepted": 73,
+     "correct": 68,
+     "total": 154
+    },
+    {
+     "min_probability": 0.71,
+     "coverage": 0.4675324675324675,
+     "sure_accuracy": 0.9305555555555556,
+     "accepted": 72,
+     "correct": 67,
+     "total": 154
+    },
+    {
+     "min_probability": 0.72,
+     "coverage": 0.45454545454545453,
+     "sure_accuracy": 0.9428571428571428,
+     "accepted": 70,
+     "correct": 66,
+     "total": 154
+    },
+    {
+     "min_probability": 0.73,
+     "coverage": 0.42207792207792205,
+     "sure_accuracy": 0.9538461538461539,
+     "accepted": 65,
+     "correct": 62,
+     "total": 154
+    },
+    {
+     "min_probability": 0.74,
+     "coverage": 0.42207792207792205,
+     "sure_accuracy": 0.9538461538461539,
+     "accepted": 65,
+     "correct": 62,
+     "total": 154
+    },
+    {
+     "min_probability": 0.75,
+     "coverage": 0.4155844155844156,
+     "sure_accuracy": 0.953125,
+     "accepted": 64,
+     "correct": 61,
+     "total": 154
+    },
+    {
+     "min_probability": 0.76,
+     "coverage": 0.4025974025974026,
+     "sure_accuracy": 0.9516129032258065,
+     "accepted": 62,
+     "correct": 59,
+     "total": 154
+    },
+    {
+     "min_probability": 0.77,
+     "coverage": 0.3961038961038961,
+     "sure_accuracy": 0.9508196721311475,
+     "accepted": 61,
+     "correct": 58,
+     "total": 154
+    },
+    {
+     "min_probability": 0.78,
+     "coverage": 0.38311688311688313,
+     "sure_accuracy": 0.9661016949152542,
+     "accepted": 59,
+     "correct": 57,
+     "total": 154
+    },
+    {
+     "min_probability": 0.79,
+     "coverage": 0.37012987012987014,
+     "sure_accuracy": 0.9649122807017544,
+     "accepted": 57,
+     "correct": 55,
+     "total": 154
+    },
+    {
+     "min_probability": 0.8,
+     "coverage": 0.35714285714285715,
+     "sure_accuracy": 0.9818181818181818,
+     "accepted": 55,
+     "correct": 54,
+     "total": 154
+    },
+    {
+     "min_probability": 0.81,
+     "coverage": 0.35064935064935066,
+     "sure_accuracy": 0.9814814814814815,
+     "accepted": 54,
+     "correct": 53,
+     "total": 154
+    },
+    {
+     "min_probability": 0.8200000000000001,
+     "coverage": 0.34415584415584416,
+     "sure_accuracy": 0.9811320754716981,
+     "accepted": 53,
+     "correct": 52,
+     "total": 154
+    },
+    {
+     "min_probability": 0.8300000000000001,
+     "coverage": 0.33116883116883117,
+     "sure_accuracy": 0.9803921568627451,
+     "accepted": 51,
+     "correct": 50,
+     "total": 154
+    },
+    {
+     "min_probability": 0.84,
+     "coverage": 0.3181818181818182,
+     "sure_accuracy": 0.9795918367346939,
+     "accepted": 49,
+     "correct": 48,
+     "total": 154
+    },
+    {
+     "min_probability": 0.85,
+     "coverage": 0.3051948051948052,
+     "sure_accuracy": 0.9787234042553191,
+     "accepted": 47,
+     "correct": 46,
+     "total": 154
+    },
+    {
+     "min_probability": 0.86,
+     "coverage": 0.2922077922077922,
+     "sure_accuracy": 0.9777777777777777,
+     "accepted": 45,
+     "correct": 44,
+     "total": 154
+    },
+    {
+     "min_probability": 0.87,
+     "coverage": 0.2857142857142857,
+     "sure_accuracy": 0.9772727272727273,
+     "accepted": 44,
+     "correct": 43,
+     "total": 154
+    },
+    {
+     "min_probability": 0.88,
+     "coverage": 0.2857142857142857,
+     "sure_accuracy": 0.9772727272727273,
+     "accepted": 44,
+     "correct": 43,
+     "total": 154
+    },
+    {
+     "min_probability": 0.89,
+     "coverage": 0.2727272727272727,
+     "sure_accuracy": 0.9761904761904762,
+     "accepted": 42,
+     "correct": 41,
+     "total": 154
+    },
+    {
+     "min_probability": 0.9,
+     "coverage": 0.22727272727272727,
+     "sure_accuracy": 1.0,
+     "accepted": 35,
+     "correct": 35,
+     "total": 154
+    },
+    {
+     "min_probability": 0.91,
+     "coverage": 0.21428571428571427,
+     "sure_accuracy": 1.0,
+     "accepted": 33,
+     "correct": 33,
+     "total": 154
+    },
+    {
+     "min_probability": 0.92,
+     "coverage": 0.19480519480519481,
+     "sure_accuracy": 1.0,
+     "accepted": 30,
+     "correct": 30,
+     "total": 154
+    },
+    {
+     "min_probability": 0.93,
+     "coverage": 0.17532467532467533,
+     "sure_accuracy": 1.0,
+     "accepted": 27,
+     "correct": 27,
+     "total": 154
+    },
+    {
+     "min_probability": 0.9400000000000001,
+     "coverage": 0.14285714285714285,
+     "sure_accuracy": 1.0,
+     "accepted": 22,
+     "correct": 22,
+     "total": 154
+    },
+    {
+     "min_probability": 0.9500000000000001,
+     "coverage": 0.07142857142857142,
+     "sure_accuracy": 1.0,
+     "accepted": 11,
+     "correct": 11,
+     "total": 154
+    },
+    {
+     "min_probability": 0.96,
+     "coverage": 0.05194805194805195,
+     "sure_accuracy": 1.0,
+     "accepted": 8,
+     "correct": 8,
      "total": 154
     },
     {

@@ -619,6 +619,72 @@
     }
    }
   },
+  "drex-max-1.2@vercel": {
+   "at": "2026-12-01T00:12:55Z",
+   "answered_by": "nace-ai/drex-max-v1.2",
+   "checks": {
+    "boolean": {
+     "ok": true,
+     "detail": "P(true) 1.00 / 0.00"
+    },
+    "choice": {
+     "ok": true,
+     "detail": "blue 1.00 / red 1.00"
+    },
+    "score": {
+     "ok": true,
+     "detail": "3.00 / 1.00 (want 3 / 1)"
+    },
+    "image": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "audio": {
+     "ok": false,
+     "detail": "Unsupported: gateway:nace-ai/drex-max-v1.2 cannot send audio"
+    },
+    "video": {
+     "ok": false,
+     "detail": "Unsupported: gateway:nace-ai/drex-max-v1.2 cannot send video"
+    },
+    "pdf": {
+     "ok": false,
+     "detail": "Unsupported: gateway:nace-ai/drex-max-v1.2 cannot send pdf"
+    },
+    "text": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no text questions (order_number)"
+    },
+    "number": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no number questions (boxes)"
+    },
+    "date": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no date questions (shipped)"
+    },
+    "estimate": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no estimate questions (apples)"
+    },
+    "multichoice": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no multichoice questions (has)"
+    },
+    "images": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "box": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (422): {\"error\":{\"message\":\"questions.disc.type: \\\"box\\\" questions are not supported; use \\\"noul\\\", \\\"choice\\\", or \\\"score\\\"\",\"type\":\"A"
+    },
+    "boxes": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no boxes questions (discs)"
+    }
+   }
+  },
   "drex-max@openrouter": {
    "at": "2026-10-31T05:07:07Z",
    "answered_by": "nace-ai/drex-max-20261016",
@@ -962,6 +1028,72 @@
      "detail": "not asked: image failed"
     },
     "box": {
+     "ok": false,
+     "detail": "not asked: image failed"
+    }
+   }
+  },
+  "lingdt-fast@openrouter": {
+   "at": "2026-12-01T00:12:55Z",
+   "answered_by": "antdigital/lingdt-decision-fast-1.0-20261126",
+   "checks": {
+    "boolean": {
+     "ok": true,
+     "detail": "P(true) 1.00 / 0.00"
+    },
+    "choice": {
+     "ok": true,
+     "detail": "blue 1.00 / red 1.00"
+    },
+    "score": {
+     "ok": true,
+     "detail": "3.00 / 1.00 (want 3 / 1)"
+    },
+    "image": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Ant Digital does not accept \\\"image_url\\\" parts in state\",\"code\":400}}"
+    },
+    "audio": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Ant Digital does not accept \\\"input_audio\\\" parts in state\",\"code\":400}}"
+    },
+    "video": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Ant Digital does not accept \\\"video_url\\\" parts in state\",\"code\":400}}"
+    },
+    "pdf": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Ant Digital does not accept \\\"file\\\" parts in state\",\"code\":400}}"
+    },
+    "text": {
+     "ok": true,
+     "detail": "A-4417 / K-9020"
+    },
+    "number": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"Ant Digital returns text spans only; field \\\"boxes\\\" is a number\",\"code\":400}}"
+    },
+    "date": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"Ant Digital returns text spans only; field \\\"shipped\\\" is a date\",\"code\":400}}"
+    },
+    "estimate": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"Ant Digital returns text spans only; field \\\"apples\\\" is a estimate\",\"code\":400}}"
+    },
+    "multichoice": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no multichoice questions: has"
+    },
+    "images": {
+     "ok": false,
+     "detail": "not asked: image failed"
+    },
+    "box": {
+     "ok": false,
+     "detail": "not asked: image failed"
+    },
+    "boxes": {
      "ok": false,
      "detail": "not asked: image failed"
     }

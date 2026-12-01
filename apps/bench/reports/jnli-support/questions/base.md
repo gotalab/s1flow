@@ -23,6 +23,7 @@ mo@vercel has the highest coverage at 95% accuracy, 100% [99, 100] (API cost $0.
 | decision-1.1@openrouter | 210 | 83.3% [79, 88] | 0.83 | 0.98 | 0.04 | 70% [64, 76] | 93.2% (88.7%) | 0.0% (0/210) | 0/210 |
 | decision-1@openrouter | 210 | 85.7% [81, 90] | 0.86 | 0.98 | 0.03 | 83% [78, 89] | 93.1% (89.1%) | 0.0% (0/210) | 0/210 |
 | drex-max-1.1@vercel | 210 | 92.9% [90, 96] | 0.93 | 0.99 | 0.09 | 93% [90, 96] | 95.4% (92.1%) | 0.0% (0/210) | 0/210 |
+| drex-max-1.2@vercel | 210 | 92.9% [89, 96] | 0.93 | 0.99 | 0.06 | 94% [91, 97] | 94.9% (91.6%) | 0.0% (0/210) | 0/210 |
 | drex-max@openrouter | 210 | 94.3% [91, 97] | 0.94 | 0.99 | 0.03 | 96% [93, 99] | 95.5% (92.4%) | 0.0% (0/210) | 0/210 |
 | elephant@openrouter | 210 | 89.0% [85, 93] | 0.89 | 0.98 | 0.04 | 86% [81, 90] | 95.0% (91.4%) | 0.0% (0/210) | 0/210 |
 | gemini-decision@google | 210 | 88.1% [84, 92] | 0.88 | 0.98 | 0.06 | 75% [70, 81] | 93.7% (89.5%) | 0.0% (0/210) | 0/210 |
@@ -31,13 +32,14 @@ mo@vercel has the highest coverage at 95% accuracy, 100% [99, 100] (API cost $0.
 | jev:1.14 | 210 | 82.4% [78, 87] | 0.83 | 0.98 | 0.04 | 62% [56, 69] | 91.6% (86.5%) | 0.0% (0/210) | 0/210 |
 | joey@openrouter | 210 | 76.7% [70, 82] | 0.77 | 0.92 | 0.07 | 53% [47, 60] | 95.5% (90.8%) | 0.0% (0/210) | 0/210 |
 | kev@openrouter | 210 | 81.9% [77, 87] | 0.82 | 0.94 | 0.07 | 32% [26, 38] | 91.0% (83.1%) | 0.0% (0/210) | 0/210 |
+| lingdt-fast@openrouter | 210 | 76.2% [70, 81] | 0.75 | 0.94 | 0.15 | 51% [44, 58] | 94.4% (89.2%) | 0.0% (0/210) | 0/210 |
 | luna@decisions | 210 | 76.2% [70, 82] | 0.76 | 0.93 | 0.13 | 19% [14, 25] | 92.5% (81.7%) | 0.0% (0/210) | 0/210 |
 | mammoth@openrouter | 210 | 92.4% [89, 96] | 0.92 | 0.99 | 0.05 | 94% [91, 97] | 93.9% (90.4%) | 0.0% (0/210) | 0/210 |
 | mo@vercel | 210 | 95.2% [92, 98] | 0.95 | 0.99 | 0.03 | 100% [99, 100] | 95.7% (92.6%) | 0.0% (0/210) | 0/210 |
 | reflex@openrouter | 210 | 94.3% [91, 97] | 0.94 | 0.99 | 0.04 | 96% [93, 98] | 95.0% (91.7%) | 0.0% (0/210) | 0/210 |
 | span@openrouter | 210 | 77.1% [71, 82] | 0.77 | 0.95 | 0.05 | 26% [20, 32] | 90.9% (81.8%) | 0.0% (0/210) | 0/210 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.1@openrouter = liquid/d1.1-20261027; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.1@vercel = nace-ai/drex-max-v1.1; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.1@openrouter = liquid/d1.1-20261027; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.1@vercel = nace-ai/drex-max-v1.1; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -48,6 +50,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | drex-max@openrouter = | 96% [93, 99] | 94% [91, 97] | 0.55 | met |
 | reflex@openrouter | 96% [93, 98] | 94% [91, 97] | 0.74 | met |
 | bison@openrouter | 96% [93, 98] | 93% [90, 96] | 0.56 | met |
+| drex-max-1.2@vercel | 94% [91, 97] | 93% [89, 96] | 0.53 | met |
 | mammoth@openrouter | 94% [91, 97] | 92% [89, 96] | 0.62 | met |
 | drex-max-1.1@vercel | 93% [90, 96] | 93% [90, 96] | 0.58 | met |
 | d1.3-ultra | 92% [89, 96] | 91% [87, 95] | 0.62 | met |
@@ -66,6 +69,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decision-1.1@openrouter | 70% [64, 76] | 83% [79, 88] | 0.83 | met |
 | jev:1.14 | 62% [56, 69] | 82% [78, 87] | 0.88 | met |
 | joey@openrouter | 53% [47, 60] | 77% [70, 82] | 0.75 | met |
+| lingdt-fast@openrouter | 51% [44, 58] | 76% [70, 81] | 0.98 | met |
 | clef-omni@openrouter | 47% [40, 54] | 80% [75, 85] | 0.85 | met |
 | clef-flash@openrouter | 35% [29, 41] | 77% [72, 82] | 0.86 | met |
 | kev@openrouter | 32% [26, 38] | 82% [77, 87] | 0.99 | met |
@@ -92,7 +96,8 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decider@openrouter | 210 | 212 ms | 322 ms | 537 ms | 553 ms | 2.5 | 57 | 4 | $0.03 | billed | ○ |
 | decision-1.1@openrouter | 210 | 225 ms | 324 ms | 509 ms | 589 ms | 2.3 | 0 | 4 | $0.05 | billed |  |
 | decision-1@openrouter | 210 | 249 ms | 357 ms | 565 ms | 929 ms | 2.3 | 0 | 4 | $0.05 | billed |  |
-| drex-max-1.1@vercel | 210 | 361 ms | 463 ms | 935 ms | 1053 ms | 2.6 | 0 | 4 | $0.05 | billed | ○ |
+| drex-max-1.1@vercel | 210 | 361 ms | 463 ms | 935 ms | 1053 ms | 2.6 | 0 | 4 | $0.05 | billed |  |
+| drex-max-1.2@vercel | 210 | 381 ms | 475 ms | 651 ms | 763 ms | 1.7 | 0 | 4 | $0.05 | billed | ○ |
 | drex-max@openrouter | 210 | 238 ms | 336 ms | 587 ms | 1439 ms | 2.5 | 0 | 4 | $0.10 | billed | ○ |
 | elephant@openrouter | 210 | 175 ms | 240 ms | 494 ms | 523 ms | 2.8 | 0 | 4 | $0.06 | billed |  |
 | gemini-decision@google | 210 | 242 ms | 376 ms | 486 ms | 491 ms | 2.0 | 0 | 4 | $0.18 | estimated |  |
@@ -101,6 +106,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | jev:1.14 | 210 | 96 ms | 116 ms | 387 ms | 505 ms | 4.0 | 0 | 4 | $0.19 | estimated |  |
 | joey@openrouter | 210 | 172 ms | 225 ms | 466 ms | 478 ms | 2.7 | 0 | 4 | $0.02 | billed | ○ |
 | kev@openrouter | 210 | 6188 ms | 7728 ms | 8162 ms | 8256 ms | 1.3 | 0 | 4 | $0.04 | billed |  |
+| lingdt-fast@openrouter | 210 | 1030 ms | 1136 ms | 1536 ms | 2328 ms | 1.5 | 0 | 2 | $0.0000 | billed | ○ |
 | luna@decisions | 210 | 212 ms | 360 ms | 634 ms | 696 ms | 3.0 | 1 | 4 | $0.22 | estimated |  |
 | mammoth@openrouter | 210 | 184 ms | 340 ms | 516 ms | 685 ms | 2.8 | 0 | 4 | $0.17 | billed |  |
 | mo@vercel | 210 | 356 ms | 441 ms | 1468 ms | 1749 ms | 4.1 | 0 | 4 | $0.07 | billed | ○ |
@@ -109,7 +115,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.1@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.1@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.1@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.1@vercel, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
@@ -129,6 +135,7 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | decision-1.1@openrouter | $0.0011 | 13 s (estimated, 210 calls) | 10 min | 4 |
 | decision-1@openrouter | $0.0010 | 15 s (estimated, 210 calls) | 12 min | 4 |
 | drex-max-1.1@vercel | $0.0011 | 20 s (estimated, 210 calls) | 16 min | 4 |
+| drex-max-1.2@vercel | $0.0011 | 21 s (estimated, 210 calls) | 17 min | 4 |
 | drex-max@openrouter | $0.0021 | 13 s (estimated, 210 calls) | 11 min | 4 |
 | elephant@openrouter | $0.0013 | 10 s (estimated, 210 calls) | 8 min | 4 |
 | gemini-decision@google | $0.0038 | 14 s (estimated, 210 calls) | 11 min | 4 |
@@ -137,6 +144,7 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | jev:1.14 | $0.0040 | 5 s (estimated, 210 calls) | 4 min | 4 |
 | joey@openrouter | $0.0004 | 10 s (estimated, 210 calls) | 8 min | 4 |
 | kev@openrouter | $0.0009 | 5 min (estimated, 210 calls) | 4.0 h | 4 |
+| lingdt-fast@openrouter | $0.0000 | 2 min (estimated, 210 calls) | 87 min | 2 |
 | luna@decisions | $0.0047 | 13 s (estimated, 210 calls) | 10 min | 4 |
 | mammoth@openrouter | $0.0036 | 11 s (estimated, 210 calls) | 9 min | 4 |
 | mo@vercel | $0.0015 | 21 s (estimated, 210 calls) | 16 min | 4 |
@@ -263,6 +271,19 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 | p1857 | contradiction | neutral | 0.94 | お皿には数種類のフルーツが盛られています。 |
 | p1068 | neutral | entailment | 0.93 | 机の上にパソコンや本などがあります。 |
 
+**lingdt-fast@openrouter** (19)
+
+| id | label | answer | probability | case |
+|---|---|---|---|---|
+| p1085 | neutral | contradiction | 1.00 | クマがコンクリートの上に座っています。 |
+| p896 | neutral | entailment | 1.00 | 吹雪の中で傘をさした人々が立っています。 |
+| p825 | neutral | entailment | 1.00 | 女性が３人傘をさしています。 |
+| p2299 | neutral | entailment | 0.99 | テニスコートで男性がボールを打ち返そうとしています。 |
+| p1089 | neutral | entailment | 0.99 | 食べ終わったお皿の向こうで犬がテーブルに顎を乗せています。 |
+| p1170 | neutral | entailment | 0.98 | テーブルの上に皿に盛られたドーナツが置かれています。 |
+| p1199 | neutral | entailment | 0.98 | トレーの上に、ホットドッグやライスなどを乗せたお皿が乗っています。 |
+| p66 | neutral | entailment | 0.96 | 駅のホームに止まった列車の横に人が立っています。 |
+
 **luna@decisions** (22)
 
 | id | label | answer | probability | case |
@@ -331,6 +352,7 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 - decision-1.1@openrouter: 35 wrong, 51 right under 0.9, of 210
 - decision-1@openrouter: 30 wrong, 41 right under 0.9, of 210
 - drex-max-1.1@vercel: 15 wrong, 87 right under 0.9, of 210
+- drex-max-1.2@vercel: 15 wrong, 78 right under 0.9, of 210
 - drex-max@openrouter: 12 wrong, 39 right under 0.9, of 210
 - elephant@openrouter: 23 wrong, 59 right under 0.9, of 210
 - gemini-decision@google: 25 wrong, 88 right under 0.9, of 210
@@ -339,6 +361,7 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 - jev:1.14: 37 wrong, 62 right under 0.9, of 210
 - joey@openrouter: 49 wrong, 122 right under 0.9, of 210
 - kev@openrouter: 38 wrong, 60 right under 0.9, of 210
+- lingdt-fast@openrouter: 50 wrong, 32 right under 0.9, of 210
 - luna@decisions: 50 wrong, 61 right under 0.9, of 210
 - mammoth@openrouter: 16 wrong, 56 right under 0.9, of 210
 - mo@vercel: 10 wrong, 35 right under 0.9, of 210
@@ -347,19 +370,19 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 
 Each one, with the label, the answer, its probability and the three likeliest answers: `unsure_or_wrong` in the JSON beside this file; `cases` there holds each case's state and its rationale.
 
-## Cases the models disagree on (12 of 116)
+## Cases the models disagree on (12 of 129)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.1@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.1@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| p1559 | neutral | neutral (0.97) | neutral (0.84) | neutral (0.89) | neutral (0.92) | neutral (0.86) | neutral (0.87) | neutral (0.73) | neutral (0.86) | neutral (0.62) | neutral (0.78) | neutral (0.92) | neutral (0.58) | neutral (1.00) | neutral (1.00) | contradiction (0.58) | neutral (0.54) | neutral (0.97) | neutral (0.95) | neutral (0.99) | neutral (0.92) | neutral (0.99) | neutral (0.83) | neutral (0.96) | neutral (1.00) | neutral (0.92) | neutral (0.62) | neutral (0.98) | neutral (0.98) | 木でできた部屋にある長方形の窓から、大きな木が見えます。 |
-| p1877 | entailment | entailment (1.00) | entailment (0.89) | entailment (0.87) | entailment (0.95) | entailment (0.90) | entailment (0.89) | entailment (0.93) | entailment (0.89) | entailment (0.91) | entailment (0.97) | entailment (0.95) | entailment (0.96) | entailment (0.92) | entailment (0.95) | entailment (0.89) | entailment (0.97) | entailment (0.95) | entailment (0.99) | entailment (0.96) | entailment (0.97) | entailment (0.96) | entailment (0.95) | entailment (0.84) | entailment (1.00) | entailment (0.97) | entailment (0.99) | entailment (1.00) | contradiction (0.46) | テーブルの上にひまわりで飾られた花瓶が置いてあります。 |
-| p2227 | neutral | neutral (0.83) | neutral (0.75) | entailment (0.49) | neutral (0.90) | neutral (0.93) | neutral (0.85) | neutral (0.91) | neutral (0.84) | neutral (0.95) | neutral (0.99) | neutral (0.94) | neutral (0.99) | neutral (0.99) | neutral (0.98) | neutral (0.97) | neutral (0.98) | neutral (0.95) | neutral (0.97) | neutral (0.99) | neutral (0.98) | neutral (1.00) | entailment (0.53) | neutral (0.96) | neutral (0.98) | neutral (0.94) | neutral (0.98) | neutral (1.00) | neutral (0.82) | お皿の上に小さく切られたサンドイッチが乗せられています。 |
-| p912 | contradiction | contradiction (1.00) | contradiction (0.90) | contradiction (0.93) | contradiction (0.98) | contradiction (0.97) | contradiction (0.97) | contradiction (0.98) | contradiction (0.94) | contradiction (0.96) | contradiction (1.00) | contradiction (0.98) | contradiction (1.00) | contradiction (1.00) | contradiction (1.00) | contradiction (0.98) | contradiction (1.00) | contradiction (1.00) | contradiction (1.00) | contradiction (1.00) | contradiction (0.96) | contradiction (1.00) | neutral (0.72) | contradiction (0.98) | contradiction (0.98) | contradiction (1.00) | contradiction (1.00) | contradiction (1.00) | contradiction (0.98) | 洗面所にバッグを持った女の子がいます。 |
-| p1480 | entailment | entailment (0.99) | neutral (0.62) | neutral (0.43) | entailment (0.95) | entailment (0.88) | entailment (0.85) | entailment (0.95) | entailment (0.79) | entailment (0.93) | entailment (0.99) | entailment (0.95) | entailment (0.98) | entailment (0.99) | entailment (0.95) | entailment (0.96) | entailment (0.99) | entailment (0.97) | entailment (0.97) | entailment (0.99) | entailment (0.95) | entailment (0.93) | contradiction (0.53) | entailment (0.94) | entailment (0.99) | entailment (0.98) | entailment (1.00) | entailment (1.00) | entailment (0.81) | コートでダブルスのテニスが行われています。 |
-| p689 | entailment | entailment (0.97) | entailment (0.70) | entailment (0.87) | entailment (0.96) | entailment (0.91) | entailment (0.78) | entailment (0.97) | entailment (0.84) | entailment (0.96) | entailment (0.99) | entailment (0.95) | entailment (0.99) | entailment (0.50) | entailment (0.96) | entailment (0.96) | entailment (0.99) | entailment (0.93) | entailment (0.98) | entailment (0.74) | entailment (0.96) | entailment (0.84) | contradiction (0.41) | entailment (0.84) | entailment (0.93) | entailment (0.98) | entailment (1.00) | entailment (1.00) | neutral (0.46) | 白熊が、仰向けになって寝ています。 |
-| p417 | entailment | entailment (0.96) | entailment (0.87) | entailment (0.90) | entailment (0.84) | neutral (0.56) | entailment (0.62) | entailment (0.91) | entailment (0.63) | entailment (0.70) | entailment (0.97) | entailment (0.98) | entailment (0.99) | entailment (0.87) | entailment (0.98) | entailment (0.98) | entailment (0.99) | entailment (0.98) | entailment (0.70) | entailment (0.97) | entailment (0.91) | entailment (0.73) | entailment (0.89) | entailment (0.89) | entailment (0.53) | entailment (0.99) | entailment (1.00) | entailment (1.00) | neutral (0.67) | 時計台の屋根に風見鶏が付いています。 |
-| p639 | contradiction | contradiction (0.96) | contradiction (0.85) | contradiction (0.94) | contradiction (0.95) | contradiction (0.88) | contradiction (0.88) | contradiction (0.87) | contradiction (0.83) | contradiction (0.83) | contradiction (0.99) | contradiction (0.88) | contradiction (1.00) | contradiction (0.92) | contradiction (0.95) | contradiction (0.96) | contradiction (0.99) | contradiction (0.71) | contradiction (0.84) | contradiction (0.90) | contradiction (0.92) | contradiction (0.98) | contradiction (0.70) | contradiction (0.99) | neutral (0.96) | contradiction (0.94) | contradiction (0.99) | contradiction (1.00) | contradiction (0.62) | 建物のライトアップが消された。 |
-| p1349 | entailment | entailment (0.89) | entailment (0.85) | entailment (0.77) | entailment (0.93) | entailment (0.87) | entailment (0.79) | entailment (0.92) | entailment (0.82) | entailment (0.93) | entailment (0.99) | entailment (0.96) | entailment (0.99) | entailment (0.81) | entailment (0.75) | entailment (0.94) | entailment (0.99) | entailment (0.89) | entailment (0.90) | entailment (0.96) | entailment (0.90) | entailment (0.74) | entailment (0.49) | entailment (0.90) | entailment (0.65) | entailment (0.54) | entailment (1.00) | entailment (1.00) | neutral (0.73) | 海でサーフィンをしているところです。 |
-| p1572 | entailment | entailment (0.99) | entailment (0.89) | entailment (0.90) | entailment (0.94) | entailment (0.90) | entailment (0.92) | entailment (0.94) | entailment (0.81) | entailment (0.96) | entailment (0.99) | entailment (0.86) | entailment (0.99) | entailment (0.99) | entailment (0.85) | entailment (0.95) | entailment (0.99) | entailment (0.95) | entailment (0.88) | entailment (0.97) | entailment (0.96) | entailment (0.99) | neutral (0.48) | entailment (0.97) | entailment (0.97) | entailment (0.99) | entailment (1.00) | entailment (1.00) | entailment (0.86) | 消火栓が道端に設置がされています。 |
-| p224 | entailment | entailment (0.67) | contradiction (0.48) | entailment (0.43) | entailment (0.76) | entailment (0.65) | neutral (0.49) | entailment (0.73) | contradiction (0.35) | entailment (0.76) | entailment (0.94) | neutral (0.82) | entailment (0.97) | entailment (0.44) | neutral (0.55) | entailment (0.84) | entailment (0.99) | contradiction (0.83) | entailment (0.71) | neutral (0.68) | entailment (0.92) | neutral (0.92) | contradiction (0.49) | neutral (0.96) | entailment (0.90) | entailment (0.89) | entailment (1.00) | entailment (1.00) | contradiction (0.65) | 机上に携帯電話が四つ置かれています。 |
-| p1735 | entailment | contradiction (0.74) | entailment (0.71) | entailment (0.86) | entailment (0.85) | entailment (0.87) | entailment (0.74) | entailment (0.94) | entailment (0.65) | entailment (0.94) | entailment (0.95) | entailment (0.89) | entailment (0.98) | contradiction (0.71) | entailment (0.98) | entailment (0.96) | entailment (0.99) | entailment (0.90) | contradiction (0.50) | entailment (0.42) | contradiction (0.44) | entailment (0.63) | contradiction (0.83) | entailment (0.92) | neutral (0.52) | entailment (0.61) | entailment (1.00) | entailment (1.00) | neutral (0.44) | 曇り空の中を戦闘機が飛んでいます。 |
+| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.1@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.1@vercel | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| p1127 | neutral | neutral (0.94) | neutral (0.76) | neutral (0.78) | neutral (0.92) | neutral (0.86) | neutral (0.83) | neutral (0.93) | neutral (0.78) | neutral (0.91) | neutral (0.98) | neutral (0.94) | neutral (0.98) | neutral (0.99) | neutral (0.98) | neutral (0.95) | neutral (0.96) | neutral (0.96) | neutral (0.96) | neutral (0.90) | neutral (0.97) | neutral (0.94) | neutral (1.00) | neutral (0.87) | neutral (0.96) | entailment (0.68) | neutral (1.00) | neutral (0.84) | neutral (0.94) | neutral (0.99) | neutral (0.92) | お皿の上にたくさんのフライドポテトとハンバーガーが盛り付けられています。 |
+| p1325 | neutral | neutral (0.99) | neutral (0.83) | neutral (0.76) | neutral (0.88) | neutral (0.87) | neutral (0.83) | neutral (0.88) | neutral (0.84) | neutral (0.81) | neutral (0.99) | neutral (0.95) | neutral (0.97) | neutral (1.00) | neutral (0.99) | neutral (0.92) | neutral (0.91) | neutral (0.98) | neutral (0.98) | neutral (0.95) | neutral (0.99) | neutral (0.97) | neutral (1.00) | neutral (0.86) | neutral (0.76) | contradiction (0.95) | neutral (0.99) | neutral (0.98) | neutral (0.99) | neutral (1.00) | neutral (0.96) | 白いキッチンの窓から光が差し込んでいる。 |
+| p1359 | neutral | neutral (0.98) | neutral (0.94) | neutral (0.93) | neutral (0.96) | neutral (0.91) | neutral (0.92) | neutral (0.91) | neutral (0.88) | neutral (0.91) | neutral (0.99) | neutral (0.94) | neutral (0.99) | neutral (1.00) | neutral (1.00) | neutral (0.96) | neutral (0.97) | neutral (0.99) | neutral (0.96) | neutral (0.90) | neutral (0.99) | neutral (0.94) | neutral (1.00) | neutral (0.75) | neutral (0.96) | contradiction (0.94) | neutral (0.99) | neutral (0.95) | neutral (0.99) | neutral (1.00) | neutral (0.95) | サンドイッチとナイフが置いてあります。 |
+| p140 | contradiction | contradiction (0.72) | contradiction (0.78) | contradiction (0.92) | contradiction (0.94) | contradiction (0.75) | contradiction (0.79) | neutral (0.65) | contradiction (0.65) | contradiction (0.74) | contradiction (0.69) | contradiction (0.98) | contradiction (0.80) | neutral (0.58) | contradiction (0.97) | contradiction (0.77) | contradiction (0.80) | contradiction (0.95) | contradiction (0.99) | contradiction (0.90) | contradiction (0.95) | contradiction (0.70) | contradiction (0.51) | contradiction (0.83) | contradiction (0.98) | contradiction (1.00) | neutral (0.91) | contradiction (0.85) | contradiction (0.98) | contradiction (1.00) | neutral (0.55) | 女の子の前に３枚のトーストが置いてあります。 |
+| p1538 | neutral | neutral (0.99) | neutral (0.90) | neutral (0.83) | neutral (0.85) | neutral (0.90) | neutral (0.94) | neutral (0.83) | neutral (0.91) | neutral (0.93) | neutral (0.99) | neutral (0.95) | neutral (0.98) | neutral (1.00) | neutral (1.00) | neutral (0.97) | neutral (0.98) | neutral (0.97) | neutral (0.99) | neutral (0.88) | neutral (0.99) | neutral (0.95) | neutral (1.00) | neutral (0.76) | neutral (0.98) | contradiction (0.63) | neutral (0.94) | neutral (0.99) | neutral (0.99) | neutral (1.00) | neutral (0.95) | 黒いマグカップの横に、マウスが置いてあります。 |
+| p1559 | neutral | neutral (0.97) | neutral (0.84) | neutral (0.89) | neutral (0.92) | neutral (0.86) | neutral (0.87) | neutral (0.73) | neutral (0.86) | neutral (0.62) | neutral (0.78) | neutral (0.92) | neutral (0.58) | neutral (1.00) | neutral (1.00) | contradiction (0.58) | neutral (0.53) | neutral (0.54) | neutral (0.97) | neutral (0.95) | neutral (0.99) | neutral (0.92) | neutral (0.99) | neutral (0.83) | neutral (0.96) | contradiction (0.67) | neutral (1.00) | neutral (0.92) | neutral (0.62) | neutral (0.98) | neutral (0.98) | 木でできた部屋にある長方形の窓から、大きな木が見えます。 |
+| p1721 | contradiction | contradiction (0.83) | contradiction (0.77) | contradiction (0.91) | contradiction (0.63) | contradiction (0.80) | contradiction (0.89) | contradiction (0.53) | contradiction (0.78) | contradiction (0.77) | contradiction (0.76) | contradiction (0.96) | contradiction (0.88) | neutral (0.57) | contradiction (0.97) | contradiction (0.77) | contradiction (0.80) | contradiction (0.95) | contradiction (0.99) | contradiction (0.77) | contradiction (0.94) | contradiction (0.88) | contradiction (0.61) | contradiction (0.92) | contradiction (0.80) | contradiction (1.00) | contradiction (0.59) | contradiction (0.88) | contradiction (0.95) | contradiction (0.99) | contradiction (0.79) | ソファーの上に猫と布と枕があります。 |
+| p1763 | contradiction | contradiction (0.99) | neutral (0.54) | contradiction (0.87) | contradiction (0.74) | contradiction (0.87) | contradiction (0.89) | contradiction (0.88) | contradiction (0.80) | contradiction (0.86) | contradiction (0.99) | contradiction (0.97) | contradiction (0.98) | contradiction (1.00) | contradiction (1.00) | contradiction (0.90) | contradiction (0.91) | contradiction (0.99) | contradiction (0.98) | contradiction (0.80) | contradiction (0.99) | contradiction (0.84) | contradiction (0.95) | contradiction (0.87) | contradiction (0.97) | contradiction (1.00) | contradiction (0.73) | contradiction (1.00) | contradiction (0.98) | contradiction (1.00) | contradiction (0.94) | 雪の上をフライングディスクを咥えた犬が走っています。 |
+| p1877 | entailment | entailment (1.00) | entailment (0.89) | entailment (0.87) | entailment (0.95) | entailment (0.90) | entailment (0.89) | entailment (0.93) | entailment (0.89) | entailment (0.91) | entailment (0.97) | entailment (0.95) | entailment (0.96) | entailment (0.92) | entailment (0.95) | entailment (0.89) | entailment (0.91) | entailment (0.97) | entailment (0.95) | entailment (0.99) | entailment (0.96) | entailment (0.97) | entailment (0.96) | entailment (0.95) | entailment (0.84) | entailment (0.96) | entailment (1.00) | entailment (0.97) | entailment (0.99) | entailment (1.00) | contradiction (0.46) | テーブルの上にひまわりで飾られた花瓶が置いてあります。 |
+| p1961 | neutral | neutral (0.93) | neutral (0.65) | neutral (0.87) | neutral (0.97) | neutral (0.90) | neutral (0.85) | neutral (0.91) | neutral (0.83) | neutral (0.95) | neutral (0.99) | neutral (0.94) | neutral (0.98) | neutral (0.99) | neutral (0.99) | neutral (0.96) | neutral (0.96) | neutral (0.98) | neutral (0.97) | neutral (0.98) | neutral (0.97) | neutral (0.99) | neutral (1.00) | neutral (0.89) | neutral (0.97) | entailment (0.57) | neutral (1.00) | neutral (0.96) | neutral (0.99) | neutral (1.00) | neutral (0.95) | ドーナツ屋さんのショーウインドーには、色とりどりのドーナツが並んでいる。 |
+| p2054 | neutral | neutral (0.95) | neutral (0.83) | neutral (0.65) | neutral (0.90) | neutral (0.88) | neutral (0.88) | neutral (0.89) | neutral (0.55) | neutral (0.91) | neutral (0.98) | neutral (0.94) | neutral (0.95) | neutral (0.99) | neutral (1.00) | neutral (0.91) | neutral (0.94) | neutral (0.97) | neutral (0.97) | neutral (0.89) | neutral (0.98) | neutral (0.96) | neutral (1.00) | neutral (0.65) | neutral (0.93) | contradiction (0.81) | neutral (0.97) | neutral (0.92) | neutral (0.97) | neutral (0.99) | neutral (0.97) | 広場で親子づれがカイトをあげています。 |
+| p2113 | neutral | neutral (1.00) | neutral (0.90) | neutral (0.92) | neutral (0.95) | neutral (0.90) | neutral (0.92) | neutral (0.95) | neutral (0.93) | neutral (0.95) | neutral (1.00) | neutral (0.97) | neutral (1.00) | neutral (1.00) | neutral (0.99) | neutral (0.99) | neutral (0.99) | neutral (1.00) | neutral (0.99) | neutral (0.94) | neutral (1.00) | neutral (0.99) | neutral (1.00) | neutral (0.76) | neutral (0.99) | entailment (0.83) | neutral (0.91) | neutral (0.99) | neutral (0.99) | neutral (1.00) | neutral (0.96) | 子どもが椅子に座り机にひじを乗せつつパンを持っています。 |

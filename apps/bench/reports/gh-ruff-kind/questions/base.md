@@ -2,7 +2,7 @@
 
 2026-12-01 · 210 labelled dev cases (feature 83, question 60, bug 52, documentation 15) · split: stratified k-fold (no test case among these: CV numbers only) · source: GitHub issues of astral-sh/ruff (labels applied by maintainers)
 
-bison@openrouter has the highest coverage at 90% accuracy, 25% [19, 31] (API cost $0.50 per 10k, p99 477ms). Its interval overlaps with clef-flash@openrouter, clef-omni@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.3-ultra, decider-flash@openrouter, gemini-decision@google, groundhog@openrouter, span@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. task.py names no tiebreak, so they are listed by name, unordered. jev:1.14 breaks a constraint and is left out (no min probability keeps coverage at 90% accuracy on the dev cases). luna@decisions breaks a constraint and is left out (no min probability keeps coverage at 90% accuracy on the dev cases). The highest raw accuracy (dev) is clef-omni@openrouter's, 62% [55, 69]. Its sure accuracy is close to the target: showing it is 90% or more takes over 5,000 labels.
+bison@openrouter has the highest coverage at 90% accuracy, 25% [19, 31] (API cost $0.50 per 10k, p99 477ms). Its interval overlaps with clef-flash@openrouter, clef-omni@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.3-ultra, decider-flash@openrouter, gemini-decision@google, groundhog@openrouter, lingdt-fast@openrouter, span@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. task.py names no tiebreak, so they are listed by name, unordered. jev:1.14 breaks a constraint and is left out (no min probability keeps coverage at 90% accuracy on the dev cases). luna@decisions breaks a constraint and is left out (no min probability keeps coverage at 90% accuracy on the dev cases). The highest raw accuracy (dev) is clef-omni@openrouter's, 62% [55, 69]. Its sure accuracy is close to the target: showing it is 90% or more takes over 5,000 labels.
 
 ## Comparison
 
@@ -23,6 +23,7 @@ bison@openrouter has the highest coverage at 90% accuracy, 25% [19, 31] (API cos
 | decision-1.1@openrouter | 210 | 61.4% [55, 68] | 0.55 | 0.84 | 0.32 | 7% [4, 11] | 66.7% (42.3%) | 0.0% (0/210) | 0/210 |
 | decision-1@openrouter | 210 | 60.5% [54, 67] | 0.54 | 0.87 | 0.33 | 12% [8, 17] | 84.6% (68.2%) | 0.0% (0/210) | 0/210 |
 | drex-max-1.1@vercel | 210 | 59.5% [53, 67] | 0.55 | 0.87 | 0.30 | 4% [2, 7] | 77.8% (45.0%) | 0.0% (0/210) | 0/210 |
+| drex-max-1.2@vercel | 210 | 59.0% [52, 66] | 0.54 | 0.87 | 0.31 | 9% [5, 13] | 83.3% (62.3%) | 0.0% (0/210) | 0/210 |
 | drex-max@openrouter | 210 | 59.5% [53, 67] | 0.55 | 0.86 | 0.32 | 4% [1, 7] | 75.0% (40.0%) | 0.0% (0/210) | 0/210 |
 | elephant@openrouter | 210 | 56.7% [50, 63] | 0.49 | 0.84 | 0.33 | 13% [9, 18] | 89.3% (74.6%) | 0.0% (0/210) | 0/210 |
 | gemini-decision@google | 210 | 60.0% [53, 67] | 0.54 | 0.86 | 0.27 | 17% [12, 22] | 83.3% (69.7%) | 0.0% (0/210) | 0/210 |
@@ -31,13 +32,14 @@ bison@openrouter has the highest coverage at 90% accuracy, 25% [19, 31] (API cos
 | jev:1.14 | 210 | 57.6% [50, 65] | 0.52 | 0.79 | 0.35 | 0% [0, 0] | — (0.0%) | 0.0% (0/210) | 0/210 |
 | joey@openrouter | 210 | 55.2% [49, 62] | 0.49 | 0.79 | 0.13 | 3% [1, 5] | 83.3% (41.8%) | 0.0% (0/210) | 0/210 |
 | kev@openrouter | 210 | 60.5% [54, 67] | 0.56 | 0.82 | 0.05 | 10% [6, 14] | 80.0% (59.9%) | 0.0% (0/210) | 0/210 |
+| lingdt-fast@openrouter | 210 | 57.1% [50, 64] | 0.52 | 0.79 | 0.31 | 21% [16, 27] | 86.4% (74.8%) | 0.0% (0/210) | 0/210 |
 | luna@decisions | 210 | 58.1% [51, 65] | 0.53 | 0.80 | 0.35 | 0% [0, 0] | — (0.0%) | 0.0% (0/210) | 0/210 |
 | mammoth@openrouter | 210 | 59.5% [53, 66] | 0.53 | 0.87 | 0.30 | 12% [8, 16] | 84.0% (67.0%) | 0.0% (0/210) | 0/210 |
 | mo@vercel | 210 | 58.6% [52, 65] | 0.54 | 0.86 | 0.35 | 3% [1, 6] | 71.4% (34.1%) | 0.0% (0/210) | 0/210 |
 | reflex@openrouter | 210 | 57.1% [50, 64] | 0.51 | 0.85 | 0.37 | 5% [2, 9] | 90.9% (63.6%) | 0.0% (0/210) | 0/210 |
 | span@openrouter | 210 | 60.0% [53, 67] | 0.51 | 0.82 | 0.33 | 20% [15, 26] | 88.4% (77.1%) | 0.0% (0/210) | 0/210 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.1@openrouter = liquid/d1.1-20261027; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.1@vercel = nace-ai/drex-max-v1.1; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.1@openrouter = liquid/d1.1-20261027; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.1@vercel = nace-ai/drex-max-v1.1; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -52,6 +54,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decider-flash@openrouter = | 19% [14, 25] | 0.98 | met |
 | gemini-decision@google = | 17% [12, 22] | 0.99 | met |
 | groundhog@openrouter = | 25% [19, 30] | 0.97 | met |
+| lingdt-fast@openrouter = | 21% [16, 27] | 1.00 | met |
 | span@openrouter = | 20% [15, 26] | 1.00 | met |
 | decider@openrouter | 13% [9, 18] | 0.99 | met |
 | elephant@openrouter | 13% [9, 18] | 0.99 | met |
@@ -60,6 +63,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decider-1.3@vercel | 11% [7, 15] | 1.00 | met |
 | d1.2 | 10% [6, 15] | 0.97 | met |
 | kev@openrouter | 10% [6, 14] | 0.83 | met |
+| drex-max-1.2@vercel | 9% [5, 13] | 1.00 | met |
 | clef@openrouter | 8% [5, 12] | 0.97 | met |
 | decision-1.1@openrouter | 7% [4, 11] | 1.00 | met |
 | d1.1@openrouter | 7% [4, 10] | 0.99 | met |
@@ -93,6 +97,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decision-1.1@openrouter | 210 | 224 ms | 249 ms | 385 ms | 543 ms | 1.7 | 0 | 4 | $0.18 | billed |  |
 | decision-1@openrouter | 210 | 232 ms | 299 ms | 385 ms | 530 ms | 1.7 | 0 | 4 | $0.17 | billed |  |
 | drex-max-1.1@vercel | 210 | 354 ms | 497 ms | 714 ms | 1071 ms | 2.0 | 0 | 4 | $0.14 | billed |  |
+| drex-max-1.2@vercel | 210 | 376 ms | 464 ms | 591 ms | 667 ms | 1.6 | 0 | 4 | $0.14 | billed |  |
 | drex-max@openrouter | 210 | 409 ms | 650 ms | 1022 ms | 1260 ms | 2.5 | 0 | 4 | $0.28 | billed |  |
 | elephant@openrouter | 210 | 161 ms | 176 ms | 236 ms | 270 ms | 1.5 | 0 | 4 | $0.17 | billed | ○ |
 | gemini-decision@google | 210 | 304 ms | 384 ms | 428 ms | 447 ms | 1.4 | 0 | 4 | $0.50 | estimated |  |
@@ -101,6 +106,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | jev:1.14 | 210 | 108 ms | 144 ms | 193 ms | 447 ms | 1.8 | 0 | 4 | $0.29 | estimated | ○ |
 | joey@openrouter | 210 | 162 ms | 176 ms | 258 ms | 372 ms | 1.6 | 0 | 4 | $0.05 | billed |  |
 | kev@openrouter | 210 | 625 ms | 907 ms | 1154 ms | 1385 ms | 1.8 | 0 | 4 | $0.16 | billed |  |
+| lingdt-fast@openrouter | 210 | 1040 ms | 1180 ms | 1517 ms | 1687 ms | 1.5 | 0 | 2 | $0.0000 | billed | ○ |
 | luna@decisions | 210 | 190 ms | 352 ms | 524 ms | 572 ms | 2.8 | 0 | 4 | $0.47 | estimated |  |
 | mammoth@openrouter | 210 | 178 ms | 199 ms | 234 ms | 330 ms | 1.3 | 0 | 4 | $0.47 | billed | ○ |
 | mo@vercel | 210 | 328 ms | 416 ms | 879 ms | 989 ms | 2.7 | 0 | 4 | $0.19 | billed |  |
@@ -109,7 +115,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.1@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.1@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.1@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.1@vercel, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
@@ -130,6 +136,7 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | decision-1.1@openrouter | $0.0039 | 12 s (estimated, 210 calls) | 10 min | 4 |
 | decision-1@openrouter | $0.0036 | 13 s (estimated, 210 calls) | 10 min | 4 |
 | drex-max-1.1@vercel | $0.0030 | 20 s (estimated, 210 calls) | 16 min | 4 |
+| drex-max-1.2@vercel | $0.0030 | 20 s (estimated, 210 calls) | 16 min | 4 |
 | drex-max@openrouter | $0.0059 | 23 s (estimated, 210 calls) | 18 min | 4 |
 | elephant@openrouter | $0.0035 | 9 s (estimated, 210 calls) | 7 min | 4 |
 | gemini-decision@google | $0.01 | 16 s (estimated, 210 calls) | 12 min | 4 |
@@ -138,6 +145,7 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | jev:1.14 | $0.0062 | 6 s (estimated, 210 calls) | 5 min | 4 |
 | joey@openrouter | $0.0010 | 9 s (estimated, 210 calls) | 7 min | 4 |
 | kev@openrouter | $0.0034 | 35 s (estimated, 210 calls) | 28 min | 4 |
+| lingdt-fast@openrouter | $0.0000 | 2 min (estimated, 210 calls) | 88 min | 2 |
 | luna@decisions | $0.0099 | 12 s (estimated, 210 calls) | 9 min | 4 |
 | mammoth@openrouter | $0.0100 | 10 s (estimated, 210 calls) | 8 min | 4 |
 | mo@vercel | $0.0040 | 19 s (estimated, 210 calls) | 15 min | 4 |
@@ -345,6 +353,19 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 | #24785 | feature | bug | 1.00 | `unused-async` (`RUF029`) - false negative on methods |
 | #27369 | feature | bug | 1.00 | TC001/TC002/TC003 false negative when using a type as generic paramet… |
 
+**drex-max-1.2@vercel** (44)
+
+| id | label | answer | probability | case |
+|---|---|---|---|---|
+| #28998 | question | bug | 1.00 | PLW0108 False positive when lambda executes a list element |
+| #28675 | question | bug | 1.00 | ERA001 false positive on "# pytest: foo=bar" |
+| #27379 | question | bug | 1.00 | False positive Undefined name for self-referential return annotation … |
+| #26951 | feature | bug | 1.00 | RUF052 false negatives for `class`, `def`, and `import` bindings |
+| #27775 | question | bug | 1.00 | False positive on TRY203 |
+| #27369 | feature | bug | 1.00 | TC001/TC002/TC003 false negative when using a type as generic paramet… |
+| #26646 | question | bug | 1.00 | F722 False Positive (Syntax error in forward annotation) |
+| #26449 | question | bug | 1.00 | ruff format strips mandatory parens from multi-exception except claus… |
+
 **drex-max@openrouter** (47)
 
 | id | label | answer | probability | case |
@@ -435,6 +456,19 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 |---|---|---|---|---|
 | #28519 | question | feature | 0.91 | [Formatter feature request] Config option for trailing comma |
 
+**lingdt-fast@openrouter** (44)
+
+| id | label | answer | probability | case |
+|---|---|---|---|---|
+| #28308 | question | bug | 1.00 | fatal error while checking app.py please open an issue |
+| #25916 | question | feature | 1.00 | SIM115 open() inside a return statement not reported |
+| #28922 | feature | documentation | 1.00 | B018: useless-expression one more example to document |
+| #25653 | bug | feature | 1.00 | `RUF070` fix may move yields in an async generator function outside o… |
+| #28861 | bug | feature | 1.00 | PLR1711 useless-return removes comments |
+| #24563 | feature | bug | 1.00 | PLC2701 false positive for a private name import used in a type param… |
+| #27870 | bug | question | 1.00 | PT017 triggers twice at the same location |
+| #26139 | question | bug | 1.00 | Incorrect check_name in report for the rule D421 |
+
 **luna@decisions** (64)
 
 | id | label | answer | probability | case |
@@ -518,6 +552,7 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 - decision-1.1@openrouter: 81 wrong, 16 right under 0.9, of 210
 - decision-1@openrouter: 83 wrong, 16 right under 0.9, of 210
 - drex-max-1.1@vercel: 85 wrong, 20 right under 0.9, of 210
+- drex-max-1.2@vercel: 86 wrong, 17 right under 0.9, of 210
 - drex-max@openrouter: 85 wrong, 18 right under 0.9, of 210
 - elephant@openrouter: 91 wrong, 18 right under 0.9, of 210
 - gemini-decision@google: 84 wrong, 27 right under 0.9, of 210
@@ -526,6 +561,7 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 - jev:1.14: 89 wrong, 17 right under 0.9, of 210
 - joey@openrouter: 94 wrong, 106 right under 0.9, of 210
 - kev@openrouter: 83 wrong, 124 right under 0.9, of 210
+- lingdt-fast@openrouter: 90 wrong, 33 right under 0.9, of 210
 - luna@decisions: 88 wrong, 17 right under 0.9, of 210
 - mammoth@openrouter: 85 wrong, 24 right under 0.9, of 210
 - mo@vercel: 87 wrong, 15 right under 0.9, of 210
@@ -534,19 +570,19 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 
 Each one, with the label, the answer, its probability and the three likeliest answers: `unsure_or_wrong` in the JSON beside this file; `cases` there holds each case's state and its rationale.
 
-## Cases the models disagree on (12 of 70)
+## Cases the models disagree on (12 of 96)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.1@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.1@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| #24549 | question | bug (0.93) | bug (0.55) | bug (0.48) | bug (0.75) | bug (0.89) | bug (0.74) | bug (0.85) | bug (0.82) | bug (0.68) | bug (0.97) | question (0.57) | bug (0.84) | bug (0.88) | bug (0.68) | bug (0.88) | bug (0.95) | bug (0.85) | bug (0.84) | bug (0.88) | bug (0.97) | bug (0.97) | bug (0.71) | question (0.59) | bug (1.00) | bug (0.93) | bug (0.98) | bug (1.00) | bug (0.95) | Serious slowdown of jupyter notebooks in vs code |
-| #25296 | feature | feature (0.97) | feature (0.97) | feature (0.93) | feature (0.97) | feature (0.98) | feature (0.99) | feature (0.96) | feature (0.96) | feature (0.93) | feature (1.00) | feature (1.00) | feature (0.99) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (0.99) | feature (0.98) | feature (0.98) | feature (1.00) | bug (0.35) | feature (0.83) | feature (0.99) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | Rule idea: class-level None can make runtime protocol checks slow |
-| #26278 | question | bug (0.63) | bug (0.78) | bug (0.83) | bug (0.80) | bug (0.62) | bug (0.72) | bug (0.51) | bug (0.79) | bug (0.49) | bug (0.68) | bug (0.82) | bug (0.52) | bug (0.86) | bug (0.95) | bug (0.65) | bug (0.51) | bug (0.87) | bug (0.46) | bug (0.80) | bug (0.95) | bug (1.00) | bug (0.52) | bug (0.59) | bug (0.91) | bug (0.77) | question (0.68) | bug (0.92) | bug (0.98) | Ruff 0.15.14 ignores critical bad import in favor of reporting UP031 … |
-| #26879 | feature | feature (0.83) | feature (0.83) | feature (0.89) | feature (0.85) | feature (0.70) | bug (0.60) | feature (0.74) | bug (0.47) | feature (0.52) | feature (0.85) | feature (0.85) | feature (0.85) | feature (0.99) | feature (0.93) | feature (0.93) | feature (0.91) | feature (0.97) | feature (0.86) | feature (0.87) | feature (0.88) | feature (0.80) | question (0.35) | feature (0.50) | feature (1.00) | feature (0.90) | feature (0.97) | feature (0.95) | feature (0.95) | Widen accepted `__all__` and `__slots__` formats to include single-ch… |
-| #27578 | feature | bug (0.77) | bug (0.91) | bug (0.89) | bug (0.94) | bug (0.96) | bug (0.86) | bug (0.84) | bug (0.84) | bug (0.83) | bug (0.94) | bug (0.91) | bug (0.95) | bug (0.97) | bug (0.99) | bug (0.94) | bug (0.96) | bug (0.98) | feature (0.47) | bug (0.75) | bug (0.99) | bug (1.00) | bug (0.72) | bug (0.48) | bug (0.96) | bug (0.93) | bug (0.98) | bug (1.00) | bug (0.99) | False positive "f-string" message |
-| #28097 | question | feature (0.98) | feature (0.81) | feature (0.89) | feature (0.93) | feature (0.92) | feature (0.96) | feature (0.92) | feature (0.90) | feature (0.84) | feature (0.99) | feature (0.97) | feature (0.97) | feature (1.00) | feature (1.00) | feature (0.98) | feature (0.99) | feature (0.99) | feature (0.99) | feature (0.96) | feature (0.99) | feature (1.00) | question (0.49) | feature (0.66) | feature (0.91) | feature (0.97) | feature (0.99) | feature (1.00) | feature (1.00) | Option to use `code:name` for rules and output |
-| #26456 | feature | feature (0.96) | feature (0.90) | feature (0.92) | feature (0.87) | feature (0.93) | feature (0.94) | feature (0.92) | feature (0.91) | feature (0.89) | feature (0.99) | feature (0.96) | feature (0.98) | feature (1.00) | feature (1.00) | feature (0.99) | feature (0.99) | feature (0.97) | feature (0.97) | feature (0.98) | feature (0.98) | feature (0.98) | question (0.49) | feature (0.50) | feature (0.98) | feature (0.95) | feature (1.00) | feature (1.00) | feature (1.00) | Detecting returning exception instead of raising |
-| #24545 | feature | feature (0.97) | feature (0.90) | feature (0.90) | feature (0.74) | feature (0.97) | feature (0.89) | feature (0.95) | feature (0.87) | feature (0.94) | feature (0.99) | feature (0.86) | feature (0.98) | feature (0.99) | feature (0.98) | feature (0.99) | feature (0.99) | feature (0.70) | feature (0.99) | feature (0.95) | feature (0.98) | feature (0.86) | documentation (0.66) | feature (0.38) | feature (0.87) | feature (0.99) | feature (1.00) | feature (1.00) | feature (0.99) | Prefer `prefixmatch` over `match` |
-| #26656 | feature | feature (0.96) | feature (0.94) | feature (0.90) | feature (0.91) | feature (0.98) | feature (0.99) | feature (0.98) | feature (0.97) | feature (0.96) | feature (1.00) | feature (0.99) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (0.90) | feature (0.99) | feature (0.95) | feature (0.99) | feature (0.97) | documentation (0.34) | feature (0.44) | feature (0.53) | feature (0.99) | feature (1.00) | feature (1.00) | feature (0.95) | Rule suggestion: `functools.partial` call with singular argument |
-| #28567 | feature | feature (0.97) | feature (0.89) | feature (0.90) | feature (0.93) | feature (0.98) | feature (0.96) | feature (0.92) | feature (0.96) | feature (0.93) | feature (0.99) | feature (0.97) | feature (0.99) | feature (1.00) | feature (0.97) | feature (0.98) | feature (0.99) | feature (0.90) | feature (0.98) | feature (0.93) | feature (0.98) | feature (0.97) | question (0.42) | feature (0.42) | feature (0.90) | feature (0.97) | feature (0.96) | feature (0.84) | feature (1.00) | Support flake8-if-expr |
-| #27777 | feature | feature (0.90) | feature (0.64) | feature (0.87) | feature (0.79) | feature (0.95) | feature (0.94) | feature (0.91) | feature (0.90) | feature (0.94) | feature (0.98) | feature (0.93) | feature (0.96) | feature (1.00) | feature (1.00) | feature (0.98) | feature (0.99) | feature (0.87) | feature (0.94) | feature (0.95) | feature (0.96) | feature (0.82) | bug (0.62) | bug (0.35) | feature (0.96) | feature (0.95) | feature (0.99) | feature (1.00) | feature (0.97) | Flag `classmethod` definition with no arguments |
-| #24685 | question | question (0.50) | question (0.83) | question (0.91) | question (0.67) | question (0.84) | question (0.77) | question (0.64) | question (0.75) | question (0.83) | question (0.51) | question (0.79) | question (0.86) | question (1.00) | question (0.94) | question (0.72) | question (0.84) | question (0.81) | question (0.85) | question (0.63) | question (0.78) | question (0.82) | question (0.58) | question (0.53) | bug (0.53) | question (0.65) | question (0.69) | bug (0.53) | bug (0.58) | When using code-server 4.115.0, why are issues shown as warnings with… |
+| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.1@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.1@vercel | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| #24549 | question | bug (0.93) | bug (0.55) | bug (0.48) | bug (0.75) | bug (0.89) | bug (0.74) | bug (0.85) | bug (0.82) | bug (0.68) | bug (0.97) | question (0.57) | bug (0.84) | bug (0.88) | bug (0.68) | bug (0.88) | bug (0.85) | bug (0.95) | bug (0.85) | bug (0.84) | bug (0.88) | bug (0.97) | bug (0.97) | bug (0.71) | question (0.59) | question (0.96) | bug (1.00) | bug (0.93) | bug (0.98) | bug (1.00) | bug (0.95) | Serious slowdown of jupyter notebooks in vs code |
+| #25296 | feature | feature (0.97) | feature (0.97) | feature (0.93) | feature (0.97) | feature (0.98) | feature (0.99) | feature (0.96) | feature (0.96) | feature (0.93) | feature (1.00) | feature (1.00) | feature (0.99) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | feature (0.99) | feature (0.98) | feature (0.98) | feature (1.00) | bug (0.35) | feature (0.83) | feature (1.00) | feature (0.99) | feature (1.00) | feature (1.00) | feature (1.00) | feature (1.00) | Rule idea: class-level None can make runtime protocol checks slow |
+| #25470 | bug | bug (0.96) | bug (0.81) | bug (0.90) | bug (0.95) | bug (0.93) | bug (0.98) | bug (0.94) | bug (0.97) | bug (0.93) | bug (1.00) | bug (0.98) | bug (0.99) | bug (1.00) | bug (0.99) | bug (0.99) | bug (1.00) | bug (1.00) | bug (0.99) | bug (0.98) | bug (0.98) | bug (0.99) | bug (1.00) | bug (0.81) | bug (0.75) | feature (0.84) | bug (0.99) | bug (0.98) | bug (1.00) | bug (1.00) | bug (0.98) | SIM114 deletes comments |
+| #25535 | bug | bug (0.91) | bug (0.70) | bug (0.70) | bug (0.88) | bug (0.83) | bug (0.84) | bug (0.84) | bug (0.89) | bug (0.85) | bug (0.97) | bug (0.57) | bug (0.91) | bug (0.94) | bug (0.96) | bug (0.97) | bug (0.97) | bug (0.97) | bug (0.83) | bug (0.92) | bug (0.78) | bug (0.97) | bug (1.00) | bug (0.59) | bug (0.39) | question (0.99) | bug (0.99) | bug (0.82) | bug (0.99) | bug (1.00) | bug (0.89) | ERA001 conflicts with ruff: ignore supression |
+| #25653 | bug | bug (0.84) | bug (0.85) | bug (0.85) | bug (0.90) | bug (0.80) | bug (0.97) | bug (0.86) | bug (0.95) | bug (0.89) | bug (0.97) | bug (0.90) | bug (0.95) | bug (0.97) | bug (0.85) | bug (0.97) | bug (0.98) | bug (0.98) | bug (0.88) | bug (0.92) | bug (0.87) | bug (0.97) | bug (1.00) | bug (0.66) | bug (0.42) | feature (1.00) | bug (1.00) | bug (0.89) | bug (0.99) | bug (1.00) | bug (0.95) | `RUF070` fix may move yields in an async generator function outside o… |
+| #25905 | bug | bug (0.94) | bug (0.88) | bug (0.89) | bug (0.97) | bug (0.95) | bug (0.98) | bug (0.95) | bug (0.97) | bug (0.94) | bug (1.00) | bug (0.98) | bug (0.99) | bug (1.00) | bug (1.00) | bug (1.00) | bug (1.00) | bug (1.00) | bug (0.99) | bug (0.96) | bug (0.97) | bug (0.99) | bug (1.00) | bug (0.65) | bug (0.56) | feature (0.78) | bug (0.99) | bug (0.99) | bug (1.00) | bug (1.00) | bug (0.96) | `bad-exit-annotation` (`PYI036`) - false positive when using a generi… |
+| #25916 | question | bug (0.90) | bug (0.85) | bug (0.83) | bug (0.95) | bug (0.65) | bug (0.97) | bug (0.91) | bug (0.95) | bug (0.65) | bug (0.98) | bug (0.97) | bug (0.97) | bug (0.98) | bug (0.99) | bug (0.99) | bug (0.99) | bug (0.98) | bug (0.98) | bug (0.98) | bug (0.89) | bug (0.99) | bug (1.00) | bug (0.83) | bug (0.73) | feature (1.00) | bug (1.00) | bug (0.98) | bug (0.99) | bug (1.00) | bug (0.95) | SIM115 open() inside a return statement not reported |
+| #26278 | question | bug (0.63) | bug (0.78) | bug (0.83) | bug (0.80) | bug (0.62) | bug (0.72) | bug (0.51) | bug (0.79) | bug (0.49) | bug (0.68) | bug (0.82) | bug (0.52) | bug (0.86) | bug (0.95) | bug (0.65) | bug (0.70) | bug (0.51) | bug (0.87) | bug (0.46) | bug (0.80) | bug (0.95) | bug (1.00) | bug (0.52) | bug (0.59) | question (0.94) | bug (0.91) | bug (0.77) | question (0.68) | bug (0.92) | bug (0.98) | Ruff 0.15.14 ignores critical bad import in favor of reporting UP031 … |
+| #26282 | bug | bug (0.84) | bug (0.69) | bug (0.71) | bug (0.89) | bug (0.87) | bug (0.97) | bug (0.88) | bug (0.93) | bug (0.74) | bug (0.99) | bug (0.83) | bug (0.98) | bug (0.99) | bug (1.00) | bug (0.97) | bug (0.98) | bug (0.99) | bug (0.96) | bug (0.84) | bug (0.80) | bug (0.96) | bug (1.00) | bug (0.43) | bug (0.56) | question (0.72) | bug (0.99) | bug (0.98) | bug (1.00) | bug (1.00) | bug (0.95) | Additional `noqa` vs `ruff:ignore` discrepancies |
+| #26287 | bug | bug (0.93) | bug (0.73) | bug (0.78) | bug (0.94) | bug (0.94) | bug (0.97) | bug (0.93) | bug (0.91) | bug (0.90) | bug (1.00) | bug (0.92) | bug (1.00) | bug (0.98) | bug (1.00) | bug (0.99) | bug (0.99) | bug (1.00) | bug (0.99) | bug (0.92) | bug (0.97) | bug (0.99) | bug (1.00) | bug (0.60) | bug (0.44) | question (0.53) | bug (1.00) | bug (1.00) | bug (1.00) | bug (1.00) | bug (0.99) | `--add-noqa` deletes trailing content |
+| #26524 | question | bug (0.90) | bug (0.82) | bug (0.88) | bug (0.92) | bug (0.96) | bug (0.96) | bug (0.84) | bug (0.94) | bug (0.94) | bug (0.99) | bug (0.84) | bug (0.97) | bug (0.99) | bug (0.97) | bug (0.98) | bug (0.97) | bug (0.99) | bug (0.93) | bug (0.96) | bug (0.86) | bug (0.99) | bug (1.00) | bug (0.60) | bug (0.42) | question (0.84) | bug (0.99) | bug (0.97) | bug (1.00) | bug (1.00) | bug (0.99) | Ruff check with --fix removes applicable noqa TRY400 |
+| #26541 | bug | bug (0.87) | bug (0.85) | bug (0.85) | bug (0.91) | bug (0.91) | bug (0.97) | bug (0.91) | bug (0.93) | bug (0.90) | bug (0.99) | bug (0.95) | bug (0.98) | bug (0.98) | bug (0.99) | bug (0.98) | bug (0.99) | bug (0.99) | bug (0.97) | bug (0.95) | bug (0.92) | bug (0.98) | bug (1.00) | bug (0.39) | bug (0.51) | feature (0.93) | bug (0.99) | bug (0.96) | bug (0.99) | bug (1.00) | bug (0.92) | Linter 'explicit-string-concatenation' ISC003 includes comment content |
