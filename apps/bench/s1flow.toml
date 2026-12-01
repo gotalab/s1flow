@@ -141,6 +141,16 @@ capabilities.context_tokens = 65536
 capabilities.image = true
 capabilities.question_types = ["boolean", "choice", "score", "box"]
 
+# Added 2026-12-01: d1.3-ultra (released 2026-11-27, on Liquid's own API since 2026-12-01). A separate model from
+# d1.2-ultra: its probabilities differ, so a hand-off line set on d1.2-ultra does not carry over.
+[models."d1.3-ultra"]
+provider = "liquid"
+id = "d1.3-ultra"
+capabilities.context_tokens = 65536
+capabilities.image = true
+capabilities.question_types = ["boolean", "choice", "score", "box"]
+note = "Also hears audio; s1flow does not send it to Liquid yet (the hosted request shape is not documented)."
+
 [models."drex-max@openrouter"]
 provider = "openrouter"
 id = "nace-ai/drex-max"
