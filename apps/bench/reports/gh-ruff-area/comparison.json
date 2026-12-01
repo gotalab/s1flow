@@ -1,9 +1,9 @@
 {
  "schema": "s1flow/comparison@2",
- "id": "5755d294ebf3cd0d65f7d2e559578dc82e601706b8e447280a6bde1db1d74d3b",
+ "id": "db83f0c31b51a246914f54861de1e2840477b68df98e6b27d049e91d9f273734",
  "task": "gh-ruff-area",
  "source": "GitHub issues of astral-sh/ruff (labels applied by maintainers)",
- "at": "2026-11-23T21:09:10Z",
+ "at": "2026-12-01T00:22:37Z",
  "scope": "dev",
  "question_type": "choice",
  "kind_params": {},
@@ -26,7 +26,7 @@
   "min_recall": null
  },
  "data_digest": "1e8600db174d91adbee77c01f9622fe02a1f7c86764fce5310bad1fd768dcd37",
- "evaluation_contract_digest": "977375896e2b1c18676e15dfa99ba14f30140aab0fe02e5fc1f3bc43b7bd21f0",
+ "evaluation_contract_digest": "e22e85cca32055d81a07c2e42113158df362e2285179c90c1734665cce9212a9",
  "input_adapter_digest": "09d37363edc69f72e972abcaf1da27a622d78368f8b709faad34b39741229115",
  "binding_digests": {
   "bison@openrouter": "ef3208b021aa69cca9b0d115b4b81cf4a8860fb093b4110ad3afacbfeb69f346",
@@ -37,8 +37,9 @@
   "clef@openrouter": "3603fcb4b6370aa7817db4c61f192838b46884c9872e104372e7b6a5e0a63e68",
   "d1-ultra@openrouter": "661c504559ebd2b40db8ccd9039f06fda1d21172f3ac9f046a169f81fafb19f5",
   "d1.1@openrouter": "e5c076a1b60dce5e2650495f0401c925ded8cc1c3b027b37feaaaa573d4e5599",
-  "d1.2": "4fd72066ccf6f807ddc65de65d9ad37667409eb3413eecd6bb430ab4329d5fcb",
-  "d1.2-ultra": "7724307a854df34eba7dfb9c0b647b99ca960f1a456129020bd1d9ec24448c2a",
+  "d1.2": "3448e56b4a298b0547415c5f0a1b823cbea7cef188385ad741ed7d70e9953632",
+  "d1.2-ultra": "d269e5c5f7ebb24399767ffa0fcb6a010b738c2c8bdb9e414e2979b7f7ce029d",
+  "d1.3-ultra": "1b567b585e689f6b6622f709ce22070cd872b0cbb2693cf28fc192a79eb6b2dd",
   "decider-1.3@vercel": "cbca8a9162d39a2389ec8f4faad79db21b01efa31e02cbc8233f585c86f9e44a",
   "decider-flash@openrouter": "8f6029c375eb5597899904712387c35881274ae0f15b071ee7d8bce556d76125",
   "decider@openrouter": "449725d18724fdf68473e5930fa27382ee341ddc6b3f76a4845f07b22bae4e12",
@@ -63,67 +64,37 @@
  },
  "run_digests": {
   "bison@openrouter": "be5cad652557175ff2c3672c08e0f8425e9f07237391af41aea4d0cf8f3b29c5",
-  "bison@openrouter/improve-d1@vercel-20261016-0701": "14d0fc235a4bf6b83e7f458ae24a8c89312980c24e60fd2ebc96246332a9d471",
   "clef": "171cb8951884576f159e8063935cebc2502d6366e9e58c3d6fc63f4ac4233801",
-  "clef/improve-d1@vercel-20261016-0701": "171cb8951884576f159e8063935cebc2502d6366e9e58c3d6fc63f4ac4233801",
   "clef-flash": "ddc138abc7e172542dbf37e101bf781d4e67cc87c42ab3c27c03502daebaa191",
-  "clef-flash/improve-d1@vercel-20261016-0701": "ddc138abc7e172542dbf37e101bf781d4e67cc87c42ab3c27c03502daebaa191",
   "clef-flash@openrouter": "4f856b36cfe58c5fb1fb1940015ffa3b733dc5b7a7905cc0248d9e53d444e851",
-  "clef-flash@openrouter/improve-d1@vercel-20261016-0701": "3367b9ae0ac74fa5dc2cbfb8a9a506984a7ab8574f631cd7d87518fb7b5d9412",
   "clef-omni@openrouter": "9bbf017dcd8ee6e295c269f40574c79ba80d72b972f574221f41a355cadcdac4",
-  "clef-omni@openrouter/improve-d1@vercel-20261016-0701": "c31142e38f5221377cff4d7d0663062a7e416eaa0d64f137bac1a12ffadd4c1e",
   "clef@openrouter": "7ac8611e35c13d40763122e90afaf53f506049ea10d6cf556afe681855ed33f0",
-  "clef@openrouter/improve-d1@vercel-20261016-0701": "00c5844cdd602ee1cc613739fb0d41aea946db6f97ca51cc59bfe1c7171f72ac",
   "d1-ultra@openrouter": "df0e2daf1fd0f521addd1a6eb508f635f6c8c7a66afc12598beb15ee9b71e97b",
-  "d1-ultra@openrouter/improve-d1@vercel-20261016-0701": "414be7f30757ddd7ad5b5f75362bca9908c21449b622f175ba9421ef3cfc7aee",
   "d1.1@openrouter": "ddb540b29664d9be0e15258dc27020fe7a0ba255ffd84b0ac1fe4c288b92cbb5",
-  "d1.1@openrouter/improve-d1@vercel-20261016-0701": "538c8ed6dbeed1bb04956f41cf40f6d9e111b1a6dcb080d3c25a90c8d2f95729",
-  "d1.2": "69eb62bc4b353abc3ff7714b46d211ab621a10a197219f0ea78d4618384e66af",
-  "d1.2/improve-d1@vercel-20261016-0701": "f463cdb64d7809e21e77b1b8f3a439a7ef2366c8e3a30c812123d2cc8ca1cf87",
-  "d1.2-ultra": "d2cddeb659e2aa3155065c497deb4c96a72eb0e23079d40b70bfd1e57c8b9b38",
-  "d1.2-ultra/improve-d1@vercel-20261016-0701": "fbd43dc9d4c13a3fbc7174285630f2183a6670e998301c5916b12632b3465bbf",
+  "d1.2": "5bf45e05c1fb3063c0344a46b250f5061d62614c174ed06f95583a1352b6922f",
+  "d1.2-ultra": "27773b678c4ed3264cc1ef4b98ebcc23d45b18096f727ba48ca63417361e613f",
+  "d1.3-ultra": "b5a8f5d3fc71e941ada19f27982bc6e5e08747b6ec1a17a8db7e3e252bcc59d4",
   "decider-1.3@vercel": "9f2ca9d48f3bc62f051227fb2c08e344102e094af4c6fd98824e26f7b4cbbe68",
-  "decider-1.3@vercel/improve-d1@vercel-20261016-0701": "1d63025dc83f88e5cb978837bb45f7eb403a90d8f5b182dd6eb151be41363295",
   "decider-flash@openrouter": "b4815ec3d3d50884e14de4e8b4161f01e25622d1f73c5dcac631f104f84ad4d8",
-  "decider-flash@openrouter/improve-d1@vercel-20261016-0701": "1a2259069cbdd01169e89d5888178d724bedc1b4bfc20c02b39be827ef9ffebf",
   "decider@openrouter": "ac27615d0acd95fb9f7a095959a57a633acdfecfedcfe1c454cf615e78bf6968",
-  "decider@openrouter/improve-d1@vercel-20261016-0701": "029604ba429e39d4b9cd96bb724672123fe7bce890783643fe3dfbe5920fbcb3",
   "decision-1.1@openrouter": "5c787c6ee2aaa8b20336bc9f410970f018b8354880051bd6a9831c0cf53e4f05",
-  "decision-1.1@openrouter/improve-d1@vercel-20261016-0701": "16855fac6acde79d06ffaa9998a99ab1d00899862462e696199b26c0ef3cfc87",
   "decision-1@openrouter": "25edebd761d613708c03d7ca6dcadd83d100ba8c21ea3b064cdb79d1817638db",
-  "decision-1@openrouter/improve-d1@vercel-20261016-0701": "73973783685522955ac35711523e242990066d4c05fe6484fc2685cb748e79ac",
   "drex-max-1.1@vercel": "5956dd8020a015d52ee2c15c9baa506d14971307519348a8039c4743262c490a",
-  "drex-max-1.1@vercel/improve-d1@vercel-20261016-0701": "a4ffe4adcfd8f0123774ad4972532f94f86353cb4d771ee6dce9b6805b711aa1",
   "drex-max@openrouter": "f3d85eb4d8b2306e837244d1d2ce776dbd4c29cbc69efa9602e36dbb4fd6ff27",
-  "drex-max@openrouter/improve-d1@vercel-20261016-0701": "d36a540f1a60f3da19804e791a9a209b2e1da695076fda029aa41fb70a048a43",
   "elephant@openrouter": "b45ba3a5577c1d3be15e945370410492830216928101640cd41cbb89776bd0bf",
-  "elephant@openrouter/improve-d1@vercel-20261016-0701": "ad35ef55dc63924300b8ff9126c71907ba776bfed515084f940e62a28aab9062",
   "gemini-decision@google": "e629c24436befb03c24025f465fdd2df7b38ab0bc0c0de8294be707f9022f3e7",
-  "gemini-decision@google/improve-d1@vercel-20261016-0701": "3b07124bafbfc0042fcaae32e5ec2e4c46f521ad96ef14efda765b029a78d1bb",
   "gemini-decision@openrouter": "084e7ee6d88588287d8aa51def90b8650f462e3e9bed1633376d2d5ab397bbbc",
-  "gemini-decision@openrouter/improve-d1@vercel-20261016-0701": "084e7ee6d88588287d8aa51def90b8650f462e3e9bed1633376d2d5ab397bbbc",
   "groundhog@openrouter": "d70d184339acaddd9117cd487787d1f3519ab475dbb9225970be60d59f96dca4",
-  "groundhog@openrouter/improve-d1@vercel-20261016-0701": "09183788babda9a103fdd9ab397122ba7796ea48a03bd0ad085364dafa26f9c7",
   "heygen-decision@openrouter": "142aed399bf3e5ef93b4ba7edb420ac777c181df52d94726d2b3776192b7b022",
-  "heygen-decision@openrouter/improve-d1@vercel-20261016-0701": "e459f14e91e6dd968c45cf2163e5463241505a9a47e44d93a1f123296f2daa90",
   "jev": "41b1f19ac4f46d379a12a95af2a680c259b5340288de133168016d594aec1332",
-  "jev/improve-d1@vercel-20261016-0701": "41b1f19ac4f46d379a12a95af2a680c259b5340288de133168016d594aec1332",
   "jev:1.14": "533ea874c74e51d8f1076dcb66a64c6bde23e3fe290253482e898f60b77649c3",
-  "jev:1.14/improve-d1@vercel-20261016-0701": "f5ca9578292d60e4b323ecc46f0d36da65bca7895a78d315f309b16cbc33f3a1",
   "joey@openrouter": "738d60aca6a0a49b6aebcd2e587a05f8a5466eea9f127d31b15f90985fe0eb8e",
-  "joey@openrouter/improve-d1@vercel-20261016-0701": "e4073115391818e5bebdd3bb8a0246681dbbda7edb9996eb526ab892aee08882",
   "kev@openrouter": "4dc08c2155299d3c96356ea49846e26e919730bce36f6baa317348d62980e83e",
-  "kev@openrouter/improve-d1@vercel-20261016-0701": "2a4a47cdbdd7a0805c9b06dcf48bffe8b748de7840e77b8b601c1b14c498b92d",
   "luna@decisions": "be44a2885d049a288dbf97daf7663d8a005d0c97ff70a1209f4cfcb0e5f9fcaa",
-  "luna@decisions/improve-d1@vercel-20261016-0701": "21b1824d9816c2ed4f21f0fa81bd3b06b46bc6cd400ed01ff4aed41e0953df83",
   "mammoth@openrouter": "39ba82ecbe30fbbd8e3b29373e067c39538ec3023b3ff5f183b2460b39052082",
-  "mammoth@openrouter/improve-d1@vercel-20261016-0701": "0c620bcc210d75fca0a0f3559cad3eb187276ea118fea0d5633400d0a7c96416",
   "mo@vercel": "d2347b8a7de55630e412ab889147590eda955610acf9d67c0a111b3ea052aad3",
-  "mo@vercel/improve-d1@vercel-20261016-0701": "0bd41baa7bd75d3f09fa45bc92d14f9013a34e351de7cf47ab6f8fb8699bf820",
   "reflex@openrouter": "15b1ccfe2f806c064c5249d68422d80a61b29fcd4a57b15081acb7cef50772e2",
-  "reflex@openrouter/improve-d1@vercel-20261016-0701": "adfe892565ed933f711a062208d5fc7ca11f2687a172dc9c2644d42accbede07",
-  "span@openrouter": "399a1dba877018a98c11213667dbd83ac7b1c94d144813cfd0176f962c1dbf85",
-  "span@openrouter/improve-d1@vercel-20261016-0701": "78942894eb39f1d53966b325035cb2ff73472660624948a326e75486b8a673c5"
+  "span@openrouter": "399a1dba877018a98c11213667dbd83ac7b1c94d144813cfd0176f962c1dbf85"
  },
  "n": 361,
  "metric_definitions": [
@@ -181,7 +152,7 @@
   "development cases only; the held-out test share was not scored or exposed in this comparison",
   "constraints are reference metadata; this comparison does not filter or select candidates",
   "latency not compared (concurrency 2, 4; 1 with no concurrency recorded): measure every candidate again at one concurrency, s1flow run gh-ruff-area --fresh --concurrency N (the same N for all)",
-  "35 candidates have missing or ineligible evidence; see each candidate's excluded reasons"
+  "4 candidates have missing or ineligible evidence; see each candidate's excluded reasons"
  ],
  "candidates": [
   {
@@ -1134,87 +1105,6 @@
    }
   },
   {
-   "candidate": "bison@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "bison@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for bison@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "baseten/bison-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "clef",
    "model": "clef",
    "variant": "base",
@@ -1296,87 +1186,6 @@
    "charts": null
   },
   {
-   "candidate": "clef/improve-d1@vercel-20261016-0701",
-   "model": "clef",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for clef/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "cloudflare",
-    "model_id": "clef",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "clef-flash",
    "model": "clef-flash",
    "variant": "base",
@@ -1453,87 +1262,6 @@
      "formatter": "The code formatter: how formatted code looks.",
      "server": "The language server (LSP) and editor integration.",
      "configuration": "Settings, the command-line interface, or selecting which rules are enabled."
-    }
-   },
-   "charts": null
-  },
-  {
-   "candidate": "clef-flash/improve-d1@vercel-20261016-0701",
-   "model": "clef-flash",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for clef-flash/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "cloudflare",
-    "model_id": "clef-flash",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
     }
    },
    "charts": null
@@ -2488,87 +2216,6 @@
    }
   },
   {
-   "candidate": "clef-flash@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "clef-flash@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for clef-flash@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "cloudflare/clef-flash",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "clef-omni@openrouter",
    "model": "clef-omni@openrouter",
    "variant": "base",
@@ -3516,87 +3163,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "clef-omni@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "clef-omni@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for clef-omni@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "cloudflare/clef-omni",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "clef@openrouter",
@@ -4548,87 +4114,6 @@
    }
   },
   {
-   "candidate": "clef@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "clef@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for clef@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "cloudflare/clef",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "d1-ultra@openrouter",
    "model": "d1-ultra@openrouter",
    "variant": "base",
@@ -5576,87 +5061,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "d1-ultra@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "d1-ultra@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for d1-ultra@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "liquid/d1-ultra",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "d1.1@openrouter",
@@ -6608,136 +6012,55 @@
    }
   },
   {
-   "candidate": "d1.1@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "d1.1@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for d1.1@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "liquid/d1.1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "d1.2",
    "model": "d1.2",
    "variant": "base",
    "n": 361,
-   "value": 0.7008310249307479,
+   "value": 0.7146814404432132,
    "interval": [
-    0.6565096952908587,
-    0.7452216066481994
+    0.6703601108033241,
+    0.7617728531855956
    ],
    "rule": {
     "threshold": null,
-    "min_probability": 0.822572875131972
+    "min_probability": 0.8242912855376783
    },
    "metrics": {
     "accuracy": {
-     "value": 0.8614958448753463,
+     "value": 0.850415512465374,
      "interval": [
-      0.8227146814404432,
-      0.8975069252077562
+      0.8116343490304709,
+      0.8864265927977839
      ]
     },
     "macro_f1": {
-     "value": 0.8522599832550567,
+     "value": 0.8358790974882929,
      "interval": null
     },
     "auroc": {
-     "value": 0.9833742431685776,
+     "value": 0.9834766342686626,
      "interval": [
-      0.9739363140259235,
-      0.9898235294824305
+      0.9748252269252119,
+      0.9899153029376702
      ]
     },
     "brier": {
-     "value": 0.20426843794328498,
+     "value": 0.21094651684356022,
      "interval": null
     },
     "ece": {
-     "value": 0.05149088475758429,
+     "value": 0.061594053391751995,
      "interval": null
     },
     "coverage:0.95": {
-     "value": 0.7008310249307479,
+     "value": 0.7146814404432132,
      "interval": [
-      0.6565096952908587,
-      0.7452216066481994
+      0.6703601108033241,
+      0.7617728531855956
      ]
     },
     "accepted_accuracy:0.95": {
-     "value": 0.9565217391304348,
+     "value": 0.9496124031007752,
      "interval": null
     }
    },
@@ -6757,12 +6080,12 @@
    "calls": {
     "latency": {
      "n": 361,
-     "p50_ms": 111.6,
-     "p90_ms": 168.3,
-     "p95_ms": 300.8,
-     "p99_ms": 610.7799999999994,
-     "max_ms": 1126.8,
-     "spread": 5.472939068100353,
+     "p50_ms": 127.0,
+     "p90_ms": 169.8,
+     "p95_ms": 226.4,
+     "p99_ms": 445.21999999999963,
+     "max_ms": 1690.6,
+     "spread": 3.5056692913385796,
      "retried": 0,
      "concurrency": [
       4
@@ -6770,15 +6093,15 @@
      "concurrency_unknown": 0
     },
     "case_latency_p90_ms": {
-     "value": 168.3,
+     "value": 169.8,
      "interval": [
-      153.7,
-      179.8
+      160.0,
+      188.4
      ]
     },
     "throughput": {
-     "per_min": 1723.43142676411,
-     "seconds": 12.567950000000002,
+     "per_min": 1640.8811213445226,
+     "seconds": 13.200225,
      "calls": 361,
      "concurrency": 4,
      "measured": false
@@ -6810,7 +6133,7 @@
     "rule": "out-of-fold",
     "n": 361,
     "raw_value": 1.0,
-    "cv_value": 0.7008310249307479,
+    "cv_value": 0.7146814404432132,
     "threshold_sweep": [],
     "distribution": [],
     "calibration": [],
@@ -6818,573 +6141,581 @@
      {
       "min_probability": 0.0,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.01,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.02,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.03,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.04,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.05,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.06,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.07,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.08,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.09,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.1,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.11,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.12,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.13,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.14,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.15,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.16,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.17,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.18,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.19,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.2,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.21,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.22,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.23,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.24,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.25,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.26,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.27,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.28,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.29,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.3,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.31,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.32,
       "coverage": 1.0,
-      "sure_accuracy": 0.8614958448753463,
+      "sure_accuracy": 0.850415512465374,
       "accepted": 361,
-      "correct": 311,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.33,
-      "coverage": 0.997229916897507,
-      "sure_accuracy": 0.8638888888888889,
-      "accepted": 360,
-      "correct": 311,
+      "coverage": 1.0,
+      "sure_accuracy": 0.850415512465374,
+      "accepted": 361,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.34,
-      "coverage": 0.997229916897507,
-      "sure_accuracy": 0.8638888888888889,
-      "accepted": 360,
-      "correct": 311,
+      "coverage": 1.0,
+      "sure_accuracy": 0.850415512465374,
+      "accepted": 361,
+      "correct": 307,
       "total": 361
      },
      {
       "min_probability": 0.35000000000000003,
       "coverage": 0.997229916897507,
-      "sure_accuracy": 0.8638888888888889,
+      "sure_accuracy": 0.85,
       "accepted": 360,
-      "correct": 311,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.36,
       "coverage": 0.997229916897507,
-      "sure_accuracy": 0.8638888888888889,
+      "sure_accuracy": 0.85,
       "accepted": 360,
-      "correct": 311,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.37,
-      "coverage": 0.9944598337950139,
-      "sure_accuracy": 0.8662952646239555,
-      "accepted": 359,
-      "correct": 311,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.85,
+      "accepted": 360,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.38,
-      "coverage": 0.9944598337950139,
-      "sure_accuracy": 0.8662952646239555,
-      "accepted": 359,
-      "correct": 311,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.85,
+      "accepted": 360,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.39,
-      "coverage": 0.9916897506925207,
-      "sure_accuracy": 0.8659217877094972,
-      "accepted": 358,
-      "correct": 310,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.85,
+      "accepted": 360,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.4,
-      "coverage": 0.9889196675900277,
-      "sure_accuracy": 0.8683473389355743,
-      "accepted": 357,
-      "correct": 310,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.85,
+      "accepted": 360,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.41000000000000003,
-      "coverage": 0.9889196675900277,
-      "sure_accuracy": 0.8683473389355743,
-      "accepted": 357,
-      "correct": 310,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.85,
+      "accepted": 360,
+      "correct": 306,
       "total": 361
      },
      {
       "min_probability": 0.42,
-      "coverage": 0.9861495844875346,
-      "sure_accuracy": 0.8679775280898876,
-      "accepted": 356,
-      "correct": 309,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8495821727019499,
+      "accepted": 359,
+      "correct": 305,
       "total": 361
      },
      {
       "min_probability": 0.43,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8495821727019499,
+      "accepted": 359,
+      "correct": 305,
       "total": 361
      },
      {
       "min_probability": 0.44,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8495821727019499,
+      "accepted": 359,
+      "correct": 305,
       "total": 361
      },
      {
       "min_probability": 0.45,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.8519553072625698,
+      "accepted": 358,
+      "correct": 305,
       "total": 361
      },
      {
       "min_probability": 0.46,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.8519553072625698,
+      "accepted": 358,
+      "correct": 305,
       "total": 361
      },
      {
       "min_probability": 0.47000000000000003,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9806094182825484,
+      "sure_accuracy": 0.8559322033898306,
+      "accepted": 354,
+      "correct": 303,
       "total": 361
      },
      {
       "min_probability": 0.48,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9778393351800554,
+      "sure_accuracy": 0.8555240793201133,
+      "accepted": 353,
+      "correct": 302,
       "total": 361
      },
      {
       "min_probability": 0.49,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.8676056338028169,
-      "accepted": 355,
-      "correct": 308,
+      "coverage": 0.9722991689750693,
+      "sure_accuracy": 0.8603988603988604,
+      "accepted": 351,
+      "correct": 302,
       "total": 361
      },
      {
       "min_probability": 0.5,
       "coverage": 0.9667590027700831,
-      "sure_accuracy": 0.8739255014326648,
+      "sure_accuracy": 0.8595988538681948,
       "accepted": 349,
-      "correct": 305,
+      "correct": 300,
       "total": 361
      },
      {
       "min_probability": 0.51,
-      "coverage": 0.9584487534626038,
-      "sure_accuracy": 0.8757225433526011,
-      "accepted": 346,
-      "correct": 303,
+      "coverage": 0.961218836565097,
+      "sure_accuracy": 0.8587896253602305,
+      "accepted": 347,
+      "correct": 298,
       "total": 361
      },
      {
       "min_probability": 0.52,
-      "coverage": 0.9501385041551247,
-      "sure_accuracy": 0.8775510204081632,
-      "accepted": 343,
-      "correct": 301,
+      "coverage": 0.9584487534626038,
+      "sure_accuracy": 0.8583815028901735,
+      "accepted": 346,
+      "correct": 297,
       "total": 361
      },
      {
       "min_probability": 0.53,
       "coverage": 0.9501385041551247,
-      "sure_accuracy": 0.8775510204081632,
+      "sure_accuracy": 0.8629737609329446,
       "accepted": 343,
-      "correct": 301,
+      "correct": 296,
       "total": 361
      },
      {
       "min_probability": 0.54,
-      "coverage": 0.9418282548476454,
-      "sure_accuracy": 0.8764705882352941,
-      "accepted": 340,
-      "correct": 298,
-      "total": 361
-     },
-     {
-      "min_probability": 0.55,
-      "coverage": 0.9307479224376731,
-      "sure_accuracy": 0.8779761904761905,
-      "accepted": 336,
+      "coverage": 0.9445983379501385,
+      "sure_accuracy": 0.8651026392961877,
+      "accepted": 341,
       "correct": 295,
       "total": 361
      },
      {
-      "min_probability": 0.56,
-      "coverage": 0.9168975069252078,
-      "sure_accuracy": 0.8821752265861027,
-      "accepted": 331,
+      "min_probability": 0.55,
+      "coverage": 0.9362880886426593,
+      "sure_accuracy": 0.863905325443787,
+      "accepted": 338,
       "correct": 292,
       "total": 361
      },
      {
-      "min_probability": 0.5700000000000001,
-      "coverage": 0.9113573407202216,
-      "sure_accuracy": 0.8844984802431611,
-      "accepted": 329,
-      "correct": 291,
-      "total": 361
-     },
-     {
-      "min_probability": 0.58,
-      "coverage": 0.9085872576177285,
-      "sure_accuracy": 0.8841463414634146,
-      "accepted": 328,
+      "min_probability": 0.56,
+      "coverage": 0.9307479224376731,
+      "sure_accuracy": 0.8630952380952381,
+      "accepted": 336,
       "correct": 290,
       "total": 361
      },
      {
-      "min_probability": 0.59,
-      "coverage": 0.9002770083102493,
-      "sure_accuracy": 0.8861538461538462,
-      "accepted": 325,
+      "min_probability": 0.5700000000000001,
+      "coverage": 0.9307479224376731,
+      "sure_accuracy": 0.8630952380952381,
+      "accepted": 336,
+      "correct": 290,
+      "total": 361
+     },
+     {
+      "min_probability": 0.58,
+      "coverage": 0.9196675900277008,
+      "sure_accuracy": 0.8674698795180723,
+      "accepted": 332,
       "correct": 288,
       "total": 361
      },
      {
-      "min_probability": 0.6,
-      "coverage": 0.889196675900277,
-      "sure_accuracy": 0.8878504672897196,
-      "accepted": 321,
+      "min_probability": 0.59,
+      "coverage": 0.9058171745152355,
+      "sure_accuracy": 0.8715596330275229,
+      "accepted": 327,
       "correct": 285,
       "total": 361
      },
      {
+      "min_probability": 0.6,
+      "coverage": 0.8975069252077562,
+      "sure_accuracy": 0.8765432098765432,
+      "accepted": 324,
+      "correct": 284,
+      "total": 361
+     },
+     {
       "min_probability": 0.61,
-      "coverage": 0.8781163434903048,
-      "sure_accuracy": 0.889589905362776,
-      "accepted": 317,
-      "correct": 282,
+      "coverage": 0.8864265927977839,
+      "sure_accuracy": 0.878125,
+      "accepted": 320,
+      "correct": 281,
       "total": 361
      },
      {
       "min_probability": 0.62,
-      "coverage": 0.8642659279778393,
-      "sure_accuracy": 0.8910256410256411,
-      "accepted": 312,
-      "correct": 278,
+      "coverage": 0.8836565096952909,
+      "sure_accuracy": 0.877742946708464,
+      "accepted": 319,
+      "correct": 280,
       "total": 361
      },
      {
       "min_probability": 0.63,
-      "coverage": 0.8587257617728532,
-      "sure_accuracy": 0.8935483870967742,
-      "accepted": 310,
+      "coverage": 0.8670360110803325,
+      "sure_accuracy": 0.8849840255591054,
+      "accepted": 313,
       "correct": 277,
       "total": 361
      },
      {
       "min_probability": 0.64,
-      "coverage": 0.853185595567867,
-      "sure_accuracy": 0.8961038961038961,
-      "accepted": 308,
-      "correct": 276,
+      "coverage": 0.8642659279778393,
+      "sure_accuracy": 0.8878205128205128,
+      "accepted": 312,
+      "correct": 277,
       "total": 361
      },
      {
       "min_probability": 0.65,
       "coverage": 0.850415512465374,
-      "sure_accuracy": 0.8957654723127035,
+      "sure_accuracy": 0.8892508143322475,
       "accepted": 307,
-      "correct": 275,
+      "correct": 273,
       "total": 361
      },
      {
       "min_probability": 0.66,
-      "coverage": 0.8476454293628809,
-      "sure_accuracy": 0.8986928104575164,
-      "accepted": 306,
-      "correct": 275,
+      "coverage": 0.8448753462603878,
+      "sure_accuracy": 0.8918032786885246,
+      "accepted": 305,
+      "correct": 272,
       "total": 361
      },
      {
       "min_probability": 0.67,
-      "coverage": 0.8421052631578947,
-      "sure_accuracy": 0.9013157894736842,
-      "accepted": 304,
-      "correct": 274,
+      "coverage": 0.8393351800554016,
+      "sure_accuracy": 0.8976897689768977,
+      "accepted": 303,
+      "correct": 272,
       "total": 361
      },
      {
       "min_probability": 0.68,
-      "coverage": 0.8254847645429363,
-      "sure_accuracy": 0.9060402684563759,
-      "accepted": 298,
-      "correct": 270,
+      "coverage": 0.8282548476454293,
+      "sure_accuracy": 0.8996655518394648,
+      "accepted": 299,
+      "correct": 269,
       "total": 361
      },
      {
       "min_probability": 0.6900000000000001,
       "coverage": 0.8199445983379502,
-      "sure_accuracy": 0.9087837837837838,
+      "sure_accuracy": 0.9054054054054054,
       "accepted": 296,
-      "correct": 269,
+      "correct": 268,
       "total": 361
      },
      {
       "min_probability": 0.7000000000000001,
-      "coverage": 0.8116343490304709,
-      "sure_accuracy": 0.9112627986348123,
-      "accepted": 293,
-      "correct": 267,
+      "coverage": 0.817174515235457,
+      "sure_accuracy": 0.9084745762711864,
+      "accepted": 295,
+      "correct": 268,
       "total": 361
      },
      {
       "min_probability": 0.71,
+      "coverage": 0.814404432132964,
+      "sure_accuracy": 0.9115646258503401,
+      "accepted": 294,
+      "correct": 268,
+      "total": 361
+     },
+     {
+      "min_probability": 0.72,
       "coverage": 0.8116343490304709,
       "sure_accuracy": 0.9112627986348123,
       "accepted": 293,
@@ -7392,23 +6723,23 @@
       "total": 361
      },
      {
-      "min_probability": 0.72,
-      "coverage": 0.8088642659279779,
-      "sure_accuracy": 0.910958904109589,
-      "accepted": 292,
+      "min_probability": 0.73,
+      "coverage": 0.8060941828254847,
+      "sure_accuracy": 0.9140893470790378,
+      "accepted": 291,
       "correct": 266,
       "total": 361
      },
      {
-      "min_probability": 0.73,
-      "coverage": 0.8005540166204986,
-      "sure_accuracy": 0.9134948096885813,
-      "accepted": 289,
-      "correct": 264,
+      "min_probability": 0.74,
+      "coverage": 0.8033240997229917,
+      "sure_accuracy": 0.9137931034482759,
+      "accepted": 290,
+      "correct": 265,
       "total": 361
      },
      {
-      "min_probability": 0.74,
+      "min_probability": 0.75,
       "coverage": 0.7950138504155124,
       "sure_accuracy": 0.9198606271777003,
       "accepted": 287,
@@ -7416,179 +6747,171 @@
       "total": 361
      },
      {
-      "min_probability": 0.75,
-      "coverage": 0.7839335180055401,
-      "sure_accuracy": 0.9222614840989399,
-      "accepted": 283,
-      "correct": 261,
-      "total": 361
-     },
-     {
       "min_probability": 0.76,
-      "coverage": 0.7728531855955678,
-      "sure_accuracy": 0.9247311827956989,
-      "accepted": 279,
-      "correct": 258,
+      "coverage": 0.7867036011080333,
+      "sure_accuracy": 0.9295774647887324,
+      "accepted": 284,
+      "correct": 264,
       "total": 361
      },
      {
       "min_probability": 0.77,
-      "coverage": 0.7673130193905817,
-      "sure_accuracy": 0.924187725631769,
-      "accepted": 277,
-      "correct": 256,
+      "coverage": 0.775623268698061,
+      "sure_accuracy": 0.9285714285714286,
+      "accepted": 280,
+      "correct": 260,
       "total": 361
      },
      {
       "min_probability": 0.78,
-      "coverage": 0.7534626038781164,
-      "sure_accuracy": 0.9264705882352942,
-      "accepted": 272,
-      "correct": 252,
+      "coverage": 0.7562326869806094,
+      "sure_accuracy": 0.9304029304029304,
+      "accepted": 273,
+      "correct": 254,
       "total": 361
      },
      {
       "min_probability": 0.79,
-      "coverage": 0.7506925207756233,
-      "sure_accuracy": 0.9298892988929889,
-      "accepted": 271,
+      "coverage": 0.7479224376731302,
+      "sure_accuracy": 0.9333333333333333,
+      "accepted": 270,
       "correct": 252,
       "total": 361
      },
      {
       "min_probability": 0.8,
-      "coverage": 0.7340720221606648,
-      "sure_accuracy": 0.9358490566037736,
-      "accepted": 265,
-      "correct": 248,
+      "coverage": 0.7368421052631579,
+      "sure_accuracy": 0.9360902255639098,
+      "accepted": 266,
+      "correct": 249,
       "total": 361
      },
      {
       "min_probability": 0.81,
-      "coverage": 0.7174515235457064,
-      "sure_accuracy": 0.9459459459459459,
-      "accepted": 259,
-      "correct": 245,
+      "coverage": 0.7313019390581718,
+      "sure_accuracy": 0.9356060606060606,
+      "accepted": 264,
+      "correct": 247,
       "total": 361
      },
      {
       "min_probability": 0.8200000000000001,
-      "coverage": 0.703601108033241,
-      "sure_accuracy": 0.952755905511811,
-      "accepted": 254,
-      "correct": 242,
+      "coverage": 0.7229916897506925,
+      "sure_accuracy": 0.946360153256705,
+      "accepted": 261,
+      "correct": 247,
       "total": 361
      },
      {
-      "min_probability": 0.822572875131972,
-      "coverage": 0.703601108033241,
-      "sure_accuracy": 0.952755905511811,
-      "accepted": 254,
-      "correct": 242,
+      "min_probability": 0.8242912855376783,
+      "coverage": 0.7119113573407202,
+      "sure_accuracy": 0.953307392996109,
+      "accepted": 257,
+      "correct": 245,
       "total": 361
      },
      {
       "min_probability": 0.8300000000000001,
-      "coverage": 0.6897506925207756,
-      "sure_accuracy": 0.9598393574297188,
-      "accepted": 249,
-      "correct": 239,
+      "coverage": 0.6952908587257618,
+      "sure_accuracy": 0.9641434262948207,
+      "accepted": 251,
+      "correct": 242,
       "total": 361
      },
      {
       "min_probability": 0.84,
-      "coverage": 0.6842105263157895,
-      "sure_accuracy": 0.9635627530364372,
-      "accepted": 247,
-      "correct": 238,
+      "coverage": 0.6925207756232687,
+      "sure_accuracy": 0.964,
+      "accepted": 250,
+      "correct": 241,
       "total": 361
      },
      {
       "min_probability": 0.85,
-      "coverage": 0.6759002770083102,
-      "sure_accuracy": 0.9713114754098361,
-      "accepted": 244,
-      "correct": 237,
+      "coverage": 0.6842105263157895,
+      "sure_accuracy": 0.97165991902834,
+      "accepted": 247,
+      "correct": 240,
       "total": 361
      },
      {
       "min_probability": 0.86,
-      "coverage": 0.6565096952908587,
-      "sure_accuracy": 0.9704641350210971,
-      "accepted": 237,
-      "correct": 230,
+      "coverage": 0.6703601108033241,
+      "sure_accuracy": 0.9710743801652892,
+      "accepted": 242,
+      "correct": 235,
       "total": 361
      },
      {
       "min_probability": 0.87,
-      "coverage": 0.6426592797783933,
-      "sure_accuracy": 0.9698275862068966,
-      "accepted": 232,
-      "correct": 225,
+      "coverage": 0.6537396121883656,
+      "sure_accuracy": 0.9745762711864406,
+      "accepted": 236,
+      "correct": 230,
       "total": 361
      },
      {
       "min_probability": 0.88,
-      "coverage": 0.628808864265928,
-      "sure_accuracy": 0.973568281938326,
-      "accepted": 227,
-      "correct": 221,
+      "coverage": 0.6398891966759003,
+      "sure_accuracy": 0.9826839826839827,
+      "accepted": 231,
+      "correct": 227,
       "total": 361
      },
      {
       "min_probability": 0.89,
       "coverage": 0.6177285318559557,
-      "sure_accuracy": 0.9730941704035875,
+      "sure_accuracy": 0.9865470852017937,
       "accepted": 223,
-      "correct": 217,
+      "correct": 220,
       "total": 361
      },
      {
       "min_probability": 0.9,
-      "coverage": 0.6038781163434903,
-      "sure_accuracy": 0.981651376146789,
-      "accepted": 218,
-      "correct": 214,
+      "coverage": 0.6121883656509696,
+      "sure_accuracy": 0.9864253393665159,
+      "accepted": 221,
+      "correct": 218,
       "total": 361
      },
      {
       "min_probability": 0.91,
-      "coverage": 0.592797783933518,
-      "sure_accuracy": 0.9813084112149533,
-      "accepted": 214,
-      "correct": 210,
+      "coverage": 0.6011080332409973,
+      "sure_accuracy": 0.9861751152073732,
+      "accepted": 217,
+      "correct": 214,
       "total": 361
      },
      {
       "min_probability": 0.92,
-      "coverage": 0.5706371191135734,
-      "sure_accuracy": 0.9854368932038835,
-      "accepted": 206,
-      "correct": 203,
+      "coverage": 0.5789473684210527,
+      "sure_accuracy": 0.9856459330143541,
+      "accepted": 209,
+      "correct": 206,
       "total": 361
      },
      {
       "min_probability": 0.93,
-      "coverage": 0.5512465373961218,
-      "sure_accuracy": 0.9849246231155779,
-      "accepted": 199,
-      "correct": 196,
+      "coverage": 0.5457063711911357,
+      "sure_accuracy": 0.9847715736040609,
+      "accepted": 197,
+      "correct": 194,
       "total": 361
      },
      {
       "min_probability": 0.9400000000000001,
-      "coverage": 0.5235457063711911,
-      "sure_accuracy": 0.9841269841269841,
-      "accepted": 189,
-      "correct": 186,
+      "coverage": 0.5069252077562327,
+      "sure_accuracy": 0.9836065573770492,
+      "accepted": 183,
+      "correct": 180,
       "total": 361
      },
      {
       "min_probability": 0.9500000000000001,
-      "coverage": 0.47645429362880887,
-      "sure_accuracy": 0.9825581395348837,
-      "accepted": 172,
-      "correct": 169,
+      "coverage": 0.45429362880886426,
+      "sure_accuracy": 0.9878048780487805,
+      "accepted": 164,
+      "correct": 162,
       "total": 361
      },
      {
@@ -7601,26 +6924,26 @@
      },
      {
       "min_probability": 0.97,
-      "coverage": 0.2853185595567867,
-      "sure_accuracy": 0.9805825242718447,
-      "accepted": 103,
-      "correct": 101,
+      "coverage": 0.2742382271468144,
+      "sure_accuracy": 0.98989898989899,
+      "accepted": 99,
+      "correct": 98,
       "total": 361
      },
      {
       "min_probability": 0.98,
-      "coverage": 0.1523545706371191,
+      "coverage": 0.13573407202216067,
       "sure_accuracy": 1.0,
-      "accepted": 55,
-      "correct": 55,
+      "accepted": 49,
+      "correct": 49,
       "total": 361
      },
      {
       "min_probability": 0.99,
-      "coverage": 0.00554016620498615,
+      "coverage": 0.008310249307479225,
       "sure_accuracy": 1.0,
-      "accepted": 2,
-      "correct": 2,
+      "accepted": 3,
+      "correct": 3,
       "total": 361
      },
      {
@@ -7638,99 +6961,18 @@
    }
   },
   {
-   "candidate": "d1.2/improve-d1@vercel-20261016-0701",
-   "model": "d1.2",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for d1.2/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "liquid",
-    "model_id": "d1.2",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "d1.2-ultra",
    "model": "d1.2-ultra",
    "variant": "base",
    "n": 361,
-   "value": 0.8919667590027701,
+   "value": 0.8864265927977839,
    "interval": [
-    0.8559556786703602,
-    0.9224376731301939
+    0.850415512465374,
+    0.9168975069252078
    ],
    "rule": {
     "threshold": null,
-    "min_probability": 0.646863690024887
+    "min_probability": 0.6597464260804579
    },
    "metrics": {
     "accuracy": {
@@ -7741,33 +6983,33 @@
      ]
     },
     "macro_f1": {
-     "value": 0.903856745742585,
+     "value": 0.9055002059635529,
      "interval": null
     },
     "auroc": {
-     "value": 0.9855460552970883,
+     "value": 0.9852214189741749,
      "interval": [
-      0.976143006526728,
-      0.9924962015949698
+      0.9746937157149557,
+      0.9923636105356265
      ]
     },
     "brier": {
-     "value": 0.13597012161416153,
+     "value": 0.1351791254370701,
      "interval": null
     },
     "ece": {
-     "value": 0.056487817317212856,
+     "value": 0.05649602323346169,
      "interval": null
     },
     "coverage:0.95": {
-     "value": 0.8919667590027701,
+     "value": 0.8864265927977839,
      "interval": [
-      0.8559556786703602,
-      0.9224376731301939
+      0.850415512465374,
+      0.9168975069252078
      ]
     },
     "accepted_accuracy:0.95": {
-     "value": 0.9409937888198758,
+     "value": 0.946875,
      "interval": null
     }
    },
@@ -7787,12 +7029,12 @@
    "calls": {
     "latency": {
      "n": 361,
-     "p50_ms": 145.4,
-     "p90_ms": 389.3,
-     "p95_ms": 443.0,
-     "p99_ms": 1062.3799999999997,
-     "max_ms": 3753.3,
-     "spread": 7.306602475928471,
+     "p50_ms": 122.4,
+     "p90_ms": 177.0,
+     "p95_ms": 214.0,
+     "p99_ms": 590.8199999999952,
+     "max_ms": 1472.8,
+     "spread": 4.826960784313686,
      "retried": 0,
      "concurrency": [
       4
@@ -7800,15 +7042,15 @@
      "concurrency_unknown": 0
     },
     "case_latency_p90_ms": {
-     "value": 389.3,
+     "value": 177.0,
      "interval": [
-      360.9,
-      426.4
+      167.18249999999998,
+      197.3
      ]
     },
     "throughput": {
-     "per_min": 1091.7847732316152,
-     "seconds": 19.839074999999998,
+     "per_min": 1629.2329216373566,
+     "seconds": 13.294599999999999,
      "calls": 361,
      "concurrency": 4,
      "measured": false
@@ -7840,7 +7082,7 @@
     "rule": "out-of-fold",
     "n": 361,
     "raw_value": 1.0,
-    "cv_value": 0.8919667590027701,
+    "cv_value": 0.8864265927977839,
     "threshold_sweep": [],
     "distribution": [],
     "calibration": [],
@@ -8159,38 +7401,46 @@
      },
      {
       "min_probability": 0.39,
-      "coverage": 0.997229916897507,
-      "sure_accuracy": 0.9138888888888889,
-      "accepted": 360,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9113573407202216,
+      "accepted": 361,
       "correct": 329,
       "total": 361
      },
      {
       "min_probability": 0.4,
-      "coverage": 0.997229916897507,
-      "sure_accuracy": 0.9138888888888889,
-      "accepted": 360,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9113573407202216,
+      "accepted": 361,
       "correct": 329,
       "total": 361
      },
      {
       "min_probability": 0.41000000000000003,
-      "coverage": 0.997229916897507,
-      "sure_accuracy": 0.9138888888888889,
-      "accepted": 360,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9113573407202216,
+      "accepted": 361,
       "correct": 329,
       "total": 361
      },
      {
       "min_probability": 0.42,
-      "coverage": 0.997229916897507,
-      "sure_accuracy": 0.9138888888888889,
-      "accepted": 360,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9113573407202216,
+      "accepted": 361,
       "correct": 329,
       "total": 361
      },
      {
       "min_probability": 0.43,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9113573407202216,
+      "accepted": 361,
+      "correct": 329,
+      "total": 361
+     },
+     {
+      "min_probability": 0.44,
       "coverage": 0.997229916897507,
       "sure_accuracy": 0.9138888888888889,
       "accepted": 360,
@@ -8198,63 +7448,63 @@
       "total": 361
      },
      {
-      "min_probability": 0.44,
-      "coverage": 0.9944598337950139,
-      "sure_accuracy": 0.9136490250696379,
-      "accepted": 359,
-      "correct": 328,
-      "total": 361
-     },
-     {
       "min_probability": 0.45,
-      "coverage": 0.9944598337950139,
-      "sure_accuracy": 0.9136490250696379,
-      "accepted": 359,
-      "correct": 328,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.9138888888888889,
+      "accepted": 360,
+      "correct": 329,
       "total": 361
      },
      {
       "min_probability": 0.46,
-      "coverage": 0.9944598337950139,
-      "sure_accuracy": 0.9136490250696379,
-      "accepted": 359,
-      "correct": 328,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.9138888888888889,
+      "accepted": 360,
+      "correct": 329,
       "total": 361
      },
      {
       "min_probability": 0.47000000000000003,
-      "coverage": 0.9944598337950139,
-      "sure_accuracy": 0.9136490250696379,
-      "accepted": 359,
-      "correct": 328,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.9134078212290503,
+      "accepted": 358,
+      "correct": 327,
       "total": 361
      },
      {
       "min_probability": 0.48,
       "coverage": 0.9916897506925207,
-      "sure_accuracy": 0.9162011173184358,
+      "sure_accuracy": 0.9134078212290503,
       "accepted": 358,
-      "correct": 328,
+      "correct": 327,
       "total": 361
      },
      {
       "min_probability": 0.49,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.9183098591549296,
-      "accepted": 355,
+      "coverage": 0.9889196675900277,
+      "sure_accuracy": 0.9131652661064426,
+      "accepted": 357,
       "correct": 326,
       "total": 361
      },
      {
       "min_probability": 0.5,
-      "coverage": 0.9833795013850416,
-      "sure_accuracy": 0.9183098591549296,
-      "accepted": 355,
-      "correct": 326,
+      "coverage": 0.9806094182825484,
+      "sure_accuracy": 0.9152542372881356,
+      "accepted": 354,
+      "correct": 324,
       "total": 361
      },
      {
       "min_probability": 0.51,
+      "coverage": 0.9806094182825484,
+      "sure_accuracy": 0.9152542372881356,
+      "accepted": 354,
+      "correct": 324,
+      "total": 361
+     },
+     {
+      "min_probability": 0.52,
       "coverage": 0.9750692520775623,
       "sure_accuracy": 0.9204545454545454,
       "accepted": 352,
@@ -8262,15 +7512,23 @@
       "total": 361
      },
      {
-      "min_probability": 0.52,
-      "coverage": 0.9584487534626038,
-      "sure_accuracy": 0.9277456647398844,
-      "accepted": 346,
-      "correct": 321,
+      "min_probability": 0.53,
+      "coverage": 0.9695290858725761,
+      "sure_accuracy": 0.9228571428571428,
+      "accepted": 350,
+      "correct": 323,
       "total": 361
      },
      {
-      "min_probability": 0.53,
+      "min_probability": 0.54,
+      "coverage": 0.96398891966759,
+      "sure_accuracy": 0.9252873563218391,
+      "accepted": 348,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.55,
       "coverage": 0.9556786703601108,
       "sure_accuracy": 0.9304347826086956,
       "accepted": 345,
@@ -8278,23 +7536,31 @@
       "total": 361
      },
      {
-      "min_probability": 0.54,
+      "min_probability": 0.56,
       "coverage": 0.9473684210526315,
-      "sure_accuracy": 0.935672514619883,
+      "sure_accuracy": 0.9327485380116959,
       "accepted": 342,
-      "correct": 320,
+      "correct": 319,
       "total": 361
      },
      {
-      "min_probability": 0.55,
-      "coverage": 0.9362880886426593,
-      "sure_accuracy": 0.9349112426035503,
-      "accepted": 338,
+      "min_probability": 0.5700000000000001,
+      "coverage": 0.9445983379501385,
+      "sure_accuracy": 0.9354838709677419,
+      "accepted": 341,
+      "correct": 319,
+      "total": 361
+     },
+     {
+      "min_probability": 0.58,
+      "coverage": 0.9335180055401662,
+      "sure_accuracy": 0.9376854599406528,
+      "accepted": 337,
       "correct": 316,
       "total": 361
      },
      {
-      "min_probability": 0.56,
+      "min_probability": 0.59,
       "coverage": 0.9307479224376731,
       "sure_accuracy": 0.9375,
       "accepted": 336,
@@ -8302,55 +7568,23 @@
       "total": 361
      },
      {
-      "min_probability": 0.5700000000000001,
-      "coverage": 0.925207756232687,
-      "sure_accuracy": 0.937125748502994,
-      "accepted": 334,
-      "correct": 313,
-      "total": 361
-     },
-     {
-      "min_probability": 0.58,
-      "coverage": 0.925207756232687,
-      "sure_accuracy": 0.937125748502994,
-      "accepted": 334,
-      "correct": 313,
-      "total": 361
-     },
-     {
-      "min_probability": 0.59,
-      "coverage": 0.9196675900277008,
-      "sure_accuracy": 0.9367469879518072,
-      "accepted": 332,
-      "correct": 311,
-      "total": 361
-     },
-     {
       "min_probability": 0.6,
-      "coverage": 0.9141274238227147,
-      "sure_accuracy": 0.9393939393939394,
-      "accepted": 330,
-      "correct": 310,
+      "coverage": 0.9279778393351801,
+      "sure_accuracy": 0.9402985074626866,
+      "accepted": 335,
+      "correct": 315,
       "total": 361
      },
      {
       "min_probability": 0.61,
       "coverage": 0.9141274238227147,
-      "sure_accuracy": 0.9393939393939394,
+      "sure_accuracy": 0.9424242424242424,
       "accepted": 330,
-      "correct": 310,
+      "correct": 311,
       "total": 361
      },
      {
       "min_probability": 0.62,
-      "coverage": 0.9113573407202216,
-      "sure_accuracy": 0.9422492401215805,
-      "accepted": 329,
-      "correct": 310,
-      "total": 361
-     },
-     {
-      "min_probability": 0.63,
       "coverage": 0.9002770083102493,
       "sure_accuracy": 0.9446153846153846,
       "accepted": 325,
@@ -8358,39 +7592,23 @@
       "total": 361
      },
      {
-      "min_probability": 0.64,
-      "coverage": 0.8947368421052632,
-      "sure_accuracy": 0.9442724458204335,
-      "accepted": 323,
-      "correct": 305,
-      "total": 361
-     },
-     {
-      "min_probability": 0.646863690024887,
-      "coverage": 0.8864265927977839,
-      "sure_accuracy": 0.95,
-      "accepted": 320,
-      "correct": 304,
-      "total": 361
-     },
-     {
-      "min_probability": 0.65,
-      "coverage": 0.8836565096952909,
-      "sure_accuracy": 0.9498432601880877,
-      "accepted": 319,
+      "min_probability": 0.63,
+      "coverage": 0.889196675900277,
+      "sure_accuracy": 0.9439252336448598,
+      "accepted": 321,
       "correct": 303,
       "total": 361
      },
      {
-      "min_probability": 0.66,
-      "coverage": 0.8781163434903048,
-      "sure_accuracy": 0.9526813880126183,
-      "accepted": 317,
-      "correct": 302,
+      "min_probability": 0.64,
+      "coverage": 0.8808864265927978,
+      "sure_accuracy": 0.9465408805031447,
+      "accepted": 318,
+      "correct": 301,
       "total": 361
      },
      {
-      "min_probability": 0.67,
+      "min_probability": 0.65,
       "coverage": 0.8753462603878116,
       "sure_accuracy": 0.9525316455696202,
       "accepted": 316,
@@ -8398,23 +7616,39 @@
       "total": 361
      },
      {
-      "min_probability": 0.68,
+      "min_probability": 0.6597464260804579,
+      "coverage": 0.8753462603878116,
+      "sure_accuracy": 0.9525316455696202,
+      "accepted": 316,
+      "correct": 301,
+      "total": 361
+     },
+     {
+      "min_probability": 0.66,
       "coverage": 0.8725761772853186,
-      "sure_accuracy": 0.9523809523809523,
+      "sure_accuracy": 0.9555555555555556,
       "accepted": 315,
+      "correct": 301,
+      "total": 361
+     },
+     {
+      "min_probability": 0.67,
+      "coverage": 0.8642659279778393,
+      "sure_accuracy": 0.9615384615384616,
+      "accepted": 312,
+      "correct": 300,
+      "total": 361
+     },
+     {
+      "min_probability": 0.68,
+      "coverage": 0.8642659279778393,
+      "sure_accuracy": 0.9615384615384616,
+      "accepted": 312,
       "correct": 300,
       "total": 361
      },
      {
       "min_probability": 0.6900000000000001,
-      "coverage": 0.8642659279778393,
-      "sure_accuracy": 0.9583333333333334,
-      "accepted": 312,
-      "correct": 299,
-      "total": 361
-     },
-     {
-      "min_probability": 0.7000000000000001,
       "coverage": 0.8587257617728532,
       "sure_accuracy": 0.9612903225806452,
       "accepted": 310,
@@ -8422,87 +7656,87 @@
       "total": 361
      },
      {
-      "min_probability": 0.71,
-      "coverage": 0.8476454293628809,
-      "sure_accuracy": 0.9640522875816994,
-      "accepted": 306,
+      "min_probability": 0.7000000000000001,
+      "coverage": 0.850415512465374,
+      "sure_accuracy": 0.9609120521172638,
+      "accepted": 307,
       "correct": 295,
       "total": 361
      },
      {
-      "min_probability": 0.72,
+      "min_probability": 0.71,
       "coverage": 0.8448753462603878,
-      "sure_accuracy": 0.9639344262295082,
+      "sure_accuracy": 0.9606557377049181,
       "accepted": 305,
-      "correct": 294,
+      "correct": 293,
+      "total": 361
+     },
+     {
+      "min_probability": 0.72,
+      "coverage": 0.8421052631578947,
+      "sure_accuracy": 0.9605263157894737,
+      "accepted": 304,
+      "correct": 292,
       "total": 361
      },
      {
       "min_probability": 0.73,
-      "coverage": 0.8310249307479224,
-      "sure_accuracy": 0.97,
-      "accepted": 300,
-      "correct": 291,
-      "total": 361
-     },
-     {
-      "min_probability": 0.74,
-      "coverage": 0.817174515235457,
-      "sure_accuracy": 0.9694915254237289,
-      "accepted": 295,
+      "coverage": 0.8227146814404432,
+      "sure_accuracy": 0.9629629629629629,
+      "accepted": 297,
       "correct": 286,
       "total": 361
      },
      {
-      "min_probability": 0.75,
-      "coverage": 0.8116343490304709,
-      "sure_accuracy": 0.9692832764505119,
-      "accepted": 293,
-      "correct": 284,
-      "total": 361
-     },
-     {
-      "min_probability": 0.76,
-      "coverage": 0.8088642659279779,
-      "sure_accuracy": 0.9691780821917808,
-      "accepted": 292,
+      "min_probability": 0.74,
+      "coverage": 0.814404432132964,
+      "sure_accuracy": 0.9625850340136054,
+      "accepted": 294,
       "correct": 283,
       "total": 361
      },
      {
+      "min_probability": 0.75,
+      "coverage": 0.8088642659279779,
+      "sure_accuracy": 0.9657534246575342,
+      "accepted": 292,
+      "correct": 282,
+      "total": 361
+     },
+     {
+      "min_probability": 0.76,
+      "coverage": 0.8033240997229917,
+      "sure_accuracy": 0.9655172413793104,
+      "accepted": 290,
+      "correct": 280,
+      "total": 361
+     },
+     {
       "min_probability": 0.77,
-      "coverage": 0.7922437673130194,
-      "sure_accuracy": 0.9685314685314685,
-      "accepted": 286,
+      "coverage": 0.7950138504155124,
+      "sure_accuracy": 0.9651567944250871,
+      "accepted": 287,
       "correct": 277,
       "total": 361
      },
      {
       "min_probability": 0.78,
-      "coverage": 0.7839335180055401,
-      "sure_accuracy": 0.9681978798586572,
-      "accepted": 283,
-      "correct": 274,
+      "coverage": 0.7867036011080333,
+      "sure_accuracy": 0.9683098591549296,
+      "accepted": 284,
+      "correct": 275,
       "total": 361
      },
      {
       "min_probability": 0.79,
-      "coverage": 0.7811634349030471,
-      "sure_accuracy": 0.9680851063829787,
-      "accepted": 282,
-      "correct": 273,
+      "coverage": 0.7728531855955678,
+      "sure_accuracy": 0.9713261648745519,
+      "accepted": 279,
+      "correct": 271,
       "total": 361
      },
      {
       "min_probability": 0.8,
-      "coverage": 0.7617728531855956,
-      "sure_accuracy": 0.9745454545454545,
-      "accepted": 275,
-      "correct": 268,
-      "total": 361
-     },
-     {
-      "min_probability": 0.81,
       "coverage": 0.7590027700831025,
       "sure_accuracy": 0.9744525547445255,
       "accepted": 274,
@@ -8510,139 +7744,147 @@
       "total": 361
      },
      {
+      "min_probability": 0.81,
+      "coverage": 0.7534626038781164,
+      "sure_accuracy": 0.9779411764705882,
+      "accepted": 272,
+      "correct": 266,
+      "total": 361
+     },
+     {
       "min_probability": 0.8200000000000001,
-      "coverage": 0.7451523545706371,
-      "sure_accuracy": 0.9776951672862454,
-      "accepted": 269,
-      "correct": 263,
+      "coverage": 0.7423822714681441,
+      "sure_accuracy": 0.9776119402985075,
+      "accepted": 268,
+      "correct": 262,
       "total": 361
      },
      {
       "min_probability": 0.8300000000000001,
-      "coverage": 0.7285318559556787,
-      "sure_accuracy": 0.9809885931558935,
-      "accepted": 263,
-      "correct": 258,
+      "coverage": 0.7340720221606648,
+      "sure_accuracy": 0.9773584905660377,
+      "accepted": 265,
+      "correct": 259,
       "total": 361
      },
      {
       "min_probability": 0.84,
-      "coverage": 0.7174515235457064,
-      "sure_accuracy": 0.9806949806949807,
-      "accepted": 259,
-      "correct": 254,
+      "coverage": 0.7257617728531855,
+      "sure_accuracy": 0.9809160305343512,
+      "accepted": 262,
+      "correct": 257,
       "total": 361
      },
      {
       "min_probability": 0.85,
-      "coverage": 0.7008310249307479,
-      "sure_accuracy": 0.9802371541501976,
-      "accepted": 253,
-      "correct": 248,
+      "coverage": 0.6952908587257618,
+      "sure_accuracy": 0.9840637450199203,
+      "accepted": 251,
+      "correct": 247,
       "total": 361
      },
      {
       "min_probability": 0.86,
-      "coverage": 0.6842105263157895,
-      "sure_accuracy": 0.979757085020243,
-      "accepted": 247,
+      "coverage": 0.6814404432132964,
+      "sure_accuracy": 0.983739837398374,
+      "accepted": 246,
       "correct": 242,
       "total": 361
      },
      {
       "min_probability": 0.87,
-      "coverage": 0.6648199445983379,
-      "sure_accuracy": 0.9833333333333333,
-      "accepted": 240,
-      "correct": 236,
+      "coverage": 0.6537396121883656,
+      "sure_accuracy": 0.9830508474576272,
+      "accepted": 236,
+      "correct": 232,
       "total": 361
      },
      {
       "min_probability": 0.88,
-      "coverage": 0.6398891966759003,
-      "sure_accuracy": 0.9826839826839827,
-      "accepted": 231,
-      "correct": 227,
+      "coverage": 0.628808864265928,
+      "sure_accuracy": 0.9823788546255506,
+      "accepted": 227,
+      "correct": 223,
       "total": 361
      },
      {
       "min_probability": 0.89,
-      "coverage": 0.6121883656509696,
-      "sure_accuracy": 0.9819004524886877,
-      "accepted": 221,
-      "correct": 217,
+      "coverage": 0.6094182825484764,
+      "sure_accuracy": 0.9818181818181818,
+      "accepted": 220,
+      "correct": 216,
       "total": 361
      },
      {
       "min_probability": 0.9,
-      "coverage": 0.5844875346260388,
-      "sure_accuracy": 0.985781990521327,
-      "accepted": 211,
-      "correct": 208,
+      "coverage": 0.5678670360110804,
+      "sure_accuracy": 0.9853658536585366,
+      "accepted": 205,
+      "correct": 202,
       "total": 361
      },
      {
       "min_probability": 0.91,
-      "coverage": 0.5401662049861495,
-      "sure_accuracy": 0.9897435897435898,
-      "accepted": 195,
-      "correct": 193,
+      "coverage": 0.5290858725761773,
+      "sure_accuracy": 0.9842931937172775,
+      "accepted": 191,
+      "correct": 188,
       "total": 361
      },
      {
       "min_probability": 0.92,
-      "coverage": 0.5069252077562327,
-      "sure_accuracy": 0.9890710382513661,
-      "accepted": 183,
-      "correct": 181,
+      "coverage": 0.4986149584487535,
+      "sure_accuracy": 0.9833333333333333,
+      "accepted": 180,
+      "correct": 177,
       "total": 361
      },
      {
       "min_probability": 0.93,
-      "coverage": 0.47368421052631576,
-      "sure_accuracy": 0.9883040935672515,
-      "accepted": 171,
-      "correct": 169,
+      "coverage": 0.46814404432132967,
+      "sure_accuracy": 0.9881656804733728,
+      "accepted": 169,
+      "correct": 167,
       "total": 361
      },
      {
       "min_probability": 0.9400000000000001,
-      "coverage": 0.42105263157894735,
-      "sure_accuracy": 0.9868421052631579,
-      "accepted": 152,
-      "correct": 150,
+      "coverage": 0.4265927977839335,
+      "sure_accuracy": 0.987012987012987,
+      "accepted": 154,
+      "correct": 152,
       "total": 361
      },
      {
       "min_probability": 0.9500000000000001,
-      "coverage": 0.3518005540166205,
-      "sure_accuracy": 0.984251968503937,
-      "accepted": 127,
-      "correct": 125,
+      "coverage": 0.3739612188365651,
+      "sure_accuracy": 0.9851851851851852,
+      "accepted": 135,
+      "correct": 133,
       "total": 361
      },
      {
       "min_probability": 0.96,
-      "coverage": 0.2520775623268698,
-      "sure_accuracy": 0.989010989010989,
-      "accepted": 91,
+      "coverage": 0.24930747922437674,
+      "sure_accuracy": 1.0,
+      "accepted": 90,
       "correct": 90,
       "total": 361
      },
      {
       "min_probability": 0.97,
-      "coverage": 0.1440443213296399,
+      "coverage": 0.14681440443213298,
       "sure_accuracy": 1.0,
-      "accepted": 52,
-      "correct": 52,
+      "accepted": 53,
+      "correct": 53,
       "total": 361
      },
      {
       "min_probability": 0.98,
-      "coverage": 0.019390581717451522,
+      "coverage": 0.0443213296398892,
       "sure_accuracy": 1.0,
-      "accepted": 7,
-      "correct": 7,
+      "accepted": 16,
+      "correct": 16,
       "total": 361
      },
      {
@@ -8668,85 +7910,953 @@
    }
   },
   {
-   "candidate": "d1.2-ultra/improve-d1@vercel-20261016-0701",
-   "model": "d1.2-ultra",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
+   "candidate": "d1.3-ultra",
+   "model": "d1.3-ultra",
+   "variant": "base",
+   "n": 361,
+   "value": 0.9002770083102493,
+   "interval": [
+    0.8698060941828255,
+    0.9307479224376731
+   ],
+   "rule": {
+    "threshold": null,
+    "min_probability": 0.5555114273521571
+   },
    "metrics": {
     "accuracy": {
-     "value": null,
-     "interval": null
+     "value": 0.9196675900277008,
+     "interval": [
+      0.8919667590027701,
+      0.9445983379501385
+     ]
     },
     "macro_f1": {
-     "value": null,
+     "value": 0.9137703279007626,
      "interval": null
     },
     "auroc": {
-     "value": null,
-     "interval": null
+     "value": 0.9868960460367107,
+     "interval": [
+      0.978681530697995,
+      0.9932092493646263
+     ]
     },
     "brier": {
-     "value": null,
+     "value": 0.13664735050293358,
      "interval": null
     },
     "ece": {
-     "value": null,
+     "value": 0.0805558489385429,
      "interval": null
     },
     "coverage:0.95": {
-     "value": null,
-     "interval": null
+     "value": 0.9002770083102493,
+     "interval": [
+      0.8698060941828255,
+      0.9307479224376731
+     ]
     },
     "accepted_accuracy:0.95": {
-     "value": null,
+     "value": 0.9476923076923077,
      "interval": null
     }
    },
-   "excluded": [
-    "missing run evidence for d1.2-ultra/improve-d1@vercel-20261016-0701"
-   ],
+   "excluded": [],
    "adoption_blocked": [],
-   "probabilities": false,
+   "probabilities": true,
    "failures": {
-    "calls": 0,
+    "calls": 361,
     "failed": 0,
     "unsupported": 0,
     "data_errors": 0,
     "unlabeled": 0,
-    "never_asked": 361,
+    "never_asked": 0,
     "failed_cases": 0,
     "refused_cases": 0
    },
    "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
+    "latency": {
+     "n": 361,
+     "p50_ms": 168.8,
+     "p90_ms": 211.6,
+     "p95_ms": 282.4,
+     "p99_ms": 463.41999999999996,
+     "max_ms": 716.5,
+     "spread": 2.7453791469194306,
+     "retried": 0,
+     "concurrency": [
+      4
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 211.6,
+     "interval": [
+      201.67999999999998,
+      244.5
+     ]
+    },
+    "throughput": {
+     "per_min": 1341.4360363847493,
+     "seconds": 16.146875,
+     "calls": 361,
+     "concurrency": 4,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.16811518005540171,
+    "cost_total_usd": 0.006068958000000001,
+    "cost_source": "billed",
     "cost_unknown": 0,
     "price": null
    },
    "measurement": {
     "provider": "liquid",
-    "model_id": "d1.2-ultra",
-    "distribution": "unknown",
+    "model_id": "d1.3-ultra",
+    "distribution": "native",
     "declared_concurrency": null
    },
    "question": {
     "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
+    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern?",
     "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
+     "linter": "Lint rules, their fixes, suppression comments (noqa), import sorting, docstring checks, diagnostics or preview rules.",
+     "formatter": "The code formatter: how formatted code looks.",
+     "server": "The language server (LSP) and editor integration.",
+     "configuration": "Settings, the command-line interface, or selecting which rules are enabled."
     }
    },
-   "charts": null
+   "charts": {
+    "scope": "dev",
+    "rule": "out-of-fold",
+    "n": 361,
+    "raw_value": 1.0,
+    "cv_value": 0.9002770083102493,
+    "threshold_sweep": [],
+    "distribution": [],
+    "calibration": [],
+    "selection_sweep": [
+     {
+      "min_probability": 0.0,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.01,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.02,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.03,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.04,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.05,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.06,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.07,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.08,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.09,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.1,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.11,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.12,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.13,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.14,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.15,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.16,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.17,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.18,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.19,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.2,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.21,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.22,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.23,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.24,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.25,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.26,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.27,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.28,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.29,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.3,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.31,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.32,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.33,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.34,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.35000000000000003,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.36,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.37,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.38,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.39,
+      "coverage": 1.0,
+      "sure_accuracy": 0.9196675900277008,
+      "accepted": 361,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.4,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.9222222222222223,
+      "accepted": 360,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.41000000000000003,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.9222222222222223,
+      "accepted": 360,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.42,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.9222222222222223,
+      "accepted": 360,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.43,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.9222222222222223,
+      "accepted": 360,
+      "correct": 332,
+      "total": 361
+     },
+     {
+      "min_probability": 0.44,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.9220055710306406,
+      "accepted": 359,
+      "correct": 331,
+      "total": 361
+     },
+     {
+      "min_probability": 0.45,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.9245810055865922,
+      "accepted": 358,
+      "correct": 331,
+      "total": 361
+     },
+     {
+      "min_probability": 0.46,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.9245810055865922,
+      "accepted": 358,
+      "correct": 331,
+      "total": 361
+     },
+     {
+      "min_probability": 0.47000000000000003,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.9245810055865922,
+      "accepted": 358,
+      "correct": 331,
+      "total": 361
+     },
+     {
+      "min_probability": 0.48,
+      "coverage": 0.9889196675900277,
+      "sure_accuracy": 0.9243697478991597,
+      "accepted": 357,
+      "correct": 330,
+      "total": 361
+     },
+     {
+      "min_probability": 0.49,
+      "coverage": 0.9833795013850416,
+      "sure_accuracy": 0.9295774647887324,
+      "accepted": 355,
+      "correct": 330,
+      "total": 361
+     },
+     {
+      "min_probability": 0.5,
+      "coverage": 0.9778393351800554,
+      "sure_accuracy": 0.9320113314447592,
+      "accepted": 353,
+      "correct": 329,
+      "total": 361
+     },
+     {
+      "min_probability": 0.51,
+      "coverage": 0.9695290858725761,
+      "sure_accuracy": 0.9342857142857143,
+      "accepted": 350,
+      "correct": 327,
+      "total": 361
+     },
+     {
+      "min_probability": 0.52,
+      "coverage": 0.961218836565097,
+      "sure_accuracy": 0.9423631123919308,
+      "accepted": 347,
+      "correct": 327,
+      "total": 361
+     },
+     {
+      "min_probability": 0.53,
+      "coverage": 0.9556786703601108,
+      "sure_accuracy": 0.9449275362318841,
+      "accepted": 345,
+      "correct": 326,
+      "total": 361
+     },
+     {
+      "min_probability": 0.54,
+      "coverage": 0.9473684210526315,
+      "sure_accuracy": 0.9444444444444444,
+      "accepted": 342,
+      "correct": 323,
+      "total": 361
+     },
+     {
+      "min_probability": 0.55,
+      "coverage": 0.9362880886426593,
+      "sure_accuracy": 0.9526627218934911,
+      "accepted": 338,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.5555114273521571,
+      "coverage": 0.9362880886426593,
+      "sure_accuracy": 0.9526627218934911,
+      "accepted": 338,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.56,
+      "coverage": 0.925207756232687,
+      "sure_accuracy": 0.9520958083832335,
+      "accepted": 334,
+      "correct": 318,
+      "total": 361
+     },
+     {
+      "min_probability": 0.5700000000000001,
+      "coverage": 0.925207756232687,
+      "sure_accuracy": 0.9520958083832335,
+      "accepted": 334,
+      "correct": 318,
+      "total": 361
+     },
+     {
+      "min_probability": 0.58,
+      "coverage": 0.9085872576177285,
+      "sure_accuracy": 0.9512195121951219,
+      "accepted": 328,
+      "correct": 312,
+      "total": 361
+     },
+     {
+      "min_probability": 0.59,
+      "coverage": 0.9058171745152355,
+      "sure_accuracy": 0.9541284403669725,
+      "accepted": 327,
+      "correct": 312,
+      "total": 361
+     },
+     {
+      "min_probability": 0.6,
+      "coverage": 0.8947368421052632,
+      "sure_accuracy": 0.9535603715170279,
+      "accepted": 323,
+      "correct": 308,
+      "total": 361
+     },
+     {
+      "min_probability": 0.61,
+      "coverage": 0.889196675900277,
+      "sure_accuracy": 0.9532710280373832,
+      "accepted": 321,
+      "correct": 306,
+      "total": 361
+     },
+     {
+      "min_probability": 0.62,
+      "coverage": 0.8836565096952909,
+      "sure_accuracy": 0.9529780564263323,
+      "accepted": 319,
+      "correct": 304,
+      "total": 361
+     },
+     {
+      "min_probability": 0.63,
+      "coverage": 0.8753462603878116,
+      "sure_accuracy": 0.9525316455696202,
+      "accepted": 316,
+      "correct": 301,
+      "total": 361
+     },
+     {
+      "min_probability": 0.64,
+      "coverage": 0.8698060941828255,
+      "sure_accuracy": 0.9522292993630573,
+      "accepted": 314,
+      "correct": 299,
+      "total": 361
+     },
+     {
+      "min_probability": 0.65,
+      "coverage": 0.8559556786703602,
+      "sure_accuracy": 0.9579288025889967,
+      "accepted": 309,
+      "correct": 296,
+      "total": 361
+     },
+     {
+      "min_probability": 0.66,
+      "coverage": 0.8393351800554016,
+      "sure_accuracy": 0.9603960396039604,
+      "accepted": 303,
+      "correct": 291,
+      "total": 361
+     },
+     {
+      "min_probability": 0.67,
+      "coverage": 0.8310249307479224,
+      "sure_accuracy": 0.96,
+      "accepted": 300,
+      "correct": 288,
+      "total": 361
+     },
+     {
+      "min_probability": 0.68,
+      "coverage": 0.8116343490304709,
+      "sure_accuracy": 0.962457337883959,
+      "accepted": 293,
+      "correct": 282,
+      "total": 361
+     },
+     {
+      "min_probability": 0.6900000000000001,
+      "coverage": 0.8060941828254847,
+      "sure_accuracy": 0.9621993127147767,
+      "accepted": 291,
+      "correct": 280,
+      "total": 361
+     },
+     {
+      "min_probability": 0.7000000000000001,
+      "coverage": 0.7977839335180056,
+      "sure_accuracy": 0.9652777777777778,
+      "accepted": 288,
+      "correct": 278,
+      "total": 361
+     },
+     {
+      "min_probability": 0.71,
+      "coverage": 0.7839335180055401,
+      "sure_accuracy": 0.9646643109540636,
+      "accepted": 283,
+      "correct": 273,
+      "total": 361
+     },
+     {
+      "min_probability": 0.72,
+      "coverage": 0.778393351800554,
+      "sure_accuracy": 0.9644128113879004,
+      "accepted": 281,
+      "correct": 271,
+      "total": 361
+     },
+     {
+      "min_probability": 0.73,
+      "coverage": 0.7673130193905817,
+      "sure_accuracy": 0.9711191335740073,
+      "accepted": 277,
+      "correct": 269,
+      "total": 361
+     },
+     {
+      "min_probability": 0.74,
+      "coverage": 0.7645429362880887,
+      "sure_accuracy": 0.9710144927536232,
+      "accepted": 276,
+      "correct": 268,
+      "total": 361
+     },
+     {
+      "min_probability": 0.75,
+      "coverage": 0.7590027700831025,
+      "sure_accuracy": 0.9708029197080292,
+      "accepted": 274,
+      "correct": 266,
+      "total": 361
+     },
+     {
+      "min_probability": 0.76,
+      "coverage": 0.7534626038781164,
+      "sure_accuracy": 0.9742647058823529,
+      "accepted": 272,
+      "correct": 265,
+      "total": 361
+     },
+     {
+      "min_probability": 0.77,
+      "coverage": 0.7340720221606648,
+      "sure_accuracy": 0.9773584905660377,
+      "accepted": 265,
+      "correct": 259,
+      "total": 361
+     },
+     {
+      "min_probability": 0.78,
+      "coverage": 0.7285318559556787,
+      "sure_accuracy": 0.9771863117870723,
+      "accepted": 263,
+      "correct": 257,
+      "total": 361
+     },
+     {
+      "min_probability": 0.79,
+      "coverage": 0.7202216066481995,
+      "sure_accuracy": 0.9769230769230769,
+      "accepted": 260,
+      "correct": 254,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8,
+      "coverage": 0.7008310249307479,
+      "sure_accuracy": 0.9802371541501976,
+      "accepted": 253,
+      "correct": 248,
+      "total": 361
+     },
+     {
+      "min_probability": 0.81,
+      "coverage": 0.6869806094182825,
+      "sure_accuracy": 0.9838709677419355,
+      "accepted": 248,
+      "correct": 244,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8200000000000001,
+      "coverage": 0.6703601108033241,
+      "sure_accuracy": 0.9834710743801653,
+      "accepted": 242,
+      "correct": 238,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8300000000000001,
+      "coverage": 0.6481994459833795,
+      "sure_accuracy": 0.9871794871794872,
+      "accepted": 234,
+      "correct": 231,
+      "total": 361
+     },
+     {
+      "min_probability": 0.84,
+      "coverage": 0.6371191135734072,
+      "sure_accuracy": 0.9869565217391304,
+      "accepted": 230,
+      "correct": 227,
+      "total": 361
+     },
+     {
+      "min_probability": 0.85,
+      "coverage": 0.6232686980609419,
+      "sure_accuracy": 0.9866666666666667,
+      "accepted": 225,
+      "correct": 222,
+      "total": 361
+     },
+     {
+      "min_probability": 0.86,
+      "coverage": 0.6066481994459834,
+      "sure_accuracy": 0.9863013698630136,
+      "accepted": 219,
+      "correct": 216,
+      "total": 361
+     },
+     {
+      "min_probability": 0.87,
+      "coverage": 0.590027700831025,
+      "sure_accuracy": 0.9859154929577465,
+      "accepted": 213,
+      "correct": 210,
+      "total": 361
+     },
+     {
+      "min_probability": 0.88,
+      "coverage": 0.5678670360110804,
+      "sure_accuracy": 0.9853658536585366,
+      "accepted": 205,
+      "correct": 202,
+      "total": 361
+     },
+     {
+      "min_probability": 0.89,
+      "coverage": 0.5512465373961218,
+      "sure_accuracy": 0.9849246231155779,
+      "accepted": 199,
+      "correct": 196,
+      "total": 361
+     },
+     {
+      "min_probability": 0.9,
+      "coverage": 0.5235457063711911,
+      "sure_accuracy": 0.9841269841269841,
+      "accepted": 189,
+      "correct": 186,
+      "total": 361
+     },
+     {
+      "min_probability": 0.91,
+      "coverage": 0.4986149584487535,
+      "sure_accuracy": 0.9888888888888889,
+      "accepted": 180,
+      "correct": 178,
+      "total": 361
+     },
+     {
+      "min_probability": 0.92,
+      "coverage": 0.47368421052631576,
+      "sure_accuracy": 0.9883040935672515,
+      "accepted": 171,
+      "correct": 169,
+      "total": 361
+     },
+     {
+      "min_probability": 0.93,
+      "coverage": 0.42382271468144045,
+      "sure_accuracy": 0.9934640522875817,
+      "accepted": 153,
+      "correct": 152,
+      "total": 361
+     },
+     {
+      "min_probability": 0.9400000000000001,
+      "coverage": 0.3850415512465374,
+      "sure_accuracy": 0.9928057553956835,
+      "accepted": 139,
+      "correct": 138,
+      "total": 361
+     },
+     {
+      "min_probability": 0.9500000000000001,
+      "coverage": 0.3379501385041551,
+      "sure_accuracy": 0.9918032786885246,
+      "accepted": 122,
+      "correct": 121,
+      "total": 361
+     },
+     {
+      "min_probability": 0.96,
+      "coverage": 0.22160664819944598,
+      "sure_accuracy": 0.9875,
+      "accepted": 80,
+      "correct": 79,
+      "total": 361
+     },
+     {
+      "min_probability": 0.97,
+      "coverage": 0.12188365650969529,
+      "sure_accuracy": 1.0,
+      "accepted": 44,
+      "correct": 44,
+      "total": 361
+     },
+     {
+      "min_probability": 0.98,
+      "coverage": 0.024930747922437674,
+      "sure_accuracy": 1.0,
+      "accepted": 9,
+      "correct": 9,
+      "total": 361
+     },
+     {
+      "min_probability": 0.99,
+      "coverage": 0.0,
+      "sure_accuracy": null,
+      "accepted": 0,
+      "correct": 0,
+      "total": 361
+     },
+     {
+      "min_probability": 1.0,
+      "coverage": 0.0,
+      "sure_accuracy": null,
+      "accepted": 0,
+      "correct": 0,
+      "total": 361
+     }
+    ],
+    "selection_basis": "selected-answer probability",
+    "selection_unavailable": null,
+    "unavailable": null
+   }
   },
   {
    "candidate": "decider-1.3@vercel",
@@ -9698,87 +9808,6 @@
    }
   },
   {
-   "candidate": "decider-1.3@vercel/improve-d1@vercel-20261016-0701",
-   "model": "decider-1.3@vercel",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for decider-1.3@vercel/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "gateway",
-    "model_id": "perplexity/pplx-decider-v1.3",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "decider-flash@openrouter",
    "model": "decider-flash@openrouter",
    "variant": "base",
@@ -10728,87 +10757,6 @@
    }
   },
   {
-   "candidate": "decider-flash@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "decider-flash@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for decider-flash@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "perplexity/pplx-decider-flash-v1.2",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "decider@openrouter",
    "model": "decider@openrouter",
    "variant": "base",
@@ -11737,87 +11685,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "decider@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "decider@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for decider@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "perplexity/pplx-decider-v1.2",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "decision-1.1@openrouter",
@@ -12769,87 +12636,6 @@
    }
   },
   {
-   "candidate": "decision-1.1@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "decision-1.1@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for decision-1.1@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "microsoft/microsoft-decision-1.1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "decision-1@openrouter",
    "model": "decision-1@openrouter",
    "variant": "base",
@@ -13797,87 +13583,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "decision-1@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "decision-1@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for decision-1@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "microsoft/microsoft-decision-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "drex-max-1.1@vercel",
@@ -14829,87 +14534,6 @@
    }
   },
   {
-   "candidate": "drex-max-1.1@vercel/improve-d1@vercel-20261016-0701",
-   "model": "drex-max-1.1@vercel",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for drex-max-1.1@vercel/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "gateway",
-    "model_id": "nace-ai/drex-max-v1.1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "drex-max@openrouter",
    "model": "drex-max@openrouter",
    "variant": "base",
@@ -15859,87 +15483,6 @@
    }
   },
   {
-   "candidate": "drex-max@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "drex-max@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for drex-max@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "nace-ai/drex-max",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "elephant@openrouter",
    "model": "elephant@openrouter",
    "variant": "base",
@@ -16887,87 +16430,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "elephant@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "elephant@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for elephant@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "baseten/elephant-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "gemini-decision@google",
@@ -17926,87 +17388,6 @@
    }
   },
   {
-   "candidate": "gemini-decision@google/improve-d1@vercel-20261016-0701",
-   "model": "gemini-decision@google",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for gemini-decision@google/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "gemini",
-    "model_id": "gemini-decision-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "gemini-decision@openrouter",
    "model": "gemini-decision@openrouter",
    "variant": "base",
@@ -18083,87 +17464,6 @@
      "formatter": "The code formatter: how formatted code looks.",
      "server": "The language server (LSP) and editor integration.",
      "configuration": "Settings, the command-line interface, or selecting which rules are enabled."
-    }
-   },
-   "charts": null
-  },
-  {
-   "candidate": "gemini-decision@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "gemini-decision@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for gemini-decision@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "google/gemini-decision-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
     }
    },
    "charts": null
@@ -19118,87 +18418,6 @@
    }
   },
   {
-   "candidate": "groundhog@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "groundhog@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for groundhog@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "baseten/groundhog-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "heygen-decision@openrouter",
    "model": "heygen-decision@openrouter",
    "variant": "base",
@@ -20148,87 +19367,6 @@
    }
   },
   {
-   "candidate": "heygen-decision@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "heygen-decision@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for heygen-decision@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "heygen/heygen-decision-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "jev",
    "model": "jev",
    "variant": "base",
@@ -20307,89 +19445,6 @@
      "formatter": "The code formatter: how formatted code looks.",
      "server": "The language server (LSP) and editor integration.",
      "configuration": "Settings, the command-line interface, or selecting which rules are enabled."
-    }
-   },
-   "charts": null
-  },
-  {
-   "candidate": "jev/improve-d1@vercel-20261016-0701",
-   "model": "jev",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for jev/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [
-    "model is an alias; adopt a pinned model version"
-   ],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "typesafe",
-    "model_id": "jev-latest",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
     }
    },
    "charts": null
@@ -21343,87 +20398,6 @@
    }
   },
   {
-   "candidate": "jev:1.14/improve-d1@vercel-20261016-0701",
-   "model": "jev:1.14",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for jev:1.14/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "typesafe",
-    "model_id": "jev-1.14.0",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "joey@openrouter",
    "model": "joey@openrouter",
    "variant": "base",
@@ -22371,87 +21345,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "joey@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "joey@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for joey@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "baseten/joey-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "kev@openrouter",
@@ -23403,87 +22296,6 @@
    }
   },
   {
-   "candidate": "kev@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "kev@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for kev@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "jaredpalmer/kev-4b",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "luna@decisions",
    "model": "luna@decisions",
    "variant": "base",
@@ -24430,87 +23242,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "luna@decisions/improve-d1@vercel-20261016-0701",
-   "model": "luna@decisions",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for luna@decisions/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openai-decisions",
-    "model_id": "gpt-6-luna",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "mammoth@openrouter",
@@ -25462,87 +24193,6 @@
    }
   },
   {
-   "candidate": "mammoth@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "mammoth@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for mammoth@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "baseten/mammoth-1",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "mo@vercel",
    "model": "mo@vercel",
    "variant": "base",
@@ -26490,87 +25140,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "mo@vercel/improve-d1@vercel-20261016-0701",
-   "model": "mo@vercel",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for mo@vercel/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "gateway",
-    "model_id": "modaic/mo",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   },
   {
    "candidate": "reflex@openrouter",
@@ -27522,87 +26091,6 @@
    }
   },
   {
-   "candidate": "reflex@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "reflex@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for reflex@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "morph/reflex",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
-  },
-  {
    "candidate": "span@openrouter",
    "model": "span@openrouter",
    "variant": "base",
@@ -28550,87 +27038,6 @@
     "selection_unavailable": null,
     "unavailable": null
    }
-  },
-  {
-   "candidate": "span@openrouter/improve-d1@vercel-20261016-0701",
-   "model": "span@openrouter",
-   "variant": "improve-d1@vercel-20261016-0701",
-   "n": 0,
-   "value": null,
-   "interval": null,
-   "rule": null,
-   "metrics": {
-    "accuracy": {
-     "value": null,
-     "interval": null
-    },
-    "macro_f1": {
-     "value": null,
-     "interval": null
-    },
-    "auroc": {
-     "value": null,
-     "interval": null
-    },
-    "brier": {
-     "value": null,
-     "interval": null
-    },
-    "ece": {
-     "value": null,
-     "interval": null
-    },
-    "coverage:0.95": {
-     "value": null,
-     "interval": null
-    },
-    "accepted_accuracy:0.95": {
-     "value": null,
-     "interval": null
-    }
-   },
-   "excluded": [
-    "missing run evidence for span@openrouter/improve-d1@vercel-20261016-0701"
-   ],
-   "adoption_blocked": [],
-   "probabilities": false,
-   "failures": {
-    "calls": 0,
-    "failed": 0,
-    "unsupported": 0,
-    "data_errors": 0,
-    "unlabeled": 0,
-    "never_asked": 361,
-    "failed_cases": 0,
-    "refused_cases": 0
-   },
-   "calls": {
-    "latency": null,
-    "case_latency_p90_ms": null,
-    "throughput": null,
-    "cost_per_10k_usd": null,
-    "cost_total_usd": null,
-    "cost_source": null,
-    "cost_unknown": 0,
-    "price": null
-   },
-   "measurement": {
-    "provider": "openrouter",
-    "model_id": "respan/span-02",
-    "distribution": "unknown",
-    "declared_concurrency": null
-   },
-   "question": {
-    "type": "choice",
-    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern? Classify by the behavior or feature being requested or reported. Use the affected component as the main signal: lint-rule behavior and fixes belong to linter, code layout belongs to formatter, and LSP-specific behavior and settings belong to server.",
-    "criteria": {
-     "linter": "Lint rules, new checks, detection coverage, false positives, rule-specific fixes, suppression comments (noqa), import sorting, and docstring checks. Requests to detect redundant, deprecated, or problematic Python code belong here, including requests without a rule code.",
-     "formatter": "Code layout and style produced by the formatter, such as spacing, indentation, line wrapping, and quote layout.",
-     "server": "The language server (LSP), editor integration, and editor-specific settings, including how the server discovers, prioritizes, or applies configuration.",
-     "configuration": "General Ruff settings, configuration files, command-line options and behavior, and selecting or enabling rules. Includes how users configure Ruff across CLI workflows."
-    }
-   },
-   "charts": null
   }
  ]
 }
