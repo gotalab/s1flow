@@ -3,9 +3,9 @@
  "task": "massive-ja-intent",
  "variant": "base",
  "scope": "dev",
- "at": "2026-12-01T00:53:46Z",
+ "at": "2026-12-01T01:12:11Z",
  "data_digest": "5456c912657b6262f7504ee0a5d93e5af26866852485a809c35229fa3c982f7d",
- "evaluation_contract_digest": "f7fde00c5c175a360d9a5b5c6f5a22b0d751c5e7442b826ce71cc298153a373e",
+ "evaluation_contract_digest": "e0e9dd0ce337aed4b0e27cb2cc3903965fae50ff8db8a9eb433d24f0b1cd4f63",
  "input_adapter_digest": "10c79c851c7129fd46c046e0cc5aee5b2727a2d5b9ce1162704dd1fb8a82fd4d",
  "evaluations": [
   {
@@ -2188,12 +2188,12 @@
    "calls": {
     "latency": {
      "n": 201,
-     "p50_ms": 125.6,
-     "p90_ms": 178.3,
-     "p95_ms": 201.0,
-     "p99_ms": 383.1,
-     "max_ms": 938.7,
-     "spread": 3.05015923566879,
+     "p50_ms": 126.8,
+     "p90_ms": 179.1,
+     "p95_ms": 261.5,
+     "p99_ms": 413.6,
+     "max_ms": 696.9,
+     "spread": 3.2618296529968456,
      "retried": 0,
      "concurrency": [
       4
@@ -2201,15 +2201,15 @@
      "concurrency_unknown": 0
     },
     "case_latency_p90_ms": {
-     "value": 178.3,
+     "value": 179.1,
      "interval": [
-      160.5,
-      191.9
+      166.3,
+      236.7
      ]
     },
     "throughput": {
-     "per_min": 1683.0235811699524,
-     "seconds": 7.165675,
+     "per_min": 1625.5779158635376,
+     "seconds": 7.4189,
      "calls": 201,
      "concurrency": 4,
      "measured": false
@@ -2448,43 +2448,43 @@
    "split": "stratified k-fold (no test case among these: CV numbers only)",
    "split_method": "stratified-kfold",
    "accuracy": {
-    "value": 0.8756218905472637,
+    "value": 0.8656716417910447,
     "interval": [
-     0.8308457711442786,
-     0.9154228855721394
+     0.8159203980099502,
+     0.9054726368159204
     ]
    },
    "measures": {
     "macro_f1": {
-     "value": 0.8398593073593072,
+     "value": 0.8240704665704666,
      "interval": null
     }
    },
    "auroc": {
-    "value": 0.99634014873756,
+    "value": 0.9959629968467981,
     "interval": [
-     0.9934663224004081,
-     0.9983950322915026
+     0.9929674409679853,
+     0.9985283633498185
     ]
    },
-   "brier": 0.19311344624022803,
-   "ece": 0.0735142276054551,
+   "brier": 0.19424894411404506,
+   "ece": 0.056364051088298325,
    "selective": [
     {
      "target_accuracy": 0.95,
      "coverage": {
-      "value": 0.8109452736318408,
+      "value": 0.8009950248756219,
       "interval": [
-       0.7512437810945274,
-       0.8606965174129353
+       0.7461442786069652,
+       0.8557213930348259
       ]
      },
-     "accuracy": 0.9447852760736196,
-     "n": 163,
-     "errors": 9,
-     "lower": 0.9056285339301303,
+     "accuracy": 0.9503105590062112,
+     "n": 161,
+     "errors": 8,
+     "lower": 0.9121317461828554,
      "labels_needed": null,
-     "min_probability": 0.699815373434297
+     "min_probability": 0.6957612614804802
     }
    ],
    "error_loss_threshold": null,
@@ -2502,16 +2502,366 @@
      "label": "coverage at 95% accuracy",
      "code_sha256": null
     },
-    "value": 0.8109452736318408,
+    "value": 0.8009950248756219,
     "interval": [
-     0.7512437810945274,
-     0.8606965174129353
+     0.7461442786069652,
+     0.8557213930348259
     ],
     "rule": {
      "threshold": null,
-     "min_probability": 0.699815373434297
+     "min_probability": 0.6957612614804802
     },
-    "constraint": 0.9447852760736196
+    "constraint": 0.9503105590062112
+   },
+   "tiebreak": [
+    {
+     "objective": {
+      "name": "accuracy",
+      "params": {},
+      "direction": "max",
+      "sets": null,
+      "unit": "share",
+      "label": "accuracy (all)",
+      "code_sha256": null
+     },
+     "value": 0.8656716417910447,
+     "interval": [
+      0.8159203980099502,
+      0.9054726368159204
+     ],
+     "rule": null,
+     "constraint": null
+    }
+   ],
+   "test": null,
+   "high_confidence_errors": [],
+   "calls": {
+    "latency": {
+     "n": 201,
+     "p50_ms": 126.6,
+     "p90_ms": 174.4,
+     "p95_ms": 198.9,
+     "p99_ms": 388.2,
+     "max_ms": 471.2,
+     "spread": 3.066350710900474,
+     "retried": 0,
+     "concurrency": [
+      4
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 174.4,
+     "interval": [
+      157.1,
+      195.3
+     ]
+    },
+    "throughput": {
+     "per_min": 1700.735434103553,
+     "seconds": 7.091050000000001,
+     "calls": 201,
+     "concurrency": 4,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.08507960199004974,
+    "cost_total_usd": 0.0017101,
+    "cost_source": "billed",
+    "cost_unknown": 0,
+    "price": null
+   }
+  },
+  {
+   "candidate": {
+    "model": "d1.3-ultra",
+    "variant": "base"
+   },
+   "answered_by": "d1.3-ultra",
+   "answered_by_all": [
+    "d1.3-ultra"
+   ],
+   "answered_ids": [
+    "m10053",
+    "m10171",
+    "m10263",
+    "m10285",
+    "m1030",
+    "m10357",
+    "m10433",
+    "m10494",
+    "m10571",
+    "m1072",
+    "m10755",
+    "m1076",
+    "m10760",
+    "m10772",
+    "m10808",
+    "m1084",
+    "m10927",
+    "m10931",
+    "m11026",
+    "m11140",
+    "m11273",
+    "m11349",
+    "m11353",
+    "m11442",
+    "m11474",
+    "m11770",
+    "m11778",
+    "m11812",
+    "m11845",
+    "m11904",
+    "m11920",
+    "m12121",
+    "m12182",
+    "m122",
+    "m12233",
+    "m12264",
+    "m12383",
+    "m12413",
+    "m1247",
+    "m1252",
+    "m12672",
+    "m12689",
+    "m12710",
+    "m12797",
+    "m12844",
+    "m12982",
+    "m13172",
+    "m13192",
+    "m13199",
+    "m13242",
+    "m13372",
+    "m13552",
+    "m13684",
+    "m13740",
+    "m13754",
+    "m13766",
+    "m1377",
+    "m13853",
+    "m13984",
+    "m14",
+    "m14317",
+    "m14429",
+    "m14440",
+    "m14473",
+    "m14481",
+    "m1452",
+    "m14544",
+    "m14648",
+    "m14792",
+    "m14889",
+    "m14917",
+    "m15109",
+    "m15166",
+    "m15199",
+    "m15203",
+    "m15216",
+    "m15333",
+    "m15454",
+    "m15472",
+    "m15511",
+    "m15565",
+    "m158",
+    "m15946",
+    "m15987",
+    "m16002",
+    "m16045",
+    "m16178",
+    "m16297",
+    "m1630",
+    "m16317",
+    "m16353",
+    "m1640",
+    "m16402",
+    "m16627",
+    "m16693",
+    "m16781",
+    "m168",
+    "m16975",
+    "m16983",
+    "m17111",
+    "m17123",
+    "m201",
+    "m2016",
+    "m2030",
+    "m2056",
+    "m2134",
+    "m2174",
+    "m2201",
+    "m2255",
+    "m2351",
+    "m2387",
+    "m2403",
+    "m2551",
+    "m2566",
+    "m2578",
+    "m2690",
+    "m2733",
+    "m2903",
+    "m2959",
+    "m2975",
+    "m3008",
+    "m3029",
+    "m31",
+    "m3103",
+    "m3196",
+    "m3204",
+    "m3205",
+    "m3474",
+    "m3486",
+    "m3522",
+    "m3543",
+    "m3581",
+    "m3671",
+    "m3771",
+    "m3834",
+    "m3835",
+    "m389",
+    "m4090",
+    "m4119",
+    "m4130",
+    "m4132",
+    "m4155",
+    "m4166",
+    "m4171",
+    "m4241",
+    "m426",
+    "m448",
+    "m4618",
+    "m4702",
+    "m475",
+    "m4813",
+    "m4854",
+    "m486",
+    "m494",
+    "m4966",
+    "m50",
+    "m5082",
+    "m5103",
+    "m5149",
+    "m5292",
+    "m5321",
+    "m5324",
+    "m5497",
+    "m5523",
+    "m5574",
+    "m5579",
+    "m5593",
+    "m5652",
+    "m5697",
+    "m5758",
+    "m5812",
+    "m5813",
+    "m5911",
+    "m5912",
+    "m5966",
+    "m5974",
+    "m6055",
+    "m6064",
+    "m6093",
+    "m6166",
+    "m6376",
+    "m6973",
+    "m7219",
+    "m7289",
+    "m730",
+    "m7817",
+    "m7892",
+    "m8322",
+    "m8366",
+    "m8431",
+    "m8978",
+    "m9216",
+    "m9237",
+    "m944",
+    "m9554",
+    "m9562",
+    "m9700",
+    "m9718",
+    "m9720",
+    "m974",
+    "m9827"
+   ],
+   "n": 201,
+   "probabilities": true,
+   "failures": {
+    "calls": 201,
+    "failed": 0,
+    "unsupported": 0,
+    "data_errors": 0,
+    "unlabeled": 0,
+    "never_asked": 0,
+    "failed_cases": 0,
+    "refused_cases": 0
+   },
+   "split": "stratified k-fold (no test case among these: CV numbers only)",
+   "split_method": "stratified-kfold",
+   "accuracy": {
+    "value": 0.8756218905472637,
+    "interval": [
+     0.8258706467661692,
+     0.9154228855721394
+    ]
+   },
+   "measures": {
+    "macro_f1": {
+     "value": 0.840031265031265,
+     "interval": null
+    }
+   },
+   "auroc": {
+    "value": 0.9953423567991337,
+    "interval": [
+     0.9917685705058372,
+     0.9986547577485461
+    ]
+   },
+   "brier": 0.17891513458184835,
+   "ece": 0.05990143803642271,
+   "selective": [
+    {
+     "target_accuracy": 0.95,
+     "coverage": {
+      "value": 0.8308457711442786,
+      "interval": [
+       0.7761194029850746,
+       0.8805970149253731
+      ]
+     },
+     "accuracy": 0.9461077844311377,
+     "n": 167,
+     "errors": 9,
+     "lower": 0.9078426922794598,
+     "labels_needed": null,
+     "min_probability": 0.7720841554796098
+    }
+   ],
+   "error_loss_threshold": null,
+   "floors": [],
+   "sweep": null,
+   "objective": {
+    "objective": {
+     "name": "coverage",
+     "params": {
+      "target_accuracy": 0.95
+     },
+     "direction": "max",
+     "sets": "min_probability",
+     "unit": "share",
+     "label": "coverage at 95% accuracy",
+     "code_sha256": null
+    },
+    "value": 0.8308457711442786,
+    "interval": [
+     0.7761194029850746,
+     0.8805970149253731
+    ],
+    "rule": {
+     "threshold": null,
+     "min_probability": 0.7720841554796098
+    },
+    "constraint": 0.9461077844311377
    },
    "tiebreak": [
     {
@@ -2526,7 +2876,7 @@
      },
      "value": 0.8756218905472637,
      "interval": [
-      0.8308457711442786,
+      0.8258706467661692,
       0.9154228855721394
      ],
      "rule": null,
@@ -2534,16 +2884,23 @@
     }
    ],
    "test": null,
-   "high_confidence_errors": [],
+   "high_confidence_errors": [
+    {
+     "id": "m14",
+     "label": "iot_hue_lighton",
+     "predicted": "iot_hue_lightdim",
+     "probability": 0.9075184974626674
+    }
+   ],
    "calls": {
     "latency": {
      "n": 201,
-     "p50_ms": 123.5,
-     "p90_ms": 168.9,
-     "p95_ms": 192.2,
-     "p99_ms": 230.8,
-     "max_ms": 411.8,
-     "spread": 1.8688259109311742,
+     "p50_ms": 164.2,
+     "p90_ms": 194.3,
+     "p95_ms": 220.4,
+     "p99_ms": 314.4,
+     "max_ms": 438.0,
+     "spread": 1.9147381242387334,
      "retried": 0,
      "concurrency": [
       4
@@ -2551,21 +2908,21 @@
      "concurrency_unknown": 0
     },
     "case_latency_p90_ms": {
-     "value": 168.9,
+     "value": 194.3,
      "interval": [
-      159.4,
-      190.2
+      188.5,
+      211.1
      ]
     },
     "throughput": {
-     "per_min": 1773.692434966449,
-     "seconds": 6.799375,
+     "per_min": 1446.3509919677153,
+     "seconds": 8.338224999999998,
      "calls": 201,
      "concurrency": 4,
      "measured": false
     },
-    "cost_per_10k_usd": 0.08507960199004974,
-    "cost_total_usd": 0.0017101,
+    "cost_per_10k_usd": 0.17866716417910447,
+    "cost_total_usd": 0.00359121,
     "cost_source": "billed",
     "cost_unknown": 0,
     "price": null
@@ -22603,40 +22960,61 @@
     "label": "datetime_convert",
     "answer": "datetime_query",
     "right": false,
-    "probability": 0.696,
+    "probability": 0.809,
     "top": [
      [
       "datetime_query",
-      0.696
+      0.809
      ],
      [
       "datetime_convert",
-      0.195
+      0.125
      ],
      [
       "qa_factoid",
-      0.062
+      0.033
      ]
     ]
    },
    {
     "id": "m16781",
     "label": "email_addcontact",
-    "answer": "email_addcontact",
-    "right": true,
-    "probability": 0.498,
+    "answer": "email_sendemail",
+    "right": false,
+    "probability": 0.637,
     "top": [
      [
-      "email_addcontact",
-      0.498
-     ],
-     [
       "email_sendemail",
-      0.476
+      0.637
      ],
      [
-      "email_querycontact",
-      0.003
+      "email_addcontact",
+      0.337
+     ],
+     [
+      "alarm_query",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "m11349",
+    "label": "play_podcasts",
+    "answer": "play_podcasts",
+    "right": true,
+    "probability": 0.895,
+    "top": [
+     [
+      "play_podcasts",
+      0.895
+     ],
+     [
+      "play_audiobook",
+      0.073
+     ],
+     [
+      "play_radio",
+      0.014
      ]
     ]
    },
@@ -22645,19 +23023,19 @@
     "label": "takeaway_order",
     "answer": "takeaway_query",
     "right": false,
-    "probability": 0.597,
+    "probability": 0.578,
     "top": [
      [
       "takeaway_query",
-      0.597
+      0.578
      ],
      [
       "takeaway_order",
-      0.379
+      0.402
      ],
      [
       "iot_hue_lighton",
-      0.003
+      0.002
      ]
     ]
    },
@@ -22666,19 +23044,19 @@
     "label": "play_audiobook",
     "answer": "play_audiobook",
     "right": true,
-    "probability": 0.818,
+    "probability": 0.771,
     "top": [
      [
       "play_audiobook",
-      0.818
+      0.771
      ],
      [
       "news_query",
-      0.07
+      0.069
      ],
      [
-      "play_radio",
-      0.035
+      "play_podcasts",
+      0.069
      ]
     ]
    },
@@ -22687,82 +23065,82 @@
     "label": "email_sendemail",
     "answer": "email_sendemail",
     "right": true,
-    "probability": 0.733,
+    "probability": 0.533,
     "top": [
      [
       "email_sendemail",
-      0.733
+      0.533
      ],
      [
       "email_addcontact",
-      0.075
+      0.136
      ],
      [
-      "email_query",
-      0.063
+      "email_querycontact",
+      0.124
      ]
     ]
    },
    {
     "id": "m13372",
     "label": "general_quirky",
-    "answer": "calendar_query",
+    "answer": "qa_factoid",
     "right": false,
-    "probability": 0.234,
+    "probability": 0.231,
     "top": [
      [
-      "calendar_query",
-      0.234
+      "qa_factoid",
+      0.231
      ],
      [
-      "qa_factoid",
-      0.214
+      "calendar_query",
+      0.21
      ],
      [
       "datetime_query",
-      0.178
+      0.175
      ]
     ]
    },
    {
     "id": "m1076",
     "label": "music_dislikeness",
-    "answer": "music_dislikeness",
-    "right": true,
-    "probability": 0.363,
+    "answer": "play_music",
+    "right": false,
+    "probability": 0.557,
     "top": [
      [
-      "music_dislikeness",
-      0.363
+      "play_music",
+      0.557
      ],
      [
-      "play_music",
-      0.363
+      "music_dislikeness",
+      0.269
      ],
      [
       "play_radio",
-      0.067
+      0.06
      ]
     ]
    },
    {
     "id": "m2016",
     "label": "iot_hue_lightdim",
-    "answer": "iot_hue_lightdim",
-    "right": true,
-    "probability": 0.544,
+    "answer": "iot_hue_lightoff",
+    "right": false,
+    "probability": 0.535,
     "top": [
      [
-      "iot_hue_lightdim",
-      0.544
+      "iot_hue_lightoff",
+      0.535
      ],
      [
-      "iot_hue_lightoff",
-      0.301
+      "iot_hue_lightdim",
+      0.34
      ],
      [
       "iot_hue_lightup",
-      0.058
+      0.036
      ]
     ]
    },
@@ -22771,19 +23149,19 @@
     "label": "iot_hue_lightchange",
     "answer": "iot_hue_lightchange",
     "right": true,
-    "probability": 0.759,
+    "probability": 0.7,
     "top": [
      [
       "iot_hue_lightchange",
-      0.759
+      0.7
      ],
      [
       "iot_hue_lightup",
-      0.112
+      0.156
      ],
      [
       "iot_hue_lightdim",
-      0.068
+      0.055
      ]
     ]
    },
@@ -22792,19 +23170,19 @@
     "label": "qa_definition",
     "answer": "qa_definition",
     "right": true,
-    "probability": 0.57,
+    "probability": 0.596,
     "top": [
      [
       "qa_definition",
-      0.57
+      0.596
      ],
      [
       "qa_factoid",
-      0.167
+      0.174
      ],
      [
       "general_quirky",
-      0.084
+      0.051
      ]
     ]
    },
@@ -22813,19 +23191,19 @@
     "label": "calendar_set",
     "answer": "calendar_set",
     "right": true,
-    "probability": 0.825,
+    "probability": 0.751,
     "top": [
      [
       "calendar_set",
-      0.825
+      0.751
      ],
      [
       "alarm_set",
-      0.077
+      0.16
      ],
      [
       "lists_createoradd",
-      0.034
+      0.047
      ]
     ]
    },
@@ -22834,19 +23212,19 @@
     "label": "play_podcasts",
     "answer": "play_podcasts",
     "right": true,
-    "probability": 0.469,
+    "probability": 0.589,
     "top": [
      [
       "play_podcasts",
-      0.469
-     ],
-     [
-      "qa_definition",
-      0.216
+      0.589
      ],
      [
       "qa_factoid",
-      0.197
+      0.18
+     ],
+     [
+      "qa_definition",
+      0.114
      ]
     ]
    },
@@ -22855,19 +23233,19 @@
     "label": "music_settings",
     "answer": "play_music",
     "right": false,
-    "probability": 0.738,
+    "probability": 0.603,
     "top": [
      [
       "play_music",
-      0.738
+      0.603
      ],
      [
       "music_settings",
-      0.18
+      0.278
      ],
      [
       "play_radio",
-      0.021
+      0.031
      ]
     ]
    },
@@ -22876,40 +23254,61 @@
     "label": "recommendation_movies",
     "answer": "recommendation_movies",
     "right": true,
-    "probability": 0.849,
+    "probability": 0.891,
     "top": [
      [
       "recommendation_movies",
-      0.849
+      0.891
      ],
      [
       "recommendation_events",
-      0.05
+      0.037
      ],
      [
       "qa_factoid",
-      0.023
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "m11474",
+    "label": "play_podcasts",
+    "answer": "play_podcasts",
+    "right": true,
+    "probability": 0.899,
+    "top": [
+     [
+      "play_podcasts",
+      0.899
+     ],
+     [
+      "play_audiobook",
+      0.07
+     ],
+     [
+      "play_radio",
+      0.009
      ]
     ]
    },
    {
     "id": "m5912",
     "label": "music_settings",
-    "answer": "music_settings",
-    "right": true,
-    "probability": 0.299,
+    "answer": "music_dislikeness",
+    "right": false,
+    "probability": 0.225,
     "top": [
      [
-      "music_settings",
-      0.299
-     ],
-     [
       "music_dislikeness",
-      0.198
+      0.225
      ],
      [
       "play_music",
-      0.158
+      0.172
+     ],
+     [
+      "music_settings",
+      0.157
      ]
     ]
    },
@@ -22918,40 +23317,40 @@
     "label": "recommendation_events",
     "answer": "recommendation_events",
     "right": true,
-    "probability": 0.863,
+    "probability": 0.88,
     "top": [
      [
       "recommendation_events",
-      0.863
+      0.88
      ],
      [
       "calendar_query",
-      0.064
+      0.04
      ],
      [
       "recommendation_locations",
-      0.028
+      0.026
      ]
     ]
    },
    {
-    "id": "m2975",
-    "label": "iot_hue_lightchange",
-    "answer": "iot_hue_lightchange",
+    "id": "m10171",
+    "label": "cooking_recipe",
+    "answer": "cooking_recipe",
     "right": true,
-    "probability": 0.886,
+    "probability": 0.899,
     "top": [
      [
-      "iot_hue_lightchange",
-      0.886
+      "cooking_recipe",
+      0.899
      ],
      [
-      "iot_hue_lighton",
-      0.053
+      "cooking_query",
+      0.039
      ],
      [
-      "iot_hue_lightup",
-      0.027
+      "qa_factoid",
+      0.023
      ]
     ]
    },
@@ -22960,19 +23359,19 @@
     "label": "iot_wemo_on",
     "answer": "iot_wemo_on",
     "right": true,
-    "probability": 0.885,
+    "probability": 0.864,
     "top": [
      [
       "iot_wemo_on",
-      0.885
+      0.864
      ],
      [
       "iot_hue_lighton",
-      0.063
+      0.074
      ],
      [
-      "iot_cleaning",
-      0.006
+      "iot_hue_lightup",
+      0.01
      ]
     ]
    },
@@ -22981,40 +23380,40 @@
     "label": "iot_hue_lightoff",
     "answer": "iot_hue_lighton",
     "right": false,
-    "probability": 0.198,
+    "probability": 0.177,
     "top": [
      [
       "iot_hue_lighton",
-      0.198
+      0.177
      ],
      [
-      "qa_factoid",
-      0.12
+      "iot_hue_lightchange",
+      0.161
      ],
      [
-      "general_quirky",
-      0.115
+      "iot_hue_lightoff",
+      0.147
      ]
     ]
    },
    {
     "id": "m15333",
     "label": "social_query",
-    "answer": "social_post",
-    "right": false,
-    "probability": 0.491,
+    "answer": "social_query",
+    "right": true,
+    "probability": 0.518,
     "top": [
      [
-      "social_post",
-      0.491
-     ],
-     [
       "social_query",
-      0.391
+      0.518
      ],
      [
-      "news_query",
-      0.028
+      "social_post",
+      0.36
+     ],
+     [
+      "general_quirky",
+      0.027
      ]
     ]
    },
@@ -23023,19 +23422,19 @@
     "label": "music_query",
     "answer": "music_query",
     "right": true,
-    "probability": 0.778,
+    "probability": 0.729,
     "top": [
      [
       "music_query",
-      0.778
+      0.729
      ],
      [
       "qa_factoid",
-      0.126
+      0.129
      ],
      [
       "play_music",
-      0.026
+      0.062
      ]
     ]
    },
@@ -23044,19 +23443,19 @@
     "label": "audio_volume_up",
     "answer": "iot_wemo_on",
     "right": false,
-    "probability": 0.412,
+    "probability": 0.319,
     "top": [
      [
       "iot_wemo_on",
-      0.412
+      0.319
      ],
      [
       "audio_volume_up",
-      0.138
+      0.177
      ],
      [
       "audio_volume_other",
-      0.121
+      0.112
      ]
     ]
    },
@@ -23065,19 +23464,19 @@
     "label": "iot_hue_lightoff",
     "answer": "iot_hue_lightoff",
     "right": true,
-    "probability": 0.878,
+    "probability": 0.808,
     "top": [
      [
       "iot_hue_lightoff",
-      0.878
+      0.808
      ],
      [
       "iot_wemo_off",
-      0.06
+      0.104
      ],
      [
       "iot_hue_lighton",
-      0.018
+      0.028
      ]
     ]
    },
@@ -23086,19 +23485,19 @@
     "label": "datetime_convert",
     "answer": "datetime_query",
     "right": false,
-    "probability": 0.57,
+    "probability": 0.508,
     "top": [
      [
       "datetime_query",
-      0.57
+      0.508
      ],
      [
       "datetime_convert",
-      0.275
+      0.308
      ],
      [
       "qa_factoid",
-      0.097
+      0.13
      ]
     ]
    },
@@ -23107,19 +23506,19 @@
     "label": "lists_query",
     "answer": "general_quirky",
     "right": false,
-    "probability": 0.316,
+    "probability": 0.268,
     "top": [
      [
       "general_quirky",
-      0.316
-     ],
-     [
-      "general_greet",
-      0.146
+      0.268
      ],
      [
       "qa_factoid",
-      0.092
+      0.178
+     ],
+     [
+      "qa_definition",
+      0.129
      ]
     ]
    },
@@ -23128,19 +23527,19 @@
     "label": "audio_volume_mute",
     "answer": "audio_volume_mute",
     "right": true,
-    "probability": 0.535,
+    "probability": 0.468,
     "top": [
      [
       "audio_volume_mute",
-      0.535
+      0.468
      ],
      [
       "audio_volume_down",
-      0.371
+      0.39
      ],
      [
-      "audio_volume_other",
-      0.014
+      "audio_volume_up",
+      0.028
      ]
     ]
    },
@@ -23149,19 +23548,19 @@
     "label": "takeaway_query",
     "answer": "takeaway_query",
     "right": true,
-    "probability": 0.874,
+    "probability": 0.821,
     "top": [
      [
       "takeaway_query",
-      0.874
+      0.821
      ],
      [
       "takeaway_order",
-      0.052
+      0.127
      ],
      [
-      "general_quirky",
-      0.011
+      "qa_factoid",
+      0.006
      ]
     ]
    },
@@ -23170,19 +23569,19 @@
     "label": "social_query",
     "answer": "news_query",
     "right": false,
-    "probability": 0.357,
+    "probability": 0.335,
     "top": [
      [
       "news_query",
-      0.357
+      0.335
      ],
      [
       "general_quirky",
-      0.144
+      0.154
      ],
      [
       "general_greet",
-      0.095
+      0.148
      ]
     ]
    },
@@ -23191,19 +23590,19 @@
     "label": "play_audiobook",
     "answer": "play_audiobook",
     "right": true,
-    "probability": 0.854,
+    "probability": 0.751,
     "top": [
      [
       "play_audiobook",
-      0.854
+      0.751
      ],
      [
       "play_podcasts",
-      0.073
+      0.106
      ],
      [
-      "play_radio",
-      0.012
+      "play_game",
+      0.034
      ]
     ]
    },
@@ -23212,19 +23611,19 @@
     "label": "audio_volume_mute",
     "answer": "audio_volume_mute",
     "right": true,
-    "probability": 0.858,
+    "probability": 0.882,
     "top": [
      [
       "audio_volume_mute",
-      0.858
+      0.882
      ],
      [
       "audio_volume_down",
-      0.073
+      0.063
      ],
      [
       "audio_volume_other",
-      0.018
+      0.016
      ]
     ]
    },
@@ -23233,19 +23632,19 @@
     "label": "takeaway_order",
     "answer": "takeaway_order",
     "right": true,
-    "probability": 0.887,
+    "probability": 0.859,
     "top": [
      [
       "takeaway_order",
-      0.887
+      0.859
      ],
      [
       "takeaway_query",
-      0.073
+      0.088
      ],
      [
       "cooking_recipe",
-      0.009
+      0.012
      ]
     ]
    },
@@ -23254,19 +23653,19 @@
     "label": "social_query",
     "answer": "news_query",
     "right": false,
-    "probability": 0.869,
+    "probability": 0.895,
     "top": [
      [
       "news_query",
-      0.869
+      0.895
      ],
      [
       "qa_factoid",
-      0.023
+      0.012
      ],
      [
       "weather_query",
-      0.02
+      0.012
      ]
     ]
    },
@@ -23275,61 +23674,40 @@
     "label": "qa_factoid",
     "answer": "music_query",
     "right": false,
-    "probability": 0.622,
+    "probability": 0.659,
     "top": [
      [
       "music_query",
-      0.622
+      0.659
      ],
      [
       "qa_factoid",
-      0.287
+      0.242
      ],
      [
-      "music_likeness",
-      0.011
+      "news_query",
+      0.019
      ]
     ]
    },
    {
     "id": "m2134",
     "label": "alarm_set",
-    "answer": "general_quirky",
-    "right": false,
-    "probability": 0.217,
+    "answer": "alarm_set",
+    "right": true,
+    "probability": 0.168,
     "top": [
-     [
-      "general_quirky",
-      0.217
-     ],
      [
       "alarm_set",
-      0.207
+      0.168
      ],
      [
-      "alarm_query",
-      0.109
-     ]
-    ]
-   },
-   {
-    "id": "m16317",
-    "label": "email_query",
-    "answer": "email_query",
-    "right": true,
-    "probability": 0.711,
-    "top": [
-     [
-      "email_query",
-      0.711
+      "general_greet",
+      0.146
      ],
      [
-      "email_sendemail",
-      0.25
-     ],
-     [
-      "email_addcontact",
-      0.004
+      "general_quirky",
+      0.14
      ]
     ]
    },
@@ -23338,19 +23716,19 @@
     "label": "transport_traffic",
     "answer": "transport_traffic",
     "right": true,
-    "probability": 0.849,
+    "probability": 0.804,
     "top": [
      [
       "transport_traffic",
-      0.849
+      0.804
      ],
      [
       "transport_query",
-      0.1
+      0.086
      ],
      [
       "play_radio",
-      0.009
+      0.032
      ]
     ]
    },
@@ -23359,19 +23737,19 @@
     "label": "social_post",
     "answer": "email_sendemail",
     "right": false,
-    "probability": 0.522,
+    "probability": 0.355,
     "top": [
      [
       "email_sendemail",
-      0.522
+      0.355
      ],
      [
       "transport_ticket",
-      0.088
+      0.215
      ],
      [
-      "general_quirky",
-      0.081
+      "social_post",
+      0.046
      ]
     ]
    },
@@ -23380,19 +23758,19 @@
     "label": "alarm_query",
     "answer": "alarm_query",
     "right": true,
-    "probability": 0.778,
+    "probability": 0.808,
     "top": [
      [
       "alarm_query",
-      0.778
-     ],
-     [
-      "qa_factoid",
-      0.084
+      0.808
      ],
      [
       "general_quirky",
-      0.039
+      0.044
+     ],
+     [
+      "qa_factoid",
+      0.029
      ]
     ]
    },
@@ -23401,15 +23779,15 @@
     "label": "datetime_convert",
     "answer": "datetime_query",
     "right": false,
-    "probability": 0.781,
+    "probability": 0.764,
     "top": [
      [
       "datetime_query",
-      0.781
+      0.764
      ],
      [
       "datetime_convert",
-      0.19
+      0.204
      ],
      [
       "alarm_query",
@@ -23422,19 +23800,40 @@
     "label": "audio_volume_up",
     "answer": "audio_volume_up",
     "right": true,
-    "probability": 0.814,
+    "probability": 0.882,
     "top": [
      [
       "audio_volume_up",
-      0.814
+      0.882
      ],
      [
       "play_music",
-      0.073
+      0.046
      ],
      [
-      "music_settings",
-      0.028
+      "audio_volume_down",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "m4155",
+    "label": "audio_volume_other",
+    "answer": "audio_volume_other",
+    "right": true,
+    "probability": 0.898,
+    "top": [
+     [
+      "audio_volume_other",
+      0.898
+     ],
+     [
+      "audio_volume_down",
+      0.047
+     ],
+     [
+      "audio_volume_up",
+      0.037
      ]
     ]
    },
@@ -23443,19 +23842,19 @@
     "label": "play_radio",
     "answer": "play_radio",
     "right": true,
-    "probability": 0.746,
+    "probability": 0.632,
     "top": [
      [
       "play_radio",
-      0.746
+      0.632
      ],
      [
       "play_music",
-      0.208
+      0.334
      ],
      [
-      "qa_maths",
-      0.004
+      "music_query",
+      0.003
      ]
     ]
    },
@@ -23464,19 +23863,19 @@
     "label": "transport_query",
     "answer": "weather_query",
     "right": false,
-    "probability": 0.301,
+    "probability": 0.337,
     "top": [
      [
       "weather_query",
-      0.301
+      0.337
      ],
      [
       "news_query",
-      0.116
+      0.099
      ],
      [
-      "datetime_query",
-      0.073
+      "qa_factoid",
+      0.06
      ]
     ]
    },
@@ -23485,19 +23884,19 @@
     "label": "general_quirky",
     "answer": "recommendation_events",
     "right": false,
-    "probability": 0.393,
+    "probability": 0.459,
     "top": [
      [
       "recommendation_events",
-      0.393
+      0.459
      ],
      [
       "calendar_query",
-      0.313
+      0.266
      ],
      [
       "news_query",
-      0.126
+      0.107
      ]
     ]
    },
@@ -23506,19 +23905,19 @@
     "label": "email_sendemail",
     "answer": "email_sendemail",
     "right": true,
-    "probability": 0.87,
+    "probability": 0.799,
     "top": [
      [
       "email_sendemail",
-      0.87
+      0.799
      ],
      [
       "calendar_query",
-      0.093
+      0.148
      ],
      [
       "calendar_set",
-      0.01
+      0.017
      ]
     ]
    },
@@ -23527,19 +23926,19 @@
     "label": "lists_createoradd",
     "answer": "lists_createoradd",
     "right": true,
-    "probability": 0.89,
+    "probability": 0.866,
     "top": [
      [
       "lists_createoradd",
-      0.89
+      0.866
      ],
      [
       "lists_query",
-      0.032
+      0.039
      ],
      [
       "calendar_set",
-      0.023
+      0.027
      ]
     ]
    },
@@ -23548,19 +23947,19 @@
     "label": "recommendation_locations",
     "answer": "recommendation_locations",
     "right": true,
-    "probability": 0.762,
+    "probability": 0.784,
     "top": [
      [
       "recommendation_locations",
-      0.762
-     ],
-     [
-      "recommendation_events",
-      0.062
+      0.784
      ],
      [
       "qa_factoid",
-      0.045
+      0.064
+     ],
+     [
+      "transport_query",
+      0.041
      ]
     ]
    },
@@ -23569,19 +23968,19 @@
     "label": "calendar_query",
     "answer": "calendar_query",
     "right": true,
-    "probability": 0.526,
+    "probability": 0.554,
     "top": [
      [
       "calendar_query",
-      0.526
+      0.554
      ],
      [
       "calendar_set",
-      0.212
+      0.223
      ],
      [
       "alarm_query",
-      0.161
+      0.108
      ]
     ]
    },
@@ -23590,19 +23989,19 @@
     "label": "email_querycontact",
     "answer": "email_querycontact",
     "right": true,
-    "probability": 0.878,
+    "probability": 0.824,
     "top": [
      [
       "email_querycontact",
-      0.878
+      0.824
      ],
      [
       "email_addcontact",
-      0.021
+      0.062
      ],
      [
-      "social_query",
-      0.021
+      "email_query",
+      0.028
      ]
     ]
    },
@@ -23611,19 +24010,19 @@
     "label": "general_quirky",
     "answer": "general_quirky",
     "right": true,
-    "probability": 0.244,
+    "probability": 0.211,
     "top": [
      [
       "general_quirky",
-      0.244
+      0.211
      ],
      [
       "qa_factoid",
-      0.162
+      0.193
      ],
      [
-      "transport_query",
-      0.135
+      "weather_query",
+      0.14
      ]
     ]
    },
@@ -23632,18 +24031,18 @@
     "label": "takeaway_order",
     "answer": "takeaway_order",
     "right": true,
-    "probability": 0.873,
+    "probability": 0.896,
     "top": [
      [
       "takeaway_order",
-      0.873
+      0.896
      ],
      [
       "takeaway_query",
-      0.113
+      0.092
      ],
      [
-      "iot_hue_lighton",
+      "general_quirky",
       0.002
      ]
     ]
@@ -23653,19 +24052,19 @@
     "label": "recommendation_events",
     "answer": "recommendation_events",
     "right": true,
-    "probability": 0.772,
+    "probability": 0.738,
     "top": [
      [
       "recommendation_events",
-      0.772
+      0.738
      ],
      [
       "recommendation_locations",
-      0.109
+      0.083
      ],
      [
       "calendar_query",
-      0.038
+      0.066
      ]
     ]
    },
@@ -23674,19 +24073,19 @@
     "label": "iot_coffee",
     "answer": "iot_coffee",
     "right": true,
-    "probability": 0.842,
+    "probability": 0.815,
     "top": [
      [
       "iot_coffee",
-      0.842
+      0.815
      ],
      [
       "iot_wemo_on",
-      0.119
+      0.145
      ],
      [
       "iot_hue_lighton",
-      0.013
+      0.012
      ]
     ]
    },
@@ -23695,19 +24094,19 @@
     "label": "recommendation_events",
     "answer": "recommendation_events",
     "right": true,
-    "probability": 0.86,
+    "probability": 0.887,
     "top": [
      [
       "recommendation_events",
-      0.86
+      0.887
      ],
      [
       "recommendation_locations",
-      0.045
+      0.044
      ],
      [
       "calendar_query",
-      0.037
+      0.027
      ]
     ]
    },
@@ -23716,19 +24115,19 @@
     "label": "calendar_set",
     "answer": "calendar_set",
     "right": true,
-    "probability": 0.762,
+    "probability": 0.861,
     "top": [
      [
       "calendar_set",
-      0.762
+      0.861
      ],
      [
       "calendar_query",
-      0.094
+      0.041
      ],
      [
       "calendar_remove",
-      0.082
+      0.037
      ]
     ]
    },
@@ -23737,19 +24136,19 @@
     "label": "play_radio",
     "answer": "play_radio",
     "right": true,
-    "probability": 0.66,
+    "probability": 0.637,
     "top": [
      [
       "play_radio",
-      0.66
+      0.637
      ],
      [
       "play_podcasts",
-      0.176
+      0.195
      ],
      [
       "play_music",
-      0.045
+      0.068
      ]
     ]
    },
@@ -23758,19 +24157,19 @@
     "label": "lists_remove",
     "answer": "lists_remove",
     "right": true,
-    "probability": 0.839,
+    "probability": 0.759,
     "top": [
      [
       "lists_remove",
-      0.839
+      0.759
      ],
      [
       "lists_createoradd",
-      0.079
+      0.177
      ],
      [
       "lists_query",
-      0.029
+      0.017
      ]
     ]
    },
@@ -23779,19 +24178,19 @@
     "label": "email_querycontact",
     "answer": "email_querycontact",
     "right": true,
-    "probability": 0.64,
+    "probability": 0.642,
     "top": [
      [
       "email_querycontact",
-      0.64
+      0.642
      ],
      [
       "email_query",
-      0.13
+      0.157
      ],
      [
       "qa_factoid",
-      0.113
+      0.063
      ]
     ]
    },
@@ -23800,19 +24199,19 @@
     "label": "iot_hue_lightoff",
     "answer": "iot_hue_lightoff",
     "right": true,
-    "probability": 0.764,
+    "probability": 0.772,
     "top": [
      [
       "iot_hue_lightoff",
-      0.764
+      0.772
      ],
      [
       "iot_wemo_off",
-      0.118
+      0.104
      ],
      [
       "iot_hue_lighton",
-      0.038
+      0.042
      ]
     ]
    },
@@ -23821,19 +24220,19 @@
     "label": "iot_hue_lightdim",
     "answer": "iot_hue_lightoff",
     "right": false,
-    "probability": 0.824,
+    "probability": 0.848,
     "top": [
      [
       "iot_hue_lightoff",
-      0.824
+      0.848
      ],
      [
       "iot_wemo_off",
-      0.106
+      0.073
      ],
      [
       "iot_hue_lighton",
-      0.022
+      0.028
      ]
     ]
    },
@@ -23842,435 +24241,15 @@
     "label": "qa_maths",
     "answer": "qa_maths",
     "right": true,
-    "probability": 0.795,
+    "probability": 0.725,
     "top": [
      [
       "qa_maths",
-      0.795
+      0.725
      ],
      [
       "general_quirky",
-      0.089
-     ],
-     [
-      "qa_factoid",
-      0.041
-     ]
-    ]
-   },
-   {
-    "id": "m3204",
-    "label": "music_likeness",
-    "answer": "music_likeness",
-    "right": true,
-    "probability": 0.511,
-    "top": [
-     [
-      "music_likeness",
-      0.511
-     ],
-     [
-      "music_dislikeness",
-      0.27
-     ],
-     [
-      "music_query",
-      0.042
-     ]
-    ]
-   },
-   {
-    "id": "m2351",
-    "label": "iot_hue_lightchange",
-    "answer": "iot_hue_lightchange",
-    "right": true,
-    "probability": 0.45,
-    "top": [
-     [
-      "iot_hue_lightchange",
-      0.45
-     ],
-     [
-      "iot_hue_lightdim",
-      0.411
-     ],
-     [
-      "iot_hue_lightup",
-      0.044
-     ]
-    ]
-   },
-   {
-    "id": "m10931",
-    "label": "lists_query",
-    "answer": "music_query",
-    "right": false,
-    "probability": 0.66,
-    "top": [
-     [
-      "music_query",
-      0.66
-     ],
-     [
-      "play_music",
-      0.193
-     ],
-     [
-      "lists_query",
-      0.059
-     ]
-    ]
-   },
-   {
-    "id": "m12982",
-    "label": "qa_definition",
-    "answer": "qa_definition",
-    "right": true,
-    "probability": 0.839,
-    "top": [
-     [
-      "qa_definition",
-      0.839
-     ],
-     [
-      "qa_factoid",
-      0.113
-     ],
-     [
-      "general_quirky",
-      0.012
-     ]
-    ]
-   },
-   {
-    "id": "m16975",
-    "label": "email_querycontact",
-    "answer": "email_querycontact",
-    "right": true,
-    "probability": 0.882,
-    "top": [
-     [
-      "email_querycontact",
-      0.882
-     ],
-     [
-      "social_query",
-      0.028
-     ],
-     [
-      "email_query",
-      0.024
-     ]
-    ]
-   },
-   {
-    "id": "m11920",
-    "label": "recommendation_movies",
-    "answer": "recommendation_movies",
-    "right": true,
-    "probability": 0.824,
-    "top": [
-     [
-      "recommendation_movies",
-      0.824
-     ],
-     [
-      "recommendation_events",
-      0.089
-     ],
-     [
-      "news_query",
-      0.022
-     ]
-    ]
-   },
-   {
-    "id": "m14429",
-    "label": "qa_definition",
-    "answer": "qa_definition",
-    "right": true,
-    "probability": 0.7,
-    "top": [
-     [
-      "qa_definition",
-      0.7
-     ],
-     [
-      "qa_factoid",
-      0.224
-     ],
-     [
-      "general_quirky",
-      0.04
-     ]
-    ]
-   },
-   {
-    "id": "m2201",
-    "label": "news_query",
-    "answer": "news_query",
-    "right": true,
-    "probability": 0.841,
-    "top": [
-     [
-      "news_query",
-      0.841
-     ],
-     [
-      "play_radio",
-      0.108
-     ],
-     [
-      "play_podcasts",
-      0.005
-     ]
-    ]
-   },
-   {
-    "id": "m10053",
-    "label": "cooking_recipe",
-    "answer": "cooking_recipe",
-    "right": true,
-    "probability": 0.819,
-    "top": [
-     [
-      "cooking_recipe",
-      0.819
-     ],
-     [
-      "cooking_query",
-      0.061
-     ],
-     [
-      "qa_factoid",
-      0.041
-     ]
-    ]
-   },
-   {
-    "id": "m494",
-    "label": "general_joke",
-    "answer": "general_joke",
-    "right": true,
-    "probability": 0.635,
-    "top": [
-     [
-      "general_joke",
-      0.635
-     ],
-     [
-      "general_quirky",
-      0.255
-     ],
-     [
-      "music_likeness",
-      0.018
-     ]
-    ]
-   },
-   {
-    "id": "m4166",
-    "label": "audio_volume_other",
-    "answer": "audio_volume_up",
-    "right": false,
-    "probability": 0.751,
-    "top": [
-     [
-      "audio_volume_up",
-      0.751
-     ],
-     [
-      "audio_volume_other",
-      0.21
-     ],
-     [
-      "audio_volume_down",
-      0.013
-     ]
-    ]
-   },
-   {
-    "id": "m13242",
-    "label": "general_quirky",
-    "answer": "cooking_recipe",
-    "right": false,
-    "probability": 0.787,
-    "top": [
-     [
-      "cooking_recipe",
-      0.787
-     ],
-     [
-      "qa_factoid",
-      0.071
-     ],
-     [
-      "cooking_query",
-      0.054
-     ]
-    ]
-   },
-   {
-    "id": "m2056",
-    "label": "music_dislikeness",
-    "answer": "music_dislikeness",
-    "right": true,
-    "probability": 0.332,
-    "top": [
-     [
-      "music_dislikeness",
-      0.332
-     ],
-     [
-      "music_settings",
-      0.241
-     ],
-     [
-      "play_music",
-      0.175
-     ]
-    ]
-   },
-   {
-    "id": "m5579",
-    "label": "audio_volume_other",
-    "answer": "audio_volume_other",
-    "right": true,
-    "probability": 0.762,
-    "top": [
-     [
-      "audio_volume_other",
-      0.762
-     ],
-     [
-      "audio_volume_down",
-      0.098
-     ],
-     [
-      "audio_volume_up",
-      0.06
-     ]
-    ]
-   },
-   {
-    "id": "m14317",
-    "label": "qa_factoid",
-    "answer": "qa_factoid",
-    "right": true,
-    "probability": 0.862,
-    "top": [
-     [
-      "qa_factoid",
-      0.862
-     ],
-     [
-      "qa_definition",
-      0.051
-     ],
-     [
-      "general_quirky",
-      0.033
-     ]
-    ]
-   },
-   {
-    "id": "m2387",
-    "label": "music_query",
-    "answer": "music_query",
-    "right": true,
-    "probability": 0.89,
-    "top": [
-     [
-      "music_query",
-      0.89
-     ],
-     [
-      "qa_factoid",
-      0.066
-     ],
-     [
-      "music_likeness",
-      0.009
-     ]
-    ]
-   },
-   {
-    "id": "m13853",
-    "label": "qa_factoid",
-    "answer": "qa_factoid",
-    "right": true,
-    "probability": 0.827,
-    "top": [
-     [
-      "qa_factoid",
-      0.827
-     ],
-     [
-      "recommendation_locations",
-      0.068
-     ],
-     [
-      "general_quirky",
-      0.056
-     ]
-    ]
-   },
-   {
-    "id": "m2403",
-    "label": "iot_hue_lightup",
-    "answer": "iot_hue_lightup",
-    "right": true,
-    "probability": 0.832,
-    "top": [
-     [
-      "iot_hue_lightup",
-      0.832
-     ],
-     [
-      "iot_hue_lighton",
-      0.062
-     ],
-     [
-      "iot_hue_lightchange",
-      0.043
-     ]
-    ]
-   },
-   {
-    "id": "m3103",
-    "label": "music_dislikeness",
-    "answer": "music_dislikeness",
-    "right": true,
-    "probability": 0.332,
-    "top": [
-     [
-      "music_dislikeness",
-      0.332
-     ],
-     [
-      "music_settings",
-      0.241
-     ],
-     [
-      "play_music",
-      0.175
-     ]
-    ]
-   },
-   {
-    "id": "m6093",
-    "label": "weather_query",
-    "answer": "weather_query",
-    "right": true,
-    "probability": 0.439,
-    "top": [
-     [
-      "weather_query",
-      0.439
-     ],
-     [
-      "general_quirky",
-      0.212
+      0.123
      ],
      [
       "qa_factoid",
@@ -24279,22 +24258,463 @@
     ]
    },
    {
-    "id": "m16002",
-    "label": "email_query",
-    "answer": "email_query",
+    "id": "m3204",
+    "label": "music_likeness",
+    "answer": "music_likeness",
     "right": true,
-    "probability": 0.897,
+    "probability": 0.526,
     "top": [
      [
-      "email_query",
-      0.897
+      "music_likeness",
+      0.526
      ],
      [
-      "email_sendemail",
+      "music_dislikeness",
+      0.254
+     ],
+     [
+      "play_music",
+      0.052
+     ]
+    ]
+   },
+   {
+    "id": "m2351",
+    "label": "iot_hue_lightchange",
+    "answer": "iot_hue_lightchange",
+    "right": true,
+    "probability": 0.542,
+    "top": [
+     [
+      "iot_hue_lightchange",
+      0.542
+     ],
+     [
+      "iot_hue_lightdim",
+      0.3
+     ],
+     [
+      "iot_hue_lightup",
       0.064
+     ]
+    ]
+   },
+   {
+    "id": "m10931",
+    "label": "lists_query",
+    "answer": "music_query",
+    "right": false,
+    "probability": 0.791,
+    "top": [
+     [
+      "music_query",
+      0.791
+     ],
+     [
+      "play_music",
+      0.107
+     ],
+     [
+      "lists_query",
+      0.049
+     ]
+    ]
+   },
+   {
+    "id": "m12982",
+    "label": "qa_definition",
+    "answer": "qa_definition",
+    "right": true,
+    "probability": 0.754,
+    "top": [
+     [
+      "qa_definition",
+      0.754
+     ],
+     [
+      "qa_factoid",
+      0.168
+     ],
+     [
+      "general_quirky",
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "m16975",
+    "label": "email_querycontact",
+    "answer": "email_querycontact",
+    "right": true,
+    "probability": 0.874,
+    "top": [
+     [
+      "email_querycontact",
+      0.874
      ],
      [
       "email_addcontact",
+      0.026
+     ],
+     [
+      "email_query",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "m11920",
+    "label": "recommendation_movies",
+    "answer": "recommendation_movies",
+    "right": true,
+    "probability": 0.817,
+    "top": [
+     [
+      "recommendation_movies",
+      0.817
+     ],
+     [
+      "recommendation_events",
+      0.08
+     ],
+     [
+      "news_query",
+      0.037
+     ]
+    ]
+   },
+   {
+    "id": "m14429",
+    "label": "qa_definition",
+    "answer": "qa_definition",
+    "right": true,
+    "probability": 0.731,
+    "top": [
+     [
+      "qa_definition",
+      0.731
+     ],
+     [
+      "qa_factoid",
+      0.195
+     ],
+     [
+      "general_quirky",
+      0.036
+     ]
+    ]
+   },
+   {
+    "id": "m10053",
+    "label": "cooking_recipe",
+    "answer": "cooking_recipe",
+    "right": true,
+    "probability": 0.833,
+    "top": [
+     [
+      "cooking_recipe",
+      0.833
+     ],
+     [
+      "cooking_query",
+      0.047
+     ],
+     [
+      "qa_factoid",
+      0.031
+     ]
+    ]
+   },
+   {
+    "id": "m494",
+    "label": "general_joke",
+    "answer": "general_joke",
+    "right": true,
+    "probability": 0.696,
+    "top": [
+     [
+      "general_joke",
+      0.696
+     ],
+     [
+      "general_quirky",
+      0.178
+     ],
+     [
+      "music_likeness",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "m4166",
+    "label": "audio_volume_other",
+    "answer": "audio_volume_up",
+    "right": false,
+    "probability": 0.623,
+    "top": [
+     [
+      "audio_volume_up",
+      0.623
+     ],
+     [
+      "audio_volume_other",
+      0.329
+     ],
+     [
+      "audio_volume_down",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "m13242",
+    "label": "general_quirky",
+    "answer": "cooking_recipe",
+    "right": false,
+    "probability": 0.703,
+    "top": [
+     [
+      "cooking_recipe",
+      0.703
+     ],
+     [
+      "cooking_query",
+      0.109
+     ],
+     [
+      "qa_factoid",
+      0.066
+     ]
+    ]
+   },
+   {
+    "id": "m2056",
+    "label": "music_dislikeness",
+    "answer": "music_dislikeness",
+    "right": true,
+    "probability": 0.352,
+    "top": [
+     [
+      "music_dislikeness",
+      0.352
+     ],
+     [
+      "music_settings",
+      0.223
+     ],
+     [
+      "play_music",
+      0.098
+     ]
+    ]
+   },
+   {
+    "id": "m5579",
+    "label": "audio_volume_other",
+    "answer": "audio_volume_other",
+    "right": true,
+    "probability": 0.773,
+    "top": [
+     [
+      "audio_volume_other",
+      0.773
+     ],
+     [
+      "audio_volume_down",
+      0.12
+     ],
+     [
+      "audio_volume_up",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "m14317",
+    "label": "qa_factoid",
+    "answer": "qa_factoid",
+    "right": true,
+    "probability": 0.882,
+    "top": [
+     [
+      "qa_factoid",
+      0.882
+     ],
+     [
+      "general_quirky",
+      0.04
+     ],
+     [
+      "qa_definition",
+      0.026
+     ]
+    ]
+   },
+   {
+    "id": "m2690",
+    "label": "iot_wemo_off",
+    "answer": "iot_wemo_off",
+    "right": true,
+    "probability": 0.873,
+    "top": [
+     [
+      "iot_wemo_off",
+      0.873
+     ],
+     [
+      "iot_hue_lightoff",
+      0.078
+     ],
+     [
+      "iot_wemo_on",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "m2387",
+    "label": "music_query",
+    "answer": "music_query",
+    "right": true,
+    "probability": 0.899,
+    "top": [
+     [
+      "music_query",
+      0.899
+     ],
+     [
+      "qa_factoid",
+      0.049
+     ],
+     [
+      "music_likeness",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "m13853",
+    "label": "qa_factoid",
+    "answer": "qa_factoid",
+    "right": true,
+    "probability": 0.799,
+    "top": [
+     [
+      "qa_factoid",
+      0.799
+     ],
+     [
+      "recommendation_locations",
+      0.103
+     ],
+     [
+      "general_quirky",
+      0.04
+     ]
+    ]
+   },
+   {
+    "id": "m2403",
+    "label": "iot_hue_lightup",
+    "answer": "iot_hue_lightup",
+    "right": true,
+    "probability": 0.785,
+    "top": [
+     [
+      "iot_hue_lightup",
+      0.785
+     ],
+     [
+      "iot_hue_lighton",
+      0.084
+     ],
+     [
+      "iot_hue_lightchange",
+      0.053
+     ]
+    ]
+   },
+   {
+    "id": "m3103",
+    "label": "music_dislikeness",
+    "answer": "music_dislikeness",
+    "right": true,
+    "probability": 0.352,
+    "top": [
+     [
+      "music_dislikeness",
+      0.352
+     ],
+     [
+      "music_settings",
+      0.223
+     ],
+     [
+      "play_music",
+      0.098
+     ]
+    ]
+   },
+   {
+    "id": "m6166",
+    "label": "audio_volume_mute",
+    "answer": "audio_volume_mute",
+    "right": true,
+    "probability": 0.875,
+    "top": [
+     [
+      "audio_volume_mute",
+      0.875
+     ],
+     [
+      "alarm_set",
+      0.036
+     ],
+     [
+      "audio_volume_down",
+      0.03
+     ]
+    ]
+   },
+   {
+    "id": "m6093",
+    "label": "weather_query",
+    "answer": "weather_query",
+    "right": true,
+    "probability": 0.451,
+    "top": [
+     [
+      "weather_query",
+      0.451
+     ],
+     [
+      "general_quirky",
+      0.151
+     ],
+     [
+      "qa_factoid",
+      0.084
+     ]
+    ]
+   },
+   {
+    "id": "m7817",
+    "label": "calendar_query",
+    "answer": "calendar_query",
+    "right": true,
+    "probability": 0.881,
+    "top": [
+     [
+      "calendar_query",
+      0.881
+     ],
+     [
+      "calendar_set",
+      0.048
+     ],
+     [
+      "calendar_remove",
       0.01
      ]
     ]
@@ -24304,19 +24724,19 @@
     "label": "audio_volume_up",
     "answer": "audio_volume_up",
     "right": true,
-    "probability": 0.756,
+    "probability": 0.773,
     "top": [
      [
       "audio_volume_up",
-      0.756
+      0.773
      ],
      [
       "iot_hue_lightup",
-      0.059
+      0.058
      ],
      [
       "audio_volume_down",
-      0.034
+      0.021
      ]
     ]
    },
@@ -24333,11 +24753,11 @@
      ],
      [
       "general_joke",
-      0.079
+      0.073
      ],
      [
       "qa_factoid",
-      0.023
+      0.035
      ]
     ]
    },
@@ -24346,19 +24766,40 @@
     "label": "alarm_query",
     "answer": "alarm_query",
     "right": true,
-    "probability": 0.841,
+    "probability": 0.861,
     "top": [
      [
       "alarm_query",
-      0.841
+      0.861
      ],
      [
       "alarm_set",
-      0.083
+      0.067
      ],
      [
       "calendar_query",
-      0.033
+      0.026
+     ]
+    ]
+   },
+   {
+    "id": "m17111",
+    "label": "email_querycontact",
+    "answer": "email_querycontact",
+    "right": true,
+    "probability": 0.891,
+    "top": [
+     [
+      "email_querycontact",
+      0.891
+     ],
+     [
+      "email_addcontact",
+      0.037
+     ],
+     [
+      "email_query",
+      0.035
      ]
     ]
    },
@@ -24367,19 +24808,19 @@
     "label": "iot_hue_lightup",
     "answer": "iot_hue_lightup",
     "right": true,
-    "probability": 0.189,
+    "probability": 0.22,
     "top": [
      [
       "iot_hue_lightup",
-      0.189
+      0.22
      ],
      [
       "audio_volume_up",
-      0.157
+      0.146
      ],
      [
-      "audio_volume_other",
-      0.109
+      "general_quirky",
+      0.106
      ]
     ]
    },
@@ -24388,19 +24829,19 @@
     "label": "takeaway_query",
     "answer": "takeaway_query",
     "right": true,
-    "probability": 0.763,
+    "probability": 0.884,
     "top": [
      [
       "takeaway_query",
-      0.763
+      0.884
      ],
      [
       "takeaway_order",
-      0.186
+      0.066
      ],
      [
       "general_quirky",
-      0.007
+      0.009
      ]
     ]
    },
@@ -24409,19 +24850,19 @@
     "label": "audio_volume_mute",
     "answer": "audio_volume_mute",
     "right": true,
-    "probability": 0.411,
+    "probability": 0.473,
     "top": [
      [
       "audio_volume_mute",
-      0.411
+      0.473
      ],
      [
-      "audio_volume_down",
-      0.165
+      "alarm_set",
+      0.166
      ],
      [
-      "iot_hue_lightoff",
-      0.064
+      "general_quirky",
+      0.073
      ]
     ]
    },
@@ -24430,19 +24871,19 @@
     "label": "news_query",
     "answer": "general_quirky",
     "right": false,
-    "probability": 0.138,
+    "probability": 0.126,
     "top": [
      [
       "general_quirky",
-      0.138
+      0.126
      ],
      [
       "qa_factoid",
-      0.121
+      0.076
      ],
      [
       "recommendation_movies",
-      0.08
+      0.066
      ]
     ]
    },
@@ -24451,15 +24892,15 @@
     "label": "qa_definition",
     "answer": "qa_definition",
     "right": true,
-    "probability": 0.881,
+    "probability": 0.882,
     "top": [
      [
       "qa_definition",
-      0.881
+      0.882
      ],
      [
       "qa_factoid",
-      0.052
+      0.05
      ],
      [
       "general_quirky",
@@ -24468,23 +24909,44 @@
     ]
    },
    {
+    "id": "m4854",
+    "label": "audio_volume_mute",
+    "answer": "audio_volume_mute",
+    "right": true,
+    "probability": 0.877,
+    "top": [
+     [
+      "audio_volume_mute",
+      0.877
+     ],
+     [
+      "audio_volume_down",
+      0.063
+     ],
+     [
+      "audio_volume_other",
+      0.014
+     ]
+    ]
+   },
+   {
     "id": "m4130",
     "label": "alarm_query",
     "answer": "alarm_set",
     "right": false,
-    "probability": 0.477,
+    "probability": 0.43,
     "top": [
      [
       "alarm_set",
-      0.477
+      0.43
      ],
      [
       "alarm_query",
-      0.302
+      0.393
      ],
      [
-      "calendar_set",
-      0.056
+      "alarm_remove",
+      0.037
      ]
     ]
    },
@@ -24493,19 +24955,19 @@
     "label": "audio_volume_other",
     "answer": "audio_volume_other",
     "right": true,
-    "probability": 0.555,
+    "probability": 0.699,
     "top": [
      [
       "audio_volume_other",
-      0.555
+      0.699
      ],
      [
       "music_settings",
-      0.186
+      0.086
      ],
      [
-      "audio_volume_mute",
-      0.06
+      "audio_volume_down",
+      0.045
      ]
     ]
    },
@@ -24514,19 +24976,19 @@
     "label": "calendar_set",
     "answer": "calendar_query",
     "right": false,
-    "probability": 0.764,
+    "probability": 0.839,
     "top": [
      [
       "calendar_query",
-      0.764
+      0.839
      ],
      [
       "calendar_set",
-      0.082
+      0.075
      ],
      [
       "datetime_query",
-      0.065
+      0.018
      ]
     ]
    },
@@ -24535,19 +24997,19 @@
     "label": "iot_hue_lighton",
     "answer": "iot_hue_lightdim",
     "right": false,
-    "probability": 0.792,
+    "probability": 0.77,
     "top": [
      [
       "iot_hue_lightdim",
-      0.792
+      0.77
      ],
      [
       "iot_hue_lightoff",
-      0.059
+      0.079
      ],
      [
       "iot_hue_lightup",
-      0.038
+      0.033
      ]
     ]
    },
@@ -24556,18 +25018,1511 @@
     "label": "iot_hue_lighton",
     "answer": "iot_hue_lighton",
     "right": true,
-    "probability": 0.865,
+    "probability": 0.724,
     "top": [
      [
       "iot_hue_lighton",
-      0.865
+      0.724
      ],
      [
       "iot_wemo_on",
-      0.085
+      0.212
      ],
      [
       "iot_hue_lightchange",
+      0.023
+     ]
+    ]
+   }
+  ],
+  "d1.3-ultra": [
+   {
+    "id": "m944",
+    "label": "datetime_convert",
+    "answer": "datetime_query",
+    "right": false,
+    "probability": 0.765,
+    "top": [
+     [
+      "datetime_query",
+      0.765
+     ],
+     [
+      "datetime_convert",
+      0.159
+     ],
+     [
+      "qa_factoid",
+      0.038
+     ]
+    ]
+   },
+   {
+    "id": "m16781",
+    "label": "email_addcontact",
+    "answer": "email_addcontact",
+    "right": true,
+    "probability": 0.755,
+    "top": [
+     [
+      "email_addcontact",
+      0.755
+     ],
+     [
+      "email_sendemail",
+      0.207
+     ],
+     [
+      "email_query",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "m2255",
+    "label": "takeaway_order",
+    "answer": "takeaway_query",
+    "right": false,
+    "probability": 0.64,
+    "top": [
+     [
+      "takeaway_query",
+      0.64
+     ],
+     [
+      "takeaway_order",
+      0.306
+     ],
+     [
+      "qa_factoid",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "m9700",
+    "label": "play_audiobook",
+    "answer": "play_audiobook",
+    "right": true,
+    "probability": 0.892,
+    "top": [
+     [
+      "play_audiobook",
+      0.892
+     ],
+     [
+      "play_podcasts",
+      0.033
+     ],
+     [
+      "qa_factoid",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "m13372",
+    "label": "general_quirky",
+    "answer": "qa_factoid",
+    "right": false,
+    "probability": 0.558,
+    "top": [
+     [
+      "qa_factoid",
+      0.558
+     ],
+     [
+      "calendar_query",
+      0.133
+     ],
+     [
+      "general_quirky",
+      0.076
+     ]
+    ]
+   },
+   {
+    "id": "m1076",
+    "label": "music_dislikeness",
+    "answer": "play_music",
+    "right": false,
+    "probability": 0.571,
+    "top": [
+     [
+      "play_music",
+      0.571
+     ],
+     [
+      "music_dislikeness",
+      0.164
+     ],
+     [
+      "music_settings",
+      0.049
+     ]
+    ]
+   },
+   {
+    "id": "m2016",
+    "label": "iot_hue_lightdim",
+    "answer": "iot_hue_lightoff",
+    "right": false,
+    "probability": 0.668,
+    "top": [
+     [
+      "iot_hue_lightoff",
+      0.668
+     ],
+     [
+      "iot_hue_lightdim",
+      0.175
+     ],
+     [
+      "iot_wemo_off",
+      0.083
+     ]
+    ]
+   },
+   {
+    "id": "m14889",
+    "label": "qa_definition",
+    "answer": "qa_definition",
+    "right": true,
+    "probability": 0.479,
+    "top": [
+     [
+      "qa_definition",
+      0.479
+     ],
+     [
+      "qa_factoid",
+      0.229
+     ],
+     [
+      "general_quirky",
+      0.181
+     ]
+    ]
+   },
+   {
+    "id": "m6973",
+    "label": "calendar_set",
+    "answer": "calendar_set",
+    "right": true,
+    "probability": 0.831,
+    "top": [
+     [
+      "calendar_set",
+      0.831
+     ],
+     [
+      "alarm_set",
+      0.125
+     ],
+     [
+      "calendar_query",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "m11353",
+    "label": "play_podcasts",
+    "answer": "play_podcasts",
+    "right": true,
+    "probability": 0.873,
+    "top": [
+     [
+      "play_podcasts",
+      0.873
+     ],
+     [
+      "qa_definition",
+      0.06
+     ],
+     [
+      "qa_factoid",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "m5911",
+    "label": "music_settings",
+    "answer": "music_settings",
+    "right": true,
+    "probability": 0.57,
+    "top": [
+     [
+      "music_settings",
+      0.57
+     ],
+     [
+      "play_music",
+      0.327
+     ],
+     [
+      "music_query",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "m11812",
+    "label": "recommendation_movies",
+    "answer": "recommendation_movies",
+    "right": true,
+    "probability": 0.805,
+    "top": [
+     [
+      "recommendation_movies",
+      0.805
+     ],
+     [
+      "recommendation_events",
+      0.08
+     ],
+     [
+      "qa_factoid",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "m5912",
+    "label": "music_settings",
+    "answer": "music_dislikeness",
+    "right": false,
+    "probability": 0.685,
+    "top": [
+     [
+      "music_dislikeness",
+      0.685
+     ],
+     [
+      "music_settings",
+      0.062
+     ],
+     [
+      "audio_volume_mute",
+      0.054
+     ]
+    ]
+   },
+   {
+    "id": "m6055",
+    "label": "iot_hue_lightoff",
+    "answer": "iot_hue_lighton",
+    "right": false,
+    "probability": 0.285,
+    "top": [
+     [
+      "iot_hue_lighton",
+      0.285
+     ],
+     [
+      "iot_wemo_on",
+      0.142
+     ],
+     [
+      "general_quirky",
+      0.103
+     ]
+    ]
+   },
+   {
+    "id": "m2174",
+    "label": "music_query",
+    "answer": "music_query",
+    "right": true,
+    "probability": 0.818,
+    "top": [
+     [
+      "music_query",
+      0.818
+     ],
+     [
+      "qa_factoid",
+      0.112
+     ],
+     [
+      "general_quirky",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "m4702",
+    "label": "audio_volume_up",
+    "answer": "iot_wemo_on",
+    "right": false,
+    "probability": 0.555,
+    "top": [
+     [
+      "iot_wemo_on",
+      0.555
+     ],
+     [
+      "audio_volume_up",
+      0.126
+     ],
+     [
+      "audio_volume_mute",
+      0.051
+     ]
+    ]
+   },
+   {
+    "id": "m2578",
+    "label": "iot_hue_lightoff",
+    "answer": "iot_hue_lightoff",
+    "right": true,
+    "probability": 0.689,
+    "top": [
+     [
+      "iot_hue_lightoff",
+      0.689
+     ],
+     [
+      "iot_wemo_off",
+      0.249
+     ],
+     [
+      "iot_wemo_on",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "m5497",
+    "label": "datetime_convert",
+    "answer": "datetime_query",
+    "right": false,
+    "probability": 0.81,
+    "top": [
+     [
+      "datetime_query",
+      0.81
+     ],
+     [
+      "datetime_convert",
+      0.133
+     ],
+     [
+      "qa_factoid",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": "m10571",
+    "label": "lists_query",
+    "answer": "general_greet",
+    "right": false,
+    "probability": 0.275,
+    "top": [
+     [
+      "general_greet",
+      0.275
+     ],
+     [
+      "general_quirky",
+      0.24
+     ],
+     [
+      "qa_factoid",
+      0.083
+     ]
+    ]
+   },
+   {
+    "id": "m5324",
+    "label": "takeaway_query",
+    "answer": "takeaway_query",
+    "right": true,
+    "probability": 0.779,
+    "top": [
+     [
+      "takeaway_query",
+      0.779
+     ],
+     [
+      "takeaway_order",
+      0.112
+     ],
+     [
+      "general_quirky",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": "m15199",
+    "label": "social_query",
+    "answer": "news_query",
+    "right": false,
+    "probability": 0.268,
+    "top": [
+     [
+      "news_query",
+      0.268
+     ],
+     [
+      "calendar_query",
+      0.169
+     ],
+     [
+      "general_quirky",
+      0.147
+     ]
+    ]
+   },
+   {
+    "id": "m4171",
+    "label": "iot_hue_lightoff",
+    "answer": "iot_hue_lightoff",
+    "right": true,
+    "probability": 0.84,
+    "top": [
+     [
+      "iot_hue_lightoff",
+      0.84
+     ],
+     [
+      "iot_wemo_off",
+      0.11
+     ],
+     [
+      "iot_hue_lightdim",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "m15203",
+    "label": "social_query",
+    "answer": "news_query",
+    "right": false,
+    "probability": 0.858,
+    "top": [
+     [
+      "news_query",
+      0.858
+     ],
+     [
+      "qa_factoid",
+      0.043
+     ],
+     [
+      "social_query",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "m14917",
+    "label": "qa_factoid",
+    "answer": "music_query",
+    "right": false,
+    "probability": 0.702,
+    "top": [
+     [
+      "music_query",
+      0.702
+     ],
+     [
+      "qa_factoid",
+      0.232
+     ],
+     [
+      "general_quirky",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "m2134",
+    "label": "alarm_set",
+    "answer": "alarm_set",
+    "right": true,
+    "probability": 0.858,
+    "top": [
+     [
+      "alarm_set",
+      0.858
+     ],
+     [
+      "general_quirky",
+      0.027
+     ],
+     [
+      "alarm_query",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "m15565",
+    "label": "social_post",
+    "answer": "social_post",
+    "right": true,
+    "probability": 0.469,
+    "top": [
+     [
+      "social_post",
+      0.469
+     ],
+     [
+      "general_quirky",
+      0.117
+     ],
+     [
+      "email_sendemail",
+      0.066
+     ]
+    ]
+   },
+   {
+    "id": "m50",
+    "label": "datetime_convert",
+    "answer": "datetime_query",
+    "right": false,
+    "probability": 0.847,
+    "top": [
+     [
+      "datetime_query",
+      0.847
+     ],
+     [
+      "datetime_convert",
+      0.111
+     ],
+     [
+      "alarm_query",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "m9554",
+    "label": "play_radio",
+    "answer": "play_radio",
+    "right": true,
+    "probability": 0.874,
+    "top": [
+     [
+      "play_radio",
+      0.874
+     ],
+     [
+      "play_music",
+      0.095
+     ],
+     [
+      "play_podcasts",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": "m12264",
+    "label": "transport_query",
+    "answer": "datetime_query",
+    "right": false,
+    "probability": 0.217,
+    "top": [
+     [
+      "datetime_query",
+      0.217
+     ],
+     [
+      "weather_query",
+      0.181
+     ],
+     [
+      "qa_factoid",
+      0.104
+     ]
+    ]
+   },
+   {
+    "id": "m8322",
+    "label": "general_quirky",
+    "answer": "recommendation_events",
+    "right": false,
+    "probability": 0.361,
+    "top": [
+     [
+      "recommendation_events",
+      0.361
+     ],
+     [
+      "calendar_query",
+      0.238
+     ],
+     [
+      "qa_factoid",
+      0.18
+     ]
+    ]
+   },
+   {
+    "id": "m14792",
+    "label": "recommendation_locations",
+    "answer": "recommendation_locations",
+    "right": true,
+    "probability": 0.627,
+    "top": [
+     [
+      "recommendation_locations",
+      0.627
+     ],
+     [
+      "qa_factoid",
+      0.113
+     ],
+     [
+      "general_quirky",
+      0.062
+     ]
+    ]
+   },
+   {
+    "id": "m7219",
+    "label": "calendar_query",
+    "answer": "calendar_set",
+    "right": false,
+    "probability": 0.573,
+    "top": [
+     [
+      "calendar_set",
+      0.573
+     ],
+     [
+      "alarm_query",
+      0.137
+     ],
+     [
+      "calendar_query",
+      0.125
+     ]
+    ]
+   },
+   {
+    "id": "m14481",
+    "label": "general_quirky",
+    "answer": "general_quirky",
+    "right": true,
+    "probability": 0.414,
+    "top": [
+     [
+      "general_quirky",
+      0.414
+     ],
+     [
+      "qa_factoid",
+      0.197
+     ],
+     [
+      "weather_query",
+      0.065
+     ]
+    ]
+   },
+   {
+    "id": "m6376",
+    "label": "recommendation_movies",
+    "answer": "recommendation_movies",
+    "right": true,
+    "probability": 0.864,
+    "top": [
+     [
+      "recommendation_movies",
+      0.864
+     ],
+     [
+      "qa_factoid",
+      0.094
+     ],
+     [
+      "general_quirky",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "m11904",
+    "label": "recommendation_events",
+    "answer": "recommendation_events",
+    "right": true,
+    "probability": 0.887,
+    "top": [
+     [
+      "recommendation_events",
+      0.887
+     ],
+     [
+      "calendar_query",
+      0.033
+     ],
+     [
+      "qa_factoid",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "m11845",
+    "label": "recommendation_events",
+    "answer": "recommendation_events",
+    "right": true,
+    "probability": 0.896,
+    "top": [
+     [
+      "recommendation_events",
+      0.896
+     ],
+     [
+      "calendar_query",
+      0.034
+     ],
+     [
+      "qa_factoid",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "m9562",
+    "label": "play_radio",
+    "answer": "play_radio",
+    "right": true,
+    "probability": 0.584,
+    "top": [
+     [
+      "play_radio",
+      0.584
+     ],
+     [
+      "play_podcasts",
+      0.279
+     ],
+     [
+      "play_audiobook",
+      0.032
+     ]
+    ]
+   },
+   {
+    "id": "m730",
+    "label": "iot_hue_lightoff",
+    "answer": "iot_hue_lightoff",
+    "right": true,
+    "probability": 0.772,
+    "top": [
+     [
+      "iot_hue_lightoff",
+      0.772
+     ],
+     [
+      "iot_wemo_off",
+      0.16
+     ],
+     [
+      "iot_hue_lighton",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "m3834",
+    "label": "iot_hue_lightdim",
+    "answer": "iot_hue_lightoff",
+    "right": false,
+    "probability": 0.813,
+    "top": [
+     [
+      "iot_hue_lightoff",
+      0.813
+     ],
+     [
+      "iot_wemo_off",
+      0.097
+     ],
+     [
+      "iot_hue_lightdim",
+      0.028
+     ]
+    ]
+   },
+   {
+    "id": "m13199",
+    "label": "qa_maths",
+    "answer": "qa_maths",
+    "right": true,
+    "probability": 0.566,
+    "top": [
+     [
+      "qa_maths",
+      0.566
+     ],
+     [
+      "qa_definition",
+      0.155
+     ],
+     [
+      "general_quirky",
+      0.141
+     ]
+    ]
+   },
+   {
+    "id": "m3204",
+    "label": "music_likeness",
+    "answer": "music_likeness",
+    "right": true,
+    "probability": 0.746,
+    "top": [
+     [
+      "music_likeness",
+      0.746
+     ],
+     [
+      "music_dislikeness",
+      0.135
+     ],
+     [
+      "music_settings",
+      0.028
+     ]
+    ]
+   },
+   {
+    "id": "m2351",
+    "label": "iot_hue_lightchange",
+    "answer": "iot_hue_lightchange",
+    "right": true,
+    "probability": 0.556,
+    "top": [
+     [
+      "iot_hue_lightchange",
+      0.556
+     ],
+     [
+      "iot_hue_lightdim",
+      0.334
+     ],
+     [
+      "iot_hue_lightup",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "m10931",
+    "label": "lists_query",
+    "answer": "music_query",
+    "right": false,
+    "probability": 0.86,
+    "top": [
+     [
+      "music_query",
+      0.86
+     ],
+     [
+      "play_music",
+      0.098
+     ],
+     [
+      "music_likeness",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "m12982",
+    "label": "qa_definition",
+    "answer": "qa_definition",
+    "right": true,
+    "probability": 0.857,
+    "top": [
+     [
+      "qa_definition",
+      0.857
+     ],
+     [
+      "weather_query",
+      0.064
+     ],
+     [
+      "qa_factoid",
+      0.031
+     ]
+    ]
+   },
+   {
+    "id": "m12797",
+    "label": "transport_query",
+    "answer": "transport_query",
+    "right": true,
+    "probability": 0.688,
+    "top": [
+     [
+      "transport_query",
+      0.688
+     ],
+     [
+      "transport_ticket",
+      0.207
+     ],
+     [
+      "qa_factoid",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "m11920",
+    "label": "recommendation_movies",
+    "answer": "recommendation_movies",
+    "right": true,
+    "probability": 0.818,
+    "top": [
+     [
+      "recommendation_movies",
+      0.818
+     ],
+     [
+      "qa_factoid",
+      0.093
+     ],
+     [
+      "recommendation_events",
+      0.032
+     ]
+    ]
+   },
+   {
+    "id": "m14429",
+    "label": "qa_definition",
+    "answer": "qa_definition",
+    "right": true,
+    "probability": 0.86,
+    "top": [
+     [
+      "qa_definition",
+      0.86
+     ],
+     [
+      "qa_factoid",
+      0.078
+     ],
+     [
+      "general_quirky",
+      0.037
+     ]
+    ]
+   },
+   {
+    "id": "m494",
+    "label": "general_joke",
+    "answer": "general_joke",
+    "right": true,
+    "probability": 0.626,
+    "top": [
+     [
+      "general_joke",
+      0.626
+     ],
+     [
+      "general_quirky",
+      0.206
+     ],
+     [
+      "music_dislikeness",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "m4166",
+    "label": "audio_volume_other",
+    "answer": "audio_volume_up",
+    "right": false,
+    "probability": 0.822,
+    "top": [
+     [
+      "audio_volume_up",
+      0.822
+     ],
+     [
+      "audio_volume_other",
+      0.123
+     ],
+     [
+      "general_quirky",
+      0.005
+     ]
+    ]
+   },
+   {
+    "id": "m13242",
+    "label": "general_quirky",
+    "answer": "cooking_recipe",
+    "right": false,
+    "probability": 0.881,
+    "top": [
+     [
+      "cooking_recipe",
+      0.881
+     ],
+     [
+      "cooking_query",
+      0.035
+     ],
+     [
+      "qa_factoid",
+      0.027
+     ]
+    ]
+   },
+   {
+    "id": "m2056",
+    "label": "music_dislikeness",
+    "answer": "music_dislikeness",
+    "right": true,
+    "probability": 0.88,
+    "top": [
+     [
+      "music_dislikeness",
+      0.88
+     ],
+     [
+      "music_settings",
+      0.027
+     ],
+     [
+      "lists_remove",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "m5579",
+    "label": "audio_volume_other",
+    "answer": "audio_volume_other",
+    "right": true,
+    "probability": 0.894,
+    "top": [
+     [
+      "audio_volume_other",
+      0.894
+     ],
+     [
+      "audio_volume_up",
+      0.031
+     ],
+     [
+      "audio_volume_down",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "m2387",
+    "label": "music_query",
+    "answer": "music_query",
+    "right": true,
+    "probability": 0.9,
+    "top": [
+     [
+      "music_query",
+      0.9
+     ],
+     [
+      "qa_factoid",
+      0.056
+     ],
+     [
+      "general_quirky",
+      0.016
+     ]
+    ]
+   },
+   {
+    "id": "m13853",
+    "label": "qa_factoid",
+    "answer": "qa_factoid",
+    "right": true,
+    "probability": 0.852,
+    "top": [
+     [
+      "qa_factoid",
+      0.852
+     ],
+     [
+      "general_quirky",
+      0.097
+     ],
+     [
+      "recommendation_locations",
+      0.013
+     ]
+    ]
+   },
+   {
+    "id": "m2403",
+    "label": "iot_hue_lightup",
+    "answer": "iot_hue_lightup",
+    "right": true,
+    "probability": 0.871,
+    "top": [
+     [
+      "iot_hue_lightup",
+      0.871
+     ],
+     [
+      "iot_hue_lighton",
+      0.028
+     ],
+     [
+      "iot_hue_lightdim",
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "m3103",
+    "label": "music_dislikeness",
+    "answer": "music_dislikeness",
+    "right": true,
+    "probability": 0.88,
+    "top": [
+     [
+      "music_dislikeness",
+      0.88
+     ],
+     [
+      "music_settings",
+      0.027
+     ],
+     [
+      "lists_remove",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "m6093",
+    "label": "weather_query",
+    "answer": "weather_query",
+    "right": true,
+    "probability": 0.886,
+    "top": [
+     [
+      "weather_query",
+      0.886
+     ],
+     [
+      "general_quirky",
+      0.04
+     ],
+     [
+      "qa_factoid",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "m1640",
+    "label": "audio_volume_up",
+    "answer": "audio_volume_up",
+    "right": true,
+    "probability": 0.737,
+    "top": [
+     [
+      "audio_volume_up",
+      0.737
+     ],
+     [
+      "iot_hue_lightup",
+      0.101
+     ],
+     [
+      "audio_volume_other",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": "m1072",
+    "label": "iot_hue_lightup",
+    "answer": "iot_hue_lightup",
+    "right": true,
+    "probability": 0.644,
+    "top": [
+     [
+      "iot_hue_lightup",
+      0.644
+     ],
+     [
+      "audio_volume_other",
+      0.077
+     ],
+     [
+      "audio_volume_up",
+      0.067
+     ]
+    ]
+   },
+   {
+    "id": "m9827",
+    "label": "play_audiobook",
+    "answer": "play_audiobook",
+    "right": true,
+    "probability": 0.875,
+    "top": [
+     [
+      "play_audiobook",
+      0.875
+     ],
+     [
+      "play_music",
+      0.075
+     ],
+     [
+      "play_podcasts",
+      0.014
+     ]
+    ]
+   },
+   {
+    "id": "m168",
+    "label": "takeaway_query",
+    "answer": "takeaway_query",
+    "right": true,
+    "probability": 0.736,
+    "top": [
+     [
+      "takeaway_query",
+      0.736
+     ],
+     [
+      "takeaway_order",
+      0.116
+     ],
+     [
+      "general_quirky",
+      0.036
+     ]
+    ]
+   },
+   {
+    "id": "m6064",
+    "label": "audio_volume_mute",
+    "answer": "audio_volume_mute",
+    "right": true,
+    "probability": 0.78,
+    "top": [
+     [
+      "audio_volume_mute",
+      0.78
+     ],
+     [
+      "general_quirky",
+      0.089
+     ],
+     [
+      "audio_volume_other",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "m1084",
+    "label": "news_query",
+    "answer": "general_quirky",
+    "right": false,
+    "probability": 0.118,
+    "top": [
+     [
+      "general_quirky",
+      0.118
+     ],
+     [
+      "takeaway_query",
+      0.057
+     ],
+     [
+      "qa_definition",
+      0.051
+     ]
+    ]
+   },
+   {
+    "id": "m1377",
+    "label": "iot_hue_lightoff",
+    "answer": "iot_hue_lightoff",
+    "right": true,
+    "probability": 0.829,
+    "top": [
+     [
+      "iot_hue_lightoff",
+      0.829
+     ],
+     [
+      "iot_wemo_off",
+      0.119
+     ],
+     [
+      "iot_hue_lighton",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "m13552",
+    "label": "qa_maths",
+    "answer": "qa_maths",
+    "right": true,
+    "probability": 0.866,
+    "top": [
+     [
+      "qa_maths",
+      0.866
+     ],
+     [
+      "general_quirky",
+      0.037
+     ],
+     [
+      "datetime_query",
+      0.027
+     ]
+    ]
+   },
+   {
+    "id": "m4130",
+    "label": "alarm_query",
+    "answer": "alarm_set",
+    "right": false,
+    "probability": 0.569,
+    "top": [
+     [
+      "alarm_set",
+      0.569
+     ],
+     [
+      "alarm_query",
+      0.327
+     ],
+     [
+      "calendar_set",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "m5812",
+    "label": "audio_volume_other",
+    "answer": "music_settings",
+    "right": false,
+    "probability": 0.681,
+    "top": [
+     [
+      "music_settings",
+      0.681
+     ],
+     [
+      "audio_volume_other",
+      0.224
+     ],
+     [
+      "audio_volume_mute",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "m8978",
+    "label": "calendar_set",
+    "answer": "calendar_set",
+    "right": true,
+    "probability": 0.872,
+    "top": [
+     [
+      "calendar_set",
+      0.872
+     ],
+     [
+      "alarm_set",
+      0.052
+     ],
+     [
+      "calendar_query",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "m11778",
+    "label": "recommendation_locations",
+    "answer": "recommendation_locations",
+    "right": true,
+    "probability": 0.856,
+    "top": [
+     [
+      "recommendation_locations",
+      0.856
+     ],
+     [
+      "qa_factoid",
+      0.037
+     ],
+     [
+      "recommendation_events",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": "m14",
+    "label": "iot_hue_lighton",
+    "answer": "iot_hue_lightdim",
+    "right": false,
+    "probability": 0.908,
+    "top": [
+     [
+      "iot_hue_lightdim",
+      0.908
+     ],
+     [
+      "audio_volume_down",
+      0.043
+     ],
+     [
+      "iot_hue_lightup",
+      0.014
+     ]
+    ]
+   },
+   {
+    "id": "m3522",
+    "label": "iot_hue_lighton",
+    "answer": "iot_hue_lighton",
+    "right": true,
+    "probability": 0.776,
+    "top": [
+     [
+      "iot_hue_lighton",
+      0.776
+     ],
+     [
+      "iot_wemo_on",
+      0.154
+     ],
+     [
+      "iot_hue_lightup",
       0.015
      ]
     ]
@@ -56028,7 +57983,838 @@
    "rule": "out-of-fold",
    "n": 201,
    "raw_value": 1.0,
-   "cv_value": 0.8109452736318408,
+   "cv_value": 0.8009950248756219,
+   "threshold_sweep": [],
+   "distribution": [],
+   "calibration": [],
+   "selection_sweep": [
+    {
+     "min_probability": 0.0,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.01,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.02,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.03,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.04,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.05,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.06,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.07,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.08,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.09,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.1,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.11,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.12,
+     "coverage": 1.0,
+     "sure_accuracy": 0.8656716417910447,
+     "accepted": 201,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.13,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.87,
+     "accepted": 200,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.14,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.87,
+     "accepted": 200,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.15,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.87,
+     "accepted": 200,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.16,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.87,
+     "accepted": 200,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.17,
+     "coverage": 0.9900497512437811,
+     "sure_accuracy": 0.8693467336683417,
+     "accepted": 199,
+     "correct": 173,
+     "total": 201
+    },
+    {
+     "min_probability": 0.18,
+     "coverage": 0.9850746268656716,
+     "sure_accuracy": 0.8737373737373737,
+     "accepted": 198,
+     "correct": 173,
+     "total": 201
+    },
+    {
+     "min_probability": 0.19,
+     "coverage": 0.9850746268656716,
+     "sure_accuracy": 0.8737373737373737,
+     "accepted": 198,
+     "correct": 173,
+     "total": 201
+    },
+    {
+     "min_probability": 0.2,
+     "coverage": 0.9850746268656716,
+     "sure_accuracy": 0.8737373737373737,
+     "accepted": 198,
+     "correct": 173,
+     "total": 201
+    },
+    {
+     "min_probability": 0.21,
+     "coverage": 0.9850746268656716,
+     "sure_accuracy": 0.8737373737373737,
+     "accepted": 198,
+     "correct": 173,
+     "total": 201
+    },
+    {
+     "min_probability": 0.22,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8724489795918368,
+     "accepted": 196,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.23,
+     "coverage": 0.9701492537313433,
+     "sure_accuracy": 0.8769230769230769,
+     "accepted": 195,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.24,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.8814432989690721,
+     "accepted": 194,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.25,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.8814432989690721,
+     "accepted": 194,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.26,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.8814432989690721,
+     "accepted": 194,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.27,
+     "coverage": 0.9601990049751243,
+     "sure_accuracy": 0.8860103626943006,
+     "accepted": 193,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.28,
+     "coverage": 0.9601990049751243,
+     "sure_accuracy": 0.8860103626943006,
+     "accepted": 193,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.29,
+     "coverage": 0.9601990049751243,
+     "sure_accuracy": 0.8860103626943006,
+     "accepted": 193,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.3,
+     "coverage": 0.9601990049751243,
+     "sure_accuracy": 0.8860103626943006,
+     "accepted": 193,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.31,
+     "coverage": 0.9601990049751243,
+     "sure_accuracy": 0.8860103626943006,
+     "accepted": 193,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.32,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.890625,
+     "accepted": 192,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.33,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.890625,
+     "accepted": 192,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.34,
+     "coverage": 0.945273631840796,
+     "sure_accuracy": 0.9,
+     "accepted": 190,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.35000000000000003,
+     "coverage": 0.945273631840796,
+     "sure_accuracy": 0.9,
+     "accepted": 190,
+     "correct": 171,
+     "total": 201
+    },
+    {
+     "min_probability": 0.36,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.37,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.38,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.39,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.4,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.41000000000000003,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.42,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.43,
+     "coverage": 0.9303482587064676,
+     "sure_accuracy": 0.9037433155080213,
+     "accepted": 187,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.44,
+     "coverage": 0.9253731343283582,
+     "sure_accuracy": 0.9086021505376344,
+     "accepted": 186,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.45,
+     "coverage": 0.9253731343283582,
+     "sure_accuracy": 0.9086021505376344,
+     "accepted": 186,
+     "correct": 169,
+     "total": 201
+    },
+    {
+     "min_probability": 0.46,
+     "coverage": 0.9154228855721394,
+     "sure_accuracy": 0.9130434782608695,
+     "accepted": 184,
+     "correct": 168,
+     "total": 201
+    },
+    {
+     "min_probability": 0.47000000000000003,
+     "coverage": 0.9104477611940298,
+     "sure_accuracy": 0.912568306010929,
+     "accepted": 183,
+     "correct": 167,
+     "total": 201
+    },
+    {
+     "min_probability": 0.48,
+     "coverage": 0.9054726368159204,
+     "sure_accuracy": 0.9120879120879121,
+     "accepted": 182,
+     "correct": 166,
+     "total": 201
+    },
+    {
+     "min_probability": 0.49,
+     "coverage": 0.9054726368159204,
+     "sure_accuracy": 0.9120879120879121,
+     "accepted": 182,
+     "correct": 166,
+     "total": 201
+    },
+    {
+     "min_probability": 0.5,
+     "coverage": 0.9054726368159204,
+     "sure_accuracy": 0.9120879120879121,
+     "accepted": 182,
+     "correct": 166,
+     "total": 201
+    },
+    {
+     "min_probability": 0.51,
+     "coverage": 0.900497512437811,
+     "sure_accuracy": 0.9171270718232044,
+     "accepted": 181,
+     "correct": 166,
+     "total": 201
+    },
+    {
+     "min_probability": 0.52,
+     "coverage": 0.8955223880597015,
+     "sure_accuracy": 0.9166666666666666,
+     "accepted": 180,
+     "correct": 165,
+     "total": 201
+    },
+    {
+     "min_probability": 0.53,
+     "coverage": 0.8905472636815921,
+     "sure_accuracy": 0.9162011173184358,
+     "accepted": 179,
+     "correct": 164,
+     "total": 201
+    },
+    {
+     "min_probability": 0.54,
+     "coverage": 0.8805970149253731,
+     "sure_accuracy": 0.9209039548022598,
+     "accepted": 177,
+     "correct": 163,
+     "total": 201
+    },
+    {
+     "min_probability": 0.55,
+     "coverage": 0.8756218905472637,
+     "sure_accuracy": 0.9204545454545454,
+     "accepted": 176,
+     "correct": 162,
+     "total": 201
+    },
+    {
+     "min_probability": 0.56,
+     "coverage": 0.8656716417910447,
+     "sure_accuracy": 0.9252873563218391,
+     "accepted": 174,
+     "correct": 161,
+     "total": 201
+    },
+    {
+     "min_probability": 0.5700000000000001,
+     "coverage": 0.8656716417910447,
+     "sure_accuracy": 0.9252873563218391,
+     "accepted": 174,
+     "correct": 161,
+     "total": 201
+    },
+    {
+     "min_probability": 0.58,
+     "coverage": 0.8606965174129353,
+     "sure_accuracy": 0.930635838150289,
+     "accepted": 173,
+     "correct": 161,
+     "total": 201
+    },
+    {
+     "min_probability": 0.59,
+     "coverage": 0.8557213930348259,
+     "sure_accuracy": 0.9302325581395349,
+     "accepted": 172,
+     "correct": 160,
+     "total": 201
+    },
+    {
+     "min_probability": 0.6,
+     "coverage": 0.8507462686567164,
+     "sure_accuracy": 0.9298245614035088,
+     "accepted": 171,
+     "correct": 159,
+     "total": 201
+    },
+    {
+     "min_probability": 0.61,
+     "coverage": 0.845771144278607,
+     "sure_accuracy": 0.9352941176470588,
+     "accepted": 170,
+     "correct": 159,
+     "total": 201
+    },
+    {
+     "min_probability": 0.62,
+     "coverage": 0.845771144278607,
+     "sure_accuracy": 0.9352941176470588,
+     "accepted": 170,
+     "correct": 159,
+     "total": 201
+    },
+    {
+     "min_probability": 0.63,
+     "coverage": 0.8407960199004975,
+     "sure_accuracy": 0.9408284023668639,
+     "accepted": 169,
+     "correct": 159,
+     "total": 201
+    },
+    {
+     "min_probability": 0.64,
+     "coverage": 0.8258706467661692,
+     "sure_accuracy": 0.9457831325301205,
+     "accepted": 166,
+     "correct": 157,
+     "total": 201
+    },
+    {
+     "min_probability": 0.65,
+     "coverage": 0.8208955223880597,
+     "sure_accuracy": 0.9454545454545454,
+     "accepted": 165,
+     "correct": 156,
+     "total": 201
+    },
+    {
+     "min_probability": 0.66,
+     "coverage": 0.8159203980099502,
+     "sure_accuracy": 0.9512195121951219,
+     "accepted": 164,
+     "correct": 156,
+     "total": 201
+    },
+    {
+     "min_probability": 0.67,
+     "coverage": 0.8159203980099502,
+     "sure_accuracy": 0.9512195121951219,
+     "accepted": 164,
+     "correct": 156,
+     "total": 201
+    },
+    {
+     "min_probability": 0.68,
+     "coverage": 0.8159203980099502,
+     "sure_accuracy": 0.9512195121951219,
+     "accepted": 164,
+     "correct": 156,
+     "total": 201
+    },
+    {
+     "min_probability": 0.6900000000000001,
+     "coverage": 0.8159203980099502,
+     "sure_accuracy": 0.9512195121951219,
+     "accepted": 164,
+     "correct": 156,
+     "total": 201
+    },
+    {
+     "min_probability": 0.6957612614804802,
+     "coverage": 0.8159203980099502,
+     "sure_accuracy": 0.9512195121951219,
+     "accepted": 164,
+     "correct": 156,
+     "total": 201
+    },
+    {
+     "min_probability": 0.7000000000000001,
+     "coverage": 0.8059701492537313,
+     "sure_accuracy": 0.9506172839506173,
+     "accepted": 162,
+     "correct": 154,
+     "total": 201
+    },
+    {
+     "min_probability": 0.71,
+     "coverage": 0.7960199004975125,
+     "sure_accuracy": 0.95625,
+     "accepted": 160,
+     "correct": 153,
+     "total": 201
+    },
+    {
+     "min_probability": 0.72,
+     "coverage": 0.7960199004975125,
+     "sure_accuracy": 0.95625,
+     "accepted": 160,
+     "correct": 153,
+     "total": 201
+    },
+    {
+     "min_probability": 0.73,
+     "coverage": 0.7810945273631841,
+     "sure_accuracy": 0.9554140127388535,
+     "accepted": 157,
+     "correct": 150,
+     "total": 201
+    },
+    {
+     "min_probability": 0.74,
+     "coverage": 0.7711442786069652,
+     "sure_accuracy": 0.9548387096774194,
+     "accepted": 155,
+     "correct": 148,
+     "total": 201
+    },
+    {
+     "min_probability": 0.75,
+     "coverage": 0.7711442786069652,
+     "sure_accuracy": 0.9548387096774194,
+     "accepted": 155,
+     "correct": 148,
+     "total": 201
+    },
+    {
+     "min_probability": 0.76,
+     "coverage": 0.7512437810945274,
+     "sure_accuracy": 0.9536423841059603,
+     "accepted": 151,
+     "correct": 144,
+     "total": 201
+    },
+    {
+     "min_probability": 0.77,
+     "coverage": 0.7412935323383084,
+     "sure_accuracy": 0.9664429530201343,
+     "accepted": 149,
+     "correct": 144,
+     "total": 201
+    },
+    {
+     "min_probability": 0.78,
+     "coverage": 0.7213930348258707,
+     "sure_accuracy": 0.9655172413793104,
+     "accepted": 145,
+     "correct": 140,
+     "total": 201
+    },
+    {
+     "min_probability": 0.79,
+     "coverage": 0.7114427860696517,
+     "sure_accuracy": 0.965034965034965,
+     "accepted": 143,
+     "correct": 138,
+     "total": 201
+    },
+    {
+     "min_probability": 0.8,
+     "coverage": 0.6965174129353234,
+     "sure_accuracy": 0.9714285714285714,
+     "accepted": 140,
+     "correct": 136,
+     "total": 201
+    },
+    {
+     "min_probability": 0.81,
+     "coverage": 0.6766169154228856,
+     "sure_accuracy": 0.9779411764705882,
+     "accepted": 136,
+     "correct": 133,
+     "total": 201
+    },
+    {
+     "min_probability": 0.8200000000000001,
+     "coverage": 0.6666666666666666,
+     "sure_accuracy": 0.9776119402985075,
+     "accepted": 134,
+     "correct": 131,
+     "total": 201
+    },
+    {
+     "min_probability": 0.8300000000000001,
+     "coverage": 0.6567164179104478,
+     "sure_accuracy": 0.9772727272727273,
+     "accepted": 132,
+     "correct": 129,
+     "total": 201
+    },
+    {
+     "min_probability": 0.84,
+     "coverage": 0.6467661691542289,
+     "sure_accuracy": 0.9846153846153847,
+     "accepted": 130,
+     "correct": 128,
+     "total": 201
+    },
+    {
+     "min_probability": 0.85,
+     "coverage": 0.6368159203980099,
+     "sure_accuracy": 0.9921875,
+     "accepted": 128,
+     "correct": 127,
+     "total": 201
+    },
+    {
+     "min_probability": 0.86,
+     "coverage": 0.6318407960199005,
+     "sure_accuracy": 0.9921259842519685,
+     "accepted": 127,
+     "correct": 126,
+     "total": 201
+    },
+    {
+     "min_probability": 0.87,
+     "coverage": 0.6119402985074627,
+     "sure_accuracy": 0.991869918699187,
+     "accepted": 123,
+     "correct": 122,
+     "total": 201
+    },
+    {
+     "min_probability": 0.88,
+     "coverage": 0.5870646766169154,
+     "sure_accuracy": 0.9915254237288136,
+     "accepted": 118,
+     "correct": 117,
+     "total": 201
+    },
+    {
+     "min_probability": 0.89,
+     "coverage": 0.5522388059701493,
+     "sure_accuracy": 0.990990990990991,
+     "accepted": 111,
+     "correct": 110,
+     "total": 201
+    },
+    {
+     "min_probability": 0.9,
+     "coverage": 0.5074626865671642,
+     "sure_accuracy": 1.0,
+     "accepted": 102,
+     "correct": 102,
+     "total": 201
+    },
+    {
+     "min_probability": 0.91,
+     "coverage": 0.4925373134328358,
+     "sure_accuracy": 1.0,
+     "accepted": 99,
+     "correct": 99,
+     "total": 201
+    },
+    {
+     "min_probability": 0.92,
+     "coverage": 0.4527363184079602,
+     "sure_accuracy": 1.0,
+     "accepted": 91,
+     "correct": 91,
+     "total": 201
+    },
+    {
+     "min_probability": 0.93,
+     "coverage": 0.38308457711442784,
+     "sure_accuracy": 1.0,
+     "accepted": 77,
+     "correct": 77,
+     "total": 201
+    },
+    {
+     "min_probability": 0.9400000000000001,
+     "coverage": 0.3333333333333333,
+     "sure_accuracy": 1.0,
+     "accepted": 67,
+     "correct": 67,
+     "total": 201
+    },
+    {
+     "min_probability": 0.9500000000000001,
+     "coverage": 0.2935323383084577,
+     "sure_accuracy": 1.0,
+     "accepted": 59,
+     "correct": 59,
+     "total": 201
+    },
+    {
+     "min_probability": 0.96,
+     "coverage": 0.19402985074626866,
+     "sure_accuracy": 1.0,
+     "accepted": 39,
+     "correct": 39,
+     "total": 201
+    },
+    {
+     "min_probability": 0.97,
+     "coverage": 0.13930348258706468,
+     "sure_accuracy": 1.0,
+     "accepted": 28,
+     "correct": 28,
+     "total": 201
+    },
+    {
+     "min_probability": 0.98,
+     "coverage": 0.08955223880597014,
+     "sure_accuracy": 1.0,
+     "accepted": 18,
+     "correct": 18,
+     "total": 201
+    },
+    {
+     "min_probability": 0.99,
+     "coverage": 0.009950248756218905,
+     "sure_accuracy": 1.0,
+     "accepted": 2,
+     "correct": 2,
+     "total": 201
+    },
+    {
+     "min_probability": 1.0,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 201
+    }
+   ],
+   "selection_basis": "selected-answer probability",
+   "selection_unavailable": null,
+   "unavailable": null
+  },
+  "d1.3-ultra": {
+   "scope": "dev",
+   "rule": "out-of-fold",
+   "n": 201,
+   "raw_value": 1.0,
+   "cv_value": 0.8308457711442786,
    "threshold_sweep": [],
    "distribution": [],
    "calibration": [],
@@ -56131,17 +58917,17 @@
     },
     {
      "min_probability": 0.12,
-     "coverage": 1.0,
-     "sure_accuracy": 0.8756218905472637,
-     "accepted": 201,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.88,
+     "accepted": 200,
      "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.13,
-     "coverage": 1.0,
-     "sure_accuracy": 0.8756218905472637,
-     "accepted": 201,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.88,
+     "accepted": 200,
      "correct": 176,
      "total": 201
     },
@@ -56187,118 +58973,238 @@
     },
     {
      "min_probability": 0.19,
-     "coverage": 0.9900497512437811,
-     "sure_accuracy": 0.8793969849246231,
-     "accepted": 199,
-     "correct": 175,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.88,
+     "accepted": 200,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.2,
-     "coverage": 0.9850746268656716,
-     "sure_accuracy": 0.8838383838383839,
-     "accepted": 198,
-     "correct": 175,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.88,
+     "accepted": 200,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.21,
-     "coverage": 0.9850746268656716,
-     "sure_accuracy": 0.8838383838383839,
-     "accepted": 198,
-     "correct": 175,
+     "coverage": 0.9950248756218906,
+     "sure_accuracy": 0.88,
+     "accepted": 200,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.22,
-     "coverage": 0.9800995024875622,
-     "sure_accuracy": 0.8883248730964467,
-     "accepted": 197,
-     "correct": 175,
+     "coverage": 0.9900497512437811,
+     "sure_accuracy": 0.8844221105527639,
+     "accepted": 199,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.23,
-     "coverage": 0.9800995024875622,
-     "sure_accuracy": 0.8883248730964467,
-     "accepted": 197,
-     "correct": 175,
+     "coverage": 0.9900497512437811,
+     "sure_accuracy": 0.8844221105527639,
+     "accepted": 199,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.24,
-     "coverage": 0.9751243781094527,
-     "sure_accuracy": 0.8928571428571429,
-     "accepted": 196,
-     "correct": 175,
+     "coverage": 0.9900497512437811,
+     "sure_accuracy": 0.8844221105527639,
+     "accepted": 199,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.25,
-     "coverage": 0.9701492537313433,
-     "sure_accuracy": 0.8923076923076924,
-     "accepted": 195,
-     "correct": 174,
+     "coverage": 0.9900497512437811,
+     "sure_accuracy": 0.8844221105527639,
+     "accepted": 199,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.26,
-     "coverage": 0.9701492537313433,
-     "sure_accuracy": 0.8923076923076924,
-     "accepted": 195,
-     "correct": 174,
+     "coverage": 0.9900497512437811,
+     "sure_accuracy": 0.8844221105527639,
+     "accepted": 199,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.27,
-     "coverage": 0.9701492537313433,
-     "sure_accuracy": 0.8923076923076924,
-     "accepted": 195,
-     "correct": 174,
+     "coverage": 0.9850746268656716,
+     "sure_accuracy": 0.8888888888888888,
+     "accepted": 198,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.28,
-     "coverage": 0.9701492537313433,
-     "sure_accuracy": 0.8923076923076924,
-     "accepted": 195,
-     "correct": 174,
+     "coverage": 0.9800995024875622,
+     "sure_accuracy": 0.8934010152284264,
+     "accepted": 197,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.29,
-     "coverage": 0.9701492537313433,
-     "sure_accuracy": 0.8923076923076924,
-     "accepted": 195,
-     "correct": 174,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.3,
-     "coverage": 0.9651741293532339,
-     "sure_accuracy": 0.8917525773195877,
-     "accepted": 194,
-     "correct": 173,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.31,
-     "coverage": 0.9601990049751243,
-     "sure_accuracy": 0.8963730569948186,
-     "accepted": 193,
-     "correct": 173,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.32,
-     "coverage": 0.9552238805970149,
-     "sure_accuracy": 0.9010416666666666,
-     "accepted": 192,
-     "correct": 173,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
      "total": 201
     },
     {
      "min_probability": 0.33,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.34,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.35000000000000003,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.36,
+     "coverage": 0.9751243781094527,
+     "sure_accuracy": 0.8979591836734694,
+     "accepted": 196,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.37,
+     "coverage": 0.9701492537313433,
+     "sure_accuracy": 0.9025641025641026,
+     "accepted": 195,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.38,
+     "coverage": 0.9701492537313433,
+     "sure_accuracy": 0.9025641025641026,
+     "accepted": 195,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.39,
+     "coverage": 0.9701492537313433,
+     "sure_accuracy": 0.9025641025641026,
+     "accepted": 195,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.4,
+     "coverage": 0.9701492537313433,
+     "sure_accuracy": 0.9025641025641026,
+     "accepted": 195,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.41000000000000003,
+     "coverage": 0.9701492537313433,
+     "sure_accuracy": 0.9025641025641026,
+     "accepted": 195,
+     "correct": 176,
+     "total": 201
+    },
+    {
+     "min_probability": 0.42,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.9020618556701031,
+     "accepted": 194,
+     "correct": 175,
+     "total": 201
+    },
+    {
+     "min_probability": 0.43,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.9020618556701031,
+     "accepted": 194,
+     "correct": 175,
+     "total": 201
+    },
+    {
+     "min_probability": 0.44,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.9020618556701031,
+     "accepted": 194,
+     "correct": 175,
+     "total": 201
+    },
+    {
+     "min_probability": 0.45,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.9020618556701031,
+     "accepted": 194,
+     "correct": 175,
+     "total": 201
+    },
+    {
+     "min_probability": 0.46,
+     "coverage": 0.9651741293532339,
+     "sure_accuracy": 0.9020618556701031,
+     "accepted": 194,
+     "correct": 175,
+     "total": 201
+    },
+    {
+     "min_probability": 0.47000000000000003,
+     "coverage": 0.9601990049751243,
+     "sure_accuracy": 0.9015544041450777,
+     "accepted": 193,
+     "correct": 174,
+     "total": 201
+    },
+    {
+     "min_probability": 0.48,
      "coverage": 0.9552238805970149,
      "sure_accuracy": 0.9010416666666666,
      "accepted": 192,
@@ -56306,295 +59212,255 @@
      "total": 201
     },
     {
-     "min_probability": 0.34,
-     "coverage": 0.945273631840796,
-     "sure_accuracy": 0.9,
-     "accepted": 190,
-     "correct": 171,
-     "total": 201
-    },
-    {
-     "min_probability": 0.35000000000000003,
-     "coverage": 0.945273631840796,
-     "sure_accuracy": 0.9,
-     "accepted": 190,
-     "correct": 171,
-     "total": 201
-    },
-    {
-     "min_probability": 0.36,
-     "coverage": 0.9402985074626866,
-     "sure_accuracy": 0.9047619047619048,
-     "accepted": 189,
-     "correct": 171,
-     "total": 201
-    },
-    {
-     "min_probability": 0.37,
-     "coverage": 0.9353233830845771,
-     "sure_accuracy": 0.9042553191489362,
-     "accepted": 188,
-     "correct": 170,
-     "total": 201
-    },
-    {
-     "min_probability": 0.38,
-     "coverage": 0.9353233830845771,
-     "sure_accuracy": 0.9042553191489362,
-     "accepted": 188,
-     "correct": 170,
-     "total": 201
-    },
-    {
-     "min_probability": 0.39,
-     "coverage": 0.9353233830845771,
-     "sure_accuracy": 0.9042553191489362,
-     "accepted": 188,
-     "correct": 170,
-     "total": 201
-    },
-    {
-     "min_probability": 0.4,
-     "coverage": 0.9303482587064676,
-     "sure_accuracy": 0.9090909090909091,
-     "accepted": 187,
-     "correct": 170,
-     "total": 201
-    },
-    {
-     "min_probability": 0.41000000000000003,
-     "coverage": 0.9303482587064676,
-     "sure_accuracy": 0.9090909090909091,
-     "accepted": 187,
-     "correct": 170,
-     "total": 201
-    },
-    {
-     "min_probability": 0.42,
-     "coverage": 0.9203980099502488,
-     "sure_accuracy": 0.9135135135135135,
-     "accepted": 185,
-     "correct": 169,
-     "total": 201
-    },
-    {
-     "min_probability": 0.43,
-     "coverage": 0.9203980099502488,
-     "sure_accuracy": 0.9135135135135135,
-     "accepted": 185,
-     "correct": 169,
-     "total": 201
-    },
-    {
-     "min_probability": 0.44,
-     "coverage": 0.9154228855721394,
-     "sure_accuracy": 0.9130434782608695,
-     "accepted": 184,
-     "correct": 168,
-     "total": 201
-    },
-    {
-     "min_probability": 0.45,
-     "coverage": 0.9154228855721394,
-     "sure_accuracy": 0.9130434782608695,
-     "accepted": 184,
-     "correct": 168,
-     "total": 201
-    },
-    {
-     "min_probability": 0.46,
-     "coverage": 0.9104477611940298,
-     "sure_accuracy": 0.912568306010929,
-     "accepted": 183,
-     "correct": 167,
-     "total": 201
-    },
-    {
-     "min_probability": 0.47000000000000003,
-     "coverage": 0.9054726368159204,
-     "sure_accuracy": 0.9120879120879121,
-     "accepted": 182,
-     "correct": 166,
-     "total": 201
-    },
-    {
-     "min_probability": 0.48,
-     "coverage": 0.900497512437811,
-     "sure_accuracy": 0.9171270718232044,
-     "accepted": 181,
-     "correct": 166,
-     "total": 201
-    },
-    {
      "min_probability": 0.49,
-     "coverage": 0.900497512437811,
-     "sure_accuracy": 0.9171270718232044,
-     "accepted": 181,
-     "correct": 166,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.5,
-     "coverage": 0.8905472636815921,
-     "sure_accuracy": 0.9217877094972067,
-     "accepted": 179,
-     "correct": 165,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.51,
-     "coverage": 0.8905472636815921,
-     "sure_accuracy": 0.9217877094972067,
-     "accepted": 179,
-     "correct": 165,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.52,
-     "coverage": 0.8855721393034826,
-     "sure_accuracy": 0.9213483146067416,
-     "accepted": 178,
-     "correct": 164,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.53,
-     "coverage": 0.8756218905472637,
-     "sure_accuracy": 0.9261363636363636,
-     "accepted": 176,
-     "correct": 163,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.54,
-     "coverage": 0.8706467661691543,
-     "sure_accuracy": 0.9257142857142857,
-     "accepted": 175,
-     "correct": 162,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.55,
-     "coverage": 0.8656716417910447,
-     "sure_accuracy": 0.9252873563218391,
-     "accepted": 174,
-     "correct": 161,
+     "coverage": 0.9552238805970149,
+     "sure_accuracy": 0.9010416666666666,
+     "accepted": 192,
+     "correct": 173,
      "total": 201
     },
     {
      "min_probability": 0.56,
-     "coverage": 0.8606965174129353,
-     "sure_accuracy": 0.9248554913294798,
-     "accepted": 173,
-     "correct": 160,
+     "coverage": 0.9402985074626866,
+     "sure_accuracy": 0.91005291005291,
+     "accepted": 189,
+     "correct": 172,
      "total": 201
     },
     {
      "min_probability": 0.5700000000000001,
-     "coverage": 0.8557213930348259,
-     "sure_accuracy": 0.9302325581395349,
-     "accepted": 172,
-     "correct": 160,
+     "coverage": 0.9253731343283582,
+     "sure_accuracy": 0.9139784946236559,
+     "accepted": 186,
+     "correct": 170,
      "total": 201
     },
     {
      "min_probability": 0.58,
-     "coverage": 0.8507462686567164,
-     "sure_accuracy": 0.9298245614035088,
-     "accepted": 171,
-     "correct": 159,
+     "coverage": 0.9154228855721394,
+     "sure_accuracy": 0.9239130434782609,
+     "accepted": 184,
+     "correct": 170,
      "total": 201
     },
     {
      "min_probability": 0.59,
-     "coverage": 0.8507462686567164,
-     "sure_accuracy": 0.9298245614035088,
-     "accepted": 171,
-     "correct": 159,
+     "coverage": 0.9104477611940298,
+     "sure_accuracy": 0.9234972677595629,
+     "accepted": 183,
+     "correct": 169,
      "total": 201
     },
     {
      "min_probability": 0.6,
-     "coverage": 0.845771144278607,
-     "sure_accuracy": 0.9352941176470588,
-     "accepted": 170,
-     "correct": 159,
+     "coverage": 0.9104477611940298,
+     "sure_accuracy": 0.9234972677595629,
+     "accepted": 183,
+     "correct": 169,
      "total": 201
     },
     {
      "min_probability": 0.61,
-     "coverage": 0.845771144278607,
-     "sure_accuracy": 0.9352941176470588,
-     "accepted": 170,
-     "correct": 159,
+     "coverage": 0.9104477611940298,
+     "sure_accuracy": 0.9234972677595629,
+     "accepted": 183,
+     "correct": 169,
      "total": 201
     },
     {
      "min_probability": 0.62,
-     "coverage": 0.845771144278607,
-     "sure_accuracy": 0.9352941176470588,
-     "accepted": 170,
-     "correct": 159,
+     "coverage": 0.9104477611940298,
+     "sure_accuracy": 0.9234972677595629,
+     "accepted": 183,
+     "correct": 169,
      "total": 201
     },
     {
      "min_probability": 0.63,
-     "coverage": 0.8407960199004975,
-     "sure_accuracy": 0.9408284023668639,
-     "accepted": 169,
-     "correct": 159,
+     "coverage": 0.900497512437811,
+     "sure_accuracy": 0.9226519337016574,
+     "accepted": 181,
+     "correct": 167,
      "total": 201
     },
     {
      "min_probability": 0.64,
-     "coverage": 0.835820895522388,
-     "sure_accuracy": 0.9404761904761905,
-     "accepted": 168,
-     "correct": 158,
+     "coverage": 0.900497512437811,
+     "sure_accuracy": 0.9226519337016574,
+     "accepted": 181,
+     "correct": 167,
      "total": 201
     },
     {
      "min_probability": 0.65,
-     "coverage": 0.8308457711442786,
-     "sure_accuracy": 0.9401197604790419,
-     "accepted": 167,
-     "correct": 157,
+     "coverage": 0.8905472636815921,
+     "sure_accuracy": 0.9273743016759777,
+     "accepted": 179,
+     "correct": 166,
      "total": 201
     },
     {
      "min_probability": 0.66,
-     "coverage": 0.8308457711442786,
-     "sure_accuracy": 0.9401197604790419,
-     "accepted": 167,
-     "correct": 157,
+     "coverage": 0.8905472636815921,
+     "sure_accuracy": 0.9273743016759777,
+     "accepted": 179,
+     "correct": 166,
      "total": 201
     },
     {
      "min_probability": 0.67,
-     "coverage": 0.8208955223880597,
-     "sure_accuracy": 0.9454545454545454,
-     "accepted": 165,
-     "correct": 156,
+     "coverage": 0.8855721393034826,
+     "sure_accuracy": 0.9325842696629213,
+     "accepted": 178,
+     "correct": 166,
      "total": 201
     },
     {
      "min_probability": 0.68,
-     "coverage": 0.8208955223880597,
-     "sure_accuracy": 0.9454545454545454,
-     "accepted": 165,
-     "correct": 156,
+     "coverage": 0.8855721393034826,
+     "sure_accuracy": 0.9325842696629213,
+     "accepted": 178,
+     "correct": 166,
      "total": 201
     },
     {
      "min_probability": 0.6900000000000001,
-     "coverage": 0.8208955223880597,
-     "sure_accuracy": 0.9454545454545454,
-     "accepted": 165,
-     "correct": 156,
+     "coverage": 0.8656716417910447,
+     "sure_accuracy": 0.9425287356321839,
+     "accepted": 174,
+     "correct": 164,
      "total": 201
     },
     {
-     "min_probability": 0.699815373434297,
+     "min_probability": 0.7000000000000001,
+     "coverage": 0.8656716417910447,
+     "sure_accuracy": 0.9425287356321839,
+     "accepted": 174,
+     "correct": 164,
+     "total": 201
+    },
+    {
+     "min_probability": 0.71,
+     "coverage": 0.8606965174129353,
+     "sure_accuracy": 0.9479768786127167,
+     "accepted": 173,
+     "correct": 164,
+     "total": 201
+    },
+    {
+     "min_probability": 0.72,
+     "coverage": 0.8606965174129353,
+     "sure_accuracy": 0.9479768786127167,
+     "accepted": 173,
+     "correct": 164,
+     "total": 201
+    },
+    {
+     "min_probability": 0.73,
+     "coverage": 0.8606965174129353,
+     "sure_accuracy": 0.9479768786127167,
+     "accepted": 173,
+     "correct": 164,
+     "total": 201
+    },
+    {
+     "min_probability": 0.74,
+     "coverage": 0.8507462686567164,
+     "sure_accuracy": 0.9473684210526315,
+     "accepted": 171,
+     "correct": 162,
+     "total": 201
+    },
+    {
+     "min_probability": 0.75,
+     "coverage": 0.845771144278607,
+     "sure_accuracy": 0.9470588235294117,
+     "accepted": 170,
+     "correct": 161,
+     "total": 201
+    },
+    {
+     "min_probability": 0.76,
+     "coverage": 0.8407960199004975,
+     "sure_accuracy": 0.9467455621301775,
+     "accepted": 169,
+     "correct": 160,
+     "total": 201
+    },
+    {
+     "min_probability": 0.77,
+     "coverage": 0.835820895522388,
+     "sure_accuracy": 0.9523809523809523,
+     "accepted": 168,
+     "correct": 160,
+     "total": 201
+    },
+    {
+     "min_probability": 0.7720841554796098,
+     "coverage": 0.835820895522388,
+     "sure_accuracy": 0.9523809523809523,
+     "accepted": 168,
+     "correct": 160,
+     "total": 201
+    },
+    {
+     "min_probability": 0.78,
+     "coverage": 0.8208955223880597,
+     "sure_accuracy": 0.9515151515151515,
+     "accepted": 165,
+     "correct": 157,
+     "total": 201
+    },
+    {
+     "min_probability": 0.79,
      "coverage": 0.8159203980099502,
      "sure_accuracy": 0.9512195121951219,
      "accepted": 164,
@@ -56602,175 +59468,127 @@
      "total": 201
     },
     {
-     "min_probability": 0.7000000000000001,
-     "coverage": 0.8109452736318408,
-     "sure_accuracy": 0.950920245398773,
-     "accepted": 163,
-     "correct": 155,
-     "total": 201
-    },
-    {
-     "min_probability": 0.71,
-     "coverage": 0.8109452736318408,
-     "sure_accuracy": 0.950920245398773,
-     "accepted": 163,
-     "correct": 155,
-     "total": 201
-    },
-    {
-     "min_probability": 0.72,
-     "coverage": 0.8059701492537313,
-     "sure_accuracy": 0.9506172839506173,
-     "accepted": 162,
-     "correct": 154,
-     "total": 201
-    },
-    {
-     "min_probability": 0.73,
-     "coverage": 0.8059701492537313,
-     "sure_accuracy": 0.9506172839506173,
-     "accepted": 162,
-     "correct": 154,
-     "total": 201
-    },
-    {
-     "min_probability": 0.74,
-     "coverage": 0.7960199004975125,
-     "sure_accuracy": 0.95625,
-     "accepted": 160,
-     "correct": 153,
-     "total": 201
-    },
-    {
-     "min_probability": 0.75,
-     "coverage": 0.7910447761194029,
-     "sure_accuracy": 0.9559748427672956,
-     "accepted": 159,
-     "correct": 152,
-     "total": 201
-    },
-    {
-     "min_probability": 0.76,
-     "coverage": 0.7761194029850746,
-     "sure_accuracy": 0.9615384615384616,
-     "accepted": 156,
-     "correct": 150,
-     "total": 201
-    },
-    {
-     "min_probability": 0.77,
-     "coverage": 0.746268656716418,
-     "sure_accuracy": 0.9666666666666667,
-     "accepted": 150,
-     "correct": 145,
-     "total": 201
-    },
-    {
-     "min_probability": 0.78,
-     "coverage": 0.7313432835820896,
-     "sure_accuracy": 0.9659863945578231,
-     "accepted": 147,
-     "correct": 142,
-     "total": 201
-    },
-    {
-     "min_probability": 0.79,
-     "coverage": 0.7213930348258707,
-     "sure_accuracy": 0.9793103448275862,
-     "accepted": 145,
-     "correct": 142,
-     "total": 201
-    },
-    {
      "min_probability": 0.8,
-     "coverage": 0.7114427860696517,
-     "sure_accuracy": 0.986013986013986,
-     "accepted": 143,
-     "correct": 141,
+     "coverage": 0.8159203980099502,
+     "sure_accuracy": 0.9512195121951219,
+     "accepted": 164,
+     "correct": 156,
      "total": 201
     },
     {
      "min_probability": 0.81,
-     "coverage": 0.7114427860696517,
-     "sure_accuracy": 0.986013986013986,
-     "accepted": 143,
-     "correct": 141,
+     "coverage": 0.8059701492537313,
+     "sure_accuracy": 0.9567901234567902,
+     "accepted": 162,
+     "correct": 155,
      "total": 201
     },
     {
      "min_probability": 0.8200000000000001,
-     "coverage": 0.6965174129353234,
-     "sure_accuracy": 0.9857142857142858,
-     "accepted": 140,
-     "correct": 138,
+     "coverage": 0.7910447761194029,
+     "sure_accuracy": 0.9622641509433962,
+     "accepted": 159,
+     "correct": 153,
      "total": 201
     },
     {
      "min_probability": 0.8300000000000001,
-     "coverage": 0.6766169154228856,
-     "sure_accuracy": 0.9926470588235294,
-     "accepted": 136,
-     "correct": 135,
+     "coverage": 0.7810945273631841,
+     "sure_accuracy": 0.9681528662420382,
+     "accepted": 157,
+     "correct": 152,
      "total": 201
     },
     {
      "min_probability": 0.84,
-     "coverage": 0.6616915422885572,
-     "sure_accuracy": 0.9924812030075187,
-     "accepted": 133,
-     "correct": 132,
+     "coverage": 0.7761194029850746,
+     "sure_accuracy": 0.967948717948718,
+     "accepted": 156,
+     "correct": 151,
      "total": 201
     },
     {
      "min_probability": 0.85,
-     "coverage": 0.6318407960199005,
-     "sure_accuracy": 0.9921259842519685,
-     "accepted": 127,
-     "correct": 126,
+     "coverage": 0.7661691542288557,
+     "sure_accuracy": 0.974025974025974,
+     "accepted": 154,
+     "correct": 150,
      "total": 201
     },
     {
      "min_probability": 0.86,
-     "coverage": 0.6218905472636815,
-     "sure_accuracy": 0.992,
-     "accepted": 125,
-     "correct": 124,
+     "coverage": 0.736318407960199,
+     "sure_accuracy": 0.9797297297297297,
+     "accepted": 148,
+     "correct": 145,
      "total": 201
     },
     {
      "min_probability": 0.87,
-     "coverage": 0.5920398009950248,
-     "sure_accuracy": 1.0,
-     "accepted": 119,
-     "correct": 119,
+     "coverage": 0.7213930348258707,
+     "sure_accuracy": 0.9862068965517241,
+     "accepted": 145,
+     "correct": 143,
      "total": 201
     },
     {
      "min_probability": 0.88,
-     "coverage": 0.572139303482587,
-     "sure_accuracy": 1.0,
-     "accepted": 115,
-     "correct": 115,
+     "coverage": 0.6865671641791045,
+     "sure_accuracy": 0.9855072463768116,
+     "accepted": 138,
+     "correct": 136,
      "total": 201
     },
     {
      "min_probability": 0.89,
-     "coverage": 0.5373134328358209,
-     "sure_accuracy": 1.0,
-     "accepted": 108,
-     "correct": 108,
+     "coverage": 0.6716417910447762,
+     "sure_accuracy": 0.9925925925925926,
+     "accepted": 135,
+     "correct": 134,
      "total": 201
     },
     {
      "min_probability": 0.9,
-     "coverage": 0.5323383084577115,
-     "sure_accuracy": 1.0,
-     "accepted": 107,
-     "correct": 107,
+     "coverage": 0.6517412935323383,
+     "sure_accuracy": 0.9923664122137404,
+     "accepted": 131,
+     "correct": 130,
      "total": 201
     },
     {
      "min_probability": 0.91,
+     "coverage": 0.6218905472636815,
+     "sure_accuracy": 1.0,
+     "accepted": 125,
+     "correct": 125,
+     "total": 201
+    },
+    {
+     "min_probability": 0.92,
+     "coverage": 0.582089552238806,
+     "sure_accuracy": 1.0,
+     "accepted": 117,
+     "correct": 117,
+     "total": 201
+    },
+    {
+     "min_probability": 0.93,
+     "coverage": 0.5621890547263682,
+     "sure_accuracy": 1.0,
+     "accepted": 113,
+     "correct": 113,
+     "total": 201
+    },
+    {
+     "min_probability": 0.9400000000000001,
+     "coverage": 0.527363184079602,
+     "sure_accuracy": 1.0,
+     "accepted": 106,
+     "correct": 106,
+     "total": 201
+    },
+    {
+     "min_probability": 0.9500000000000001,
      "coverage": 0.48756218905472637,
      "sure_accuracy": 1.0,
      "accepted": 98,
@@ -56778,59 +59596,27 @@
      "total": 201
     },
     {
-     "min_probability": 0.92,
-     "coverage": 0.43781094527363185,
-     "sure_accuracy": 1.0,
-     "accepted": 88,
-     "correct": 88,
-     "total": 201
-    },
-    {
-     "min_probability": 0.93,
-     "coverage": 0.3880597014925373,
-     "sure_accuracy": 1.0,
-     "accepted": 78,
-     "correct": 78,
-     "total": 201
-    },
-    {
-     "min_probability": 0.9400000000000001,
-     "coverage": 0.3482587064676617,
-     "sure_accuracy": 1.0,
-     "accepted": 70,
-     "correct": 70,
-     "total": 201
-    },
-    {
-     "min_probability": 0.9500000000000001,
-     "coverage": 0.3034825870646766,
-     "sure_accuracy": 1.0,
-     "accepted": 61,
-     "correct": 61,
-     "total": 201
-    },
-    {
      "min_probability": 0.96,
-     "coverage": 0.23880597014925373,
+     "coverage": 0.417910447761194,
      "sure_accuracy": 1.0,
-     "accepted": 48,
-     "correct": 48,
+     "accepted": 84,
+     "correct": 84,
      "total": 201
     },
     {
      "min_probability": 0.97,
-     "coverage": 0.16417910447761194,
+     "coverage": 0.29850746268656714,
      "sure_accuracy": 1.0,
-     "accepted": 33,
-     "correct": 33,
+     "accepted": 60,
+     "correct": 60,
      "total": 201
     },
     {
      "min_probability": 0.98,
-     "coverage": 0.0945273631840796,
+     "coverage": 0.17412935323383086,
      "sure_accuracy": 1.0,
-     "accepted": 19,
-     "correct": 19,
+     "accepted": 35,
+     "correct": 35,
      "total": 201
     },
     {

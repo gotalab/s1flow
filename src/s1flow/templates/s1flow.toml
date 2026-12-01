@@ -12,7 +12,7 @@
 # Liquid's own, Vercel AI Gateway, OpenAI, Google's Gemini API, Workers AI, an LLM through LiteLLM) need their
 # own key; `s1flow doctor` names it.
 
-default = ["jev@openrouter", "decider@openrouter", "d1-ultra@openrouter", "gemini-decision@openrouter"]
+default = ["jev@openrouter", "decider@openrouter", "d1.2-ultra@openrouter", "gemini-decision@openrouter"]
 
 [models."jev@openrouter"]
 provider = "openrouter"
@@ -33,10 +33,10 @@ id = "perplexity/pplx-decider-v1.2"  # 27B (2026-10-16): the best coverage per d
 capabilities.context_tokens = 262144
 capabilities.image = true
 
-[models."d1-ultra@openrouter"]
+[models."d1.2-ultra@openrouter"]
 provider = "openrouter"
-id = "liquid/d1-ultra"
-capabilities.context_tokens = 32768
+id = "liquid/d1.2-ultra"
+capabilities.context_tokens = 65536
 capabilities.image = true
 
 [models."gemini-decision@openrouter"]
