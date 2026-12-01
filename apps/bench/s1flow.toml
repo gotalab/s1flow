@@ -26,7 +26,7 @@
 
 # What `s1flow run` compares without --models.
 # Each needs only a key. The full comparison names its models with --models (the bench's reports list them).
-default = ["jev", "d1.1@openrouter", "luna@decisions"]
+default = ["jev", "d1.2", "luna@decisions"]
 
 [models.jev]
 provider = "typesafe"
@@ -122,6 +122,7 @@ note = "OpenAI Decisions API, public beta (2026-10-06)."
 provider = "openrouter"
 id = "liquid/d1.1"
 capabilities.image = true
+note = "OpenRouter has no endpoint for it (404 on 2026-12-01), so it left `default` for d1.2."
 
 # Added 2026-11-16: Liquid's d1.2 family on Liquid's own API (https://www.liquid.ai/blog/d1-2). Liquid returns
 # what each call billed, so no list price.
