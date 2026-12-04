@@ -96,14 +96,17 @@ def test_each_japanese_heading_keeps_the_english_anchor():
     assert not moved, f"give each Japanese heading its English heading's anchor, in the same order: {moved}"
 
 
-def test_agents_md_runs_what_ci_runs():
-    """The checks AGENTS.md tells a contributor to run are the commands the package checks run on every pull request."""
+def test_agents_md_holds_only_what_ci_runs():
+    """AGENTS.md is the checks the package checks run on every pull request, and nothing else: an agent reads it on
+    every task, and a blinded ablation (PR #134) found that the rules once written there changed nothing an agent
+    delivered. A rule agents keep breaking becomes a test or a lint, not a line here; no other instruction file
+    (CLAUDE.md, Cursor or Copilot rules) brings the prose back."""
     ci = re.findall(r"^\s*- run: (.+?)(?:\s+#.*)?$", (ROOT / ".github/workflows/tests.yml").read_text(), re.M)
-    block = FENCE.search((ROOT / "AGENTS.md").read_text())
-    assert block, "AGENTS.md shows the checks in a code block"
-    told = re.findall(r"^(uv .+?)(?:\s+#.*)?$", block[0], re.M)
     ci = list(dict.fromkeys(ci))  # each job syncs first
-    assert told == ci, f"AGENTS.md says {told}; .github/workflows/tests.yml runs {ci}"
+    want = "# Develop s1flow\n\n## Check a change\n\n```bash\n" + "".join(c + "\n" for c in ci) + "```\n"
+    assert (ROOT / "AGENTS.md").read_text() == want, f"AGENTS.md should read exactly:\n{want}\nturn a new rule into a test or lint instead"
+    others = ["CLAUDE.md", "GEMINI.md", ".cursorrules", ".cursor/rules", ".github/copilot-instructions.md", ".claude/skills"]
+    assert not [o for o in others if (ROOT / o).exists()], "agent instructions live only in AGENTS.md"
 
 
 def test_the_examples_and_the_skill_pin_the_release_of_this_version():
