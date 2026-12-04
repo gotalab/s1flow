@@ -96,17 +96,30 @@ def test_each_japanese_heading_keeps_the_english_anchor():
     assert not moved, f"give each Japanese heading its English heading's anchor, in the same order: {moved}"
 
 
-def test_agents_md_holds_only_what_ci_runs():
-    """AGENTS.md is the checks the package checks run on every pull request, and nothing else: an agent reads it on
-    every task, and a blinded ablation (PR #134) found that the rules once written there changed nothing an agent
-    delivered. A rule agents keep breaking becomes a test or a lint, not a line here; no other instruction file
-    (CLAUDE.md, Cursor or Copilot rules) brings the prose back."""
+# What an agent reads on every task. Text may be added, on purpose: a rule that no test or lint can catch and that
+# agents get wrong. Raise the budget, or add a file, in the same pull request and say why there; any other rule
+# becomes a test or a lint. PR #134's ablation found the rules written here before changed nothing agents delivered.
+AGENTS_MD_BUDGET = 150  # bytes; 149 today: the check commands
+INSTRUCTION_FILES = {"AGENTS.md"}
+
+
+def test_agents_md_runs_what_ci_runs_and_grows_only_on_purpose():
+    """AGENTS.md's code block is the commands the package checks run on every pull request; the file stays within
+    AGENTS_MD_BUDGET, and no other instruction file appears unless INSTRUCTION_FILES names it."""
     ci = re.findall(r"^\s*- run: (.+?)(?:\s+#.*)?$", (ROOT / ".github/workflows/tests.yml").read_text(), re.M)
+    text = (ROOT / "AGENTS.md").read_text()
+    block = FENCE.search(text)
+    assert block, "AGENTS.md shows the checks in a code block"
+    told = re.findall(r"^(uv .+?)(?:\s+#.*)?$", block[0], re.M)
     ci = list(dict.fromkeys(ci))  # each job syncs first
-    want = "# Develop s1flow\n\n## Check a change\n\n```bash\n" + "".join(c + "\n" for c in ci) + "```\n"
-    assert (ROOT / "AGENTS.md").read_text() == want, f"AGENTS.md should read exactly:\n{want}\nturn a new rule into a test or lint instead"
-    others = ["CLAUDE.md", "GEMINI.md", ".cursorrules", ".cursor/rules", ".github/copilot-instructions.md", ".claude/skills"]
-    assert not [o for o in others if (ROOT / o).exists()], "agent instructions live only in AGENTS.md"
+    assert told == ci, f"AGENTS.md says {told}; .github/workflows/tests.yml runs {ci}"
+    size = len(text.encode())
+    assert size <= AGENTS_MD_BUDGET, (f"AGENTS.md is {size} bytes, over its budget of {AGENTS_MD_BUDGET}: make the new "
+                                      "rule a test or lint, or raise AGENTS_MD_BUDGET here and say why in the pull request")
+    known = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursorrules", ".cursor/rules", ".github/copilot-instructions.md",
+             ".claude/skills"]
+    extra = [f for f in known if (ROOT / f).exists() and f not in INSTRUCTION_FILES]
+    assert not extra, f"{extra}: add it to INSTRUCTION_FILES here and say why in the pull request, or put it in AGENTS.md"
 
 
 def test_the_examples_and_the_skill_pin_the_release_of_this_version():
