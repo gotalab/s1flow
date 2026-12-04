@@ -1,0 +1,18 @@
+# A pull request that changes what users see adds a line under `## Unreleased` in CHANGELOG.md
+# (scripts/check_changelog.py). The label `no changelog` skips it for a change users cannot see.
+name: changelog
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  changelog:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'no changelog') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2  # the pull request merged into its base (HEAD) and that base (HEAD^1)
+          persist-credentials: false
+      - run: python3 scripts/check_changelog.py HEAD^1
