@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The CLI no longer accepts a prefix of an option (`--fres` for `--fresh`): give each option's full name.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
 - `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which

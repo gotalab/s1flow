@@ -1,7 +1,7 @@
 // The language selector opens the same page in the other language. The Japanese pages (/ja/) mirror the English
-// ones by path; the pages that exist only in English (Benchmarks, Develop s1flow) lead to the Japanese home.
+// ones by path; the pages that exist only in English (Benchmarks) lead to the Japanese home.
 (() => {
-  const ENGLISH_ONLY = /^(benchmarks|development)(\/|$)/;
+  const ENGLISH_ONLY = /^benchmarks(\/|$)/;
 
   function relink() {
     const links = [...document.querySelectorAll("a.md-select__link[hreflang]")];
