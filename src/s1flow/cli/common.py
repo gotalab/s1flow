@@ -34,6 +34,7 @@ class Parser(argparse.ArgumentParser):
     def __init__(self, *args: Any, **kw: Any) -> None:
         context: tuple[str, ...] = kw.pop("context", ())
         kw.setdefault("epilog", EXITS)
+        kw.setdefault("allow_abbrev", False)  # a renamed option's old name must not keep working as a prefix
         super().__init__(*args, **kw)
         if "project" in context:
             self.add_argument("--project", type=Path, default=argparse.SUPPRESS, metavar="PATH",

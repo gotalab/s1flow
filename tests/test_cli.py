@@ -19,6 +19,8 @@ from s1flow.eval import metrics
     (("run", "t", "--bogus"), "error: unrecognized arguments: --bogus (see s1flow run --help)"),
     (("decide", "--bogus"), "error: unrecognized arguments: --bogus (see s1flow decide --help)"),
     (("export", "--bogus"), "error: unrecognized arguments: --bogus (see s1flow export --help)"),
+    (("run", "t", "--fres"), "error: unrecognized arguments: --fres"),  # no prefix of an option: a renamed option's old
+    (("feedback", "measure", "t", "x.jsonl", "--js"), "error: unrecognized arguments: --js"),  # name stops working
     (("adopt", "t@v1"), "error: adopt records why: give --reason a sentence"),
     (("adopt", "t@v1", "--validate", "--reason", "x"), "error: adopt --validate validates a spec: adopt --spec FILE --validate"),
 ])

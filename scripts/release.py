@@ -7,6 +7,10 @@ It sets the version in pyproject.toml and uv.lock, names CHANGELOG.md's `## Unre
 moves every pin of the decide Action (`gotalab/s1flow/decide@vOLD`) and of the package (`s1flow==OLD`) in what people
 copy. Outside the changelog every line it changes names the old or the new version, which is all
 .github/workflows/release-only.yml lets a release change. tests/test_docs.py reads the pins with the patterns here.
+
+Merging that pull request publishes: .github/workflows/publish.yml checks the commit, tags it v<version> and uploads it
+to PyPI. What ships is main when it merges. If a job fails outside the code (a runner or PyPI outage), use "Re-run
+failed jobs" on that run; if the code needs a fix, merge it, then run the publish workflow from main.
 """
 
 import argparse

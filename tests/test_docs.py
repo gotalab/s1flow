@@ -11,7 +11,6 @@ from conftest import cli, load_script
 ROOT = Path(__file__).resolve().parents[1]
 release = load_script("release")
 DOCS = release.copied_from(ROOT)
-ENGLISH_ONLY = {"development.md"}  # for contributors; the Japanese site links to the English page
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
 
 # A command as docs write one: `s1flow X`, uv run / uvx [options] s1flow X, or a code-block line starting s1flow X.
@@ -125,7 +124,7 @@ def source_hash(english: Path) -> str:
 def test_each_japanese_page_translates_the_english_page_as_it_is_now():
     """docs-ja/X.md translates docs/X.md, and says which text it translated (translated_from: the English file's
     hash). An English change without its translation fails here: update docs-ja/X.md, then its translated_from."""
-    english = {p.name for p in ROOT.glob("docs/*.md")} - ENGLISH_ONLY
+    english = {p.name for p in ROOT.glob("docs/*.md")}
     japanese = {p.name for p in ROOT.glob("docs-ja/*.md")}
     assert english == japanese, f"docs/ and docs-ja/ should hold the same pages: only in docs/ {sorted(english - japanese)}, only in docs-ja/ {sorted(japanese - english)}"
     stale = []
