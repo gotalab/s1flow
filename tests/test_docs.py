@@ -6,12 +6,11 @@ import re
 import tomllib
 from pathlib import Path
 
-from conftest import cli
+from conftest import cli, load_script
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "decide" / "action.yml",
-        *sorted(ROOT.glob("docs/*.md")), *sorted(ROOT.glob("docs-ja/*.md")), *sorted(ROOT.glob("plugin/skills/**/*.md")),
-        *sorted(ROOT.glob("examples/*"))]
+release = load_script("release")
+DOCS = release.copied_from(ROOT)
 ENGLISH_ONLY = {"development.md"}  # for contributors; the Japanese site links to the English page
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
 
@@ -21,8 +20,7 @@ RUNNER = r"(?:uv run|uvx)(?: --?[\w-]+(?:[ =]\S+)?)* "
 INLINE = re.compile(rf"(?:`|{RUNNER})s1flow ([a-z][a-z-]*)(?: ([a-z][a-z-]*))?")
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 LINE = re.compile(r"^\s*(?:\$ )?s1flow ([a-z][a-z-]*)(?: ([a-z][a-z-]*))?", re.M)
-PINS = {f"v{VERSION}": re.compile(r"gotalab/s1flow(?:/decide)?@([\w.-]+)(?![\w.<-])"),  # the Action; not prose naming @v<version>
-        VERSION: re.compile(r"\bs1flow(?:\[[\w,]+\])?==([\w.]+)")}  # the package
+PINS = {f"v{VERSION}": release.ACTION, VERSION: release.PACKAGE}  # as scripts/release.py moves them
 
 
 def named(text: str) -> list[tuple[str, str]]:
@@ -48,9 +46,70 @@ def test_the_docs_name_only_commands_the_cli_has():
     assert not unknown, f"no such command (s1flow --help lists {', '.join(sorted(commands))}): {unknown}"
 
 
+# A whole command as docs write one: inline code, or a code-block line (with its `\` continuations), up to a comment.
+WHOLE_INLINE = re.compile(rf"`(?:{RUNNER})?s1flow ([^`]+)`")
+WHOLE_LINE = re.compile(rf"^\s*(?:\$ )?(?:{RUNNER})?s1flow (.+?)(?:\s+#.*)?$", re.M)
+FLAG = re.compile(r"(?<![\w-])--[a-z][a-z0-9-]*")
+
+
+def commands(text: str) -> list[list[str]]:
+    blocks = [b.replace("\\\n", " ") for b in FENCE.findall(text)]
+    return [c.split() for c in WHOLE_INLINE.findall(text) + [c for b in blocks for c in WHOLE_LINE.findall(b)]]
+
+
+def test_the_docs_pass_only_options_their_command_takes():
+    """Each `--option` written in an `s1flow COMMAND [SUB]` command is one `s1flow COMMAND [SUB] --help` lists."""
+    top = choices()
+    helps: dict[tuple[str, ...], set[str]] = {}
+
+    def options(*command: str) -> set[str]:
+        if command not in helps:
+            helps[command] = set(FLAG.findall(cli(*command, "--help").output))
+        return helps[command]
+
+    checked, unknown = 0, []
+    for p in DOCS:
+        for words in commands(p.read_text()):
+            if not words or words[0] not in top:
+                continue
+            command = words[:2] if len(words) > 1 and words[1] in choices(words[0]) else words[:1]
+            for flag in FLAG.findall(" ".join(words)):
+                checked += 1
+                if flag not in options(*command):
+                    unknown.append(f"{p.relative_to(ROOT)}: s1flow {' '.join(command)} {flag}")
+    assert checked > 100  # the parse found the commands
+    assert not unknown, f"no such option (see s1flow COMMAND --help): {unknown}"
+
+
+def anchors(page: Path) -> list[str]:
+    """Each heading's anchor: its `{ #anchor }`, else the slug the site gives it."""
+    out = []
+    for heading in re.findall(r"^#{2,6} (.+)$", FENCE.sub("", page.read_text()), re.M):
+        given = re.search(r"\{ #([\w-]+) \}\s*$", heading)
+        out.append(given[1] if given else re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", heading.lower()).strip()))
+    return out
+
+
+def test_each_japanese_heading_keeps_the_english_anchor():
+    """docs-ja/X.md writes `## 見出し { #english-anchor }`, so links and the language selector land on the same section."""
+    moved = [f"docs-ja/{p.name}: {anchors(p)} != {anchors(ROOT / 'docs' / p.name)}"
+             for p in sorted(ROOT.glob("docs-ja/*.md")) if anchors(p) != anchors(ROOT / "docs" / p.name)]
+    assert not moved, f"give each Japanese heading its English heading's anchor, in the same order: {moved}"
+
+
+def test_agents_md_runs_what_ci_runs():
+    """The checks AGENTS.md tells a contributor to run are the commands the package checks run on every pull request."""
+    ci = re.findall(r"^\s*- run: (.+?)(?:\s+#.*)?$", (ROOT / ".github/workflows/tests.yml").read_text(), re.M)
+    block = FENCE.search((ROOT / "AGENTS.md").read_text())
+    assert block, "AGENTS.md shows the checks in a code block"
+    told = re.findall(r"^(uv .+?)(?:\s+#.*)?$", block[0], re.M)
+    ci = list(dict.fromkeys(ci))  # each job syncs first
+    assert told == ci, f"AGENTS.md says {told}; .github/workflows/tests.yml runs {ci}"
+
+
 def test_the_examples_and_the_skill_pin_the_release_of_this_version():
-    """What people copy pins the release of this version (the Release steps
-    in docs/development.md: the PR that sets the version sets these, and merging it tags and publishes that commit)."""
+    """What people copy pins the release of this version: the release pull request (scripts/release.py) moves these
+    with the version, and merging it tags and publishes that commit."""
     pins = [(p.relative_to(ROOT), want, ref) for p in DOCS for want, pin in PINS.items() for ref in pin.findall(p.read_text())]
     assert {want for _, want, _ in pins} == set(PINS)  # both kinds are there to check
     stale = [f"{p}: {ref}" for p, want, ref in pins if ref != want]

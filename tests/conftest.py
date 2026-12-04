@@ -3,6 +3,7 @@ a s1flow.toml whose models are this module's fakes, and tasks attached to them; 
 a runtime policy and a client for it; tasks and evaluations written in a test."""
 
 import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -64,6 +65,15 @@ def cli(*args: str) -> Ran:
     finally:
         warnings.showwarning = shown
     return Ran(int(e.value.code or 0), out.getvalue(), err.getvalue())
+
+
+def load_script(name: str) -> Any:
+    """scripts/<name>.py as a module, for the tests that check what it does or read what it declares."""
+    spec = importlib.util.spec_from_file_location(name, HERE.parent / "scripts" / f"{name}.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def make_project(

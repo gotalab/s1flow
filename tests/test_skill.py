@@ -232,3 +232,50 @@ def test_init_inside_the_project_adds_to_it(repo, capsys):
     assert code == 0 and not (project / "s1flow").exists() and (repo / ".claude/skills/s1flow/SKILL.md").is_file()
     code, _, err = run("init", "--force", capsys=capsys)
     assert code == 2 and "--force overwrites changed Skill files: it goes with --skill" in err
+
+
+def test_the_provider_table_names_each_built_in_provider_and_the_key_it_reads():
+    """setup.md's table of `provider` names and keys is what s1flow.client.providers builds and asks for."""
+    from s1flow.client import providers
+    from s1flow.client.models import ModelSpec
+
+    text = (skill.source() / "references" / "setup.md").read_text()
+    rows = dict(re.findall(r"^\| `([\w-]+)` \|[^|]*\| (.+?) \|$", text, re.M))
+    rows.pop("provider")  # the header
+    assert sorted(rows) == sorted(providers.BUILTIN), f"setup.md lists {sorted(rows)}; s1flow builds {sorted(providers.BUILTIN)}"
+    for name, key in rows.items():
+        needs = providers.needs(ModelSpec(provider=name, id="openai/m" if name == "llm" else "m"))
+        named = re.findall(r"`([A-Z][A-Z0-9_]+)`", key)
+        assert needs and set(named) <= set(needs.keys), f"setup.md says {name} reads {named}; it reads {needs and needs.keys}"
+        assert named or name in ("cloudflare", "llm"), f"setup.md names no key for {name}"
+
+
+def test_the_skill_lists_the_commands_that_take_json():
+    """setup.md's list of the commands with `--json` is the commands whose --help lists it."""
+    from test_docs import choices
+
+    takes = set()
+    for command in choices():
+        subs = choices(command)
+        for words in ([command, sub] for sub in subs) if subs else ([command],):
+            if "--json" in cli(*words, "--help").output:
+                takes.add(" ".join(words))
+    text = (skill.source() / "references" / "setup.md").read_text()
+    sentence = re.search(r"`--json` gives machine-readable output for (.+?)\.", text, re.S)
+    assert sentence, "setup.md says which commands take --json"
+    listed = set(re.findall(r"`([a-z][a-z ]*)`", sentence[1]))
+    assert listed == takes, f"setup.md lists {sorted(listed)}; --json is taken by {sorted(takes)}"
+
+
+def test_the_guide_names_the_decide_actions_inputs_and_outputs():
+    """app.md's lists of the decide Action's inputs and outputs are what decide/action.yml declares."""
+    import yaml
+
+    action = yaml.safe_load((REPO / "decide" / "action.yml").read_text())
+    required = {k for k, v in action["inputs"].items() if v.get("required")}
+    optional = set(action["inputs"]) - required
+    text = (skill.source() / "references" / "app.md").read_text()
+    said = re.search(r"Required inputs:\s+(.+?)\.\s+Optional:\s+(.+?)\.\s+Outputs:\s+(.+?)\.", text, re.S)
+    assert said, "app.md lists the Action's inputs and outputs"
+    got = [set(re.findall(r"`([\w-]+)`", part)) for part in said.groups()]
+    assert got == [required, optional, set(action["outputs"])], f"app.md says {got}; decide/action.yml declares {[required, optional, set(action['outputs'])]}"

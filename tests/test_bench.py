@@ -3,7 +3,8 @@ snapshots. Nothing here pins what the bench holds (which models, versions or res
 there changes no test; a failure here means a change made the bench's committed records unreadable. Then rewrite
 those records to the current shape, or re-run the bench, in the same change; do not loosen these tests. Tests of
 the package's own behaviour read the frozen copy in tests/fixtures/project instead (conftest.PROJECT); the few that
-take real input from the bench are named in docs/development.md."""
+take real input from the bench copy its tasks (conftest.make_project(copy_tasks=...)) or check its
+cases against the schemas (test_schemas.py)."""
 
 import json
 import re
