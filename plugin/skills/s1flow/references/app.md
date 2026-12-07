@@ -104,12 +104,12 @@ answers, refuses or fails.
 `--policy` always needs explicit `--connections`. `--json` prints the `Decision` (with `decision_id` and
 `below_min_probability`, `null` / `true` / `false`); `--github-output` writes `answer`, `probability`,
 `below_min_probability`, `decision_id`, `policy`. `--path` reads a policy file or `policies.json`;
-`--keep-state` keeps the state in the log; `--case-id` is log context.
+`--keep-state` keeps the state in the log; `--case-id` is log context; `--timeout SECONDS` replaces the 30 s limit.
 
 ## GitHub Actions
 
 `gotalab/s1flow/decide@v0.1.0a7` answers one case. Required inputs: `policy`, `state`, `connections`. Optional:
-`case-id`, `log`, `keep-state`, `path`, `working-directory`, `package`. Outputs: `answer`, `probability`,
+`case-id`, `timeout`, `log`, `keep-state`, `path`, `working-directory`, `package`. Outputs: `answer`, `probability`,
 `below_min_probability`, `decision_id`, `policy`. It installs s1flow in the workflow when the repository does not
 list it. Keys stay in repository secrets. A failed step has no decision to record, so `continue-on-error` leaves
 the case unchanged. Keep untrusted text in environment variables and pass it to `jq --arg`, never into shell source:

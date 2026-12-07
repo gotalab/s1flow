@@ -1,5 +1,5 @@
 ---
-translated_from: 048f3ee8d910
+translated_from: 1ee3d53b26ce
 ---
 
 # アプリで判断を動かす
@@ -114,7 +114,7 @@ except ProviderError:
     ...  # no decision in time, or the call failed: send the case to a person or a fallback
 ```
 
-このタイムアウトはリトライと待ち時間を含めた呼び出し全体にかかります。時間を過ぎると、s1flow は呼び出しを取り消して `TimedOut`（`ProviderError` の一種）を出します。そのため、失敗した呼び出しでフォールバックするコードは、遅れた呼び出しでも同じようにフォールバックします。ログには、ほかの失敗と区別して、`TimedOut: ...` というエラー付きの `failed` として残ります。`adecide` も同じ `timeout` を取ります。`timeout=None` を渡すとタイムアウトが無くなり、判断にはリトライにかかるだけの時間がかかります。
+このタイムアウトはリトライと待ち時間を含めた呼び出し全体にかかります。時間を過ぎると、s1flow は呼び出しを取り消して `TimedOut`（`ProviderError` の一種）を出します。そのため、失敗した呼び出しでフォールバックするコードは、遅れた呼び出しでも同じようにフォールバックします。ログには、ほかの失敗と区別して、`TimedOut: ...` というエラー付きの `failed` として残ります。`adecide` も同じ `timeout` を取ります。`timeout=None` を渡すとタイムアウトが無くなり、判断にはリトライにかかるだけの時間がかかります。シェルからは `s1flow decide --policy ... --timeout SECONDS` で、decide の Action では入力の `timeout` でタイムアウトを指定します。
 
 ## 画像、音声、動画、PDF と入力のログ { #images-audio-video-pdfs-and-logged-input }
 

@@ -153,7 +153,8 @@ except ProviderError:
 The limit covers the whole call, retries and waits included. When it passes, s1flow cancels the call and raises
 `TimedOut`, a `ProviderError`, so code that already falls back on a failed call also falls back on a late one.
 The log records it as `failed` with the error `TimedOut: ...`, apart from other failures. `adecide` takes the same
-`timeout`. `timeout=None` removes the limit: the decision then takes as long as its retries do.
+`timeout`. `timeout=None` removes the limit: the decision then takes as long as its retries do. From the shell,
+`s1flow decide --policy ... --timeout SECONDS` sets the limit, and so does the decide Action's `timeout` input.
 
 ## Images, audio, video, PDFs and logged input
 

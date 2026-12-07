@@ -282,6 +282,8 @@ def test_a_decision_has_a_time_limit_unless_the_caller_removes_it():
     assert loading.DEFAULT_TIMEOUT == 30
     for method in (policies.DecisionPolicy.decide, policies.DecisionPolicy.adecide):
         assert inspect.signature(method).parameters["timeout"].default == loading.DEFAULT_TIMEOUT
+    from s1flow.cli import decide as cli_decide
+    assert f"(default {loading.DEFAULT_TIMEOUT:g})" in inspect.getsource(cli_decide)  # what --timeout's help says
 
 
 def test_decide_and_adecide_answer_alike(store):

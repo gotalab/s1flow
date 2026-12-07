@@ -15,7 +15,8 @@
 - A policy's `decide` and `adecide` (and so `s1flow decide --policy` and the decide Action) give up after 30
   seconds by default, retries included, and raise `TimedOut`. Before, without `timeout=`, a provider that accepted
   the connection and never answered held a decision for about four minutes (four 60-second attempts). Pass
-  `timeout=None` for no limit.
+  `timeout=None` for no limit; `s1flow decide --policy` takes `--timeout SECONDS` and the decide Action a `timeout`
+  input.
 - Run decisions in your app, CLI, agents and CI and the Skill's `references/app.md` say to use the same s1flow
   version where policies are adopted, in the app and in the CI that runs `feedback measure`: policy files and log
   lines reject fields an older s1flow doesn't know.
