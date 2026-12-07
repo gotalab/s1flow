@@ -4,11 +4,11 @@
 
 ### Added
 
-- Feedback and improvement has a recipe for an app that runs on many instances: s1flow's `s1flow.decide` and
-  `s1flow.feedback` spans go over OTLP to an OpenTelemetry Collector, its `file` exporter writes them as OTLP JSON,
-  and `s1flow feedback measure` reads that file. It covers the Collector config, a sampler that keeps s1flow's spans,
-  and keeping inputs in `log=` files when decisions should become cases. The Skill's `references/learn.md` points
-  apps on several instances to it.
+- Feedback and improvement says how an app that runs on many instances is measured from OpenTelemetry instead of
+  one log file per instance: s1flow's `s1flow.decide` and `s1flow.feedback` spans, read by `s1flow feedback
+  measure` from OTLP JSON (a Collector `file` exporter's default format), and what the join needs from the app's own
+  OpenTelemetry setup (no sampling of s1flow spans, `keep_state` logs for new cases). The Skill's
+  `references/learn.md` points apps on several instances to it.
 
 ### Changed
 
@@ -29,6 +29,13 @@
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
   since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
   successor). Their last numbers stay in the reports as of commit `ae48f1a`.
+
+### Fixed
+
+- A policy's `decide` no longer loses the decision when its `log=` file can't be written (a full disk, a missing
+  permission). It returns the decision, or raises the call's own error such as `ProviderError`, and logs the lost
+  record as an error on the `s1flow` logger. Before, the write's `OSError` replaced both, after the model call was
+  paid for.
 
 ## 0.1.0a7 (2026-11-25)
 

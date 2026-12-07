@@ -176,6 +176,22 @@ def test_a_failed_call_raises_and_is_logged(store, tmp_path):
     assert line["type"] == "failed" and "down" in line["error"]
 
 
+def test_a_log_that_cannot_be_written_loses_the_record_not_the_decision(store, tmp_path, caplog):
+    """The call is already paid for: a log write failure (disk full, a directory in its place) is reported on the
+    s1flow logger, and the decision, or the call's own error, still reaches the app."""
+    log = tmp_path / "log.jsonl"
+    log.mkdir()  # opening it to append fails with an OSError
+    with caplog.at_level("ERROR", logger="s1flow"):
+        d = decide(policy(), log=log)
+        Fake.p = None
+        with pytest.raises(ProviderError, match="down"):
+            decide(policy(), log=log)
+    assert d.value == "kind/bug"
+    assert [r.getMessage().split(": could not")[0] for r in caplog.records] == [
+        f"t@v1: decision {d.decision_id} not recorded", "t@v1: failed call not recorded"]
+    assert str(log) in caplog.records[0].getMessage()
+
+
 def test_an_answer_without_the_question_is_a_logged_provider_error(store, tmp_path, monkeypatch):
     async def other(self, state, questions, *, options=None):
         return Response(answers={"other": ChoiceAnswer(choice="kind/bug")}, answered_by="fake-1")
