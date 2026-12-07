@@ -1,6 +1,7 @@
 """Execute a PolicySpec only through the Client explicitly supplied by its application."""
 import asyncio
 import json
+import logging
 import math
 import time
 import warnings
@@ -27,6 +28,8 @@ try:
     _tracer: Any = _otel_trace.get_tracer('s1flow')
 except ImportError:  # pragma: no cover
     _tracer = None
+
+_logger = logging.getLogger('s1flow')
 
 
 class DecisionPolicy:
@@ -132,7 +135,13 @@ class DecisionPolicy:
         record_feedback(self.spec, decision_id, label, log=self.log, policy_digest=policy_digest)
 
     def _write(self, rec: AnsweredLog | FailedLog) -> None:
-        _emit(self.log, rec, self.model_spec.provider, self.model_spec.id)
+        """Record a decide event. A log file that can't be written loses the record, not the decision (already paid
+        for) nor the call's own error: it is reported on the `s1flow` logger instead."""
+        try:
+            _emit(self.log, rec, self.model_spec.provider, self.model_spec.id)
+        except OSError as e:
+            what = f'decision {rec.decision.decision_id}' if isinstance(rec, AnsweredLog) else 'failed call'
+            _logger.error('%s: %s not recorded: could not write the log %s: %s', self.spec.ref, what, self.log, e)
 
 
 def recorded(log: Path | str | None) -> bool:

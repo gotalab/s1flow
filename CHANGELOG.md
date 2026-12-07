@@ -26,6 +26,13 @@
   since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
   successor). Their last numbers stay in the reports as of commit `ae48f1a`.
 
+### Fixed
+
+- A policy's `decide` no longer loses the decision when its `log=` file can't be written (a full disk, a missing
+  permission). It returns the decision, or raises the call's own error such as `ProviderError`, and logs the lost
+  record as an error on the `s1flow` logger. Before, the write's `OSError` replaced both, after the model call was
+  paid for.
+
 ## 0.1.0a7 (2026-11-25)
 
 ### Added
