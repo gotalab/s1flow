@@ -137,8 +137,9 @@ it, or raises the call's own error, and logs the lost record as an error on the 
 ## Time limit
 
 A provider that throttles (429), fails on the server or times out is retried, up to four attempts with waits of
-0.5, 1 and 2 seconds, and each attempt can take up to 60 seconds. Without a limit, one decision can therefore take
-minutes. When a person is waiting on the answer, give the decision a limit in seconds:
+0.5, 1 and 2 seconds, and each attempt can take up to 60 seconds. So that a provider that stops answering can't hold
+a decision for minutes, `decide` gives up after 30 seconds by default: three times the slowest answer the bench saw
+across its models. When a person is waiting on the answer, give the decision a shorter limit in seconds:
 
 ```python
 from s1flow import ProviderError
@@ -152,7 +153,8 @@ except ProviderError:
 The limit covers the whole call, retries and waits included. When it passes, s1flow cancels the call and raises
 `TimedOut`, a `ProviderError`, so code that already falls back on a failed call also falls back on a late one.
 The log records it as `failed` with the error `TimedOut: ...`, apart from other failures. `adecide` takes the same
-`timeout`. Without one, a decision takes as long as its retries do.
+`timeout`. `timeout=None` removes the limit: the decision then takes as long as its retries do. From the shell,
+`s1flow decide --policy ... --timeout SECONDS` sets the limit, and so does the decide Action's `timeout` input.
 
 ## Images, audio, video, PDFs and logged input
 

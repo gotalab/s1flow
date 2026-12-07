@@ -322,6 +322,10 @@ def test_decide_with_a_policy_and_record_feedback(tmp_path, monkeypatch):
     assert json.loads(log.read_text().splitlines()[-1])["type"] == "feedback"
     done = s1flow("feedback", "record", "gh-ruff-area", second_id, "linter", "--log", str(log), "--path", str(app / "policy.json"), "--connections", models, cwd=app)
     assert done.returncode == 2 and "--connections does not apply to s1flow feedback record" in done.stderr
+    slow = '{"title": "slow", "body": "x"}'
+    done = s1flow("decide", "--policy", "gh-ruff-area", "--state", slow, "--timeout", "0.2", "--log", str(log), "--connections", models, cwd=tmp_path)
+    assert done.returncode == 2 and "no answer within the 0.2s timeout" in done.stderr
+    assert json.loads(log.read_text().splitlines()[-1])["error"].startswith("TimedOut")
 
 
 def test_decide_reads_the_projects_env_file(toml):

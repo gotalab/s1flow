@@ -82,7 +82,8 @@ def _decide_policy(a: argparse.Namespace) -> int:
         raise S1flowError("--github-output needs $GITHUB_OUTPUT (set by GitHub Actions)")
     if a.keep_state and not a.log:
         raise ConfigError("--keep-state keeps the state in the log: give --log too")
-    r = policies.load(a.policy, client=policy_client(a), path=a.path, root=policy_root(a), log=a.log, keep_state=a.keep_state).decide(_state(a), case_id=a.case_id)
+    limit = {} if a.timeout is None else {"timeout": a.timeout}  # unset: the policy's own default
+    r = policies.load(a.policy, client=policy_client(a), path=a.path, root=policy_root(a), log=a.log, keep_state=a.keep_state).decide(_state(a), case_id=a.case_id, **limit)
     if a.github_output and out:
         value = r.model_dump(mode="json")["value"]
         answer = value if isinstance(value, str) else json.dumps(value)  # a class key as is; true / false, a level, a box
@@ -185,6 +186,7 @@ def add(sub: Any) -> None:
     rel = d.add_argument_group("a policy (--policy)")
     rel.add_argument("--path", help="a policy file, or a policy set from `s1flow export` (policies.json), instead of policies/")
     rel.add_argument("--case-id", help="the case's id in your app, kept in the log for context (it may repeat; feedback record joins by decision_id)")
+    rel.add_argument("--timeout", type=float, metavar="SECONDS", help="give up after this many seconds, retries included (default 30)")
     rel.add_argument("--log", help="append the log here (JSONL)")
     rel.add_argument("--keep-state", action="store_true", help="keep the state in the log, so `feedback measure --add` can add the case as a labelled one")
     rel.add_argument("--github-output", action="store_true", help="also write answer, probability, below_min_probability, decision_id, policy to $GITHUB_OUTPUT")
