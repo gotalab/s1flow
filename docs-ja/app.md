@@ -1,5 +1,5 @@
 ---
-translated_from: ccab62baf30c
+translated_from: 5d62fbe1f88f
 ---
 
 # アプリで判断を動かす
@@ -70,7 +70,7 @@ print(decision.value, decision.probability, decision.decision_id)
 policy.feedback(decision.decision_id, True)  # the correct answer, once you know it
 ```
 
-`log=` は、判断と正解を残しておく場所です。ここに残した判断を測ったり、新しいケースにしたりできます。`log=` が無く、OpenTelemetry のトレーサープロバイダーも無いと、何も記録されません。最初の `decide` が警告を出し、`feedback` はエラーになります。
+`log=` は、判断と正解を残しておく場所です。ここに残した判断を測ったり、新しいケースにしたりできます。`log=` が無く、OpenTelemetry のトレーサープロバイダーも無いと、何も記録されません。最初の `decide` が警告を出し、`feedback` はエラーになります。多くのインスタンスで動くアプリは、代わりに OpenTelemetry で両方を送れます（[多くのインスタンスで動くアプリを測る](feedback.md#measure-an-app-that-runs-on-many-instances)）。
 
 ## ポリシーの API { #the-policy-api }
 

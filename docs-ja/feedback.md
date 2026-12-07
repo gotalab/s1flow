@@ -1,5 +1,5 @@
 ---
-translated_from: ecb25f85cfc2
+translated_from: 17e9b113c1fd
 ---
 
 # フィードバックと改善
@@ -31,6 +31,77 @@ s1flow feedback import ticket-bug@v1 labels.csv --log decisions.jsonl --path pol
 測定では、不明な ID、食い違う答え、ポリシーのダイジェストが合わないもの、有効な入力に結び付けられないフィードバックを飛ばし、飛ばしたものをそれぞれ報告します。重複したイベントは一度だけ数え、あとからの訂正は同じ判断の履歴に残ります。`measure` は測って、足せるケースを数えるだけです。`--add` を付けると、そのケースを `tasks/<task>/feedback.jsonl` に足します。判断の入力が新しいケースになるのは、その入力を記録していたときだけです。
 
 本番での測定には採用した objective と判断のルールを使います。測定が表すのはフィードバックのある判断だけで、それが判断全体のどれだけに当たるかも報告します。ラベルがたくさんあっても、偏りなく集められたとは限りません。
+
+## 多くのインスタンスで動くアプリを測る { #measure-an-app-that-runs-on-many-instances }
+
+アプリが複数のプロセスやマシンで動くとき、それぞれに `log=` のファイルを置くと記録が分かれます。判断はあるファイルにあり、そのラベルは別のファイルに入ることがあります。OpenTelemetry を使うと、両方を一か所に集められます。s1flow は判断ごとに `s1flow.decide` の span を、ラベルごとに `s1flow.feedback` の span を送り、`feedback measure` はそれを OTLP JSON のエクスポートから読み戻します。s1flow は自前の保存先を持ちません。ファイルは OpenTelemetry Collector が書きます。
+
+アプリでは、OTLP でエクスポートするトレーサープロバイダーを設定し（`pip install "s1flow[otel]" opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http`）、ポリシーは `log=` なしで読み込みます。
+
+```python
+from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+provider = TracerProvider()
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))  # to OTEL_EXPORTER_OTLP_ENDPOINT
+trace.set_tracer_provider(provider)
+```
+
+Collector では、s1flow の 2 つの span だけを残し、`file` エクスポーターで書き出します。`file` エクスポーターの既定の形式が、`measure` の読む形式です。OTLP JSON で、バッチごとに 1 行です（`compression` と `encoding` は設定しません）。`trace_conditions` は Collector 0.146 以降で使えます。それより古い Collector では、同じ条件を `traces: span:` の下に書きます。
+
+```yaml
+receivers:
+  otlp:
+    protocols:
+      http:
+processors:
+  filter/s1flow:
+    trace_conditions:   # a span that matches is dropped
+      - span.name != "s1flow.decide" and span.name != "s1flow.feedback"
+exporters:
+  file/s1flow:
+    path: /var/lib/otel/s1flow.jsonl
+    rotation:
+      max_megabytes: 100   # full files are renamed s1flow-<time>-size.jsonl
+service:
+  pipelines:
+    traces/s1flow:
+      receivers: [otlp]
+      processors: [filter/s1flow]
+      exporters: [file/s1flow]
+```
+
+そのうえで、測りたい期間のファイルを渡して測ります（`measure` は渡したファイルをすべてメモリに読み込みます）。
+
+```bash
+s1flow feedback measure ticket-bug /var/lib/otel/s1flow*.jsonl
+```
+
+- **入力。** span は入力を持たないので、`--add` で span の判断をケースにすることはできません。ケースにしたいときは、各インスタンスでポリシーを `log=` と `keep_state=True` 付きでも読み込み、そのファイルをエクスポートと一緒に渡します。`measure` は両方にある判断を一度だけ数え、入力はファイルから取ります。
+- **サンプリング。** サンプラーが捨てた span はファイルに届きません。また、判断とそのラベルはたいてい別のトレースに入ります。アプリのほかの部分をどうサンプリングしても、s1flow の span は残してください。上の `TracerProvider()` の代わりに、次のように作ったプロバイダーを使います。
+
+  ```python
+  from opentelemetry.sdk.trace.sampling import ALWAYS_ON, ParentBased, Sampler, TraceIdRatioBased
+
+  class KeepS1flow(Sampler):
+      def __init__(self, rest: Sampler):
+          self.rest = rest
+
+      def should_sample(self, parent_context, trace_id, name, *args, **kwargs):
+          sampler = ALWAYS_ON if name.startswith("s1flow.") else self.rest
+          return sampler.should_sample(parent_context, trace_id, name, *args, **kwargs)
+
+      def get_description(self) -> str:
+          return f"KeepS1flow({self.rest.get_description()})"
+
+  provider = TracerProvider(sampler=KeepS1flow(ParentBased(TraceIdRatioBased(0.1))))
+  ```
+
+- **ほかから来るラベル。** `feedback record` と `feedback import` は JSONL の `--log` に書きます。そのファイルもエクスポートと一緒に渡します。
+- **失われた span。** エクスポートは確実には届きません。途中で失われた span は、`measure` から見えない判断やラベルになります。判断が見つからないラベルは、不明として報告します。
 
 ## 問いを改善する { #improve-the-question }
 

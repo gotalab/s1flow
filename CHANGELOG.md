@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Feedback and improvement has a recipe for an app that runs on many instances: s1flow's `s1flow.decide` and
+  `s1flow.feedback` spans go over OTLP to an OpenTelemetry Collector, its `file` exporter writes them as OTLP JSON,
+  and `s1flow feedback measure` reads that file. It covers the Collector config, a sampler that keeps s1flow's spans,
+  and keeping inputs in `log=` files when decisions should become cases. The Skill's `references/learn.md` points
+  apps on several instances to it.
+
 ### Changed
 
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
