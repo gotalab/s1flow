@@ -9,7 +9,7 @@ table (HELP), and a command that does not exist is one line naming the closest.
 
     s1flow decide --model jev --state @issue.json --questions @qs.json        call a model (s1flow.client)
     s1flow decide --model jev --state @issue.json --boolean "Is it a bug report?"   one yes / no question
-    s1flow decide --policy gh-ruff-area[@v3] --state @issue.json [--path policies.json] [--case-id] [--log [--keep-state]] [--github-output]
+    s1flow decide --policy gh-ruff-area[@v3] --state @issue.json [--path policies.json] [--case-id] [--timeout SECONDS] [--log [--keep-state]] [--github-output]
     s1flow feedback record gh-ruff-area@v3 DECISION_ID formatter --log log.jsonl   the right answer, once known
     s1flow feedback import gh-ruff-area@v3 labels.csv --log log.jsonl         many at once (decision_id, label)
     s1flow feedback measure gh-ruff-area log.jsonl [--add]                   production from the logs (s1flow[eval])

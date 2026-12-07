@@ -1,6 +1,7 @@
 """A provider of your own, as s1flow.toml names one ("toy_provider:build"): it answers all four question types
 from the words of the state, so a test can call it without a network. Imports s1flow.client and its errors alone."""
 
+import asyncio
 import os
 from typing import Any
 
@@ -24,6 +25,8 @@ class Toy:
             raise ConfigError(f"{self.key_env} is not set")
         self.calls += 1
         text = str(state).lower()
+        if "slow" in text:  # a provider that takes its time, for a caller's time limit
+            await asyncio.sleep(1)
         out: dict[str, Any] = {}
         for qid, q in questions.items():
             if "refuse" in q.instructions:

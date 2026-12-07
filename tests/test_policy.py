@@ -275,6 +275,17 @@ def test_feedback_and_spans(store, tmp_path):
     assert [x["type"] for x in lines] == ["answered", "feedback"] and lines[0]["state"] is None  # the state is kept only on request
 
 
+def test_a_decision_has_a_time_limit_unless_the_caller_removes_it():
+    """Without timeout=, a provider that never answers would hold a decision for 4 attempts x 60 s."""
+    import inspect
+
+    assert loading.DEFAULT_TIMEOUT == 30
+    for method in (policies.DecisionPolicy.decide, policies.DecisionPolicy.adecide):
+        assert inspect.signature(method).parameters["timeout"].default == loading.DEFAULT_TIMEOUT
+    from s1flow.cli import decide as cli_decide
+    assert f"(default {loading.DEFAULT_TIMEOUT:g})" in inspect.getsource(cli_decide)  # what --timeout's help says
+
+
 def test_the_decide_span_covers_the_call_and_shows_a_failure(store, tmp_path, monkeypatch):
     """The span opens before the model call and closes after it: its length is the decision's, the provider's own
     spans sit under it, and a failed call leaves it with status ERROR and the exception."""

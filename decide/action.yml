@@ -20,6 +20,9 @@ inputs:
   path:
     description: A policy file, or a policy set from `s1flow export` (policies.json), instead of the project's policies/.
     default: ""
+  timeout:
+    description: "Seconds the decision may take, retries included; past it the step fails. Empty: s1flow's default (30)."
+    default: ""
   log:
     description: Append the answer to this JSONL file (keep it, e.g. as an artifact, for `s1flow feedback measure`).
     default: ""
@@ -62,6 +65,7 @@ runs:
         CASE_ID: ${{ inputs.case-id }}
         POLICY_PATH: ${{ inputs.path }}
         LOG: ${{ inputs.log }}
+        TIMEOUT: ${{ inputs.timeout }}
         KEEP_STATE: ${{ inputs.keep-state }}
         PACKAGE: ${{ inputs.package }}
         ACTION_PATH: ${{ github.action_path }}
@@ -77,6 +81,7 @@ runs:
         [ -n "$POLICY_PATH" ] && args+=(--path "$POLICY_PATH")
         [ -n "$CASE_ID" ] && args+=(--case-id "$CASE_ID")
         [ -n "$LOG" ] && args+=(--log "$LOG")
+        [ -n "$TIMEOUT" ] && args+=(--timeout "$TIMEOUT")
         [ "$KEEP_STATE" = true ] && args+=(--keep-state)
         printf '%s' "$STATE" > "$RUNNER_TEMP/s1flow-state.json"
         "${s1[@]}" decide --state "@$RUNNER_TEMP/s1flow-state.json" "${args[@]}"

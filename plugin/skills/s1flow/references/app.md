@@ -77,7 +77,8 @@ policy.feedback(decision.decision_id, True)   # when the right label is known: t
   request; a policy holds one question of any of these types. A score's value is the level, a box's value its edges,
   with `confidence` in place of `probability`.
 - Store `decision_id` when a label may arrive later. `case_id` is log context only and may repeat.
-- `decide(..., timeout=SECONDS)` caps the whole call, retries included (without it, retries can take minutes). Past
+- `decide(..., timeout=SECONDS)` caps the whole call, retries included: 30 s by default, `None` for no limit (retries
+  can then take minutes). Past
   it the call is cancelled and `TimedOut` (a `ProviderError`) is raised and logged as failed. Where the app sends
   a case when there is no decision in time is the app's decision, as with low-probability answers.
 
@@ -103,12 +104,12 @@ answers, refuses or fails.
 `--policy` always needs explicit `--connections`. `--json` prints the `Decision` (with `decision_id` and
 `below_min_probability`, `null` / `true` / `false`); `--github-output` writes `answer`, `probability`,
 `below_min_probability`, `decision_id`, `policy`. `--path` reads a policy file or `policies.json`;
-`--keep-state` keeps the state in the log; `--case-id` is log context.
+`--keep-state` keeps the state in the log; `--case-id` is log context; `--timeout SECONDS` replaces the 30 s limit.
 
 ## GitHub Actions
 
 `gotalab/s1flow/decide@v0.1.0a7` answers one case. Required inputs: `policy`, `state`, `connections`. Optional:
-`case-id`, `log`, `keep-state`, `path`, `working-directory`, `package`. Outputs: `answer`, `probability`,
+`case-id`, `timeout`, `log`, `keep-state`, `path`, `working-directory`, `package`. Outputs: `answer`, `probability`,
 `below_min_probability`, `decision_id`, `policy`. It installs s1flow in the workflow when the repository does not
 list it. Keys stay in repository secrets. A failed step has no decision to record, so `continue-on-error` leaves
 the case unchanged. Keep untrusted text in environment variables and pass it to `jq --arg`, never into shell source:

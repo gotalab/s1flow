@@ -31,6 +31,10 @@ except ImportError:  # pragma: no cover
     _tracer = None
 
 _logger = logging.getLogger('s1flow')
+# Seconds a policy decision may take when its caller gives no timeout, retries and their waits included. The slowest
+# single answer across the bench's models and tasks took 10 s (apps/bench/reports, 2026-12-07); without a limit a
+# provider that never answers holds a decision for 4 attempts x 60 s.
+DEFAULT_TIMEOUT = 30.0
 
 
 class DecisionPolicy:
@@ -72,13 +76,15 @@ class DecisionPolicy:
             raise ConfigError(f'{self.spec.ref}: {e}') from None
         return trusted.model_copy(deep=True)
 
-    def decide(self, state: State, case_id: str | None = None, *, timeout: float | None = None) -> Decision:
-        """`timeout`: seconds the whole model call may take, retries and their waits included. Past it the call is
-        cancelled and `TimedOut` is raised (and logged as failed); None waits as long as the retries take."""
+    def decide(self, state: State, case_id: str | None = None, *, timeout: float | None = DEFAULT_TIMEOUT) -> Decision:
+        """`timeout`: seconds the whole model call may take, retries and their waits included (`DEFAULT_TIMEOUT` by default). Past
+        it the call is cancelled and `TimedOut` is raised (and logged as failed); None waits as long as the retries
+        take."""
         self._warn_if_unrecorded()
         return loop.run(self._decide(state, case_id, timeout))
 
-    def adecide(self, state: State, case_id: str | None = None, *, timeout: float | None = None) -> Coroutine[Any, Any, Decision]:
+    def adecide(self, state: State, case_id: str | None = None, *,
+                timeout: float | None = DEFAULT_TIMEOUT) -> Coroutine[Any, Any, Decision]:
         self._warn_if_unrecorded()  # here, not in the coroutine: under gather the caller's line is gone by then
         return self._decide(state, case_id, timeout)
 
