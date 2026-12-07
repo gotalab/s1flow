@@ -2,10 +2,23 @@
 
 ## Unreleased
 
+### Added
+
+- Feedback and improvement has a recipe for an app that runs on many instances: s1flow's `s1flow.decide` and
+  `s1flow.feedback` spans go over OTLP to an OpenTelemetry Collector, its `file` exporter writes them as OTLP JSON,
+  and `s1flow feedback measure` reads that file. It covers the Collector config, a sampler that keeps s1flow's spans,
+  and keeping inputs in `log=` files when decisions should become cases. The Skill's `references/learn.md` points
+  apps on several instances to it.
+
 ### Changed
 
 - s1flow runs on Python 3.11 and later, not only 3.13: an app on 3.11 or 3.12 can install it and call its policy.
   On 3.11 the `eval` extra takes numpy 2.4 and scipy 1.17, the newest releases that support it.
+- `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
+  writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
+  label against that decision: no second paid call, and the label joins the decision the workflow acted on.
+- CLI, agents and CI shows the smallest GitHub Actions setup: a hand-written policy file, a connection file, the
+  API key as a secret, and a workflow that writes the case as JSON and calls the decide Action with `path`.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
 - `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which

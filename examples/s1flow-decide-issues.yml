@@ -1,8 +1,10 @@
 # Label new issues with gh-ruff-area's current policy (linter / formatter / server / configuration).
 # A result below the policy's probability floor gets `needs-triage`; other results get `area:*`.
 # `connections` is deliberate: every connection listed in that s1flow.toml is granted to this workflow.
-# Store the returned decision_id with the issue if a later label will be recorded as feedback. Each run
-# keeps its log as an artifact; measure production from the combined logs with:
+# The decide job writes the decision's id and policy in a comment on the issue. When a person later adds an
+# `area:` label, the feedback job reads them back and records that label as the right answer for that decision,
+# without calling the model again. Each run keeps its log as an artifact; measure production from the combined
+# logs with:
 #   gh run download --pattern 's1flow-log-*' --dir logs && s1flow feedback measure gh-ruff-area logs/*/*.jsonl
 # Copy to .github/workflows/ on the default branch (issue events run only from there).
 name: s1flow decide issues
@@ -58,61 +60,65 @@ jobs:
           DECISION_ID: ${{ steps.s1.outputs.decision_id }}
           POLICY: ${{ steps.s1.outputs.policy }}
         run: |
-          # This workflow labels only sure answers; another could label every answer, or comment the probability.
-          if [ "$BELOW_MIN_PROBABILITY" = true ]; then label="needs-triage"; else label="area:$ANSWER"; fi
+          # This workflow labels only sure answers; another could label every answer.
+          if [ "$BELOW_MIN_PROBABILITY" = true ]; then
+            label="needs-triage"
+            said="s1flow was not sure ($POLICY answered \`area:$ANSWER\` with probability $PROBABILITY), so this needs a person: add an \`area:\` label."
+          else
+            label="area:$ANSWER"
+            said="s1flow labelled this \`$label\` ($POLICY, probability $PROBABILITY). Replace the label if it is wrong."
+          fi
           gh label create "$label" --force -R "$GITHUB_REPOSITORY" >/dev/null
           gh issue edit "$ISSUE" -R "$GITHUB_REPOSITORY" --add-label "$label"
+          # The feedback job reads this line back; keep its shape.
+          gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$said
+          <!-- s1flow decision_id=$DECISION_ID policy=$POLICY -->"
           echo "$POLICY: $ANSWER (probability $PROBABILITY, below_min_probability $BELOW_MIN_PROBABILITY, decision_id $DECISION_ID) -> $label" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: s1flow-log-${{ github.run_id }}
           path: ${{ runner.temp }}/s1flow-log.jsonl
   feedback:
-    # A human label is feedback. This job asks once more so the feedback can use the exact
-    # decision_id returned in this run; case_id alone is not a feedback key.
+    # A person's `area:` label is the right answer for the decision the decide job made on this issue. That job left
+    # the decision's id and policy in a comment, so this job calls no model.
     if: github.event.action == 'labeled' && startsWith(github.event.label.name, 'area:') && github.event.sender.type != 'Bot'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - id: state
+      - id: decision
+        shell: bash  # with pipefail: a failed comment lookup fails the step rather than reading as "no decision"
         env:
-          TITLE: ${{ github.event.issue.title }}
-          BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
         run: |
-          {
-            echo 'json<<S1FLOW_EOF'
-            jq -cn --arg t "$TITLE" --arg b "${BODY:0:1500}" '{title: $t, body: $b}'
-            echo 'S1FLOW_EOF'
-          } >> "$GITHUB_OUTPUT"
-      - id: s1
-        uses: gotalab/s1flow/decide@v0.1.0a7
-        continue-on-error: true
-        with:
-          working-directory: s1flow
-          policy: gh-ruff-area
-          state: ${{ steps.state.outputs.json }}
-          connections: s1flow.toml
-          case-id: "#${{ github.event.issue.number }}"
-          log: ${{ runner.temp }}/s1flow-log.jsonl
-        env:
-          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          LIQUID_API_KEY: ${{ secrets.LIQUID_API_KEY }}
-      - name: Record the human label
-        if: steps.s1.outcome == 'success'
+          # Only this workflow's own comments: anyone can write one that looks like it. The latest one wins.
+          found=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments?per_page=100" --paginate --jq '.[]
+            | select(.user.login == "github-actions[bot]")
+            | .body | capture("<!-- s1flow decision_id=(?<id>[0-9a-f-]+) policy=(?<policy>[A-Za-z0-9][A-Za-z0-9_.-]*@v[0-9]+) -->")
+            | "\(.id) \(.policy)"' | tail -n 1)
+          if [ -z "$found" ]; then
+            echo "::notice::no s1flow decision on this issue, so there is nothing to record the label against"
+            exit 0
+          fi
+          read -r id policy <<< "$found"
+          { echo "decision_id=$id"; echo "policy=$policy"; } >> "$GITHUB_OUTPUT"
+      - if: steps.decision.outputs.decision_id != ''
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Record the label
+        if: steps.decision.outputs.decision_id != ''
         working-directory: s1flow
         env:
           LABEL: ${{ github.event.label.name }}
-          DECISION_ID: ${{ steps.s1.outputs.decision_id }}
+          DECISION_ID: ${{ steps.decision.outputs.decision_id }}
+          POLICY: ${{ steps.decision.outputs.policy }}
         run: |
-          label="${LABEL#area:}"
-          uvx --from "s1flow==0.1.0a7" s1flow feedback record gh-ruff-area "$DECISION_ID" "$label" \
+          uvx --from "s1flow==0.1.0a7" s1flow feedback record "$POLICY" "$DECISION_ID" "${LABEL#area:}" \
             --log "$RUNNER_TEMP/s1flow-log.jsonl"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          echo "$POLICY: decision $DECISION_ID labelled ${LABEL#area:}" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.decision.outputs.decision_id != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: s1flow-log-${{ github.run_id }}
           path: ${{ runner.temp }}/s1flow-log.jsonl
