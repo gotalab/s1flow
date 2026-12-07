@@ -40,6 +40,9 @@
   permission). It returns the decision, or raises the call's own error such as `ProviderError`, and logs the lost
   record as an error on the `s1flow` logger. Before, the write's `OSError` replaced both, after the model call was
   paid for.
+- An app that decides with both `Client` and `AsyncClient` (a sync and an async endpoint in one FastAPI app)
+  keeps one connection pool per event loop. Before, every switch between them dropped the other loop's HTTP client,
+  so 20 alternating decisions opened 20 connections; now they open 2.
 
 ## 0.1.0a7 (2026-11-25)
 
