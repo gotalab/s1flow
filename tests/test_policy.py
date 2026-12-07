@@ -275,6 +275,15 @@ def test_feedback_and_spans(store, tmp_path):
     assert [x["type"] for x in lines] == ["answered", "feedback"] and lines[0]["state"] is None  # the state is kept only on request
 
 
+def test_a_decision_has_a_time_limit_unless_the_caller_removes_it():
+    """Without timeout=, a provider that never answers would hold a decision for 4 attempts x 60 s."""
+    import inspect
+
+    assert loading.DEFAULT_TIMEOUT == 30
+    for method in (policies.DecisionPolicy.decide, policies.DecisionPolicy.adecide):
+        assert inspect.signature(method).parameters["timeout"].default == loading.DEFAULT_TIMEOUT
+
+
 def test_decide_and_adecide_answer_alike(store):
     """decide blocks (from any thread, even under a running loop); adecide is the same call awaited."""
     import threading

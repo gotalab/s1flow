@@ -12,6 +12,10 @@
 
 ### Changed
 
+- A policy's `decide` and `adecide` (and so `s1flow decide --policy` and the decide Action) give up after 30
+  seconds by default, retries included, and raise `TimedOut`. Before, without `timeout=`, a provider that accepted
+  the connection and never answered held a decision for about four minutes (four 60-second attempts). Pass
+  `timeout=None` for no limit.
 - `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
   writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
   label against that decision: no second paid call, and the label joins the decision the workflow acted on.

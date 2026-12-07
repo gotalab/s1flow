@@ -75,7 +75,8 @@ policy.feedback(decision.decision_id, True)   # when the right label is known: t
   request; a policy holds one question of any of these types. A score's value is the level, a box's value its edges,
   with `confidence` in place of `probability`.
 - Store `decision_id` when a label may arrive later. `case_id` is log context only and may repeat.
-- `decide(..., timeout=SECONDS)` caps the whole call, retries included (without it, retries can take minutes). Past
+- `decide(..., timeout=SECONDS)` caps the whole call, retries included: 30 s by default, `None` for no limit (retries
+  can then take minutes). Past
   it the call is cancelled and `TimedOut` (a `ProviderError`) is raised and logged as failed. Where the app sends
   a case when there is no decision in time is the app's decision, as with low-probability answers.
 
