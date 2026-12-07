@@ -4,6 +4,11 @@
 
 ### Changed
 
+- `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
+  writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
+  label against that decision: no second paid call, and the label joins the decision the workflow acted on.
+- CLI, agents and CI shows the smallest GitHub Actions setup: a hand-written policy file, a connection file, the
+  API key as a secret, and a workflow that writes the case as JSON and calls the decide Action with `path`.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
 - `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
