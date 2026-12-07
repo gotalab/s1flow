@@ -117,13 +117,6 @@ price.as_of = "2026-10-09"
 price.source = "https://openai.com/api/pricing/ (Decisions API, no output charge)"
 note = "OpenAI Decisions API, public beta (2026-10-06)."
 
-# Added 2026-10-31 from OpenRouter's decision models.
-[models."d1.1@openrouter"]
-provider = "openrouter"
-id = "liquid/d1.1"
-capabilities.image = true
-note = "OpenRouter has no endpoint for it (404 on 2026-12-01), so it left `default` for d1.2."
-
 # Added 2026-11-16: Liquid's d1.2 family on Liquid's own API (https://www.liquid.ai/blog/d1-2). Liquid returns
 # what each call billed, so no list price.
 [models."d1.2"]
@@ -155,6 +148,7 @@ note = "Also hears audio; s1flow does not send it to Liquid yet (the hosted requ
 provider = "openrouter"
 id = "nace-ai/drex-max"
 capabilities.image = true
+note = "Answers as drex-max-20261016. Drex Max v1.2 is drex-max-1.2@vercel."
 
 [models."clef@openrouter"]
 provider = "openrouter"
@@ -223,7 +217,7 @@ note = "Cloudflare Clef Omni, 30B-A3B MoE (2026-10-09 on OpenRouter)."
 
 # Added 2026-11-24 from the weekly survey (2026-11-16 and 2026-11-23 weeks). Each is called through the gateway that
 # serves the named version at a price: Perplexity's v1.3 is on OpenRouter only as a rate-limited `:free` endpoint,
-# and Drex Max v1.1 and Mo are on Vercel only.
+# and Mo is on Vercel only.
 [models."decider-1.3@vercel"]
 provider = "gateway"
 id = "perplexity/pplx-decider-v1.3"
@@ -239,13 +233,6 @@ capabilities.image = true
 capabilities.audio = true
 capabilities.video = true
 note = "HeyGen Decision 1 (2026-11-12). HeyGen also serves it on its own API (POST /v3/models/decisions), which s1flow has no provider for yet."
-
-[models."drex-max-1.1@vercel"]
-provider = "gateway"
-id = "nace-ai/drex-max-v1.1"
-capabilities.context_tokens = 262144
-capabilities.image = true
-note = "Nace Drex Max v1.1 (2026-11-08 on Vercel). drex-max@openrouter answers as drex-max-20261016."
 
 [models."bison@openrouter"]
 provider = "openrouter"

@@ -1,8 +1,8 @@
 # gh-gemini-pr-rework
 
-2026-12-02 · 338 labelled dev cases (False 247, True 91) · split: stratified k-fold (no test case among these: CV numbers only) · source: Merged PRs of google-gemini/gemini-cli (review history via the GitHub API)
+2026-12-07 · 338 labelled dev cases (False 247, True 91) · split: stratified k-fold (no test case among these: CV numbers only) · source: Merged PRs of google-gemini/gemini-cli (review history via the GitHub API)
 
-mammoth@openrouter has the highest AUROC, 0.733 [0.672, 0.789] (API cost $0.61 per 10k, p99 488ms). Its interval overlaps with decider-1.3@vercel, clef-omni@openrouter, heygen-decision@openrouter, drex-max-1.1@vercel, bison@openrouter, reflex@openrouter, drex-max-1.2@vercel, decider@openrouter, drex-max@openrouter, mo@vercel, d1.3-ultra, joey@openrouter, d1.2-ultra, span@openrouter, decider-flash@openrouter, groundhog@openrouter, clef-flash@openrouter, kev@openrouter, d1-ultra@openrouter, elephant@openrouter, jev:1.14, gemini-decision@google, d1.2, d1.1@openrouter, lingdt-fast@openrouter, clef@openrouter, luna@decisions, decision-1.1@openrouter, decision-1@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. Ordered by task.py's tiebreak (loss per case (miss 1, false alarm 1)), decider-1.3@vercel comes first (API cost $0.12 per 10k, p99 1418ms). The highest raw accuracy (dev) is clef-omni@openrouter's, 76% [72, 81].
+mammoth@openrouter has the highest AUROC, 0.733 [0.672, 0.789] (API cost $0.61 per 10k, p99 488ms). Its interval overlaps with decider-1.3@vercel, clef-omni@openrouter, heygen-decision@openrouter, bison@openrouter, reflex@openrouter, drex-max-1.2@vercel, decider@openrouter, drex-max@openrouter, mo@vercel, d1.3-ultra, joey@openrouter, d1.2-ultra, span@openrouter, decider-flash@openrouter, groundhog@openrouter, clef-flash@openrouter, kev@openrouter, d1-ultra@openrouter, elephant@openrouter, jev:1.14, gemini-decision@google, d1.2, lingdt-fast@openrouter, clef@openrouter, luna@decisions, decision-1.1@openrouter, decision-1@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. Ordered by task.py's tiebreak (loss per case (miss 1, false alarm 1)), decider-1.3@vercel comes first (API cost $0.12 per 10k, p99 1418ms). The highest raw accuracy (dev) is clef-omni@openrouter's, 76% [72, 81].
 
 ## Comparison
 
@@ -13,7 +13,6 @@ mammoth@openrouter has the highest AUROC, 0.733 [0.672, 0.789] (API cost $0.61 p
 | clef-omni@openrouter | 338 | 76.3% [72, 81] | 0.31 | 0.71 | 0.13 | 0.0% (0/338) | 0/338 |
 | clef@openrouter | 338 | 69.5% [64, 75] | 0.44 | 0.71 | 0.07 | 0.0% (0/338) | 0/338 |
 | d1-ultra@openrouter | 338 | 72.8% [68, 78] | 0.47 | 0.71 | 0.08 | 0.0% (0/338) | 0/338 |
-| d1.1@openrouter | 338 | 70.7% [66, 76] | 0.44 | 0.71 | 0.11 | 0.0% (0/338) | 0/338 |
 | d1.2-ultra | 338 | 73.7% [69, 78] | 0.48 | 0.71 | 0.07 | 0.0% (0/338) | 0/338 |
 | d1.2 | 338 | 71.0% [66, 76] | 0.41 | 0.71 | 0.04 | 0.0% (0/338) | 0/338 |
 | d1.3-ultra | 338 | 74.0% [69, 79] | 0.41 | 0.73 | 0.07 | 0.0% (0/338) | 0/338 |
@@ -22,7 +21,6 @@ mammoth@openrouter has the highest AUROC, 0.733 [0.672, 0.789] (API cost $0.61 p
 | decider@openrouter | 338 | 74.6% [70, 79] | 0.27 | 0.70 | 0.09 | 0.0% (0/338) | 0/338 |
 | decision-1.1@openrouter | 338 | 69.2% [64, 74] | 0.44 | 0.70 | 0.18 | 0.0% (0/338) | 0/338 |
 | decision-1@openrouter | 338 | 62.4% [57, 68] | 0.49 | 0.69 | 0.15 | 0.0% (0/338) | 0/338 |
-| drex-max-1.1@vercel | 338 | 75.1% [70, 80] | 0.36 | 0.71 | 0.07 | 0.0% (0/338) | 0/338 |
 | drex-max-1.2@vercel | 338 | 74.9% [70, 80] | 0.37 | 0.71 | 0.06 | 0.0% (0/338) | 0/338 |
 | drex-max@openrouter | 338 | 74.6% [70, 79] | 0.37 | 0.68 | 0.12 | 0.0% (0/338) | 0/338 |
 | elephant@openrouter | 338 | 72.5% [67, 77] | 0.44 | 0.69 | 0.06 | 0.0% (0/338) | 0/338 |
@@ -39,7 +37,7 @@ mammoth@openrouter has the highest AUROC, 0.733 [0.672, 0.789] (API cost $0.61 p
 | reflex@openrouter | 338 | 74.9% [70, 80] | 0.37 | 0.73 | 0.14 | 0.0% (0/338) | 0/338 |
 | span@openrouter | 338 | 73.7% [69, 79] | 0.33 | 0.70 | 0.18 | 0.0% (0/338) | 0/338 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.1@openrouter = liquid/d1.1-20261027; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.1@vercel = nace-ai/drex-max-v1.1; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -48,7 +46,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decider-1.3@vercel = | 0.713 [0.650, 0.773] | 0.237 [0.189, 0.284] | — | met |
 | clef-omni@openrouter = | 0.712 [0.648, 0.771] | 0.237 [0.192, 0.284] | — | met |
 | heygen-decision@openrouter = | 0.696 [0.630, 0.760] | 0.246 [0.195, 0.296] | — | met |
-| drex-max-1.1@vercel = | 0.713 [0.647, 0.771] | 0.249 [0.201, 0.296] | — | met |
 | bison@openrouter = | 0.692 [0.628, 0.756] | 0.249 [0.201, 0.296] | — | met |
 | reflex@openrouter = | 0.727 [0.667, 0.786] | 0.251 [0.201, 0.302] | — | met |
 | drex-max-1.2@vercel = | 0.711 [0.648, 0.770] | 0.251 [0.204, 0.302] | — | met |
@@ -68,7 +65,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | jev:1.14 = | 0.715 [0.654, 0.776] | 0.281 [0.234, 0.328] | — | met |
 | gemini-decision@google = | 0.681 [0.615, 0.752] | 0.284 [0.231, 0.334] | — | met |
 | d1.2 = | 0.708 [0.647, 0.771] | 0.290 [0.240, 0.337] | — | met |
-| d1.1@openrouter = | 0.710 [0.650, 0.773] | 0.293 [0.243, 0.343] | — | met |
 | mammoth@openrouter = | 0.733 [0.672, 0.789] | 0.296 [0.243, 0.346] | — | met |
 | lingdt-fast@openrouter = | 0.645 [0.578, 0.708] | 0.299 [0.248, 0.349] | — | met |
 | clef@openrouter = | 0.708 [0.644, 0.764] | 0.305 [0.254, 0.355] | — | met |
@@ -87,7 +83,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | clef-omni@openrouter | 338 | 182 ms | 243 ms | 346 ms | 1041 ms | 1.9 | 0 | 4 | $0.95 | billed |  |
 | clef@openrouter | 338 | 259 ms | 367 ms | 682 ms | 1064 ms | 2.6 | 0 | 4 | $1.39 | billed |  |
 | d1-ultra@openrouter | 338 | 522 ms | 5589 ms | 6151 ms | 8675 ms | 11.8 | 21 | 4 | $0.25 | billed |  |
-| d1.1@openrouter | 338 | 325 ms | 533 ms | 798 ms | 838 ms | 2.5 | 0 | 4 | $0.12 | billed | ○ |
 | d1.2-ultra | 338 | 125 ms | 168 ms | 264 ms | 558 ms | 2.1 | 0 | 4 | $0.25 | billed | ○ |
 | d1.2 | 338 | 127 ms | 175 ms | 436 ms | 1752 ms | 3.4 | 0 | 4 | $0.12 | billed | ○ |
 | d1.3-ultra | 338 | 173 ms | 247 ms | 5278 ms | 5289 ms | 30.6 | 0 | 4 | $0.25 | billed | ○ |
@@ -96,7 +91,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decider@openrouter | 338 | 226 ms | 331 ms | 773 ms | 1135 ms | 3.4 | 0 | 4 | $0.12 | billed |  |
 | decision-1.1@openrouter | 338 | 231 ms | 294 ms | 644 ms | 820 ms | 2.8 | 0 | 4 | $0.27 | billed |  |
 | decision-1@openrouter | 338 | 251 ms | 316 ms | 450 ms | 2035 ms | 1.8 | 0 | 4 | $0.23 | billed |  |
-| drex-max-1.1@vercel | 338 | 357 ms | 482 ms | 819 ms | 1014 ms | 2.3 | 0 | 4 | $0.19 | billed | ○ |
 | drex-max-1.2@vercel | 338 | 380 ms | 456 ms | 639 ms | 711 ms | 1.7 | 0 | 4 | $0.19 | billed | ○ |
 | drex-max@openrouter | 338 | 394 ms | 663 ms | 1149 ms | 1687 ms | 2.9 | 9 | 4 | $0.36 | billed |  |
 | elephant@openrouter | 338 | 174 ms | 199 ms | 275 ms | 600 ms | 1.6 | 0 | 4 | $0.21 | billed | ○ |
@@ -115,7 +109,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.1@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.1@vercel, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
@@ -126,7 +120,6 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | clef-omni@openrouter | $0.03 | 16 s (estimated, 338 calls) | 8 min | 4 |
 | clef@openrouter | $0.05 | 24 s (estimated, 338 calls) | 12 min | 4 |
 | d1-ultra@openrouter | $0.0083 | 2 min (estimated, 338 calls) | 67 min | 4 |
-| d1.1@openrouter | $0.0040 | 29 s (estimated, 338 calls) | 14 min | 4 |
 | d1.2-ultra | $0.0083 | 12 s (estimated, 338 calls) | 6 min | 4 |
 | d1.2 | $0.0040 | 13 s (estimated, 338 calls) | 6 min | 4 |
 | d1.3-ultra | $0.0083 | 26 s (estimated, 338 calls) | 13 min | 4 |
@@ -135,7 +128,6 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | decider@openrouter | $0.0041 | 22 s (estimated, 338 calls) | 11 min | 4 |
 | decision-1.1@openrouter | $0.0092 | 21 s (estimated, 338 calls) | 10 min | 4 |
 | decision-1@openrouter | $0.0077 | 23 s (estimated, 338 calls) | 11 min | 4 |
-| drex-max-1.1@vercel | $0.0064 | 33 s (estimated, 338 calls) | 16 min | 4 |
 | drex-max-1.2@vercel | $0.0064 | 33 s (estimated, 338 calls) | 16 min | 4 |
 | drex-max@openrouter | $0.01 | 36 s (estimated, 338 calls) | 18 min | 4 |
 | elephant@openrouter | $0.0072 | 15 s (estimated, 338 calls) | 7 min | 4 |
@@ -168,7 +160,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | clef-omni@openrouter | 76.3% | 75.7% | 73 | 9 | 0.50 | 0.50 |
 | clef@openrouter | 69.5% | 75.1% | 72 | 12 | 0.75 | 0.80 |
 | d1-ultra@openrouter | 72.8% | 72.2% | 74 | 20 | 0.85 | 0.85 |
-| d1.1@openrouter | 70.7% | 71.6% | 80 | 16 | 0.95 | 0.80 |
 | d1.2-ultra | 73.7% | 74.0% | 72 | 16 | 0.65 | 0.65 |
 | d1.2 | 71.0% | 75.4% | 70 | 13 | 0.65 | 0.65 |
 | d1.3-ultra | 74.0% | 74.3% | 71 | 16 | 0.60 | 0.55 |
@@ -177,7 +168,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | decider@openrouter | 74.6% | 74.9% | 75 | 10 | 0.55 | 0.55 |
 | decision-1.1@openrouter | 69.2% | 75.4% | 62 | 21 | 0.85 | 0.85 |
 | decision-1@openrouter | 62.4% | 76.0% | 59 | 22 | 0.85 | 0.85 |
-| drex-max-1.1@vercel | 75.1% | 72.8% | 74 | 18 | 0.60 | 0.60 |
 | drex-max-1.2@vercel | 74.9% | 76.0% | 71 | 10 | 0.70 | 0.70 |
 | drex-max@openrouter | 74.6% | 75.4% | 69 | 14 | 0.60 | 0.60 |
 | elephant@openrouter | 72.5% | 71.6% | 77 | 19 | 0.65 | 0.65 |
@@ -265,20 +255,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | 0.80 | 71 (78%) | 11 (4%) |
 | 0.85 | 75 (82%) | 6 (2%) |
 | 0.90 | 84 (92%) | 3 (1%) |
-
-## Misses and false alarms by threshold (d1.1@openrouter)
-
-| threshold | misses | false alarms |
-|---|---|---|
-| 0.10 | 9 (10%) | 166 (67%) |
-| 0.20 | 20 (22%) | 110 (45%) |
-| 0.30 | 31 (34%) | 78 (32%) |
-| 0.40 | 43 (47%) | 58 (23%) |
-| 0.50 | 52 (57%) | 47 (19%) |
-| 0.60 | 61 (67%) | 40 (16%) |
-| 0.70 | 64 (70%) | 30 (12%) |
-| 0.80 | 69 (76%) | 19 (8%) |
-| 0.90 | 78 (86%) | 13 (5%) |
 
 ## Misses and false alarms by threshold (d1.2-ultra)
 
@@ -398,20 +374,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | 0.80 | 54 (59%) | 34 (14%) |
 | 0.85 | 59 (65%) | 22 (9%) |
 | 0.90 | 68 (75%) | 18 (7%) |
-
-## Misses and false alarms by threshold (drex-max-1.1@vercel)
-
-| threshold | misses | false alarms |
-|---|---|---|
-| 0.10 | 7 (8%) | 182 (74%) |
-| 0.20 | 39 (43%) | 70 (28%) |
-| 0.30 | 51 (56%) | 41 (17%) |
-| 0.40 | 60 (66%) | 24 (10%) |
-| 0.50 | 67 (74%) | 17 (7%) |
-| 0.60 | 71 (78%) | 10 (4%) |
-| 0.70 | 76 (84%) | 6 (2%) |
-| 0.80 | 84 (92%) | 3 (1%) |
-| 0.90 | 91 (100%) | 1 (0%) |
 
 ## Misses and false alarms by threshold (drex-max-1.2@vercel)
 
@@ -689,19 +651,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | #29185 | True | False | 0.91 | test(integration): deflake run_shell_command and file-system-interact… |
 | #26991 | True | False | 0.91 | fix(ui): clamped table column widths |
 
-**d1.1@openrouter** (22)
-
-| id | label | answer | probability | case |
-|---|---|---|---|---|
-| #25822 | True | False | 0.99 | fix(cli): add missing response key to custom theme text schema |
-| #25324 | True | False | 0.97 | fix(cli): prevent spam loop when preferredEditor is invalid |
-| #26073 | False | True | 0.96 | Fix bulk of remaining issues with generalist profile |
-| #26991 | True | False | 0.96 | fix(ui): clamped table column widths |
-| #28470 | False | True | 0.96 | fix(a2a-server): enforce workspace trust and task isolation to preven… |
-| #29081 | False | True | 0.95 | fix(core): prevent SSRF in MCP OAuth metadata discovery and authentic… |
-| #29450 | False | True | 0.95 | refactor(a2a-server): implement V1 to V2 settings migration logic |
-| #26949 | True | False | 0.95 | fix(ci): configure git remote with token for authentication |
-
 **d1.2** (2)
 
 | id | label | answer | probability | case |
@@ -768,19 +717,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | #26949 | True | False | 0.97 | fix(ci): configure git remote with token for authentication |
 | #28532 | False | True | 0.97 | feat(caretaker-evals): add local golden issue collection and firestor… |
 | #28470 | False | True | 0.96 | fix(a2a-server): enforce workspace trust and task isolation to preven… |
-
-**drex-max-1.1@vercel** (8)
-
-| id | label | answer | probability | case |
-|---|---|---|---|---|
-| #25822 | True | False | 0.94 | fix(cli): add missing response key to custom theme text schema |
-| #26270 | True | False | 0.94 | feat(ui): added microphone and updated placeholder for voice mode |
-| #26991 | True | False | 0.93 | fix(ui): clamped table column widths |
-| #29377 | True | False | 0.92 | fix(core): update auth error documentation link to valid anchor and a… |
-| #26947 | True | False | 0.91 | feat(core): add adk.agentSessionSubagentEnabled flag |
-| #26073 | False | True | 0.91 | Fix bulk of remaining issues with generalist profile |
-| #25827 | True | False | 0.91 | fix(cli): prevent duplicate SessionStart systemMessage render |
-| #26949 | True | False | 0.91 | fix(ci): configure git remote with token for authentication |
 
 **drex-max-1.2@vercel** (7)
 
@@ -917,7 +853,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 - clef-omni@openrouter: 80 wrong, 106 right under 0.9, of 338
 - clef@openrouter: 103 wrong, 192 right under 0.9, of 338
 - d1-ultra@openrouter: 92 wrong, 170 right under 0.9, of 338
-- d1.1@openrouter: 99 wrong, 145 right under 0.9, of 338
 - d1.2-ultra: 89 wrong, 248 right under 0.9, of 338
 - d1.2: 98 wrong, 232 right under 0.9, of 338
 - d1.3-ultra: 88 wrong, 248 right under 0.9, of 338
@@ -926,7 +861,6 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 - decider@openrouter: 86 wrong, 149 right under 0.9, of 338
 - decision-1.1@openrouter: 104 wrong, 74 right under 0.9, of 338
 - decision-1@openrouter: 127 wrong, 147 right under 0.9, of 338
-- drex-max-1.1@vercel: 84 wrong, 189 right under 0.9, of 338
 - drex-max-1.2@vercel: 85 wrong, 190 right under 0.9, of 338
 - drex-max@openrouter: 86 wrong, 117 right under 0.9, of 338
 - elephant@openrouter: 93 wrong, 224 right under 0.9, of 338
@@ -947,17 +881,17 @@ Each one, with the label, the answer, its probability and the three likeliest an
 
 ## Cases the models disagree on (12 of 197)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.1@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.1@vercel | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| #26073 | False | True (0.90) | True (0.72) | True (0.82) | True (0.91) | True (0.93) | True (0.96) | True (0.80) | True (0.87) | True (0.79) | True (0.98) | True (0.69) | True (0.80) | True (1.00) | True (0.99) | True (0.91) | True (0.91) | True (0.94) | True (0.91) | True (0.89) | True (0.92) | True (0.96) | True (0.76) | True (0.77) | False (0.56) | True (0.97) | True (0.92) | True (0.84) | True (0.86) | True (0.97) | True (0.95) | Fix bulk of remaining issues with generalist profile |
-| #27232 | True | True (0.88) | True (0.70) | True (0.72) | True (0.90) | True (0.90) | True (0.97) | True (0.80) | True (0.88) | True (0.71) | True (0.94) | True (0.65) | True (0.80) | True (1.00) | True (0.98) | True (0.89) | True (0.89) | True (0.95) | True (0.84) | True (0.91) | True (0.84) | True (0.93) | True (0.69) | True (0.74) | False (0.55) | True (0.89) | True (0.90) | True (0.86) | True (0.90) | True (0.91) | True (0.94) | fix(context): Ensure last message is processed. |
-| #28530 | False | True (0.73) | False (0.68) | False (0.63) | True (0.73) | True (0.92) | True (0.87) | True (0.75) | True (0.77) | True (0.68) | True (0.90) | False (0.54) | True (0.65) | True (1.00) | True (0.98) | True (0.83) | True (0.81) | True (0.88) | True (0.76) | True (0.88) | True (0.82) | True (0.78) | True (0.80) | True (0.51) | False (0.51) | False (0.55) | True (0.77) | True (0.73) | True (0.75) | True (0.77) | True (0.84) | feat(caretaker-evals): add triage evaluation framework and judge runn… |
-| #26338 | True | True (0.80) | True (0.63) | True (0.78) | True (0.88) | True (0.91) | True (0.96) | True (0.86) | True (0.88) | True (0.81) | True (0.96) | False (0.62) | True (0.79) | True (1.00) | True (0.94) | True (0.82) | True (0.84) | True (0.98) | True (0.84) | True (0.83) | True (0.87) | True (0.85) | True (0.76) | True (0.62) | False (0.50) | True (0.71) | True (0.92) | True (0.88) | True (0.93) | True (0.97) | True (0.72) | feat(memory): add Auto Memory inbox flow with canonical-patch contract |
-| #26655 | True | True (0.65) | False (0.55) | True (0.56) | True (0.78) | True (0.88) | True (0.96) | True (0.82) | True (0.86) | True (0.69) | True (0.85) | False (0.53) | True (0.59) | True (1.00) | True (0.97) | True (0.78) | True (0.81) | True (0.76) | True (0.69) | True (0.84) | True (0.80) | True (0.90) | True (0.62) | True (0.60) | False (0.67) | True (0.91) | True (0.79) | True (0.79) | True (0.78) | True (0.87) | True (0.94) | feat(context): Improvements to the snapshotter. |
-| #28470 | False | True (0.80) | True (0.57) | True (0.62) | True (0.89) | True (0.93) | True (0.96) | True (0.87) | True (0.91) | True (0.76) | True (0.96) | False (0.61) | True (0.75) | True (1.00) | True (0.96) | True (0.87) | True (0.90) | True (0.94) | True (0.89) | True (0.74) | True (0.89) | True (0.90) | True (0.78) | False (0.50) | False (0.61) | True (0.73) | True (0.89) | True (0.87) | True (0.88) | True (0.93) | True (0.76) | fix(a2a-server): enforce workspace trust and task isolation to preven… |
-| #25498 | True | True (0.62) | False (0.51) | True (0.59) | True (0.84) | True (0.90) | True (0.92) | True (0.82) | True (0.85) | True (0.83) | True (0.94) | False (0.71) | True (0.71) | True (1.00) | True (0.95) | True (0.84) | True (0.86) | True (0.95) | True (0.74) | True (0.82) | True (0.80) | True (0.90) | True (0.72) | False (0.59) | False (0.61) | False (0.88) | True (0.85) | True (0.79) | True (0.87) | True (0.92) | True (0.80) | feat(cli): add streamlined `gemini gemma` local model setup |
-| #25873 | True | True (0.62) | False (0.69) | True (0.71) | True (0.84) | True (0.86) | True (0.96) | True (0.79) | True (0.86) | True (0.68) | True (0.95) | False (0.76) | True (0.59) | True (1.00) | True (0.92) | True (0.78) | True (0.82) | True (0.92) | False (0.51) | True (0.67) | True (0.78) | True (0.80) | True (0.62) | False (0.57) | False (0.62) | True (0.62) | True (0.82) | True (0.81) | True (0.85) | True (0.92) | True (0.85) | feat(memory): persist auto-memory scratchpad for skill extraction |
-| #29214 | True | True (0.73) | False (0.56) | True (0.73) | True (0.85) | True (0.90) | True (0.96) | True (0.81) | True (0.80) | True (0.68) | True (0.84) | False (0.59) | True (0.60) | True (1.00) | True (0.97) | True (0.77) | True (0.80) | True (0.82) | True (0.89) | True (0.84) | True (0.84) | True (0.91) | True (0.76) | True (0.56) | False (0.55) | True (0.76) | True (0.84) | True (0.84) | True (0.82) | True (0.91) | True (0.90) | fix(sandbox): harden filesystem boundaries and isolate runtime state |
-| #28532 | False | True (0.62) | False (0.70) | False (0.73) | True (0.67) | True (0.77) | True (0.80) | True (0.71) | True (0.59) | True (0.64) | True (0.80) | False (0.51) | True (0.58) | True (1.00) | True (0.97) | True (0.70) | True (0.65) | True (0.79) | True (0.77) | True (0.81) | True (0.82) | True (0.71) | True (0.80) | True (0.54) | True (0.57) | False (0.72) | True (0.76) | True (0.61) | True (0.67) | True (0.54) | True (0.83) | feat(caretaker-evals): add local golden issue collection and firestor… |
-| #26224 | False | False (0.84) | False (0.93) | False (0.95) | False (0.85) | False (0.94) | False (0.96) | False (0.68) | False (0.80) | False (0.78) | False (0.98) | False (0.88) | False (0.96) | False (1.00) | True (0.50) | False (0.92) | False (0.92) | False (0.96) | False (0.85) | False (0.73) | False (0.82) | False (0.92) | False (0.71) | False (0.75) | False (0.82) | False (0.99) | False (0.74) | False (0.83) | False (0.95) | False (0.98) | False (0.99) | fix(cli): use byte length instead of string length for readStdin size… |
-| #26888 | True | True (0.68) | True (0.62) | True (0.51) | True (0.86) | True (0.88) | True (0.90) | True (0.76) | True (0.63) | True (0.61) | True (0.79) | False (0.61) | True (0.60) | True (1.00) | True (0.97) | True (0.70) | True (0.72) | True (0.79) | True (0.66) | True (0.77) | True (0.75) | True (0.84) | True (0.61) | False (0.59) | False (0.63) | True (0.53) | True (0.81) | True (0.77) | True (0.71) | True (0.85) | True (0.94) | feat(context): Introduce adaptive token calculator to more accurately… |
+| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| #26073 | False | True (0.90) | True (0.72) | True (0.82) | True (0.91) | True (0.93) | True (0.80) | True (0.87) | True (0.79) | True (0.98) | True (0.69) | True (0.80) | True (1.00) | True (0.99) | True (0.91) | True (0.94) | True (0.91) | True (0.89) | True (0.92) | True (0.96) | True (0.76) | True (0.77) | False (0.56) | True (0.97) | True (0.92) | True (0.84) | True (0.86) | True (0.97) | True (0.95) | Fix bulk of remaining issues with generalist profile |
+| #27232 | True | True (0.88) | True (0.70) | True (0.72) | True (0.90) | True (0.90) | True (0.80) | True (0.88) | True (0.71) | True (0.94) | True (0.65) | True (0.80) | True (1.00) | True (0.98) | True (0.89) | True (0.95) | True (0.84) | True (0.91) | True (0.84) | True (0.93) | True (0.69) | True (0.74) | False (0.55) | True (0.89) | True (0.90) | True (0.86) | True (0.90) | True (0.91) | True (0.94) | fix(context): Ensure last message is processed. |
+| #28530 | False | True (0.73) | False (0.68) | False (0.63) | True (0.73) | True (0.92) | True (0.75) | True (0.77) | True (0.68) | True (0.90) | False (0.54) | True (0.65) | True (1.00) | True (0.98) | True (0.81) | True (0.88) | True (0.76) | True (0.88) | True (0.82) | True (0.78) | True (0.80) | True (0.51) | False (0.51) | False (0.55) | True (0.77) | True (0.73) | True (0.75) | True (0.77) | True (0.84) | feat(caretaker-evals): add triage evaluation framework and judge runn… |
+| #26338 | True | True (0.80) | True (0.63) | True (0.78) | True (0.88) | True (0.91) | True (0.86) | True (0.88) | True (0.81) | True (0.96) | False (0.62) | True (0.79) | True (1.00) | True (0.94) | True (0.84) | True (0.98) | True (0.84) | True (0.83) | True (0.87) | True (0.85) | True (0.76) | True (0.62) | False (0.50) | True (0.71) | True (0.92) | True (0.88) | True (0.93) | True (0.97) | True (0.72) | feat(memory): add Auto Memory inbox flow with canonical-patch contract |
+| #26655 | True | True (0.65) | False (0.55) | True (0.56) | True (0.78) | True (0.88) | True (0.82) | True (0.86) | True (0.69) | True (0.85) | False (0.53) | True (0.59) | True (1.00) | True (0.97) | True (0.81) | True (0.76) | True (0.69) | True (0.84) | True (0.80) | True (0.90) | True (0.62) | True (0.60) | False (0.67) | True (0.91) | True (0.79) | True (0.79) | True (0.78) | True (0.87) | True (0.94) | feat(context): Improvements to the snapshotter. |
+| #28470 | False | True (0.80) | True (0.57) | True (0.62) | True (0.89) | True (0.93) | True (0.87) | True (0.91) | True (0.76) | True (0.96) | False (0.61) | True (0.75) | True (1.00) | True (0.96) | True (0.90) | True (0.94) | True (0.89) | True (0.74) | True (0.89) | True (0.90) | True (0.78) | False (0.50) | False (0.61) | True (0.73) | True (0.89) | True (0.87) | True (0.88) | True (0.93) | True (0.76) | fix(a2a-server): enforce workspace trust and task isolation to preven… |
+| #25498 | True | True (0.62) | False (0.51) | True (0.59) | True (0.84) | True (0.90) | True (0.82) | True (0.85) | True (0.83) | True (0.94) | False (0.71) | True (0.71) | True (1.00) | True (0.95) | True (0.86) | True (0.95) | True (0.74) | True (0.82) | True (0.80) | True (0.90) | True (0.72) | False (0.59) | False (0.61) | False (0.88) | True (0.85) | True (0.79) | True (0.87) | True (0.92) | True (0.80) | feat(cli): add streamlined `gemini gemma` local model setup |
+| #25873 | True | True (0.62) | False (0.69) | True (0.71) | True (0.84) | True (0.86) | True (0.79) | True (0.86) | True (0.68) | True (0.95) | False (0.76) | True (0.59) | True (1.00) | True (0.92) | True (0.82) | True (0.92) | False (0.51) | True (0.67) | True (0.78) | True (0.80) | True (0.62) | False (0.57) | False (0.62) | True (0.62) | True (0.82) | True (0.81) | True (0.85) | True (0.92) | True (0.85) | feat(memory): persist auto-memory scratchpad for skill extraction |
+| #29214 | True | True (0.73) | False (0.56) | True (0.73) | True (0.85) | True (0.90) | True (0.81) | True (0.80) | True (0.68) | True (0.84) | False (0.59) | True (0.60) | True (1.00) | True (0.97) | True (0.80) | True (0.82) | True (0.89) | True (0.84) | True (0.84) | True (0.91) | True (0.76) | True (0.56) | False (0.55) | True (0.76) | True (0.84) | True (0.84) | True (0.82) | True (0.91) | True (0.90) | fix(sandbox): harden filesystem boundaries and isolate runtime state |
+| #28532 | False | True (0.62) | False (0.70) | False (0.73) | True (0.67) | True (0.77) | True (0.71) | True (0.59) | True (0.64) | True (0.80) | False (0.51) | True (0.58) | True (1.00) | True (0.97) | True (0.65) | True (0.79) | True (0.77) | True (0.81) | True (0.82) | True (0.71) | True (0.80) | True (0.54) | True (0.57) | False (0.72) | True (0.76) | True (0.61) | True (0.67) | True (0.54) | True (0.83) | feat(caretaker-evals): add local golden issue collection and firestor… |
+| #26224 | False | False (0.84) | False (0.93) | False (0.95) | False (0.85) | False (0.94) | False (0.68) | False (0.80) | False (0.78) | False (0.98) | False (0.88) | False (0.96) | False (1.00) | True (0.50) | False (0.92) | False (0.96) | False (0.85) | False (0.73) | False (0.82) | False (0.92) | False (0.71) | False (0.75) | False (0.82) | False (0.99) | False (0.74) | False (0.83) | False (0.95) | False (0.98) | False (0.99) | fix(cli): use byte length instead of string length for readStdin size… |
+| #26888 | True | True (0.68) | True (0.62) | True (0.51) | True (0.86) | True (0.88) | True (0.76) | True (0.63) | True (0.61) | True (0.79) | False (0.61) | True (0.60) | True (1.00) | True (0.97) | True (0.72) | True (0.79) | True (0.66) | True (0.77) | True (0.75) | True (0.84) | True (0.61) | False (0.59) | False (0.63) | True (0.53) | True (0.81) | True (0.77) | True (0.71) | True (0.85) | True (0.94) | feat(context): Introduce adaptive token calculator to more accurately… |
