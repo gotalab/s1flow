@@ -41,4 +41,4 @@ does not apply: a policy acts on one option.
 - `Accuracy()`, `MacroF1()`, `AURC()` and `Loss` without `unsure` set nothing: a policy adopted on them acts on every
   answer, the most probable option.
 - The line reads the probability the model gave its option. Only a candidate with no ※ in the question report has one.
-  A ※ candidate gives probability 1.0 on every answer, so its AURC is its error rate.
+  A ※ candidate gives probability 1.0 on every answer, so its AURC is its error rate, or lower when it refused cases, since those come last.
