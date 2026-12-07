@@ -362,7 +362,7 @@ def markdown(task: Task, prod: list[InProduction], added: Added, *, issues: Join
              "|---|---|---|---|---|---|---|"]
     for row in prod:
         label = row.primary.label if row.primary else "unavailable"
-        lines.append(f"| {row.policy} | {row.answered} | {row.failed} | {pct(row.feedback_share)} ({row.with_feedback}) | {label} | {shown(row.objective, row.primary is None or row.primary.unit == "share")} | {shown(row.accuracy)} |")
+        lines.append(f"| {row.policy} | {row.answered} | {row.failed} | {pct(row.feedback_share)} ({row.with_feedback}) | {label} | {shown(row.objective, row.primary is None or row.primary.unit == 'share')} | {shown(row.accuracy)} |")
         if row.comparison_reason:
             lines.append(f"- {row.policy}: no adoption comparison: {row.comparison_reason}")
         if row.below:

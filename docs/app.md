@@ -6,7 +6,7 @@ need labels or an evaluation to get started. Once you have labeled cases, move o
 
 ## Install the runtime
 
-You need Python 3.13 or later. Add the base package to your app. It depends directly on just httpx and pydantic,
+You need Python 3.11 or later. Add the base package to your app. It depends directly on just httpx and pydantic,
 and it neither installs nor imports the evaluation tools.
 
 ```bash

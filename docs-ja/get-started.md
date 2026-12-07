@@ -16,7 +16,7 @@ collect 200 labeled issues, compare the models and show me the result.
 
 ## CLI を入れる { #install-the-cli }
 
-Python 3.13 以降が要ります。
+Python 3.11 以降が要ります。
 
 ```bash
 uv tool install "s1flow[eval]"

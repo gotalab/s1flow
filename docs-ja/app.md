@@ -8,7 +8,7 @@ translated_from: ccab62baf30c
 
 ## 実行用のパッケージを入れる { #install-the-runtime }
 
-Python 3.13 以降が要ります。アプリに本体のパッケージを追加します。直接の依存は httpx と pydantic だけで、評価用のツールをインストールすることも import することもありません。
+Python 3.11 以降が要ります。アプリに本体のパッケージを追加します。直接の依存は httpx と pydantic だけで、評価用のツールをインストールすることも import することもありません。
 
 ```bash
 uv add s1flow   # or: pip install s1flow
