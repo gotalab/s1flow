@@ -36,6 +36,9 @@
 
 ### Fixed
 
+- A policy decision's time limit holds even when httpx swallows the cancellation (it can when the limit lands while
+  it releases a connection): `decide` raises `TimedOut` at the limit instead of returning the answer whenever it
+  arrives. With a 1 ms limit against Google's API, 6 of 36 calls answered past it before; none do now.
 - The `s1flow.decide` OpenTelemetry span opens before the model call and closes after it, so its length is the
   decision's and the provider's HTTP span (when the app instruments httpx) sits under it. A failed call sets its
   status to `ERROR` and records the exception. Before, the span was made after the call (about 0 ms) and a failure
