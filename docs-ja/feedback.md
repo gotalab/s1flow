@@ -1,5 +1,5 @@
 ---
-translated_from: 17e9b113c1fd
+translated_from: d268b775e0c9
 ---
 
 # フィードバックと改善
@@ -46,17 +46,18 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
 provider = TracerProvider()
-provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))  # to OTEL_EXPORTER_OTLP_ENDPOINT
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))  # OTEL_EXPORTER_OTLP_ENDPOINT=http://<collector>:4318
 trace.set_tracer_provider(provider)
 ```
 
-Collector では、s1flow の 2 つの span だけを残し、`file` エクスポーターで書き出します。`file` エクスポーターの既定の形式が、`measure` の読む形式です。OTLP JSON で、バッチごとに 1 行です（`compression` と `encoding` は設定しません）。`trace_conditions` は Collector 0.146 以降で使えます。それより古い Collector では、同じ条件を `traces: span:` の下に書きます。
+Collector では、s1flow の 2 つの span だけを残し、`file` エクスポーターで書き出します。`file` エクスポーターの既定の形式が、`measure` の読む形式です。OTLP JSON で、バッチごとに 1 行です（`compression` と `encoding` は設定しません）。`trace_conditions` は Collector 0.146 以降で使えます。それより古い Collector では、同じ条件を `traces: span:` の下に書きます。アプリの各インスタンスから届くように、レシーバーはすべてのインターフェースで待ち受けます。プライベートなネットワークの中に置いてください。
 
 ```yaml
 receivers:
   otlp:
     protocols:
       http:
+        endpoint: 0.0.0.0:4318   # the default, localhost:4318, takes no other machine
 processors:
   filter/s1flow:
     trace_conditions:   # a span that matches is dropped

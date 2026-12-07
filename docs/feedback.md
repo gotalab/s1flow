@@ -60,19 +60,21 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
 provider = TracerProvider()
-provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))  # to OTEL_EXPORTER_OTLP_ENDPOINT
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))  # OTEL_EXPORTER_OTLP_ENDPOINT=http://<collector>:4318
 trace.set_tracer_provider(provider)
 ```
 
 In the Collector, keep the two s1flow spans and write them with the `file` exporter. Its default format is what
 `measure` reads: OTLP JSON, one line per batch (set no `compression` and no `encoding`). `trace_conditions` needs
 Collector 0.146 or later; older ones write the same conditions under `traces: span:`.
+The receiver listens on every interface so the app instances can reach it: keep it on your private network.
 
 ```yaml
 receivers:
   otlp:
     protocols:
       http:
+        endpoint: 0.0.0.0:4318   # the default, localhost:4318, takes no other machine
 processors:
   filter/s1flow:
     trace_conditions:   # a span that matches is dropped
