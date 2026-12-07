@@ -16,7 +16,7 @@ from s1flow.eval.evaluation import Latency as LatencyStats
 from s1flow.eval.select import rank, unlike, unlike_among_tied
 from s1flow.eval.task import load
 from s1flow.policies.rule import DecisionRule
-from s1flow.objectives import AUROC, Accuracy, Constraints, Coverage, ExpectedLoss
+from s1flow.objectives import AUROC, AURC, Accuracy, Constraints, Coverage, ExpectedLoss
 
 
 def noisy(n=300, seed=0):
@@ -89,6 +89,15 @@ def test_the_faster_of_the_tied_comes_first_when_measured_alike():
     close = timed("dear-close", 0.79, 290, half=20, cost=5.0)  # its interval reaches the fastest's: latency does not tell them apart
     assert order([cheap_slow, close], ["latency", "cost"]) == ["cheap-slow", "dear-close"]
     assert unlike([cheap_slow, dear_fast]) is None
+
+
+def test_the_lower_aurc_comes_first():
+    """AURC is an error rate: lower is better, in `tiebreak` and as the objective."""
+    worse = ev("aa-worse", [scored(Coverage(), 0.80), scored(AURC(), 0.20, 0.01)])
+    better = ev("zz-better", [scored(Coverage(), 0.79), scored(AURC(), 0.05, 0.01)])
+    assert [x.candidate for x in rank(Coverage(), [AURC()], Constraints(), [worse, better])] == ["zz-better", "aa-worse"]
+    as_objective = [ev("aa-worse", [scored(AURC(), 0.20, 0.01)]), ev("zz-better", [scored(AURC(), 0.05, 0.01)])]
+    assert [(x.candidate, x.tied_with_best) for x in rank(AURC(), [], Constraints(), as_objective)] == [("zz-better", True), ("aa-worse", False)]
 
 
 def test_without_a_tiebreak_the_tied_are_listed_by_name():

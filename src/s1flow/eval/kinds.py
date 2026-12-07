@@ -18,11 +18,17 @@ class Kind(runtime.Kind, Protocol):
     def objectives(self) -> tuple[str, ...]: ...
     @property
     def report(self) -> tuple[str, ...]: ...
+    @property
+    def separation(self) -> str: ...
     def correct(self, label: Any, r: Reading | None) -> bool: ...
     def brier(self, label: Any, r: Reading) -> float: ...
 
 
 class _Scoring:
+    # what says how well the probabilities separate the cases (Evaluation's field of that name): AUROC, or AURC for
+    # a choice, where an AUROC per option stays high whatever the accuracy
+    separation: ClassVar[str] = "auroc"
+
     def correct(self, label: Any, r: Reading | None) -> bool:
         return r is not None and r.value == label
 
@@ -48,8 +54,9 @@ class PositiveChoiceKind(_BinaryScoring, runtime.PositiveChoiceKind):
 
 
 class ChoiceKind(_Scoring, runtime.ChoiceKind):
-    objectives: ClassVar[tuple[str, ...]] = ("accuracy", "coverage", "auroc", "macro_f1", "loss")
+    objectives: ClassVar[tuple[str, ...]] = ("accuracy", "coverage", "aurc", "macro_f1", "loss")
     report: ClassVar[tuple[str, ...]] = ("macro_f1",)
+    separation: ClassVar[str] = "aurc"
 
     def brier(self, label: Any, r: Reading) -> float:
         assert r.distribution is not None

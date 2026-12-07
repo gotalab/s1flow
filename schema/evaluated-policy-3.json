@@ -543,6 +543,17 @@
      ],
      "default": null
     },
+    "aurc": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Estimate"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "brier": {
      "anyOf": [
       {

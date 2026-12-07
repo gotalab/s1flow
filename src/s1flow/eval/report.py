@@ -218,7 +218,7 @@ def render(task: Task, variant: str, evs: list[Evaluation], preds: dict[str, met
         "",
         "## Comparison",
         "",
-        "| model | scored | " + " | ".join(METRICS[name].label for name in ("accuracy", own, "auroc", "ece"))
+        "| model | scored | " + " | ".join(METRICS[name].label for name in ("accuracy", own, kind.separation, "ece"))
         + (" | coverage | sure accuracy (lower bound)" if covered else "") + " | refused | failed |",
         "|---|---|---|---|---|---|" + ("---|---|" if covered else "") + "---|---|",
     ]
@@ -231,7 +231,7 @@ def render(task: Task, variant: str, evs: list[Evaluation], preds: dict[str, met
         flag = "" if e.probabilities else " ※"
         acc = e.accuracy or Estimate(value=None)
         L.append(
-            f"| {e.candidate.name}{flag}{' ✕' if f.missing else ''} | {e.n} | {pct(acc.value, 1)}{band(acc.interval)} | {num(e.measures[own].value if own in e.measures else None)} | {num(e.auroc.value if e.auroc else None)} | {num(e.ece)} "
+            f"| {e.candidate.name}{flag}{' ✕' if f.missing else ''} | {e.n} | {pct(acc.value, 1)}{band(acc.interval)} | {num(e.measures[own].value if own in e.measures else None)} | {num(sep.value if (sep := getattr(e, kind.separation)) else None)} | {num(e.ece)} "
             + (f"| {pct(s.coverage.value)}{band(s.coverage.interval)} | {pct(s.accuracy, 1)} ({pct(s.lower, 1)}) " if covered else "")
             + f"| {pct(f.refusal_rate(e.n), 1)} ({f.refused_cases}/{e.n}) | {f.failed}/{f.calls} |"
         )
@@ -268,6 +268,9 @@ def render(task: Task, variant: str, evs: list[Evaluation], preds: dict[str, met
     if multi:
         L.append("Multichoice: every option the model gives 0.5 or more, right when that set is exactly the label's. The probability is that of the "
                  "whole set: each option's own yes or no, multiplied. Option F1, precision and recall count every option of every case.")
+    if kind.separation == "aurc":
+        L.append("AURC: the answers taken most probable first, the error rate of the first k, averaged over every k. Lower is better: "
+                 "the probability puts the wrong answers last.")
     if kind.type == "estimate":
         L.append(f"Estimate: right within {getattr(kind, 'tolerance'):g} of the label. What stands in for a probability is how narrow the p10 - p90 "
                  "interval is against the question's range (1: a point, 0: the whole range). AUROC and ECE say how well that separates right from wrong.")

@@ -21,6 +21,7 @@ read from the call records (Evaluation.calls) in two places only, the limits a m
 | `Recall(max_false_alarm)`   | share of the positives read True                         | set      | threshold       | max       | false alarms <= max                |
 | `ExpectedLoss(fn, fp)`      | fn for a miss, fp for a false alarm                      | per case | threshold       | min       | —                                  |
 | `AUROC()`                   | does the probability put right answers first             | set      | —               | max       | —                                  |
+| `AURC()`                    | a choice's error rate in its surest k, mean over k       | set      | —               | min       | —                                  |
 | `F1()`                      | F1 of the positive (binary)                              | set      | threshold       | max       | —                                  |
 | `MacroF1()`                 | the mean F1 over a choice's options                      | set      | —               | max       | —                                  |
 | `MAE()`                     | levels between a score's expected level and its label    | per case | —               | min       | —                                  |
@@ -131,6 +132,7 @@ METRICS: dict[str, Metric] = {
     "absent_accuracy": Metric("accuracy (nothing there)", "share", "max"),
     "qwk": Metric("QWK", "number", "max"),
     "auroc": Metric("AUROC", "number", "max"),
+    "aurc": Metric("AURC", "number", "min"),
     "brier": Metric("Brier score", "number", "min"),
     "ece": Metric("ECE", "number", "min"),
 }
@@ -144,6 +146,12 @@ def _plain(name: str, sets: RuleField | None = None) -> Objective:
 
 def AUROC() -> Objective:
     return _plain("auroc")
+
+
+def AURC() -> Objective:
+    """A choice's area under the risk-coverage curve: the answers taken most probable first, the error rate of the
+    first k, averaged over every k. Lower is better: the probability puts the wrong answers last."""
+    return _plain("aurc")
 
 
 def Accuracy() -> Objective:
@@ -204,7 +212,7 @@ def Loss(default: float = 1.0, losses: dict[str, dict[str, float]] | None = None
 
 
 BUILT_IN: dict[str, Callable[..., Objective]] = {
-    "coverage": Coverage, "recall": Recall, "expected_loss": ExpectedLoss, "auroc": AUROC, "accuracy": Accuracy, "f1": F1, "macro_f1": MacroF1,
+    "coverage": Coverage, "recall": Recall, "expected_loss": ExpectedLoss, "auroc": AUROC, "aurc": AURC, "accuracy": Accuracy, "f1": F1, "macro_f1": MacroF1,
     "mae": MAE, "mean_error": MeanError, "option_f1": OptionF1, "box_f1": BoxF1, "qwk": QWK, "loss": Loss,
 }
 

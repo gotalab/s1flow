@@ -370,10 +370,23 @@ def _auroc_binary(p: Pairs, _: Params) -> float | None:
     return _auc(p.y.astype(bool), p.p_positive)
 
 
-def _auroc_choice(p: Pairs, _: Params) -> float | None:
-    assert p.distribution is not None
-    scores = [a for j, c in enumerate(p.options) if (a := _auc(p.y == c, p.distribution[:, j])) is not None]
-    return float(np.mean(scores)) if scores else None
+def _aurc(p: Pairs, _: Params) -> float | None:
+    """The area under the risk-coverage curve: the cases taken most probable first, the error rate of the first k,
+    averaged over k = 1..n. Cases of the same probability come in every order alike, so their errors are spread
+    evenly across their places (a probability the same for every case gives the error rate)."""
+    n = len(p)
+    if not n:
+        return None
+    order = np.argsort(-p.probability, kind="stable")
+    probability, wrong = p.probability[order], (~p.correct[order]).astype(float)
+    new = np.concatenate(([True], probability[1:] != probability[:-1]))
+    starts = np.flatnonzero(new)
+    sizes = np.diff(np.append(starts, n))
+    group = np.cumsum(new) - 1
+    before = np.concatenate(([0.0], np.cumsum(wrong)))[starts]  # the errors of the surer groups
+    rate = np.add.reduceat(wrong, starts) / sizes  # each group's error rate
+    k = np.arange(1, n + 1)
+    return float(np.mean((before[group] + (k - starts[group]) * rate[group]) / k))
 
 
 def _auroc_box(p: Pairs, _: Params) -> float | None:
@@ -577,8 +590,8 @@ MEASURES: dict[tuple[str, str], Measure] = {
     ("loss", "boolean"): Measure(_loss),
     ("loss", "choice"): Measure(_loss),
     ("auroc", "boolean"): Measure(_auroc_binary, basis="genuine model probabilities; binary positive-vs-negative AUROC over labelled dev cases"),
-    ("auroc", "choice"): Measure(_auroc_choice, heavy=True,
-                                 basis="genuine model probabilities; macro one-v-rest AUROC over options and labelled dev cases"),
+    ("aurc", "choice"): Measure(_aurc, basis="genuine model probabilities of the selected answers; mean over k of the error rate of the "
+                                             "k most probable, over labelled dev cases"),
     ("auroc", "box"): Measure(_auroc_box, basis="recorded box confidence; hit-ranking AUROC over labelled dev cases"),
     ("auroc", "score"): Measure(_auroc_score, basis="genuine model probabilities; mean over the cuts k of AUROC(label >= k, P(level >= k)) "
                                                     "over labelled dev cases"),

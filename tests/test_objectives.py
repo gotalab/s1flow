@@ -107,7 +107,7 @@ LATENCY_BY_HAND = Objective(name="latency", direction="min", sets=None, unit="nu
 # One case per error stopped when a task.py loads (ConfigError, naming the task).
 LOAD_ERRORS = {
     "objective the question type does not take": (lambda: declared([Recall(max_false_alarm=0.01)]), re.escape(
-        "gh-ruff-area: recall needs a binary question (boolean, or a choice with positive); a choice takes accuracy, coverage, auroc, macro_f1")),
+        "gh-ruff-area: recall needs a binary question (boolean, or a choice with positive); a choice takes accuracy, coverage, aurc, macro_f1")),
     "latency as the objective": (lambda: declared([LATENCY_BY_HAND]), "no objective named 'latency'"),
     "the same objective twice": (lambda: declared([Coverage(), Coverage(target_accuracy=0.95)]), "listed twice"),
     "an objective with no such name": (lambda: declared([Accuracy(), LATENCY_BY_HAND]), "no objective named 'latency'"),
@@ -161,7 +161,7 @@ def test_every_objective_a_kind_takes_is_measured():
         for name in k.objectives:
             if name in BUILT_IN:
                 assert (name, measured_as(k)) in MEASURES, (name, k.type)
-        assert all((name, measured_as(k)) in MEASURES for name in (*k.report, "brier", "accuracy", "auroc"))
+        assert all((name, measured_as(k)) in MEASURES for name in (*k.report, "brier", "accuracy", k.separation))
 
 
 def test_f1_has_an_interval_and_chooses_the_threshold(tmp_path):

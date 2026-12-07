@@ -37,7 +37,7 @@ from .evaluation import (
     SELECTION_BASIS, SelectionBasis,
 )
 from .objectives import measure
-from .objectives.declare import AUROC, Accuracy, Coverage, ExpectedLoss
+from .objectives.declare import BUILT_IN, Accuracy, Coverage, ExpectedLoss
 from .objectives.measure import BOOTSTRAP, HEAVY, Bound, Constraint, Pairs, bound, cp_lower, finite
 from .records import PredictionRecord
 from .policy import TestVerdict
@@ -378,8 +378,9 @@ def evaluate(task: Task, pr: Preds, target: float | None = None, variant: str = 
     later = [_Read(bound(o, kind, custom), primary.pairs, [], None) for o in task.objectives[1:]]
 
     of_dev = _resamples(dev, task.split.seed)
-    accuracy, auroc = bound(Accuracy(), kind), bound(AUROC(), kind)
-    acc_i, au_i = _intervals([accuracy, auroc], p0, of_dev)
+    accuracy, separation = bound(Accuracy(), kind), bound(BUILT_IN[kind.separation](), kind)
+    acc_i, sep_i = _intervals([accuracy, separation], p0, of_dev)
+    separated = Estimate(value=separation.value(p0[dev]), interval=sep_i)
     primary_i, *later_i = _intervals([primary.bound, *(r.bound for r in later)], primary.pairs, of_dev)
     covered_i = [primary_i if r is primary else _intervals([r.bound], r.pairs, of_dev)[0] for r in covered]
 
@@ -434,7 +435,7 @@ def evaluate(task: Task, pr: Preds, target: float | None = None, variant: str = 
         **base,  # type: ignore[arg-type]
         split=splitting.describe(plan), split_method=str(plan.method),
         accuracy=Estimate(value=accuracy.value(p0[dev]), interval=acc_i), measures={k: Estimate(value=v) for k, v in reported.items()},
-        auroc=Estimate(value=auroc.value(p0[dev]), interval=au_i),
+        auroc=separated if kind.separation == "auroc" else None, aurc=separated if kind.separation == "aurc" else None,
         brier=measure.measure("brier", p0[dev]), ece=measure.measure("ece", p0[dev]),
         selective=selective, error_loss_threshold=threshold, floors=floor_rows,
         sweep=sweep(p0.y[dev], p0.p_positive[dev], sorted({*SWEEP, threshold.chosen}), p0.ok[dev]) if threshold else None,
