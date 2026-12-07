@@ -461,6 +461,28 @@ def test_timeout_cancels_the_call_and_logs_it_failed(tmp_path: Path, monkeypatch
     assert [(e['type'], e['error'].partition(':')[0]) for e in events] == [('failed', 'TimedOut')] * 2
 
 
+def test_timeout_holds_when_the_call_swallows_its_cancellation(monkeypatch: pytest.MonkeyPatch) -> None:
+    """httpx can swallow a cancellation that lands while it releases a connection; the limit still holds: decide
+    returns at it, not when the call ends."""
+    c, _ = fake_client(monkeypatch)
+    class Deaf:
+        id, concurrency, capabilities = 'fixed-v1', 1, Capabilities()
+        async def decide(self, state: Any, questions: Any, **kw: Any) -> Response:
+            try:
+                await asyncio.sleep(1)
+            except asyncio.CancelledError:
+                asyncio.current_task().uncancel()  # type: ignore[union-attr]
+                await asyncio.sleep(1)
+            raise ProviderError('answered too late to be used')
+    monkeypatch.setattr(c.connections, 'build', lambda *args, **kw: Deaf())
+    policy = DecisionPolicy(runtime_spec(), client=c)
+    for decide in (lambda: policy.decide('input', timeout=0.1), lambda: asyncio.run(policy.adecide('input', timeout=0.1))):
+        started = time.perf_counter()
+        with pytest.raises(TimedOut):
+            decide()
+        assert time.perf_counter() - started < 0.5
+
+
 def test_timeout_does_not_rename_the_models_own_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
     c, _ = fake_client(monkeypatch)
     class Raises:
