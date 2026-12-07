@@ -66,6 +66,8 @@ print(decision.value, decision.probability, decision.below_min_probability, deci
 policy.feedback(decision.decision_id, True)   # when the right label is known: the exact id returned above
 ```
 
+- Pin one s1flow version for the app, the project that adopts policies and the CI that runs `feedback measure`:
+  policy files and log lines reject fields an older s1flow doesn't know.
 - `policies.load` needs `path=` or `root=`; `policies.load("<task>", path="policies.json", client=client)` reads
   an exported set. `keep_state=True` keeps the state in the log so `feedback measure --add` can use it.
 - `Client(connections=...)` / `AsyncClient(connections=...)` for a string alias; a direct `ModelSpec` or
