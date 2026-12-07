@@ -233,10 +233,9 @@ class _ModelRun:
         t0 = time.perf_counter()
         recs = await asyncio.gather(*(one(c) for c in cases))
         seconds = time.perf_counter() - t0
-        if recs:
-            self.out.parent.mkdir(parents=True, exist_ok=True)
-            with self.out.open("a") as f:
-                f.writelines(r.line() + "\n" for r in recs)
+        self.out.parent.mkdir(parents=True, exist_ok=True)
+        with self.out.open("a") as f:
+            f.writelines(r.line() + "\n" for r in recs)
         return recs, seconds
 
     async def timed(self) -> None:

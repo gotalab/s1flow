@@ -197,3 +197,12 @@ def test_a_run_counts_as_timed_only_the_calls_that_got_a_latency(tmp_path):
     task = load(p, "nod-wake")
     stats = asyncio.run(running.run(task, ["down"], limit=12))["down"]
     assert running.latency_sample(task, task.load_cases().all()[:12]) and stats["timed"] == 0 and stats["errors"] == 12
+
+
+def test_a_task_with_no_cases_runs_as_a_no_op(tmp_path, monkeypatch):
+    p = make_project(tmp_path, {"timed": Timed}, copy_tasks=("nod-wake",))
+    task = load(p, "nod-wake")
+    monkeypatch.setattr(type(task.load_cases()), "all", lambda self: [])
+    stats = asyncio.run(running.run(task, ["timed"]))["timed"]
+    assert stats["calls"] == 0 and stats["timed"] == 0
+    assert running.run_path(task, "base", "timed").with_suffix(".meta.json").exists()
