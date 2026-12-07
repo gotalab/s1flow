@@ -134,7 +134,7 @@ def load(task: Task, variant: str, model: str, *, include_test: bool = False, sc
         spend.add(*cost.recorded(r.usage, price))
     pr = Preds(
         model=model, ids=[], pairs=measure.pairs(kind, [], []), probabilities=False,
-        latency_ms=np.array([np.nan if r.latency_ms is None else r.latency_ms for r in ok]),
+        latency_ms=np.array([_latency(r) for r in ok]),
         retries=_retries(ok),
         concurrency=[r.concurrency for r in ok],
         spend=spend, call_ids=[r.id for r in ok], call_costs=[cost.recorded(r.usage, price) for r in ok],
@@ -186,7 +186,7 @@ def load(task: Task, variant: str, model: str, *, include_test: bool = False, sc
             dist_seen.append(avg.distributed)
         labels.append(label)
         pr.ids.append(cid)
-        latency.append(np.nan if r.latency_ms is None else float(r.latency_ms))
+        latency.append(_latency(r))
     if not dist_seen:  # nothing answered: no measurement of the model, and its refusals stay a count
         labels, readings, latency, pr.ids = [], [], [], []
     pr.pairs = measure.pairs(kind, labels, readings)
@@ -568,20 +568,24 @@ def latency(pr: Preds) -> Latency | None:
 
 
 def _throughput(pr: Preds) -> Throughput | None:
-    """Calls per minute: measured when a run made all its calls, else latency summed over the
-    concurrency the calls were made at (the most common one recorded; none recorded, no estimate)."""
+    """Calls per minute: measured when a run asked every case itself, else estimated from the latency sample: its
+    mean latency times the answered calls, over the width the answers were collected at (the most common concurrency
+    of the calls made outside the sample, or of all of them when the sample took every case; none recorded, no
+    estimate)."""
     if pr.measured and pr.measured.get("seconds"):
         mm = pr.measured
         return Throughput(per_min=mm["calls"] / max(mm["seconds"], 1) * 60, seconds=mm["seconds"], calls=mm["calls"], concurrency=mm["concurrency"], measured=True)
     timed = np.isfinite(pr.latency_ms)
     if not timed.any():
         return None
-    known = [c for c, t in zip(pr.concurrency, timed) if t and c is not None]
+    collected = [c for c, t in zip(pr.concurrency, timed) if not t and c is not None]
+    known = collected or [c for c in pr.concurrency if c is not None]
     if not known:  # calls saved before the concurrency was recorded: no basis for an estimate
         return None
     c = max(set(known), key=known.count)
-    seconds = float(pr.latency_ms[timed].sum()) / 1000 / c
-    return Throughput(per_min=int(timed.sum()) / max(seconds, 1e-9) * 60, seconds=seconds, calls=int(timed.sum()), concurrency=c, measured=False)
+    calls = int(pr.latency_ms.size)
+    seconds = float(pr.latency_ms[timed].mean()) / 1000 * calls / c
+    return Throughput(per_min=calls / max(seconds, 1e-9) * 60, seconds=seconds, calls=calls, concurrency=c, measured=False)
 
 
 def chart_data(task: Task, pr: Preds, evaluation: Evaluation) -> ChartData:
@@ -670,6 +674,11 @@ def chart_data(task: Task, pr: Preds, evaluation: Evaluation) -> ChartData:
 
 def _share(numerator: int, denominator: int) -> float | None:
     return numerator / denominator if denominator else None
+
+
+def _latency(r: PredictionRecord) -> float:
+    """A record's latency, nan unless its call was timed alone (a run's latency sample, eval/run.py)."""
+    return float(r.latency_ms) if r.timed and r.latency_ms is not None else np.nan
 
 
 def _retries(ok: list[PredictionRecord]) -> list[int]:

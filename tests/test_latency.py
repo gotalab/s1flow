@@ -122,3 +122,78 @@ def test_llm_retries_are_ours_and_left_out_of_the_latency(monkeypatch):
     done = asyncio.run(llm.complete("openai/m", [], api_key_env=None))
     assert done.response == "response" and done.retries == 1 and done.latency_ms < 400
     assert calls == [0, 0]  # litellm does not retry on its own
+
+
+def test_the_time_estimate_spreads_the_sample_latency_over_every_answer_at_the_collection_width():
+    # 30 calls timed alone (concurrency 1) and 15 collected 8 at a time, which carry no latency.
+    ms = [100.0] * 30 + [np.nan] * 15
+    pr = binary_preds([0.9] * 45, [True] * 45, latency_ms=np.array(ms), retries=[0] * 45, concurrency=[1] * 30 + [8] * 15)
+    t = metrics._throughput(pr)
+    assert t and not t.measured and (t.calls, t.concurrency) == (45, 8) and abs(t.seconds - 0.1 * 45 / 8) < 1e-9
+    # The sample took every case: it was asked one call at a time.
+    alone = metrics._throughput(preds([100.0] * 10, concurrency=1))
+    assert alone and (alone.calls, alone.concurrency) == (10, 1) and abs(alone.seconds - 1.0) < 1e-9
+
+
+def test_latency_not_timed_alone_is_not_read_and_the_next_run_times_the_sample(tmp_path):
+    p = make_project(tmp_path, {"timed": Timed}, copy_tasks=("nod-wake",))
+    task = load(p, "nod-wake")
+    asyncio.run(running.run(task, ["timed"], limit=12))
+    sample = running.latency_sample(task, task.load_cases().all()[:12])
+    # As a release before the latency sample wrote them: every answer with a latency, made 4 at a time, none timed.
+    path = running.run_path(task, "base", "timed")
+    path.write_text("".join(r.model_copy(update={"latency_ms": 120.0, "concurrency": 4, "timed": None}).line() + "\n"
+                            for r in records.read(path)))
+    for entry in p.cache_dir.rglob("*.json"):
+        hit = running.Cached.model_validate_json(entry.read_text())
+        entry.write_text(hit.model_copy(update={"timed": False, "concurrency": 4}).dump())
+    assert metrics.evaluate(task, metrics.load(task, "base", "timed")).calls.latency is None
+    again = asyncio.run(running.run(task, ["timed"], limit=12))["timed"]
+    assert (again["calls"], again["timed"]) == (len(sample), len(sample))
+    t = metrics.evaluate(task, metrics.load(task, "base", "timed")).calls.latency
+    assert t and t.concurrency == [1]
+    assert t.n == len(sample & set(metrics.load(task, "base", "timed").ids))
+
+
+class Twice:
+    """Counts the calls in flight to it, whichever candidate made them."""
+
+    in_flight = peak = 0
+
+    def __init__(self, b=None):
+        self.id, self.concurrency, self.capabilities = "fake:twice", 8, Capabilities()
+
+    async def decide(self, state, questions, *, options=None):
+        Twice.in_flight += 1
+        Twice.peak = max(Twice.peak, Twice.in_flight)
+        await asyncio.sleep(0.005)
+        Twice.in_flight -= 1
+        q = next(iter(questions))
+        return Response(answers={q: ChoiceAnswer(choice="wake", probabilities={"wake": 0.9, "sleep": 0.1})},
+                        answered_by=self.id, latency_ms=100)
+
+
+def test_candidates_of_one_model_share_its_concurrency(tmp_path, monkeypatch):
+    p = make_project(tmp_path, {"twice": Twice}, copy_tasks=("nod-wake",))
+    task = load(p, "nod-wake")
+    monkeypatch.setattr(running, "LATENCY_SAMPLE", 2)
+    Twice.in_flight = Twice.peak = 0
+    asyncio.run(running.run(task, ["twice", "twice/short"], limit=30, concurrency=2))
+    assert Twice.peak == 2
+
+
+class Down:
+    def __init__(self, b=None):
+        self.id, self.concurrency, self.capabilities = "fake:down", 4, Capabilities()
+
+    async def decide(self, state, questions, *, options=None):
+        from s1flow.core.errors import ProviderError
+
+        raise ProviderError("503 server error", 503)
+
+
+def test_a_run_counts_as_timed_only_the_calls_that_got_a_latency(tmp_path):
+    p = make_project(tmp_path, {"down": Down}, copy_tasks=("nod-wake",))
+    task = load(p, "nod-wake")
+    stats = asyncio.run(running.run(task, ["down"], limit=12))["down"]
+    assert running.latency_sample(task, task.load_cases().all()[:12]) and stats["timed"] == 0 and stats["errors"] == 12

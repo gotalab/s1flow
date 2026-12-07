@@ -15,8 +15,9 @@ with the same settings costs nothing. Whatever a call ends with is recorded as i
 A run asks in two steps. First the latency sample (`latency_sample`): a few dozen dev cases, the same for every
 model, asked one call at a time, model after model, so nothing else is in flight while one is timed. Then the
 rest of the cases, every model side by side, each at its own concurrency (or `--concurrency`'s), with the provider
-path's retries per call. Only a call made in the sample records its latency (`latency_ms`): a call made beside
-others records none, so parallel answering never shows up as a model's speed.
+path's retries per call; the candidates of one model share its concurrency. Only a call made in the sample records
+its latency (`latency_ms`, marked `timed`): a call made beside others records none, so parallel answering never shows
+up as a model's speed.
 """
 
 import asyncio
@@ -190,6 +191,7 @@ class _ModelRun:
     client: AsyncClient
     model: DecisionModel
     width: int  # calls in flight to the model while the rest are asked
+    gate: asyncio.Semaphore  # holds the calls to the model to `width`, shared by every candidate of it (`run`)
     fresh: bool
     questions: Questions
     out: Path
@@ -201,10 +203,10 @@ class _ModelRun:
     stats: dict[str, int]
     done: int = 0
 
-    async def _ask(self, cases: list[Case], *, timed: bool) -> float:
+    async def _ask(self, cases: list[Case], *, timed: bool) -> tuple[list[PredictionRecord], float]:
         """Ask `cases` (timed: one call at a time) and append their records in case order, whatever order the calls
-        ended in; the wall time it took, in seconds."""
-        sem = asyncio.Semaphore(1 if timed else self.width)
+        ended in; the records, and the wall time it took in seconds."""
+        sem = asyncio.Semaphore(1) if timed else self.gate
         stats, task = self.stats, self.task
 
         async def one(case: Case) -> PredictionRecord:
@@ -235,16 +237,16 @@ class _ModelRun:
             self.out.parent.mkdir(parents=True, exist_ok=True)
             with self.out.open("a") as f:
                 f.writelines(r.line() + "\n" for r in recs)
-        return seconds
+        return recs, seconds
 
     async def timed(self) -> None:
-        seconds = await self._ask(self.sample, timed=True)
-        self.stats["timed"] = len(self.sample)
+        recs, seconds = await self._ask(self.sample, timed=True)
+        self.stats["timed"] = sum(1 for r in recs if r.timed)
         self.stats["seconds"] += round(seconds)
 
     async def rest(self) -> dict[str, int]:
         before = dict(self.stats)
-        seconds = await self._ask(self.others, timed=False)
+        _, seconds = await self._ask(self.others, timed=False)
         self.stats["seconds"] += round(seconds)
         calls, cached = (self.stats[k] - before[k] for k in ("calls", "cached"))
         measured = {"seconds": round(seconds), "calls": calls, "concurrency": self.width} if calls and not cached else None
@@ -252,7 +254,11 @@ class _ModelRun:
         return self.stats
 
 
-def _prepare(task: Task, model_name: str, *, limit: int | None, variant: str, fresh: bool, concurrency: int | None) -> _ModelRun:
+def _prepare(
+    task: Task, model_name: str, *, limit: int | None, variant: str, fresh: bool, concurrency: int | None,
+    gates: dict[str, asyncio.Semaphore],
+) -> _ModelRun:
+    """`gates`: one per model (model_digest), shared by the candidates that call it, so they keep to its width together."""
     spec = task.where.lineup().resolved(model_name)
     require_provider_revision(spec)
     cases = task.load_cases().all()[:limit] if limit else task.load_cases().all()
@@ -283,8 +289,9 @@ def _prepare(task: Task, model_name: str, *, limit: int | None, variant: str, fr
     # A case another answering model answered (an alias that moved on) and the scored one has not is asked again,
     # past the cache: it holds the other model's answer, which would make that model the scored one again.
     again = {r.id for r in current if r.answered and r.answered_by != selected.answered_by} - done_before
-    # The sample is timed again where its answer carries no latency (answered beside other calls); a refusal has none to measure.
-    timed_before = refused | {r.id for r in selected.records if r.answered and r.latency_ms is not None}
+    # The sample is timed again where its answer was not timed alone (answered beside other calls, or by a release
+    # that did not time a sample); a refusal has no latency to measure.
+    timed_before = refused | {r.id for r in selected.records if r.answered and r.timed}
     to_time = latency_sample(task, cases) - timed_before
     sample = [c for c in cases if c.id in to_time]
     others = [c for c in cases if c.id not in done_before and c.id not in to_time]
@@ -296,9 +303,11 @@ def _prepare(task: Task, model_name: str, *, limit: int | None, variant: str, fr
         return {"id": case.id, "label": case.label, "model": model_name, "variant": variant, "prompt": prompt,
                 "distribution": distribution, "request_digest": identities[case.id][0] if case.id in identities else None}
 
-    return _ModelRun(task=task, name=model_name, spec=spec, client=client, model=model,
-                     width=concurrency or model.concurrency, fresh=fresh, questions=questions, out=out, base=base,
-                     inputs=inputs, again=again, sample=sample, others=others, stats=stats)
+    width = concurrency or model.concurrency
+    gate = gates.setdefault(model_digest(spec), asyncio.Semaphore(width))
+    return _ModelRun(task=task, name=model_name, spec=spec, client=client, model=model, width=width, gate=gate,
+                     fresh=fresh, questions=questions, out=out, base=base, inputs=inputs, again=again, sample=sample,
+                     others=others, stats=stats)
 
 
 async def run_model(
@@ -307,7 +316,7 @@ async def run_model(
 ) -> dict[str, int]:
     """One model: its latency sample, one call at a time, then the rest of its cases. `concurrency` overrides the
     model's own for the rest. The first run on a task fixes its held-out test share (evalset.fix)."""
-    r = _prepare(task, model_name, limit=limit, variant=variant, fresh=fresh, concurrency=concurrency)
+    r = _prepare(task, model_name, limit=limit, variant=variant, fresh=fresh, concurrency=concurrency, gates={})
     await r.timed()
     return await r.rest()
 
@@ -346,9 +355,11 @@ async def run(
 ) -> dict[str, dict[str, int]]:
     """Every name is checked before any call (`candidates`). The candidates' latency samples run first, one after
     another and one call at a time, so each timed call is the only one in flight; then the rest of their cases, the
-    candidates side by side, each at its model's concurrency (or `concurrency`, for all)."""
+    candidates side by side, each model at its concurrency (or `concurrency`, for all), shared by its candidates."""
     cands = candidates(task, names)
-    runs = [_prepare(task, c.model, limit=limit, variant=c.variant, fresh=fresh, concurrency=concurrency) for c in cands]
+    gates: dict[str, asyncio.Semaphore] = {}
+    runs = [_prepare(task, c.model, limit=limit, variant=c.variant, fresh=fresh, concurrency=concurrency, gates=gates)
+            for c in cands]
     for r in runs:
         await r.timed()
     return dict(zip((c.name for c in cands), await asyncio.gather(*(r.rest() for r in runs))))

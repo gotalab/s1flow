@@ -131,8 +131,8 @@ options, means the old response is no longer reused. You can correct a label wit
 input, but earlier evaluation results no longer match.
 
 Changing a model's concurrency changes only how fast its answers are collected. Latency is timed one call at a
-time, so its timings still hold. Latency recorded at another concurrency isn't compared with latency timed alone;
-`run --fresh` times it again.
+time, so its timings still hold. Reports read only latency timed alone, and a run times a sample case again when its
+answer's latency wasn't.
 
 A custom provider used in evaluation must declare a `provider_revision` in its trusted ModelSpec or TOML entry,
 naming the commit or package version of your implementation. The Client and policies that haven't been evaluated

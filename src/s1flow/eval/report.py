@@ -426,8 +426,7 @@ def calls_table(task: Task, evs: list[Evaluation], ranked: list[Ranked]) -> list
           "Latency is the time from sending to receiving one call that answered (the round trip from here included), without "
           "retries or the wait before them, timed on a sample of the dev cases asked one call at a time, model after model "
           "(`s1flow run`), since many calls at once read slower. The other answers were collected side by side and carry "
-          "no latency. Timings recorded at another concurrency are not compared: time them again with "
-          "`s1flow run <task> --fresh`."]
+          "no latency. A sample case whose answer was not timed alone shows none until `s1flow run <task>` times it again."]
     if "few" in caveats:
         L.append("Under 100 calls, a model's p99 means little more than its max.")
     if "mixed" in caveats:
@@ -450,7 +449,7 @@ def time_table(evs: list[Evaluation]) -> list[str]:
             f"| {e.candidate.name} | {usd(e.calls.cost_total_usd)} | {_dur(t.seconds)} ({kind}, {t.calls} calls) "
             f"| {_dur(10_000 / t.per_min * 60)} | {t.concurrency} |"
         )
-    L += ["", "Measured: the wall time of a run that called every case. When every answer came from the cache, estimated as the calls' time summed and divided by the concurrency. The time depends more on the concurrency and the provider's rate limit than on the model."]
+    L += ["", "Measured: the wall time of a run that called every case outside the latency sample itself. Otherwise estimated: the latency sample's mean time per call, times the calls, divided by the concurrency the answers were collected at. The time depends more on the concurrency and the provider's rate limit than on the model."]
     return L
 
 

@@ -43,8 +43,8 @@ held-out test share and never marks a pick. Text, JSON and the chart page read t
   name, unordered.
 - Scores use every labelled case the model answered or refused. A refused or unsupported case counts as no answer:
   wrong for accuracy, not accepted for coverage. `refused` beside `n` is the share of the scored cases it refused.
-- Latency compares only between candidates timed alike (the latency sample, one call at a time); timings
-  recorded at another concurrency are not compared, and `report` says so and how to time them again.
+- Latency compares only between candidates timed alike (the latency sample, one call at a time); a latency not
+  timed alone is not read, and the next `run` times that sample case again (one call each, not a full `--fresh`).
 
 ### Showing tied candidates
 

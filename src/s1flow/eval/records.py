@@ -47,8 +47,10 @@ class PredictionRecord(BaseModel):
     # is what the price gave that day.
     usage: Usage | None = None
     # The answering attempt alone (Response.latency_ms), only on a call made in a run's latency sample, the one call in
-    # flight (eval/run.py): a call made beside others records none, so its time is never read as the model's speed.
+    # flight (eval/run.py), and marked `timed`: a call made beside others records none, so its time is never read as
+    # the model's speed. Reports read latency from `timed` records alone (metrics.load).
     latency_ms: float | None = None
+    timed: bool | None = None
     retries: int | None = None  # attempts before the answering one (Response.retries); on every answered record
     concurrency: int | None = None  # calls in flight to the model when this one was made
     cached: bool | None = None
@@ -102,6 +104,7 @@ def from_response(
         "answered_by": d.answered_by,
         "usage": d.usage,
         "latency_ms": round(d.latency_ms, 1) if timed else None,
+        "timed": timed or None,
         "retries": d.retries,
         "concurrency": concurrency,
         "cached": cached,
