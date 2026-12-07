@@ -1,8 +1,8 @@
 # gh-ruff-area
 
-2026-12-01 · 361 labelled dev cases (linter 186, configuration 95, formatter 47, server 33) · split: stratified k-fold (no test case among these: CV numbers only) · source: GitHub issues of astral-sh/ruff (labels applied by maintainers)
+2026-12-07 · 361 labelled dev cases (linter 186, configuration 95, formatter 47, server 33) · split: stratified k-fold (no test case among these: CV numbers only) · source: GitHub issues of astral-sh/ruff (labels applied by maintainers)
 
-d1.3-ultra has the highest coverage at 95% accuracy, 90% [87, 93] (API cost $0.17 per 10k, p99 463ms). Its interval overlaps with bison@openrouter, d1-ultra@openrouter, d1.2-ultra, decider-1.3@vercel, decider@openrouter, drex-max-1.1@vercel, drex-max-1.2@vercel, drex-max@openrouter, mammoth@openrouter, mo@vercel, span@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. task.py names no tiebreak, so they are listed by name, unordered. The highest raw accuracy (dev) is d1.3-ultra's, 92% [89, 94].
+d1.3-ultra has the highest coverage at 95% accuracy, 90% [87, 93] (API cost $0.17 per 10k, p99 463ms). Its interval overlaps with bison@openrouter, d1-ultra@openrouter, d1.2-ultra, decider-1.3@vercel, decider@openrouter, drex-max-1.2@vercel, drex-max@openrouter, mammoth@openrouter, mo@vercel, span@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. task.py names no tiebreak, so they are listed by name, unordered. The highest raw accuracy (dev) is d1.3-ultra's, 92% [89, 94].
 
 ## Comparison
 
@@ -13,7 +13,6 @@ d1.3-ultra has the highest coverage at 95% accuracy, 90% [87, 93] (API cost $0.1
 | clef-omni@openrouter | 361 | 88.6% [85, 92] | 0.87 | 0.98 | 0.05 | 77% [72, 81] | 94.2% (91.4%) | 0.0% (0/361) | 0/361 |
 | clef@openrouter | 361 | 86.4% [83, 90] | 0.85 | 0.98 | 0.05 | 69% [65, 74] | 94.8% (91.8%) | 0.0% (0/361) | 0/361 |
 | d1-ultra@openrouter | 361 | 89.8% [87, 93] | 0.90 | 0.99 | 0.03 | 85% [81, 89] | 95.5% (93.0%) | 0.0% (0/361) | 0/361 |
-| d1.1@openrouter | 361 | 87.3% [84, 91] | 0.87 | 0.98 | 0.03 | 75% [71, 80] | 95.2% (92.5%) | 0.0% (0/361) | 0/361 |
 | d1.2-ultra | 361 | 91.1% [88, 94] | 0.91 | 0.99 | 0.06 | 89% [85, 92] | 94.7% (92.1%) | 0.0% (0/361) | 0/361 |
 | d1.2 | 361 | 85.0% [81, 89] | 0.84 | 0.98 | 0.06 | 71% [67, 76] | 95.0% (92.1%) | 0.0% (0/361) | 0/361 |
 | d1.3-ultra | 361 | 92.0% [89, 94] | 0.91 | 0.99 | 0.08 | 90% [87, 93] | 94.8% (92.3%) | 0.0% (0/361) | 0/361 |
@@ -22,7 +21,6 @@ d1.3-ultra has the highest coverage at 95% accuracy, 90% [87, 93] (API cost $0.1
 | decider@openrouter | 361 | 91.7% [89, 94] | 0.91 | 0.99 | 0.02 | 87% [83, 90] | 94.2% (91.6%) | 0.0% (0/361) | 0/361 |
 | decision-1.1@openrouter | 361 | 90.6% [87, 93] | 0.91 | 0.98 | 0.05 | 76% [71, 80] | 94.9% (92.1%) | 0.0% (0/361) | 0/361 |
 | decision-1@openrouter | 361 | 87.3% [84, 90] | 0.86 | 0.98 | 0.05 | 74% [70, 79] | 95.5% (92.8%) | 0.0% (0/361) | 0/361 |
-| drex-max-1.1@vercel | 361 | 92.0% [89, 95] | 0.92 | 0.99 | 0.02 | 89% [86, 92] | 94.7% (92.2%) | 0.0% (0/361) | 0/361 |
 | drex-max-1.2@vercel | 361 | 92.0% [89, 94] | 0.92 | 0.99 | 0.02 | 89% [85, 92] | 94.7% (92.1%) | 0.0% (0/361) | 0/361 |
 | drex-max@openrouter | 361 | 90.6% [88, 93] | 0.90 | 0.99 | 0.03 | 88% [84, 91] | 95.0% (92.4%) | 0.0% (0/361) | 0/361 |
 | elephant@openrouter | 361 | 86.1% [82, 89] | 0.84 | 0.98 | 0.04 | 71% [66, 76] | 95.3% (92.5%) | 0.0% (0/361) | 0/361 |
@@ -39,7 +37,7 @@ d1.3-ultra has the highest coverage at 95% accuracy, 90% [87, 93] (API cost $0.1
 | reflex@openrouter | 361 | 91.1% [88, 94] | 0.91 | 0.99 | 0.06 | 82% [78, 86] | 95.3% (92.7%) | 0.0% (0/361) | 0/361 |
 | span@openrouter | 361 | 88.9% [86, 92] | 0.88 | 0.98 | 0.05 | 83% [79, 87] | 95.0% (92.4%) | 0.0% (0/361) | 0/361 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.1@openrouter = liquid/d1.1-20261027; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.1@vercel = nace-ai/drex-max-v1.1; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -51,7 +49,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | d1.3-ultra = | 90% [87, 93] | 0.56 | met |
 | decider-1.3@vercel = | 89% [86, 93] | 0.81 | met |
 | decider@openrouter = | 87% [83, 90] | 0.78 | met |
-| drex-max-1.1@vercel = | 89% [86, 92] | 0.70 | met |
 | drex-max-1.2@vercel = | 89% [85, 92] | 0.67 | met |
 | drex-max@openrouter = | 88% [84, 91] | 0.72 | met |
 | mammoth@openrouter = | 87% [83, 90] | 0.76 | met |
@@ -62,7 +59,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | gemini-decision@google | 76% [72, 81] | 0.77 | met |
 | jev:1.14 | 76% [72, 81] | 0.87 | met |
 | decision-1.1@openrouter | 76% [71, 80] | 0.89 | met |
-| d1.1@openrouter | 75% [71, 80] | 0.86 | met |
 | clef-flash@openrouter | 75% [70, 79] | 0.82 | met |
 | decision-1@openrouter | 74% [70, 79] | 0.91 | met |
 | luna@decisions | 73% [69, 78] | 0.99 | met |
@@ -87,7 +83,6 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | clef-omni@openrouter | 361 | 181 ms | 217 ms | 321 ms | 882 ms | 1.8 | 0 | 4 | $0.76 | billed | ○ |
 | clef@openrouter | 361 | 298 ms | 729 ms | 4400 ms | 9104 ms | 14.8 | 0 | 4 | $1.10 | billed |  |
 | d1-ultra@openrouter | 361 | 232 ms | 386 ms | 1041 ms | 1954 ms | 4.5 | 0 | 4 | $0.17 | billed |  |
-| d1.1@openrouter | 361 | 297 ms | 503 ms | 689 ms | 3162 ms | 2.3 | 0 | 4 | $0.08 | billed |  |
 | d1.2-ultra | 361 | 122 ms | 177 ms | 591 ms | 1473 ms | 4.8 | 0 | 4 | $0.17 | billed |  |
 | d1.2 | 361 | 127 ms | 170 ms | 445 ms | 1691 ms | 3.5 | 0 | 4 | $0.08 | billed |  |
 | d1.3-ultra | 361 | 169 ms | 212 ms | 463 ms | 716 ms | 2.7 | 0 | 4 | $0.17 | billed | ○ |
@@ -96,8 +91,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | decider@openrouter | 0 | — | — | — | — | — | — | — | $0.09 | billed |  |
 | decision-1.1@openrouter | 361 | 223 ms | 255 ms | 325 ms | 514 ms | 1.5 | 0 | 4 | $0.18 | billed | ○ |
 | decision-1@openrouter | 361 | 232 ms | 301 ms | 380 ms | 457 ms | 1.6 | 0 | 4 | $0.17 | billed |  |
-| drex-max-1.1@vercel | 361 | 338 ms | 425 ms | 807 ms | 1276 ms | 2.4 | 0 | 4 | $0.14 | billed | ○ |
-| drex-max-1.2@vercel | 361 | 412 ms | 527 ms | 810 ms | 1060 ms | 2.0 | 0 | 4 | $0.14 | billed |  |
+| drex-max-1.2@vercel | 361 | 412 ms | 527 ms | 810 ms | 1060 ms | 2.0 | 0 | 4 | $0.14 | billed | ○ |
 | drex-max@openrouter | 361 | 230 ms | 324 ms | 562 ms | 864 ms | 2.4 | 0 | 4 | $0.28 | billed |  |
 | elephant@openrouter | 361 | 167 ms | 189 ms | 255 ms | 369 ms | 1.5 | 0 | 4 | $0.16 | billed | ○ |
 | gemini-decision@google | 361 | 265 ms | 375 ms | 409 ms | 593 ms | 1.5 | 0 | 4 | $0.49 | estimated |  |
@@ -115,7 +109,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.1@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.1@vercel, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
@@ -126,7 +120,6 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | clef-omni@openrouter | $0.03 | 17 s (estimated, 361 calls) | 8 min | 4 |
 | clef@openrouter | $0.04 | 48 s (estimated, 361 calls) | 22 min | 4 |
 | d1-ultra@openrouter | $0.0061 | 25 s (estimated, 361 calls) | 11 min | 4 |
-| d1.1@openrouter | $0.0029 | 30 s (estimated, 361 calls) | 14 min | 4 |
 | d1.2-ultra | $0.0061 | 13 s (estimated, 361 calls) | 6 min | 4 |
 | d1.2 | $0.0029 | 13 s (estimated, 361 calls) | 6 min | 4 |
 | d1.3-ultra | $0.0061 | 16 s (estimated, 361 calls) | 7 min | 4 |
@@ -134,7 +127,6 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | decider-flash@openrouter | $0.0017 | 13 s (estimated, 361 calls) | 6 min | 4 |
 | decision-1.1@openrouter | $0.0065 | 21 s (estimated, 361 calls) | 10 min | 4 |
 | decision-1@openrouter | $0.0060 | 22 s (estimated, 361 calls) | 10 min | 4 |
-| drex-max-1.1@vercel | $0.0050 | 33 s (estimated, 361 calls) | 15 min | 4 |
 | drex-max-1.2@vercel | $0.0050 | 39 s (estimated, 361 calls) | 18 min | 4 |
 | drex-max@openrouter | $0.0100 | 22 s (estimated, 361 calls) | 10 min | 4 |
 | elephant@openrouter | $0.0059 | 15 s (estimated, 361 calls) | 7 min | 4 |
@@ -206,19 +198,6 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 | #26450 | configuration | linter | 0.96 | [Infinite loop] TID254 when an import statement has conflicting lazin… |
 | prod:#18310 | configuration | linter | 0.92 | {"title": "Add `torch.nn.functional as F` to flake8-import-convention… |
 | prod:#20280 | configuration | linter | 0.91 | {"title": "Relax DOC rules for private/inner methods", "body": "### S… |
-
-**d1.1@openrouter** (10)
-
-| id | label | answer | probability | case |
-|---|---|---|---|---|
-| #26450 | configuration | linter | 0.99 | [Infinite loop] TID254 when an import statement has conflicting lazin… |
-| #27224 | configuration | linter | 0.99 | SIM118 complains about .keys() even when the object isn't a dict |
-| prod:#8248 | linter | configuration | 0.97 | {"title": "Proposal: HTML output file", "body": "Would it be possible… |
-| prod:#20280 | configuration | linter | 0.96 | {"title": "Relax DOC rules for private/inner methods", "body": "### S… |
-| prod:#18310 | configuration | linter | 0.95 | {"title": "Add `torch.nn.functional as F` to flake8-import-convention… |
-| #23855 | formatter | server | 0.92 | Ruff: Format document with an open markdown file results in an error |
-| prod:#18728 | configuration | linter | 0.92 | {"title": "Request: Making `import-outside-top-level (PLC0415)` confi… |
-| #24845 | configuration | linter | 0.91 | Allow configuring some exception types to be ignored by B904 |
 
 **d1.2-ultra** (3)
 
@@ -303,17 +282,6 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 | prod:#6847 | configuration | server | 0.96 | {"title": "Break in compatibility with jupyterlab-lsp + python-lsp-ru… |
 | #26480 | configuration | linter | 0.96 | `ruff check --add-noqa` / `--fix` / `ruff format` truncate source fil… |
 | prod:#19421 | configuration | linter | 0.94 | {"title": "Failure to create cache key on invalid symlink", "body": "… |
-
-**drex-max-1.1@vercel** (6)
-
-| id | label | answer | probability | case |
-|---|---|---|---|---|
-| #27224 | configuration | linter | 1.00 | SIM118 complains about .keys() even when the object isn't a dict |
-| #26450 | configuration | linter | 0.99 | [Infinite loop] TID254 when an import statement has conflicting lazin… |
-| prod:#18310 | configuration | linter | 0.97 | {"title": "Add `torch.nn.functional as F` to flake8-import-convention… |
-| prod:#20280 | configuration | linter | 0.96 | {"title": "Relax DOC rules for private/inner methods", "body": "### S… |
-| prod:#8248 | linter | configuration | 0.96 | {"title": "Proposal: HTML output file", "body": "Would it be possible… |
-| #23855 | formatter | server | 0.93 | Ruff: Format document with an open markdown file results in an error |
 
 **drex-max-1.2@vercel** (6)
 
@@ -493,7 +461,6 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 - clef-omni@openrouter: 41 wrong, 156 right under 0.9, of 361
 - clef@openrouter: 49 wrong, 71 right under 0.9, of 361
 - d1-ultra@openrouter: 37 wrong, 105 right under 0.9, of 361
-- d1.1@openrouter: 46 wrong, 71 right under 0.9, of 361
 - d1.2-ultra: 32 wrong, 127 right under 0.9, of 361
 - d1.2: 54 wrong, 89 right under 0.9, of 361
 - d1.3-ultra: 29 wrong, 146 right under 0.9, of 361
@@ -502,7 +469,6 @@ Scored: every labelled dev case the model answered or refused; held-out test res
 - decider@openrouter: 30 wrong, 73 right under 0.9, of 361
 - decision-1.1@openrouter: 34 wrong, 68 right under 0.9, of 361
 - decision-1@openrouter: 46 wrong, 64 right under 0.9, of 361
-- drex-max-1.1@vercel: 29 wrong, 75 right under 0.9, of 361
 - drex-max-1.2@vercel: 29 wrong, 72 right under 0.9, of 361
 - drex-max@openrouter: 34 wrong, 57 right under 0.9, of 361
 - elephant@openrouter: 50 wrong, 73 right under 0.9, of 361
@@ -523,17 +489,17 @@ Each one, with the label, the answer, its probability and the three likeliest an
 
 ## Cases the models disagree on (12 of 124)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.1@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.1@vercel | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| #23530 | linter | linter (0.93) | linter (0.75) | formatter (0.60) | linter (0.95) | linter (0.92) | linter (0.87) | linter (0.90) | linter (0.86) | linter (0.91) | linter (0.96) | linter (0.96) | linter (0.98) | linter (0.99) | linter (0.94) | linter (0.95) | linter (0.95) | linter (0.98) | linter (0.92) | linter (0.98) | linter (0.86) | linter (0.86) | linter (0.92) | formatter (0.60) | formatter (0.44) | formatter (1.00) | linter (1.00) | linter (0.97) | linter (0.97) | linter (0.97) | linter (0.95) | `RET` autofixers should introduce newlines to preserve readability |
-| #23590 | linter | configuration (0.55) | linter (0.62) | configuration (0.47) | linter (0.94) | linter (0.65) | linter (0.80) | linter (0.49) | linter (0.76) | linter (0.56) | linter (0.60) | configuration (0.53) | linter (0.63) | linter (0.88) | linter (0.96) | linter (0.54) | linter (0.50) | configuration (0.54) | linter (0.71) | linter (0.72) | linter (0.77) | linter (0.59) | configuration (0.79) | linter (0.48) | formatter (0.33) | linter (0.66) | linter (1.00) | linter (0.80) | linter (0.81) | linter (0.84) | linter (0.84) | `ruff` should respect `pyproject.toml` existence for first-party scra… |
-| #24031 | linter | linter (0.96) | linter (0.84) | linter (0.85) | linter (0.91) | linter (0.97) | linter (0.99) | linter (0.94) | linter (0.94) | linter (0.93) | linter (1.00) | linter (0.97) | linter (0.99) | linter (1.00) | linter (0.99) | linter (0.98) | linter (0.99) | linter (1.00) | linter (0.99) | linter (1.00) | linter (0.92) | linter (0.99) | linter (1.00) | formatter (0.48) | linter (0.65) | linter (1.00) | linter (1.00) | linter (0.98) | linter (1.00) | linter (1.00) | linter (0.99) | Mismatching number of %-placeholders in string formatting |
-| #24389 | linter | linter (0.84) | linter (0.74) | linter (0.40) | linter (0.80) | linter (0.96) | linter (0.97) | linter (0.84) | linter (0.91) | linter (0.93) | linter (0.98) | linter (0.95) | linter (0.97) | linter (1.00) | linter (0.94) | linter (0.96) | linter (0.97) | linter (0.97) | linter (0.82) | linter (0.99) | linter (0.95) | linter (0.96) | linter (1.00) | linter (0.46) | linter (0.35) | configuration (0.57) | linter (1.00) | linter (0.92) | linter (0.99) | linter (1.00) | linter (0.99) | String ending with octal causes panic when `UP012` selected |
-| #24409 | linter | linter (0.95) | formatter (0.56) | formatter (0.92) | linter (0.97) | linter (0.96) | linter (0.97) | linter (0.90) | linter (0.91) | linter (0.96) | linter (0.99) | linter (0.94) | linter (0.98) | linter (1.00) | linter (0.98) | linter (0.98) | linter (0.98) | linter (0.99) | linter (0.90) | linter (1.00) | linter (0.96) | linter (0.99) | linter (0.85) | linter (0.73) | formatter (0.40) | linter (1.00) | linter (1.00) | linter (0.99) | linter (0.99) | linter (1.00) | linter (0.98) | [Fix error] Fix for E502 introduces syntax error |
-| #24420 | server | server (0.89) | server (0.99) | server (0.98) | server (0.99) | server (0.94) | server (0.95) | server (0.91) | server (0.92) | server (0.88) | server (0.96) | server (0.97) | server (0.96) | server (1.00) | server (0.99) | server (0.91) | server (0.93) | server (0.95) | server (0.96) | server (0.94) | server (0.89) | server (0.96) | server (0.98) | configuration (0.47) | server (0.64) | server (1.00) | server (1.00) | server (0.88) | server (0.98) | server (0.99) | server (0.99) | [LSP] `"settings.configurationPreference: "filesystemFirst"` doesn't … |
-| #24548 | linter | linter (0.81) | linter (0.71) | linter (0.56) | linter (0.67) | linter (0.86) | linter (0.82) | configuration (0.54) | linter (0.67) | linter (0.66) | linter (0.68) | linter (0.92) | linter (0.73) | linter (0.80) | linter (0.98) | linter (0.68) | linter (0.74) | linter (0.66) | linter (0.97) | linter (0.90) | linter (0.82) | linter (0.99) | linter (0.98) | linter (0.83) | linter (0.51) | linter (0.99) | linter (1.00) | linter (0.89) | linter (0.88) | linter (0.84) | linter (0.97) | Default ruff check output is extremely slow on large E303-heavy files |
-| #24829 | configuration | configuration (0.96) | configuration (0.82) | configuration (0.91) | configuration (0.79) | configuration (0.88) | configuration (0.87) | configuration (0.86) | configuration (0.77) | configuration (0.87) | configuration (0.97) | configuration (0.96) | configuration (0.95) | configuration (0.54) | configuration (0.85) | configuration (0.96) | configuration (0.96) | configuration (0.97) | configuration (0.97) | configuration (0.82) | configuration (0.70) | configuration (0.97) | configuration (0.96) | linter (0.55) | configuration (0.71) | linter (0.63) | configuration (1.00) | configuration (0.93) | configuration (0.94) | configuration (0.97) | configuration (0.94) | ruff ignoring `requires-python` in `pyproject.toml` when missing `[to… |
-| #25105 | linter | linter (0.95) | linter (0.74) | formatter (0.47) | linter (0.92) | linter (0.98) | linter (0.99) | linter (0.97) | linter (0.96) | linter (0.96) | linter (1.00) | linter (0.88) | linter (1.00) | linter (1.00) | linter (0.98) | linter (0.99) | linter (0.99) | linter (1.00) | linter (0.94) | linter (0.99) | linter (0.95) | linter (0.97) | linter (0.99) | linter (0.67) | linter (0.59) | linter (0.89) | linter (1.00) | linter (0.98) | linter (0.99) | linter (1.00) | linter (1.00) | `pyupgrade` should rewrite `abc.{abstractclassmethod, abstractstaticm… |
-| #25114 | configuration | configuration (0.96) | configuration (0.83) | configuration (0.86) | configuration (0.83) | configuration (0.89) | configuration (0.89) | configuration (0.87) | configuration (0.86) | configuration (0.86) | configuration (0.99) | configuration (0.86) | configuration (0.98) | configuration (0.79) | configuration (0.96) | configuration (0.97) | configuration (0.97) | configuration (0.98) | configuration (0.96) | configuration (0.88) | configuration (0.78) | configuration (0.94) | configuration (1.00) | linter (0.73) | configuration (0.60) | linter (0.48) | configuration (1.00) | configuration (0.98) | configuration (0.99) | configuration (1.00) | configuration (0.96) | `requires-python` discovery is inconsistent with config file discovery |
-| #25281 | formatter | formatter (0.89) | formatter (0.90) | formatter (0.94) | formatter (0.96) | formatter (0.83) | formatter (0.82) | formatter (0.90) | formatter (0.85) | formatter (0.78) | formatter (0.97) | formatter (0.84) | formatter (0.96) | formatter (0.73) | formatter (0.90) | formatter (0.93) | formatter (0.95) | formatter (0.98) | formatter (0.87) | formatter (0.63) | formatter (0.88) | formatter (0.97) | formatter (0.89) | linter (0.61) | formatter (0.63) | linter (0.87) | formatter (1.00) | formatter (0.95) | formatter (0.98) | formatter (0.99) | formatter (0.97) | Support pycon formatting in docstrings |
-| #25438 | linter | linter (0.66) | linter (0.79) | linter (0.46) | linter (0.60) | linter (0.79) | linter (0.62) | linter (0.90) | linter (0.77) | linter (0.90) | linter (0.99) | linter (0.95) | linter (0.97) | linter (0.72) | linter (0.83) | linter (0.95) | linter (0.97) | linter (0.96) | linter (0.87) | linter (0.83) | server (0.58) | linter (0.67) | linter (0.62) | linter (0.68) | linter (0.56) | linter (1.00) | linter (0.61) | linter (0.94) | linter (0.99) | linter (0.95) | server (0.83) | PLW0717: Visually noisy diagnostic ranges |
+| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| #23530 | linter | linter (0.93) | linter (0.75) | formatter (0.60) | linter (0.95) | linter (0.92) | linter (0.90) | linter (0.86) | linter (0.91) | linter (0.96) | linter (0.96) | linter (0.98) | linter (0.99) | linter (0.94) | linter (0.95) | linter (0.98) | linter (0.92) | linter (0.98) | linter (0.86) | linter (0.86) | linter (0.92) | formatter (0.60) | formatter (0.44) | formatter (1.00) | linter (1.00) | linter (0.97) | linter (0.97) | linter (0.97) | linter (0.95) | `RET` autofixers should introduce newlines to preserve readability |
+| #23590 | linter | configuration (0.55) | linter (0.62) | configuration (0.47) | linter (0.94) | linter (0.65) | linter (0.49) | linter (0.76) | linter (0.56) | linter (0.60) | configuration (0.53) | linter (0.63) | linter (0.88) | linter (0.96) | linter (0.50) | configuration (0.54) | linter (0.71) | linter (0.72) | linter (0.77) | linter (0.59) | configuration (0.79) | linter (0.48) | formatter (0.33) | linter (0.66) | linter (1.00) | linter (0.80) | linter (0.81) | linter (0.84) | linter (0.84) | `ruff` should respect `pyproject.toml` existence for first-party scra… |
+| #24031 | linter | linter (0.96) | linter (0.84) | linter (0.85) | linter (0.91) | linter (0.97) | linter (0.94) | linter (0.94) | linter (0.93) | linter (1.00) | linter (0.97) | linter (0.99) | linter (1.00) | linter (0.99) | linter (0.99) | linter (1.00) | linter (0.99) | linter (1.00) | linter (0.92) | linter (0.99) | linter (1.00) | formatter (0.48) | linter (0.65) | linter (1.00) | linter (1.00) | linter (0.98) | linter (1.00) | linter (1.00) | linter (0.99) | Mismatching number of %-placeholders in string formatting |
+| #24389 | linter | linter (0.84) | linter (0.74) | linter (0.40) | linter (0.80) | linter (0.96) | linter (0.84) | linter (0.91) | linter (0.93) | linter (0.98) | linter (0.95) | linter (0.97) | linter (1.00) | linter (0.94) | linter (0.97) | linter (0.97) | linter (0.82) | linter (0.99) | linter (0.95) | linter (0.96) | linter (1.00) | linter (0.46) | linter (0.35) | configuration (0.57) | linter (1.00) | linter (0.92) | linter (0.99) | linter (1.00) | linter (0.99) | String ending with octal causes panic when `UP012` selected |
+| #24409 | linter | linter (0.95) | formatter (0.56) | formatter (0.92) | linter (0.97) | linter (0.96) | linter (0.90) | linter (0.91) | linter (0.96) | linter (0.99) | linter (0.94) | linter (0.98) | linter (1.00) | linter (0.98) | linter (0.98) | linter (0.99) | linter (0.90) | linter (1.00) | linter (0.96) | linter (0.99) | linter (0.85) | linter (0.73) | formatter (0.40) | linter (1.00) | linter (1.00) | linter (0.99) | linter (0.99) | linter (1.00) | linter (0.98) | [Fix error] Fix for E502 introduces syntax error |
+| #24420 | server | server (0.89) | server (0.99) | server (0.98) | server (0.99) | server (0.94) | server (0.91) | server (0.92) | server (0.88) | server (0.96) | server (0.97) | server (0.96) | server (1.00) | server (0.99) | server (0.93) | server (0.95) | server (0.96) | server (0.94) | server (0.89) | server (0.96) | server (0.98) | configuration (0.47) | server (0.64) | server (1.00) | server (1.00) | server (0.88) | server (0.98) | server (0.99) | server (0.99) | [LSP] `"settings.configurationPreference: "filesystemFirst"` doesn't … |
+| #24548 | linter | linter (0.81) | linter (0.71) | linter (0.56) | linter (0.67) | linter (0.86) | configuration (0.54) | linter (0.67) | linter (0.66) | linter (0.68) | linter (0.92) | linter (0.73) | linter (0.80) | linter (0.98) | linter (0.74) | linter (0.66) | linter (0.97) | linter (0.90) | linter (0.82) | linter (0.99) | linter (0.98) | linter (0.83) | linter (0.51) | linter (0.99) | linter (1.00) | linter (0.89) | linter (0.88) | linter (0.84) | linter (0.97) | Default ruff check output is extremely slow on large E303-heavy files |
+| #24829 | configuration | configuration (0.96) | configuration (0.82) | configuration (0.91) | configuration (0.79) | configuration (0.88) | configuration (0.86) | configuration (0.77) | configuration (0.87) | configuration (0.97) | configuration (0.96) | configuration (0.95) | configuration (0.54) | configuration (0.85) | configuration (0.96) | configuration (0.97) | configuration (0.97) | configuration (0.82) | configuration (0.70) | configuration (0.97) | configuration (0.96) | linter (0.55) | configuration (0.71) | linter (0.63) | configuration (1.00) | configuration (0.93) | configuration (0.94) | configuration (0.97) | configuration (0.94) | ruff ignoring `requires-python` in `pyproject.toml` when missing `[to… |
+| #25105 | linter | linter (0.95) | linter (0.74) | formatter (0.47) | linter (0.92) | linter (0.98) | linter (0.97) | linter (0.96) | linter (0.96) | linter (1.00) | linter (0.88) | linter (1.00) | linter (1.00) | linter (0.98) | linter (0.99) | linter (1.00) | linter (0.94) | linter (0.99) | linter (0.95) | linter (0.97) | linter (0.99) | linter (0.67) | linter (0.59) | linter (0.89) | linter (1.00) | linter (0.98) | linter (0.99) | linter (1.00) | linter (1.00) | `pyupgrade` should rewrite `abc.{abstractclassmethod, abstractstaticm… |
+| #25114 | configuration | configuration (0.96) | configuration (0.83) | configuration (0.86) | configuration (0.83) | configuration (0.89) | configuration (0.87) | configuration (0.86) | configuration (0.86) | configuration (0.99) | configuration (0.86) | configuration (0.98) | configuration (0.79) | configuration (0.96) | configuration (0.97) | configuration (0.98) | configuration (0.96) | configuration (0.88) | configuration (0.78) | configuration (0.94) | configuration (1.00) | linter (0.73) | configuration (0.60) | linter (0.48) | configuration (1.00) | configuration (0.98) | configuration (0.99) | configuration (1.00) | configuration (0.96) | `requires-python` discovery is inconsistent with config file discovery |
+| #25281 | formatter | formatter (0.89) | formatter (0.90) | formatter (0.94) | formatter (0.96) | formatter (0.83) | formatter (0.90) | formatter (0.85) | formatter (0.78) | formatter (0.97) | formatter (0.84) | formatter (0.96) | formatter (0.73) | formatter (0.90) | formatter (0.95) | formatter (0.98) | formatter (0.87) | formatter (0.63) | formatter (0.88) | formatter (0.97) | formatter (0.89) | linter (0.61) | formatter (0.63) | linter (0.87) | formatter (1.00) | formatter (0.95) | formatter (0.98) | formatter (0.99) | formatter (0.97) | Support pycon formatting in docstrings |
+| #25438 | linter | linter (0.66) | linter (0.79) | linter (0.46) | linter (0.60) | linter (0.79) | linter (0.90) | linter (0.77) | linter (0.90) | linter (0.99) | linter (0.95) | linter (0.97) | linter (0.72) | linter (0.83) | linter (0.97) | linter (0.96) | linter (0.87) | linter (0.83) | server (0.58) | linter (0.67) | linter (0.62) | linter (0.68) | linter (0.56) | linter (1.00) | linter (0.61) | linter (0.94) | linter (0.99) | linter (0.95) | server (0.83) | PLW0717: Visually noisy diagnostic ranges |

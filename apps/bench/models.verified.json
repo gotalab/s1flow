@@ -223,36 +223,6 @@
     }
    }
   },
-  "d1.1@openrouter": {
-   "at": "2026-10-31T05:07:06Z",
-   "answered_by": "liquid/d1.1-20261027",
-   "checks": {
-    "boolean": {
-     "ok": true,
-     "detail": "P(true) 1.00 / 0.00"
-    },
-    "choice": {
-     "ok": true,
-     "detail": "blue 1.00 / red 1.00"
-    },
-    "score": {
-     "ok": true,
-     "detail": "3.00 / 1.00 (want 3 / 1)"
-    },
-    "image": {
-     "ok": true,
-     "detail": "red 1.00 / blue 1.00"
-    },
-    "images": {
-     "ok": true,
-     "detail": "red 1.00 / blue 1.00"
-    },
-    "box": {
-     "ok": false,
-     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Liquid does not accept box questions; question \\\"disc\\\" is a box\",\"code\":400}}"
-    }
-   }
-  },
   "d1.2": {
    "at": "2026-11-16T19:42:02Z",
    "answered_by": "d1.2",
@@ -574,48 +544,6 @@
     "box": {
      "ok": false,
      "detail": "not asked: image failed"
-    }
-   }
-  },
-  "drex-max-1.1@vercel": {
-   "at": "2026-11-23T20:22:53Z",
-   "answered_by": "nace-ai/drex-max-v1.1",
-   "checks": {
-    "boolean": {
-     "ok": true,
-     "detail": "P(true) 0.99 / 0.01"
-    },
-    "choice": {
-     "ok": true,
-     "detail": "blue 1.00 / red 1.00"
-    },
-    "score": {
-     "ok": true,
-     "detail": "3.00 / 1.00 (want 3 / 1)"
-    },
-    "image": {
-     "ok": true,
-     "detail": "red 1.00 / blue 1.00"
-    },
-    "audio": {
-     "ok": false,
-     "detail": "Unsupported: gateway:nace-ai/drex-max-v1.1 cannot send audio"
-    },
-    "video": {
-     "ok": false,
-     "detail": "Unsupported: gateway:nace-ai/drex-max-v1.1 cannot send video"
-    },
-    "pdf": {
-     "ok": false,
-     "detail": "Unsupported: gateway:nace-ai/drex-max-v1.1 cannot send pdf"
-    },
-    "images": {
-     "ok": true,
-     "detail": "red 1.00 / blue 0.99"
-    },
-    "box": {
-     "ok": false,
-     "detail": "Rejected: rejected by the provider (422): {\"error\":{\"message\":\"questions.disc.type: \\\"box\\\" questions are not supported; use \\\"noul\\\", \\\"choice\\\", or \\\"score\\\"\",\"type\":\"A"
     }
    }
   },

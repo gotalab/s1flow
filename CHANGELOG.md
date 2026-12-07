@@ -5,11 +5,19 @@
 ### Changed
 
 - The CLI no longer accepts a prefix of an option (`--fres` for `--fresh`): give each option's full name.
+- `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
+  writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
+  label against that decision: no second paid call, and the label joins the decision the workflow acted on.
+- CLI, agents and CI shows the smallest GitHub Actions setup: a hand-written policy file, a connection file, the
+  API key as a secret, and a workflow that writes the case as JSON and calls the decide Action with `path`.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
 - `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
   Vercel AI Gateway no longer serves; OpenRouter lists both at the same price. The bench's `default` runs `d1.2` in place of `d1.1@openrouter`,
   which OpenRouter no longer serves (every call answered 404).
+- The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
+  since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
+  successor). Their last numbers stay in the reports as of commit `ae48f1a`.
 
 ## 0.1.0a7 (2026-11-25)
 
