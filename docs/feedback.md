@@ -46,86 +46,25 @@ collected without bias.
 ## Measure an app that runs on many instances
 
 When your app runs as several processes or machines, a `log=` file on each splits the record: a decision is in one
-file and its label can land in another. OpenTelemetry brings both to one place instead. s1flow sends a
-`s1flow.decide` span for each decision and a `s1flow.feedback` span for each label, and `feedback measure` reads them
-back from an OTLP JSON export. s1flow keeps no store of its own: an OpenTelemetry Collector writes the file.
-
-In the app, set a tracer provider that exports over OTLP (`pip install "s1flow[otel]" opentelemetry-sdk
-opentelemetry-exporter-otlp-proto-http`), and load the policy without `log=`:
-
-```python
-from opentelemetry import trace
-from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
-from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import BatchSpanProcessor
-
-provider = TracerProvider()
-provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))  # OTEL_EXPORTER_OTLP_ENDPOINT=http://<collector>:4318
-trace.set_tracer_provider(provider)
-```
-
-In the Collector, keep the two s1flow spans and write them with the `file` exporter. Its default format is what
-`measure` reads: OTLP JSON, one line per batch (set no `compression` and no `encoding`). `trace_conditions` needs
-Collector 0.146 or later; older ones write the same conditions under `traces: span:`.
-The receiver listens on every interface so the app instances can reach it: keep it on your private network.
-
-```yaml
-receivers:
-  otlp:
-    protocols:
-      http:
-        endpoint: 0.0.0.0:4318   # the default, localhost:4318, takes no other machine
-processors:
-  filter/s1flow:
-    trace_conditions:   # a span that matches is dropped
-      - span.name != "s1flow.decide" and span.name != "s1flow.feedback"
-exporters:
-  file/s1flow:
-    path: /var/lib/otel/s1flow.jsonl
-    rotation:
-      max_megabytes: 100   # full files are renamed s1flow-<time>-size.jsonl
-service:
-  pipelines:
-    traces/s1flow:
-      receivers: [otlp]
-      processors: [filter/s1flow]
-      exporters: [file/s1flow]
-```
-
-Then measure the files for the period you want (`measure` reads every file it is given into memory):
+file and its label can land in another. If the app sends traces with OpenTelemetry, use them instead. With a tracer
+provider set and no `log=`, s1flow adds a `s1flow.decide` span for each decision and a `s1flow.feedback` span for
+each label, and `feedback measure` reads them from OTLP JSON, one export request per line: the format an
+OpenTelemetry Collector's `file` exporter writes by default.
 
 ```bash
-s1flow feedback measure ticket-bug /var/lib/otel/s1flow*.jsonl
+s1flow feedback measure ticket-bug spans/*.jsonl
 ```
 
-- **Inputs.** A span carries no input, so `--add` can't turn its decisions into cases. To add them, also load the
-  policy with `log=` and `keep_state=True` on each instance, and pass those files with the export: `measure` counts
-  a decision found in both once, and takes its input from the file.
-- **Sampling.** A span your sampler drops never reaches the file, and a decision and its label are usually in
-  different traces. Keep the s1flow spans whatever the rest of the app samples, with a provider built this way in
-  place of `TracerProvider()` above:
+How the spans reach that file is your OpenTelemetry setup, and s1flow sets none of it. The join needs three things
+from it:
 
-  ```python
-  from opentelemetry.sdk.trace.sampling import ALWAYS_ON, ParentBased, Sampler, TraceIdRatioBased
-
-  class KeepS1flow(Sampler):
-      def __init__(self, rest: Sampler):
-          self.rest = rest
-
-      def should_sample(self, parent_context, trace_id, name, *args, **kwargs):
-          sampler = ALWAYS_ON if name.startswith("s1flow.") else self.rest
-          return sampler.should_sample(parent_context, trace_id, name, *args, **kwargs)
-
-      def get_description(self) -> str:
-          return f"KeepS1flow({self.rest.get_description()})"
-
-  provider = TracerProvider(sampler=KeepS1flow(ParentBased(TraceIdRatioBased(0.1))))
-  ```
-
-- **Labels from elsewhere.** `feedback record` and `feedback import` write to a JSONL `--log`; pass that file with
-  the export.
-- **Lost spans.** Export is best effort: a span lost on the way is a decision or a label `measure` never sees. It
-  reports a label whose decision it can't find as unknown.
+- **Every s1flow span.** A decision and its label are usually in different traces, so a sampler that drops either
+  loses the join, and `measure` reports the label as unknown. Keep `s1flow.*` spans out of sampling.
+- **Inputs, for new cases.** A span carries no input, so `--add` can't turn its decisions into cases. To add them,
+  also load the policy with `log=` and `keep_state=True`, and pass those files with the spans: `measure` counts a
+  decision found in both once, and takes its input from the file.
+- **Labels from elsewhere.** `feedback record` and `feedback import` write to a JSONL `--log`: pass it with the
+  spans.
 
 ## Improve the question
 
