@@ -1,5 +1,5 @@
 ---
-translated_from: ccab62baf30c
+translated_from: 4309e3e32a3a
 ---
 
 # アプリで判断を動かす

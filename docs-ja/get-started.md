@@ -1,6 +1,6 @@
 ---
 description: コーディングエージェントに、自分のケースで Decision Model を比べてもらい、選んだものをアプリで動かします。先に CLI と s1flow の Skill を入れます。
-translated_from: 506062bc5257
+translated_from: db8b54c66b1a
 ---
 
 # はじめる
