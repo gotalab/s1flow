@@ -17,6 +17,7 @@ model's speed, and are counted in `retries` instead.
 import asyncio
 import os
 import re
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -38,16 +39,22 @@ REFUSAL_HINTS = ("does not accept", "too large", "exceeds the maximum", "accepts
 # API sends the code as JSON; OpenRouter wraps that JSON, escaped, in its message (2026-11-23).
 SAFETY_BLOCK = re.compile(r'\\?"code\\?"\s*:\s*\\?"(safety|prohibited_content|blocklist|image_safety|content_blocked)\\?"')
 
-_clients: dict[int, httpx.AsyncClient] = {}
+_clients: dict[asyncio.AbstractEventLoop, httpx.AsyncClient] = {}
+_clients_lock = threading.Lock()
 
 
 def client() -> httpx.AsyncClient:
-    """One client per event loop: each asyncio.run (a command, a test) has its own."""
-    loop = id(asyncio.get_running_loop())
-    if loop not in _clients:
-        _clients.clear()
-        _clients[loop] = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
-    return _clients[loop]
+    """One client, and so one connection pool, per running event loop. An app that decides on two loops at once (the
+    blocking calls' background loop and its own server's, for `Client` and `AsyncClient`) keeps both pools. When a
+    new loop asks, the clients of loops no longer running (each finished asyncio.run: a command, a test) are let go,
+    so neither they nor their loops are kept alive."""
+    loop = asyncio.get_running_loop()
+    with _clients_lock:
+        if loop not in _clients:
+            for idle in [other for other in _clients if not other.is_running()]:
+                del _clients[idle]
+            _clients[loop] = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
+        return _clients[loop]
 
 
 @dataclass(frozen=True)

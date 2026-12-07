@@ -1,5 +1,6 @@
 """Execute a PolicySpec only through the Client explicitly supplied by its application."""
 import asyncio
+import contextlib
 import json
 import logging
 import math
@@ -30,6 +31,10 @@ except ImportError:  # pragma: no cover
     _tracer = None
 
 _logger = logging.getLogger('s1flow')
+# Seconds a policy decision may take when its caller gives no timeout, retries and their waits included. The slowest
+# single answer across the bench's models and tasks took 10 s (apps/bench/reports, 2026-12-07); without a limit a
+# provider that never answers holds a decision for 4 attempts x 60 s.
+DEFAULT_TIMEOUT = 30.0
 
 
 class DecisionPolicy:
@@ -71,13 +76,15 @@ class DecisionPolicy:
             raise ConfigError(f'{self.spec.ref}: {e}') from None
         return trusted.model_copy(deep=True)
 
-    def decide(self, state: State, case_id: str | None = None, *, timeout: float | None = None) -> Decision:
-        """`timeout`: seconds the whole model call may take, retries and their waits included. Past it the call is
-        cancelled and `TimedOut` is raised (and logged as failed); None waits as long as the retries take."""
+    def decide(self, state: State, case_id: str | None = None, *, timeout: float | None = DEFAULT_TIMEOUT) -> Decision:
+        """`timeout`: seconds the whole model call may take, retries and their waits included (`DEFAULT_TIMEOUT` by default). Past
+        it the call is cancelled and `TimedOut` is raised (and logged as failed); None waits as long as the retries
+        take."""
         self._warn_if_unrecorded()
         return loop.run(self._decide(state, case_id, timeout))
 
-    def adecide(self, state: State, case_id: str | None = None, *, timeout: float | None = None) -> Coroutine[Any, Any, Decision]:
+    def adecide(self, state: State, case_id: str | None = None, *,
+                timeout: float | None = DEFAULT_TIMEOUT) -> Coroutine[Any, Any, Decision]:
         self._warn_if_unrecorded()  # here, not in the coroutine: under gather the caller's line is gone by then
         return self._decide(state, case_id, timeout)
 
@@ -99,46 +106,51 @@ class DecisionPolicy:
             input_digest = state_digest(state)
         except (ValueError, TypeError) as e:
             raise DataError(f"policy input is not finite JSON or prepared media: {e}") from None
-        try:
-            if has_unprepared_media(state):
-                raise DataError('policy input has a media reference; prepare it explicitly (media.prepare) before deciding')
-            if spec.state_schema is not None and (wrong := mismatch(spec.state_schema, state)):
-                raise DataError(f'{spec.ref}: input shape mismatch: {"; ".join(wrong[:3])}')
+        # The span covers the call, so its length is the decision's and the provider's request is under it; an
+        # error leaving it sets its status to ERROR and records the exception (the SDK's defaults).
+        with (_tracer.start_as_current_span(logs.DECIDE) if _tracer is not None else contextlib.nullcontext()) as span:
             try:
-                async with asyncio.timeout(timeout) as limit:
-                    result = await self._aio.responses.create(model=self.model_spec, state=state,
-                                                               questions={spec.question_id: spec.question})
-            except TimeoutError:
-                if not limit.expired():
-                    raise
-                raise TimedOut(f'{spec.ref}: no answer within the {timeout:g}s timeout') from None
-            answer = result.answers[spec.question_id]
-            if isinstance(answer, Refusal):
-                raise Rejected(f'{spec.ref}: the model refused {spec.question_id}' + (f': {answer.reason}' if answer.reason else ''))
-            try:
-                reading = spec.kind.read([answer], spec.rule)
-            except ProviderError as e:
-                raise ProviderError(f'{spec.ref}: {spec.question_id}: {e}') from None
-        except Exception as e:
-            self._write(FailedLog(at=clock.now(ms=True), case_id=case_id, state_sha256=input_digest,
-                                  policy=spec.ref, policy_digest=spec.digest, error=f'{type(e).__name__}: {str(e)[:300]}'))
-            raise
-        decision = Decision(**dict(reading), decision_id=str(uuid4()), policy=spec.ref, policy_digest=spec.digest,
-                            execution_digest=self.execution_digest, answered_by=result.answered_by,
-                            latency_ms=(time.perf_counter() - started) * 1000, response=result)
-        self._write(AnsweredLog(at=clock.now(ms=True), case_id=case_id, state_sha256=input_digest,
-                                state=state if self.keep_state else None, decision=decision))
-        return decision
+                if has_unprepared_media(state):
+                    raise DataError('policy input has a media reference; prepare it explicitly (media.prepare) before deciding')
+                if spec.state_schema is not None and (wrong := mismatch(spec.state_schema, state)):
+                    raise DataError(f'{spec.ref}: input shape mismatch: {"; ".join(wrong[:3])}')
+                try:
+                    async with asyncio.timeout(timeout) as limit:
+                        result = await self._aio.responses.create(model=self.model_spec, state=state,
+                                                                   questions={spec.question_id: spec.question})
+                except TimeoutError:
+                    if not limit.expired():
+                        raise
+                    raise TimedOut(f'{spec.ref}: no answer within the {timeout:g}s timeout') from None
+                answer = result.answers[spec.question_id]
+                if isinstance(answer, Refusal):
+                    raise Rejected(f'{spec.ref}: the model refused {spec.question_id}' + (f': {answer.reason}' if answer.reason else ''))
+                try:
+                    reading = spec.kind.read([answer], spec.rule)
+                except ProviderError as e:
+                    raise ProviderError(f'{spec.ref}: {spec.question_id}: {e}') from None
+            except Exception as e:
+                self._write(span, FailedLog(at=clock.now(ms=True), case_id=case_id, state_sha256=input_digest,
+                                            policy=spec.ref, policy_digest=spec.digest, error=f'{type(e).__name__}: {str(e)[:300]}'))
+                raise
+            decision = Decision(**dict(reading), decision_id=str(uuid4()), policy=spec.ref, policy_digest=spec.digest,
+                                execution_digest=self.execution_digest, answered_by=result.answered_by,
+                                latency_ms=(time.perf_counter() - started) * 1000, response=result)
+            self._write(span, AnsweredLog(at=clock.now(ms=True), case_id=case_id, state_sha256=input_digest,
+                                          state=state if self.keep_state else None, decision=decision))
+            return decision
 
     def feedback(self, decision_id: str, label: Any, *, policy_digest: str | None = None) -> None:
         """Record a label for an explicit decision ID. Cross-process joins belong to evaluation."""
         record_feedback(self.spec, decision_id, label, log=self.log, policy_digest=policy_digest)
 
-    def _write(self, rec: AnsweredLog | FailedLog) -> None:
-        """Record a decide event. A log file that can't be written loses the record, not the decision (already paid
-        for) nor the call's own error: it is reported on the `s1flow` logger instead."""
+    def _write(self, span: Any, rec: AnsweredLog | FailedLog) -> None:
+        """Record a decide event on its span and in the log file. A log file that can't be written loses the record,
+        not the decision (already paid for) nor the call's own error: it is reported on the `s1flow` logger instead."""
+        if span is not None:
+            span.set_attributes(logs.span(rec, self.model_spec.provider, self.model_spec.id)[1])
         try:
-            _emit(self.log, rec, self.model_spec.provider, self.model_spec.id)
+            _append(self.log, rec)
         except OSError as e:
             what = f'decision {rec.decision.decision_id}' if isinstance(rec, AnsweredLog) else 'failed call'
             _logger.error('%s: %s not recorded: could not write the log %s: %s', self.spec.ref, what, self.log, e)
@@ -191,14 +203,17 @@ def write_feedback(events: Iterable[FeedbackLog], *, log: Path | str | None) -> 
         _emit(target, rec)
 
 
-def _emit(log: Path | None, rec: AnsweredLog | FailedLog | FeedbackLog, provider: str | None = None,
-          model: str | None = None) -> None:
+def _append(log: Path | None, rec: AnsweredLog | FailedLog | FeedbackLog) -> None:
     if log:
         log.parent.mkdir(parents=True, exist_ok=True)
         with log.open('a', encoding='utf-8') as stream:
             stream.write(rec.model_dump_json(by_alias=True) + '\n')
+
+
+def _emit(log: Path | None, rec: FeedbackLog) -> None:
+    _append(log, rec)
     if _tracer is not None:
-        name, attrs = logs.span(rec, provider, model)
+        name, attrs = logs.span(rec)
         with _tracer.start_as_current_span(name) as span:
             span.set_attributes(attrs)
 

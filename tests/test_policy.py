@@ -275,6 +275,50 @@ def test_feedback_and_spans(store, tmp_path):
     assert [x["type"] for x in lines] == ["answered", "feedback"] and lines[0]["state"] is None  # the state is kept only on request
 
 
+def test_a_decision_has_a_time_limit_unless_the_caller_removes_it():
+    """Without timeout=, a provider that never answers would hold a decision for 4 attempts x 60 s."""
+    import inspect
+
+    assert loading.DEFAULT_TIMEOUT == 30
+    for method in (policies.DecisionPolicy.decide, policies.DecisionPolicy.adecide):
+        assert inspect.signature(method).parameters["timeout"].default == loading.DEFAULT_TIMEOUT
+    from s1flow.cli import decide as cli_decide
+    assert f"(default {loading.DEFAULT_TIMEOUT:g})" in inspect.getsource(cli_decide)  # what --timeout's help says
+
+
+def test_the_decide_span_covers_the_call_and_shows_a_failure(store, tmp_path, monkeypatch):
+    """The span opens before the model call and closes after it: its length is the decision's, the provider's own
+    spans sit under it, and a failed call leaves it with status ERROR and the exception."""
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+    from opentelemetry.trace import StatusCode
+
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    answer = Fake.decide
+
+    async def slow(self, state, questions, *, options=None):
+        with provider.get_tracer("httpx").start_as_current_span("POST"):
+            await asyncio.sleep(0.05)
+        return await answer(self, state, questions, options=options)
+
+    monkeypatch.setattr(Fake, "decide", slow)
+    monkeypatch.setattr(loading, "_tracer", provider.get_tracer("s1flow"))
+    d = policies.DecisionPolicy(policy().spec, client=policy_client(), log=tmp_path / "log.jsonl")
+    d.decide(STATE, case_id="c1")
+    Fake.p = None
+    with pytest.raises(ProviderError, match="down"):
+        d.decide(STATE, case_id="c2")
+    post, answered, _, failed = exporter.get_finished_spans()
+    assert (answered.name, failed.name) == ("s1flow.decide", "s1flow.decide")
+    assert answered.end_time - answered.start_time >= 50_000_000 and post.parent.span_id == answered.context.span_id
+    assert answered.status.status_code == StatusCode.UNSET and answered.attributes["s1flow.case_id"] == "c1"
+    assert failed.status.status_code == StatusCode.ERROR and failed.attributes["error.type"] == "ProviderError"
+    assert [e.attributes["exception.type"] for e in failed.events if e.name == "exception"] == ["s1flow.core.errors.ProviderError"]
+
+
 def test_decide_and_adecide_answer_alike(store):
     """decide blocks (from any thread, even under a running loop); adecide is the same call awaited."""
     import threading
