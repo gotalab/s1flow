@@ -36,6 +36,14 @@ The first `s1flow run` on a task holds out its test share and writes `tasks/<tas
 command writes it. Cases added later are placed by a hash of their ID, so the file never moves. With too few
 labelled cases to hold out a test share, `run` still asks the models and writes the file on a later run.
 
+`s1flow run` asks in two steps. It first times a latency sample: 30 labelled development cases, the same for every
+candidate, asked one call at a time and one candidate after another, so nothing else is in flight while a call is
+timed. Then it asks the rest of the cases with every candidate side by side, each at its model's `concurrency` in
+`s1flow.toml` (or `--concurrency N` for all), and each call keeps its retries. Reports read latency from the sample
+alone: the answers collected side by side record none, so collecting faster doesn't change a model's latency, and
+every candidate's latency is measured the same way. A rerun reuses the timed answers in the cache; `--fresh` times
+the sample again.
+
 `s1flow init` creates an `s1flow/` project and nothing else. With `--skill` it also writes the Agent Skill (or install it as a plugin, as
 [Get started](get-started.md#add-the-skill-to-your-coding-agent) shows). The project's line-up compares four decision models that all work with a single key, `OPENROUTER_API_KEY`
 ($0.01 to $0.05 per 1,000 calls on issue-sized inputs). Cases can come from GitHub issues, app logs or labels you
@@ -122,8 +130,9 @@ used, the model ID and the implementation. Editing an input under the same case 
 options, means the old response is no longer reused. You can correct a label without asking the model again for an unchanged
 input, but earlier evaluation results no longer match.
 
-Changing concurrency also invalidates earlier performance numbers. The raw answers can still be reused, but old
-timings aren't reported as if they were measured at the new concurrency; use `run --fresh` to measure again.
+Changing a model's concurrency changes only how fast its answers are collected. Latency is timed one call at a
+time, so its timings still hold. Latency recorded at another concurrency isn't compared with latency timed alone;
+`run --fresh` times it again.
 
 A custom provider used in evaluation must declare a `provider_revision` in its trusted ModelSpec or TOML entry,
 naming the commit or package version of your implementation. The Client and policies that haven't been evaluated
