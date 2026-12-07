@@ -1,5 +1,5 @@
 ---
-translated_from: 2c9abd0dfb9c
+translated_from: 53a690e906f9
 ---
 
 # アプリで判断を動かす
@@ -13,6 +13,8 @@ Python 3.13 以降が要ります。アプリに本体のパッケージを追�
 ```bash
 uv add s1flow   # or: pip install s1flow
 ```
+
+ポリシーやログを書く場所と読む場所では、s1flow のバージョンを揃えてください。ポリシーを採用する場所、それを動かすアプリ、`feedback measure` を動かす CI やスクリプトのすべてです。ポリシーのファイルとログの行は、知らないフィールドを受け付けません。そのため、古い s1flow のアプリは新しい s1flow が書いたポリシーを拒むことがあり、古い s1flow の `feedback measure` は新しいアプリが書いたログの行で止まります。バージョンを固定し（`s1flow==0.1.0a7`）、まとめて上げてください。
 
 ## 最初の判断 { #your-first-decision }
 
