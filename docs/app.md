@@ -126,6 +126,9 @@ If a provider returns an invalid response, s1flow raises `ProviderError` instead
 refused question comes back as `Refusal` from the Client and as `Rejected` when a policy runs. Configuration
 errors, bad input and unsupported features each raise their own subclass of `S1flowError`.
 
+A log file that can't be written (a full disk, a missing permission) doesn't cost the decision: `decide` still returns
+it, or raises the call's own error, and logs the lost record as an error on the `s1flow` logger.
+
 ## Time limit
 
 A provider that throttles (429), fails on the server or times out is retried, up to four attempts with waits of
