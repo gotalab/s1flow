@@ -54,8 +54,10 @@ def test_latency_is_each_cases_call_at_the_dev_p90(tmp_path):
     lines = [json.loads(x) for x in running.run_path(t, "base", "slow").read_text().splitlines()]
     slowest = {}
     for r in lines:
-        slowest[r["id"]] = max(slowest.get(r["id"], 0.0), r["latency_ms"])
-    assert list(pr.case_latency_ms) == [slowest[i] for i in pr.ids]
+        if "latency_ms" in r:  # only the latency sample's calls record one (eval/run.py)
+            slowest[r["id"]] = max(slowest.get(r["id"], 0.0), r["latency_ms"])
+    assert slowest
+    np.testing.assert_array_equal(pr.case_latency_ms, [slowest.get(i, np.nan) for i in pr.ids])
     e = metrics.evaluate(t, pr)
     lat = e.calls.case_latency_p90_ms
     assert lat is not None and lat.value is not None and lat.interval and lat.interval[0] <= lat.value <= lat.interval[1]

@@ -2,28 +2,83 @@
 
 import asyncio
 import json
+import time
 
 import numpy as np
 from conftest import Timed, binary_preds, cov, headline, make_project
 
+from s1flow.client import Capabilities, ChoiceAnswer, Response
 from s1flow.objectives import Constraints, Coverage
 from s1flow.eval import metrics, records
 from s1flow.eval import run as running
 from s1flow.eval.task import load
 
 
-def test_a_run_records_retries_and_the_concurrency_it_ran_at(tmp_path):
+def test_a_run_times_its_latency_sample_alone_and_keeps_the_rest_untimed(tmp_path):
     p = make_project(tmp_path, {"timed": Timed}, copy_tasks=("nod-wake",))
     task = load(p, "nod-wake")
-    asyncio.run(running.run(task, ["timed"], limit=3, concurrency=1))
+    stats = asyncio.run(running.run(task, ["timed"], limit=12))["timed"]
     path = running.run_path(task, "base", "timed")
-    assert {(r.latency_ms, r.retries, r.concurrency) for r in records.read(path)} == {(120.0, 1, 1)}
-    assert json.loads(path.with_suffix(".meta.json").read_text())["measured"]["concurrency"] == 1
-    # Asked again with the model's own concurrency, a cached answer keeps the conditions it was measured under.
-    asyncio.run(running.run(task, ["timed"], limit=3, fresh=False))
+    sample = running.latency_sample(task, task.load_cases().all()[:12])
+    assert 0 < len(sample) < 12 and stats["timed"] == len(sample) and stats["calls"] == 12
+    lines = records.read(path)
+    assert {(r.latency_ms, r.retries, r.concurrency) for r in lines if r.id in sample} == {(120.0, 1, 1)}
+    assert {(r.latency_ms, r.retries, r.concurrency) for r in lines if r.id not in sample} == {(None, 1, 4)}
+    meta = json.loads(path.with_suffix(".meta.json").read_text())
+    assert meta["requested"]["concurrency"] == 4 and meta["measured"] == {"seconds": 0, "calls": 12 - len(sample), "concurrency": 4}
+    # Asked again, nothing is called: the sample's cached answers were timed, and keep the conditions they were made under.
+    again = asyncio.run(running.run(task, ["timed"], limit=12))["timed"]
+    assert (again["calls"], again["cached"], again["timed"], again["skipped"]) == (0, 0, 0, 12)
     client = p.client()
-    hit, cached = asyncio.run(running.call(p.cache_dir, client, client.connections.build("timed"), task.model_state(task.load_cases().all()[0]), task.questions("base"), 0, spec=client.connections.resolved("timed")))
-    assert cached and hit.concurrency == 1
+    first = next(c for c in task.load_cases().all() if c.id in sample)
+    hit, cached = asyncio.run(running.call(p.cache_dir, client, client.connections.build("timed"), task.model_state(first), task.questions("base"), spec=client.connections.resolved("timed"), timed=True))
+    assert cached and hit.timed and hit.concurrency == 1
+
+
+class Slow:
+    """Answers after a pause that differs by case (so calls end out of order), and says whether it was the only
+    call in flight anywhere: 100 ms when alone, 5000 ms when not, so a latency taken beside other calls shows."""
+
+    in_flight = peak = 0
+    alone: dict[tuple[str, int], bool] = {}
+
+    def __init__(self, b):
+        self.id, self.concurrency, self.capabilities = f"slow:{b.spec.id}", 4, Capabilities()
+
+    async def decide(self, state, questions, *, options=None):
+        Slow.in_flight += 1
+        Slow.peak = max(Slow.peak, Slow.in_flight)
+        alone = Slow.in_flight == 1
+        await asyncio.sleep(0.005 + 0.01 * (hash(json.dumps(state, sort_keys=True, default=str)) % 3))
+        alone = alone and Slow.in_flight == 1
+        Slow.in_flight -= 1
+        q = next(iter(questions))
+        a = ChoiceAnswer(choice="wake", probabilities={"wake": 0.9, "sleep": 0.1})
+        return Response(answers={q: a}, answered_by=self.id, latency_ms=100 if alone else 5000)
+
+
+def test_answers_are_collected_side_by_side_and_latency_comes_only_from_the_sequential_sample(tmp_path, monkeypatch):
+    names = [f"slow{i}" for i in range(4)]
+    p = make_project(tmp_path, dict.fromkeys(names, Slow), copy_tasks=("nod-wake",))
+    task = load(p, "nod-wake")
+    monkeypatch.setattr(running, "LATENCY_SAMPLE", 4)
+    Slow.in_flight = Slow.peak = 0
+    t0 = time.perf_counter()
+    stats = asyncio.run(running.run(task, names, limit=40))
+    took = time.perf_counter() - t0
+    assert all(s["calls"] == 40 and s["timed"] == 4 for s in stats.values())
+    # Asked one at a time, 160 calls take at least 160 x 5 ms; side by side, 16 in flight at most (4 models x 4).
+    assert 4 < Slow.peak <= 16 and took < 160 * 0.005
+    cases = task.load_cases().all()[:40]
+    sample = running.latency_sample(task, cases)
+    for name in names:
+        lines = records.read(running.run_path(task, "base", name))
+        # Every latency on file is a sampled call's, made alone; the rest record none.
+        assert {r.id for r in lines if r.latency_ms is not None} == sample
+        assert {r.latency_ms for r in lines if r.latency_ms is not None} == {100.0}
+        # The file's order is the sample's then the rest's, each in case order, whatever order the calls ended in.
+        order = [c.id for c in cases if c.id in sample] + [c.id for c in cases if c.id not in sample]
+        assert [r.id for r in lines] == order
 
 
 def preds(ms, retries=None, concurrency=8):

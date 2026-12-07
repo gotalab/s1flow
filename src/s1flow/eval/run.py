@@ -11,6 +11,12 @@ it is not the case's outcome.
 Every call goes through the model-calling layer (`AsyncClient.responses.create`), wrapped in a cache:
 the `Response` is kept under sha256(model id, request) in .cache/answers/, so a rerun
 with the same settings costs nothing. Whatever a call ends with is recorded as its outcome, never raised.
+
+A run asks in two steps. First the latency sample (`latency_sample`): a few dozen dev cases, the same for every
+model, asked one call at a time, model after model, so nothing else is in flight while one is timed. Then the
+rest of the cases, every model side by side, each at its own concurrency (or `--concurrency`'s), with the provider
+path's retries per call. Only a call made in the sample records its latency (`latency_ms`): a call made beside
+others records none, so parallel answering never shows up as a model's speed.
 """
 
 import asyncio
@@ -47,12 +53,14 @@ def prompt_hash(questions: Questions) -> str:
 
 
 class Cached(BaseModel):
-    """One cached call (.cache/answers/): the Response, and how many calls were in flight to the model when it was made."""
+    """One cached call (.cache/answers/): the Response, how many calls were in flight to the model when it was made,
+    and whether it was timed: made in a latency sample, the only call in flight."""
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
     schema_: Literal["s1flow/cached@1"] = Field(default="s1flow/cached@1", alias="schema")
     response: Response
     concurrency: int | None = None
+    timed: bool = False
 
     def dump(self) -> str:
         return self.model_dump_json(by_alias=True)
@@ -64,20 +72,24 @@ def cache_path(cache_dir: Path, key: str) -> Path:
 
 async def call(
     cache_dir: Path, client: AsyncClient, model: DecisionModel, state: State, questions: Questions, fresh: bool = False,
-    concurrency: int | None = None, *, spec: ModelSpec,
+    concurrency: int | None = None, *, spec: ModelSpec, timed: bool = False,
 ) -> tuple[Cached, bool]:
-    """A cached call keeps the latency and concurrency of the call that made it."""
+    """A cached call keeps the latency and concurrency of the call that made it. A `timed` call (the latency sample)
+    reads the cache only when the cached call was timed too, so a latency measured beside other calls is never
+    taken for one measured alone."""
     require_provider_revision(spec)
     paths = [cache_path(cache_dir, key) for key in request_digests(spec, state, questions)]
     found = None if fresh else next((p for p in paths if p.exists()), None)  # an earlier release's key too
     if found is not None:
         try:
-            return Cached.model_validate_json(found.read_text()), True
+            hit = Cached.model_validate_json(found.read_text())
         except ValidationError:  # not a failed call: recorded as one, it would stay failed until --fresh
             raise ConfigError(f"{found}: an answer cached in an older shape; rewrite the cache entry "
                               "by rerunning with --fresh, or explicitly remove this entry before rerunning") from None
+        if hit.timed or not timed:
+            return hit, True
     d = await client.responses.create(model=model, state=state, questions=questions)
-    got = Cached(response=d, concurrency=concurrency or model.concurrency)
+    got = Cached(response=d, concurrency=concurrency or model.concurrency, timed=timed)
     path = paths[0]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(got.dump())
@@ -154,12 +166,93 @@ def require_labels(task: Task, cases: list[Case]) -> None:
                         f"{'; '.join(wrong[:3])}{' …' if len(wrong) > 3 else ''} (s1flow cases check {task.id} lists them all)")
 
 
-async def run_model(
-    task: Task, model_name: str, *, limit: int | None, variant: str, fresh: bool = False,
-    concurrency: int | None = None,
-) -> dict[str, int]:
-    """`concurrency` overrides the model's own: 1 times each call alone, with nothing else in flight to it. The first
-    run on a task fixes its held-out test share (evalset.fix)."""
+LATENCY_SAMPLE = 30  # cases per model asked one call at a time, whose latency the reports read (`latency_sample`)
+
+
+def latency_sample(task: Task, cases: list[Case]) -> set[str]:
+    """The ids of the cases a run times: LATENCY_SAMPLE labelled cases outside the held-out test share (reports read
+    latency on the dev cases), picked by a hash of their id, so every model is timed on the same cases and a case
+    added later moves at most one of them."""
+    test = set(evalset.current(task).ids("test")) if evalset.path(task).exists() else set()
+    dev = sorted((c.id for c in cases if c.label is not None and c.id not in test),
+                 key=lambda cid: hashlib.sha256(cid.encode()).hexdigest())
+    return set(dev[:LATENCY_SAMPLE])
+
+
+@dataclass
+class _ModelRun:
+    """One model's run on a task, ready to ask (`_prepare`): `timed` asks its latency sample, then `rest` the other
+    cases and writes the run's .meta.json."""
+
+    task: Task
+    name: str
+    spec: ModelSpec
+    client: AsyncClient
+    model: DecisionModel
+    width: int  # calls in flight to the model while the rest are asked
+    fresh: bool
+    questions: Questions
+    out: Path
+    base: Callable[[Case], dict[str, Any]]
+    inputs: dict[str, State]
+    again: set[str]  # asked past the cache: another answering model's answer is cached for them
+    sample: list[Case]  # the latency sample's cases not yet timed, in case order
+    others: list[Case]  # the rest still to ask, in case order
+    stats: dict[str, int]
+    done: int = 0
+
+    async def _ask(self, cases: list[Case], *, timed: bool) -> float:
+        """Ask `cases` (timed: one call at a time) and append their records in case order, whatever order the calls
+        ended in; the wall time it took, in seconds."""
+        sem = asyncio.Semaphore(1 if timed else self.width)
+        stats, task = self.stats, self.task
+
+        async def one(case: Case) -> PredictionRecord:
+            now = clock.now  # stamped when the call ends
+            async with sem:
+                try:
+                    state = self.inputs[case.id] if case.id in self.inputs else task.model_state(case)
+                    got, hit = await call(task.where.cache_dir, self.client, self.model, state, self.questions,
+                                          self.fresh or case.id in self.again, 1 if timed else self.width,
+                                          spec=self.spec, timed=timed)
+                    rec = records.from_response(self.base(case) | {"at": now()}, got.response, task.question_id, hit,
+                                                got.concurrency, timed=got.timed)
+                    stats["cached" if hit else "calls"] += 1
+                except ConfigError:
+                    raise
+                except Exception as e:  # every outcome is recorded (records.from_exception), none is raised
+                    rec = records.from_exception(self.base(case) | {"at": now()}, e)
+                    stats[{"unsupported": "unsupported", "rejected": "rejected", "data_error": "data_errors"}.get(rec.outcome, "errors")] += 1
+            self.done += 1
+            if self.done % 25 == 0:
+                print(f"  {self.name}: {self.done}/{len(self.sample) + len(self.others)}", file=sys.stderr)
+            return rec
+
+        t0 = time.perf_counter()
+        recs = await asyncio.gather(*(one(c) for c in cases))
+        seconds = time.perf_counter() - t0
+        if recs:
+            self.out.parent.mkdir(parents=True, exist_ok=True)
+            with self.out.open("a") as f:
+                f.writelines(r.line() + "\n" for r in recs)
+        return seconds
+
+    async def timed(self) -> None:
+        seconds = await self._ask(self.sample, timed=True)
+        self.stats["timed"] = len(self.sample)
+        self.stats["seconds"] += round(seconds)
+
+    async def rest(self) -> dict[str, int]:
+        before = dict(self.stats)
+        seconds = await self._ask(self.others, timed=False)
+        self.stats["seconds"] += round(seconds)
+        calls, cached = (self.stats[k] - before[k] for k in ("calls", "cached"))
+        measured = {"seconds": round(seconds), "calls": calls, "concurrency": self.width} if calls and not cached else None
+        _write_meta(self.out.with_suffix(".meta.json"), self.stats, measured, self.width, self.spec)
+        return self.stats
+
+
+def _prepare(task: Task, model_name: str, *, limit: int | None, variant: str, fresh: bool, concurrency: int | None) -> _ModelRun:
     spec = task.where.lineup().resolved(model_name)
     require_provider_revision(spec)
     cases = task.load_cases().all()[:limit] if limit else task.load_cases().all()
@@ -167,8 +260,6 @@ async def run_model(
     evalset.fix(task)  # the CLI shows what it did
     client = task.where.client()
     model = client.connections.build(spec, name=model_name)
-    cache_dir = task.where.cache_dir
-    width = concurrency or model.concurrency
     questions = task.questions(variant)
     prompt = prompt_hash(questions)
     out = run_path(task, variant, model_name)
@@ -187,61 +278,52 @@ async def run_model(
             pass  # one() records the input error using the normal outcome path
     current = [r for r in previous if r.request_digest and r.request_digest in identities.get(r.id, ()) and r.prompt == prompt]
     selected = records.select(current, prompt)
-    done_before = {r.id for r in selected.records if r.answered or r.outcome in records.REFUSED}
+    refused = {r.id for r in selected.records if r.outcome in records.REFUSED}
+    done_before = refused | {r.id for r in selected.records if r.answered}
     # A case another answering model answered (an alias that moved on) and the scored one has not is asked again,
     # past the cache: it holds the other model's answer, which would make that model the scored one again.
     again = {r.id for r in current if r.answered and r.answered_by != selected.answered_by} - done_before
-    todo = [c for c in cases if c.id not in done_before]
-    sem = asyncio.Semaphore(width)
-    stats = {"calls": 0, "cached": 0, "skipped": len(cases) - len(todo), "unsupported": 0, "rejected": 0, "errors": 0, "data_errors": 0}
-    done = 0
+    # The sample is timed again where its answer carries no latency (answered beside other calls); a refusal has none to measure.
+    timed_before = refused | {r.id for r in selected.records if r.answered and r.latency_ms is not None}
+    to_time = latency_sample(task, cases) - timed_before
+    sample = [c for c in cases if c.id in to_time]
+    others = [c for c in cases if c.id not in done_before and c.id not in to_time]
+    stats = {"calls": 0, "cached": 0, "skipped": len(cases) - len(sample) - len(others), "unsupported": 0, "rejected": 0,
+             "errors": 0, "data_errors": 0, "timed": 0, "seconds": 0}
+    distribution = model.capabilities.distribution
 
-    async def one(case: Case) -> PredictionRecord:
-        nonlocal done
-        base: dict[str, Any] = {
-            "id": case.id, "label": case.label, "model": model_name, "variant": variant,
-            "prompt": prompt, "distribution": model.capabilities.distribution,
-            "request_digest": identities[case.id][0] if case.id in identities else None,
-        }
-        now = clock.now  # stamped when the call ends
-        async with sem:
-            try:
-                state = inputs[case.id] if case.id in inputs else task.model_state(case)
-                got, hit = await call(cache_dir, client, model, state, questions, fresh or case.id in again, width, spec=spec)
-                rec = records.from_response(base | {"at": now()}, got.response, task.question_id, hit, got.concurrency)
-                stats["cached" if hit else "calls"] += 1
-            except ConfigError:
-                raise
-            except Exception as e:  # every outcome is recorded (records.from_exception), none is raised
-                rec = records.from_exception(base | {"at": now()}, e)
-                stats[{"unsupported": "unsupported", "rejected": "rejected", "data_error": "data_errors"}.get(rec.outcome, "errors")] += 1
-        done += 1
-        if done % 25 == 0:
-            print(f"  {model_name}: {done}/{len(todo)}", file=sys.stderr)
-        return rec
+    def base(case: Case) -> dict[str, Any]:
+        return {"id": case.id, "label": case.label, "model": model_name, "variant": variant, "prompt": prompt,
+                "distribution": distribution, "request_digest": identities[case.id][0] if case.id in identities else None}
 
-    t0 = time.perf_counter()
-    recs = await asyncio.gather(*(one(c) for c in todo))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("a") as f:
-        f.writelines(r.line() + "\n" for r in recs)
-    stats["seconds"] = round(time.perf_counter() - t0)
-    _write_meta(out.with_suffix(".meta.json"), stats, width, spec)
-    return stats
+    return _ModelRun(task=task, name=model_name, spec=spec, client=client, model=model,
+                     width=concurrency or model.concurrency, fresh=fresh, questions=questions, out=out, base=base,
+                     inputs=inputs, again=again, sample=sample, others=others, stats=stats)
+
+
+async def run_model(
+    task: Task, model_name: str, *, limit: int | None, variant: str, fresh: bool = False,
+    concurrency: int | None = None,
+) -> dict[str, int]:
+    """One model: its latency sample, one call at a time, then the rest of its cases. `concurrency` overrides the
+    model's own for the rest. The first run on a task fixes its held-out test share (evalset.fix)."""
+    r = _prepare(task, model_name, limit=limit, variant=variant, fresh=fresh, concurrency=concurrency)
+    await r.timed()
+    return await r.rest()
 
 
 META = "s1flow/run-meta@1"  # runs/<task>/<variant>/<model>.meta.json
 
 
-def _write_meta(path: Path, stats: dict[str, int], concurrency: int, spec: ModelSpec) -> None:
-    """The concurrency the run's calls were made at, and the wall time of the last run that made every call itself.
-    A run that called nothing measured nothing: the earlier concurrency stays, so its latencies stay current."""
+def _write_meta(path: Path, stats: dict[str, int], measured: dict[str, int] | None, concurrency: int, spec: ModelSpec) -> None:
+    """The concurrency the run asked the cases outside the latency sample at, and the wall time of the last run that
+    asked all of those itself (`measured`). A run that called nothing measured nothing: the earlier concurrency stays."""
     meta = json.loads(path.read_text()) if path.exists() else {"schema": META}
     meta["last"] = stats
     if stats["calls"] or "requested" not in meta:
         meta["requested"] = {"concurrency": concurrency, "declared_concurrency": spec.concurrency, "model_digest": model_digest(spec)}
-    if stats["calls"] and not stats["cached"]:
-        meta["measured"] = {"seconds": stats["seconds"], "calls": stats["calls"], "concurrency": concurrency}
+    if measured is not None:
+        meta["measured"] = measured
     path.write_text(json.dumps(meta))
 
 
@@ -262,10 +344,11 @@ def candidates(task: Task, names: list[str]) -> list[Candidate]:
 async def run(
     task: Task, names: list[str], *, limit: int | None = None, fresh: bool = False, concurrency: int | None = None,
 ) -> dict[str, dict[str, int]]:
-    """The candidates run side by side; with `concurrency`, one after another, so no call shares the machine's network.
-    Every name is checked before any call (`candidates`)."""
+    """Every name is checked before any call (`candidates`). The candidates' latency samples run first, one after
+    another and one call at a time, so each timed call is the only one in flight; then the rest of their cases, the
+    candidates side by side, each at its model's concurrency (or `concurrency`, for all)."""
     cands = candidates(task, names)
-    one = lambda c: run_model(task, c.model, limit=limit, variant=c.variant, fresh=fresh, concurrency=concurrency)
-    if concurrency:
-        return {c.name: await one(c) for c in cands}
-    return dict(zip((c.name for c in cands), await asyncio.gather(*(one(c) for c in cands))))
+    runs = [_prepare(task, c.model, limit=limit, variant=c.variant, fresh=fresh, concurrency=concurrency) for c in cands]
+    for r in runs:
+        await r.timed()
+    return dict(zip((c.name for c in cands), await asyncio.gather(*(r.rest() for r in runs))))

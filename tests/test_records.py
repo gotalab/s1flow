@@ -28,9 +28,13 @@ def test_every_exception_has_one_outcome(exc, outcome, status):
 
 
 def test_a_line_says_its_outcome_and_reads_back():
-    ok = records.from_response(BASE, Response(answers={"q": BooleanAnswer(probability=0.9)}, answered_by="jev-1.13.0"), "q", False, 8)
+    answer = Response(answers={"q": BooleanAnswer(probability=0.9)}, answered_by="jev-1.13.0", latency_ms=120)
+    ok = records.from_response(BASE, answer, "q", False, 1, timed=True)
     d = json.loads(ok.line())
     assert d["outcome"] == "answered" and d["answer"]["probability"] == 0.9 and PredictionRecord.model_validate(d) == ok
+    assert d["latency_ms"] == 120
+    # A call made beside others keeps its answer and records no latency: its time is not the model's speed.
+    assert "latency_ms" not in json.loads(records.from_response(BASE, answer, "q", False, 8, timed=False).line())
     refused = json.loads(records.from_exception(BASE, Rejected("too big", 413)).line())
     assert (refused["outcome"], refused["reason"], refused["status"]) == ("rejected", "too big", 413)
     with pytest.raises(ValueError):
@@ -57,5 +61,5 @@ def test_an_answer_needs_its_value():
 
 
 def test_a_refusal_is_recorded_as_rejected():
-    r = records.from_response(BASE, Response(answers={"q": Refusal(reason="unsafe")}, answered_by="m"), "q", False, 8)
+    r = records.from_response(BASE, Response(answers={"q": Refusal(reason="unsafe")}, answered_by="m"), "q", False, 8, timed=False)
     assert (r.outcome, r.reason, r.answer) == ("rejected", "the model refused to answer q: unsafe", None)

@@ -10,8 +10,9 @@ from .common import command, positive, project
 
 
 def run(a: argparse.Namespace) -> int:
-    """Ask the candidates about a task's cases (cached) and write runs/<task>/<variant>/<model[:version]>.jsonl; the first
-    run on a task also fixes its held-out test share (tasks/<task>/split.json), the one command that writes it."""
+    """Ask the candidates about a task's cases (cached) and write runs/<task>/<variant>/<model[:version]>.jsonl: first each
+    one's latency sample, one call at a time, then the rest side by side (eval/run.py). The first run on a task also
+    fixes its held-out test share (tasks/<task>/split.json), the one command that writes it."""
     import asyncio
 
     from ..eval import evalset
@@ -37,5 +38,5 @@ def add(sub: Any) -> None:
     p = command(sub, "run", run, context=("project", "connections"))
     p.add_argument("task")
     p.add_argument("--models", help="comma-separated candidates, model[:version][/variant]: jev:1.14, decider@openrouter/policy (default: s1flow.toml's `default`, on the task's own question)")
-    p.add_argument("--fresh", action="store_true", help="call again instead of reading the cache (to measure latency and wall time)")
-    p.add_argument("--concurrency", type=positive, help="calls in flight per model (default: the model's own); with it, models run one after another. 1 times each call alone")
+    p.add_argument("--fresh", action="store_true", help="call again instead of reading the cache (to time the latency sample and measure wall time again)")
+    p.add_argument("--concurrency", type=positive, help="calls in flight per model while the answers outside the latency sample are collected, every model side by side (default: the model's own); the sample is always timed one call at a time")
