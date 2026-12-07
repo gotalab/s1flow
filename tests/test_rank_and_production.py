@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from pathlib import Path
 
 import pytest
 from conftest import attach, make_project, ship
@@ -295,6 +296,18 @@ def test_an_otlp_export_reads_like_the_jsonl(task, tmp_path):
     cs = feedback.cases(task, found)
     assert len(cs) == 1 and cs[0].label == "a" and cs[0].state is None
     assert feedback.production(task, cs, found.failed)[0].correct == 1
+
+
+def test_a_collector_file_export_reads_as_its_decisions_and_labels():
+    """fixtures/otlp-export.jsonl holds the requests the OpenTelemetry SDK's OTLP exporter sent from two app processes
+    (one deciding, one labelling), in OTLP JSON one request per line as the Collector's file exporter writes them: an
+    app span with no attributes, false and 64-bit values spelled out."""
+    found = feedback.read([Path(__file__).parent / "fixtures" / "otlp-export.jsonl"])
+    by_id = {r.decision.decision_id: r.decision for r in found.answered}
+    assert [(r.case_id, r.decision.value, r.decision.below_min_probability) for r in found.answered] == [
+        ("#29083", "feature", False), ("#29073", "bug", True)]
+    assert {f.decision_id: f.label for f in found.feedback} == {i: "feature" for i in by_id}
+    assert found.answered[0].at < found.feedback[0].at and not found.failed
 
 
 def test_production_measures_the_primarys_own_constraint(task, tmp_path):

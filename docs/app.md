@@ -79,6 +79,8 @@ policy.feedback(decision.decision_id, True)  # the correct answer, once you know
 
 `log=` is where decisions and right answers are kept, so they can be measured and become new cases. Without it
 (and without an OpenTelemetry tracer provider) nothing is recorded: the first `decide` warns, and `feedback` raises.
+An app that runs on many instances can send both through OpenTelemetry instead
+([Measure an app that runs on many instances](feedback.md#measure-an-app-that-runs-on-many-instances)).
 
 ## The policy API
 
