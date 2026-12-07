@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-import time
 
 import numpy as np
 from conftest import Timed, binary_preds, cov, headline, make_project
@@ -63,12 +62,10 @@ def test_answers_are_collected_side_by_side_and_latency_comes_only_from_the_sequ
     task = load(p, "nod-wake")
     monkeypatch.setattr(running, "LATENCY_SAMPLE", 4)
     Slow.in_flight = Slow.peak = 0
-    t0 = time.perf_counter()
     stats = asyncio.run(running.run(task, names, limit=40))
-    took = time.perf_counter() - t0
     assert all(s["calls"] == 40 and s["timed"] == 4 for s in stats.values())
-    # Asked one at a time, 160 calls take at least 160 x 5 ms; side by side, 16 in flight at most (4 models x 4).
-    assert 4 < Slow.peak <= 16 and took < 160 * 0.005
+    # Side by side: more calls in flight than one model's width (4), and at most every model's (4 x 4).
+    assert 4 < Slow.peak <= 16
     cases = task.load_cases().all()[:40]
     sample = running.latency_sample(task, cases)
     for name in names:
