@@ -46,7 +46,7 @@ from typing import Any, Callable, Literal, cast
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
 from ...core.errors import ConfigError
-from ..kinds import BooleanKind, ChoiceKind, Kind
+from ..kinds import BooleanKind, ChoiceKind, Kind, PositiveChoiceKind
 from ...policies.rule import RuleField
 
 
@@ -320,8 +320,14 @@ def check(objective: Any, tiebreak: list[Any], kind: Kind, where: str, custom: f
         if not same:
             raise ConfigError(f"{where}: {o.name} is a built-in objective; declare it with its function ({make.__name__}(...)), not by hand")
         if o.name not in kind.objectives:
-            binary = o.name in BooleanKind.objectives and o.name not in ChoiceKind.objectives  # recall, expected_loss
-            need = "needs a binary question (boolean, or a choice with positive)" if binary else f"does not apply to a {kind.type} question"
+            binary = isinstance(kind, (BooleanKind, PositiveChoiceKind))
+            question = "a binary question (boolean, or a choice with positive)" if binary else f"a {kind.type} question"
+            if o.name in ("auroc", "aurc"):  # each kind is measured by one of the two (Kind.separation)
+                need = f"does not apply to {question}, which is measured by {BUILT_IN[kind.separation].__name__}()"
+            elif o.name in BooleanKind.objectives and o.name not in ChoiceKind.objectives:  # recall, expected_loss, f1
+                need = "needs a binary question (boolean, or a choice with positive)"
+            else:
+                need = f"does not apply to {question}"
             raise ConfigError(f"{where}: {o.name} {need}; a {kind.type} takes {allowed}")
         if o.sets is not None and o.sets not in kind.sets:
             raise ConfigError(f"{where}: {o.name} sets a {o.sets}, which a {kind.type} question is not read by ({', '.join(sorted(kind.sets))})")
