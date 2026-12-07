@@ -11,7 +11,7 @@ probability. How an objective acts, and whose numbers these are: `collect.md`, "
 | as many right as possible, every option alike | accuracy | `Accuracy()` (the default) | nothing |
 | rare options to count as much as common ones | macro-F1 | `MacroF1()` | nothing |
 | some confusions to cost more than others | cost matrix | `Loss(default=1, losses={"server": {"formatter": 3}})` | nothing |
-| each option's probability to rank its cases above the rest | one-vs-rest AUROC, averaged over the options | `AUROC()` | nothing |
+| the probability to put the wrong answers last, so the surest can be handed over | AURC: the error rate of the k most probable answers, averaged over k (lower is better) | `AURC()` | nothing |
 | act on sure answers only, a person takes the rest | coverage at a target accuracy | `Coverage(target_accuracy=X)` | min probability |
 | the same, and a person's look has a cost against a mistake's | expected cost with abstention | `Loss(default=1, unsure=c)`, with `losses=` for the costly confusions | min probability |
 | one option against the rest (bug or not) | binary metrics | `kind_params=KindParams(positive="bug")`, then `boolean.md` | as there |
@@ -38,6 +38,6 @@ does not apply: a policy acts on one option.
 - `Coverage(target_accuracy=X)`: the largest share answered while the sure answers keep accuracy X (the exact option).
 - `Loss(..., unsure=c)`: c for every unsure answer, each mistake its cost in the table; the line with the lowest mean
   loss, from a fixed grid (`collect.md`).
-- `Accuracy()`, `MacroF1()`, `AUROC()` and `Loss` without `unsure` set nothing: a policy adopted on them acts on every
+- `Accuracy()`, `MacroF1()`, `AURC()` and `Loss` without `unsure` set nothing: a policy adopted on them acts on every
   answer, the most probable option.
 - The line reads the probability the model gave its option. Only a candidate with no ※ in the question report has one.

@@ -37,6 +37,12 @@
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
   since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
   successor). Their last numbers stay in the reports as of commit `ae48f1a`.
+- A choice question's evaluation reports AURC in place of AUROC: the answers taken most probable first, the error
+  rate of the first k, averaged over every k (lower is better), with its interval. The AUROC it replaces was averaged
+  over the options and stayed high whatever the accuracy (0.95 for a model right 58% of the time), so it did not
+  tell models apart. `AURC()` is the objective, and a choice no longer takes `AUROC()`. The question report, the
+  comparison's metrics (`aurc`, in the evaluation's new `aurc` field) and the Skill's choice playbook name it;
+  yes/no, score and box questions keep AUROC. Evaluations saved before keep the AUROC they recorded.
 
 ### Fixed
 

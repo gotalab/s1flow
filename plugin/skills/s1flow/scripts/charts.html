@@ -141,7 +141,7 @@ const measures=[...metricDefs.map(d=>({...d,label:isTask(d.key)?`${objectiveLabe
   {key:'latency',label:'p90 latency',unit:'ms',direction:'min',basis:'Recorded answering-attempt latency, 90th percentile.',get:r=>r.calls?.latency?.p90_ms}];
 
 // Shown first: the task's own objectives, the metrics that say how often answers are right (those this question
-// type has), cost and latency. Calibration (AUROC, Brier, ECE) and the rest are one click away.
+// type has), cost and latency. Calibration (AUROC, or AURC for a choice; Brier, ECE) and the rest are one click away.
 const HEADLINE=['accuracy','precision','recall','f1','macro_f1','mae','qwk','mean_iou'];
 const taskKeys=metricDefs.filter(d=>isTask(d.key)).map(d=>d.key);
 const typeKeys=HEADLINE.filter(k=>metricDefs.some(d=>d.key===k));

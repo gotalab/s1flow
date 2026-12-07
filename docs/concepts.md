@@ -45,7 +45,7 @@ decision:
 | act when sure, send the rest to a person | **coverage** at a target accuracy: the share of cases the model answers on its own while those answers stay at the target |
 | catch the cases that need action, without too many false alarms | **recall** at a cap on false alarms |
 | choose between errors that cost different amounts | **expected loss** per case, with a cost for each kind of error |
-| put the most likely cases first | **AUROC**: how well the probabilities order the cases |
+| put the most likely cases first | **AUROC**: how well the probabilities order the cases; on a choice, **AURC**: the error rate of the most probable answers, averaged over how many are taken (lower is better) |
 | give a score that is used as a number | **MAE**: how far the score is from people's |
 
 The objective goes in `task.py`, with the reason for it. Who sets it is whoever owns the decision; s1flow measures
@@ -56,7 +56,7 @@ against it and never picks one for you.
 A Decision Model's probability is what lets you hand off only part of a judgment. When the objective sets a rule,
 s1flow fits it to your cases for each candidate. With coverage it is a **minimum probability**: answers at or above
 it are sure enough to act on, and the rest go to a person. With recall or expected loss it is a **threshold** on the
-probability of the positive answer, chosen to keep false alarms under the cap or to make the errors cost least. AUROC and MAE judge
+probability of the positive answer, chosen to keep false alarms under the cap or to make the errors cost least. AUROC, AURC and MAE judge
 the probabilities and scores as they are and set no rule. When you adopt a candidate, the held-out cases check it on
 inputs it was never fit on.
 
