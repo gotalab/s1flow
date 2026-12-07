@@ -43,6 +43,29 @@ Production measurement uses the objective and decision rule you adopted. It desc
 have feedback, and reports what share of decisions that is. Having lots of labels doesn't mean they were
 collected without bias.
 
+## Measure an app that runs on many instances
+
+When your app runs as several processes or machines, a `log=` file on each splits the record: a decision is in one
+file and its label can land in another. If the app sends traces with OpenTelemetry, use them instead. With a tracer
+provider set and no `log=`, s1flow adds a `s1flow.decide` span for each decision and a `s1flow.feedback` span for
+each label, and `feedback measure` reads them from OTLP JSON, one export request per line: the format an
+OpenTelemetry Collector's `file` exporter writes by default.
+
+```bash
+s1flow feedback measure ticket-bug spans/*.jsonl
+```
+
+How the spans reach that file is your OpenTelemetry setup, and s1flow sets none of it. The join needs three things
+from it:
+
+- **Every s1flow span.** A decision and its label are usually in different traces, so a sampler that drops either
+  loses the join, and `measure` reports the label as unknown. Keep `s1flow.*` spans out of sampling.
+- **Inputs, for new cases.** A span carries no input, so `--add` can't turn its decisions into cases. To add them,
+  also load the policy with `log=` and `keep_state=True`, and pass those files with the spans: `measure` counts a
+  decision found in both once, and takes its input from the file.
+- **Labels from elsewhere.** `feedback record` and `feedback import` write to a JSONL `--log`: pass it with the
+  spans.
+
 ## Improve the question
 
 A coding agent with the s1flow Skill improves the question the way a person would, and keeps the three shares of

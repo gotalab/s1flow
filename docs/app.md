@@ -13,6 +13,11 @@ and it neither installs nor imports the evaluation tools.
 uv add s1flow   # or: pip install s1flow
 ```
 
+Use the same s1flow version everywhere a policy or a log is written and read: where policies are adopted, in the app
+that runs them, and in the CI or script that runs `feedback measure`. Policy files and log lines reject fields they
+don't know, so an app on an older s1flow may refuse a policy that a newer one wrote, and `feedback measure` on an older
+s1flow stops at a log line from a newer app. Pin the version (`s1flow==0.1.0a8`) and upgrade them together.
+
 ## Your first decision
 
 Your app decides which model connections it allows. For example, `connections.toml`:
@@ -79,6 +84,8 @@ policy.feedback(decision.decision_id, True)  # the correct answer, once you know
 
 `log=` is where decisions and right answers are kept, so they can be measured and become new cases. Without it
 (and without an OpenTelemetry tracer provider) nothing is recorded: the first `decide` warns, and `feedback` raises.
+An app that runs on many instances can send both through OpenTelemetry instead
+([Measure an app that runs on many instances](feedback.md#measure-an-app-that-runs-on-many-instances)).
 
 ## The policy API
 
@@ -124,11 +131,15 @@ If a provider returns an invalid response, s1flow raises `ProviderError` instead
 refused question comes back as `Refusal` from the Client and as `Rejected` when a policy runs. Configuration
 errors, bad input and unsupported features each raise their own subclass of `S1flowError`.
 
+A log file that can't be written (a full disk, a missing permission) doesn't cost the decision: `decide` still returns
+it, or raises the call's own error, and logs the lost record as an error on the `s1flow` logger.
+
 ## Time limit
 
 A provider that throttles (429), fails on the server or times out is retried, up to four attempts with waits of
-0.5, 1 and 2 seconds, and each attempt can take up to 60 seconds. Without a limit, one decision can therefore take
-minutes. When a person is waiting on the answer, give the decision a limit in seconds:
+0.5, 1 and 2 seconds, and each attempt can take up to 60 seconds. So that a provider that stops answering can't hold
+a decision for minutes, `decide` gives up after 30 seconds by default: three times the slowest answer the bench saw
+across its models. When a person is waiting on the answer, give the decision a shorter limit in seconds:
 
 ```python
 from s1flow import ProviderError
@@ -142,7 +153,8 @@ except ProviderError:
 The limit covers the whole call, retries and waits included. When it passes, s1flow cancels the call and raises
 `TimedOut`, a `ProviderError`, so code that already falls back on a failed call also falls back on a late one.
 The log records it as `failed` with the error `TimedOut: ...`, apart from other failures. `adecide` takes the same
-`timeout`. Without one, a decision takes as long as its retries do.
+`timeout`. `timeout=None` removes the limit: the decision then takes as long as its retries do. From the shell,
+`s1flow decide --policy ... --timeout SECONDS` sets the limit, and so does the decide Action's `timeout` input.
 
 ## Images, audio, video, PDFs and logged input
 

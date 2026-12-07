@@ -135,5 +135,7 @@ Without a project, `feedback record` reads the policy from the file too (`--path
 
 Input is passed through files and environment variables, never pasted into shell commands. The workflow installs
 the package you choose up front; loading a policy at runtime never installs anything. In production workflows,
-pin the Action to a release tag or commit SHA, and the package to a version. See [examples/](https://github.com/gotalab/s1flow/tree/main/examples) for
+pin the Action to a release tag or commit SHA, and the package to a version: the same version as the app that runs
+the policy, since policy files and logs reject fields an older s1flow doesn't know
+([Install the runtime](app.md#install-the-runtime)). See [examples/](https://github.com/gotalab/s1flow/tree/main/examples) for
 workflows that call the decide Action.

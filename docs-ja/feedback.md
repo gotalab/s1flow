@@ -1,5 +1,5 @@
 ---
-translated_from: ecb25f85cfc2
+translated_from: f5f251cc0217
 ---
 
 # フィードバックと改善
@@ -31,6 +31,20 @@ s1flow feedback import ticket-bug@v1 labels.csv --log decisions.jsonl --path pol
 測定では、不明な ID、食い違う答え、ポリシーのダイジェストが合わないもの、有効な入力に結び付けられないフィードバックを飛ばし、飛ばしたものをそれぞれ報告します。重複したイベントは一度だけ数え、あとからの訂正は同じ判断の履歴に残ります。`measure` は測って、足せるケースを数えるだけです。`--add` を付けると、そのケースを `tasks/<task>/feedback.jsonl` に足します。判断の入力が新しいケースになるのは、その入力を記録していたときだけです。
 
 本番での測定には採用した objective と判断のルールを使います。測定が表すのはフィードバックのある判断だけで、それが判断全体のどれだけに当たるかも報告します。ラベルがたくさんあっても、偏りなく集められたとは限りません。
+
+## 多くのインスタンスで動くアプリを測る { #measure-an-app-that-runs-on-many-instances }
+
+アプリが複数のプロセスやマシンで動くとき、それぞれに `log=` のファイルを置くと記録が分かれます。判断はあるファイルにあり、そのラベルは別のファイルに入ることがあります。アプリが OpenTelemetry でトレースを送っているなら、代わりにそれを使います。トレーサープロバイダーを設定し、`log=` を渡さなければ、s1flow は判断ごとに `s1flow.decide` の span を、ラベルごとに `s1flow.feedback` の span を足します。`feedback measure` はそれを、エクスポートのリクエストを 1 行に 1 つずつ並べた OTLP JSON から読みます。OpenTelemetry Collector の `file` エクスポーターが既定で書く形式です。
+
+```bash
+s1flow feedback measure ticket-bug spans/*.jsonl
+```
+
+span をそのファイルまで届ける方法はアプリ側の OpenTelemetry の設定で、s1flow はそのどれも設定しません。判断とラベルを結び付けるには、その設定に次の 3 つが要ります。
+
+- **s1flow の span をすべて残す。** 判断とそのラベルはたいてい別のトレースに入るので、サンプラーがどちらかを捨てると結び付かず、`measure` はそのラベルを不明として報告します。`s1flow.*` の span はサンプリングの対象から外してください。
+- **新しいケースにするなら入力も残す。** span は入力を持たないので、`--add` で span の判断をケースにすることはできません。ケースにしたいときは、ポリシーを `log=` と `keep_state=True` 付きでも読み込み、そのファイルを span と一緒に渡します。`measure` は両方にある判断を一度だけ数え、入力はファイルから取ります。
+- **ほかから来るラベル。** `feedback record` と `feedback import` は JSONL の `--log` に書きます。そのファイルも span と一緒に渡します。
 
 ## 問いを改善する { #improve-the-question }
 

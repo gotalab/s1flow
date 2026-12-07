@@ -2,8 +2,24 @@
 
 ## 0.1.0a8 (2026-12-07)
 
+### Added
+
+- Feedback and improvement says how an app that runs on many instances is measured from OpenTelemetry instead of
+  one log file per instance: s1flow's `s1flow.decide` and `s1flow.feedback` spans, read by `s1flow feedback
+  measure` from OTLP JSON (a Collector `file` exporter's default format), and what the join needs from the app's own
+  OpenTelemetry setup (no sampling of s1flow spans, `keep_state` logs for new cases). The Skill's
+  `references/learn.md` points apps on several instances to it.
+
 ### Changed
 
+- A policy's `decide` and `adecide` (and so `s1flow decide --policy` and the decide Action) give up after 30
+  seconds by default, retries included, and raise `TimedOut`. Before, without `timeout=`, a provider that accepted
+  the connection and never answered held a decision for about four minutes (four 60-second attempts). Pass
+  `timeout=None` for no limit; `s1flow decide --policy` takes `--timeout SECONDS` and the decide Action a `timeout`
+  input.
+- Run decisions in your app, CLI, agents and CI and the Skill's `references/app.md` say to use the same s1flow
+  version where policies are adopted, in the app and in the CI that runs `feedback measure`: policy files and log
+  lines reject fields an older s1flow doesn't know.
 - `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
   writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
   label against that decision: no second paid call, and the label joins the decision the workflow acted on.
@@ -17,6 +33,21 @@
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
   since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
   successor). Their last numbers stay in the reports as of commit `ae48f1a`.
+
+### Fixed
+
+- The `s1flow.decide` OpenTelemetry span opens before the model call and closes after it, so its length is the
+  decision's and the provider's HTTP span (when the app instruments httpx) sits under it. A failed call sets its
+  status to `ERROR` and records the exception. Before, the span was made after the call (about 0 ms) and a failure
+  left its status unset. Its name and attributes are unchanged; its start time, which `s1flow feedback measure`
+  reads as the record's `at`, is now when the call began.
+- A policy's `decide` no longer loses the decision when its `log=` file can't be written (a full disk, a missing
+  permission). It returns the decision, or raises the call's own error such as `ProviderError`, and logs the lost
+  record as an error on the `s1flow` logger. Before, the write's `OSError` replaced both, after the model call was
+  paid for.
+- An app that decides with both `Client` and `AsyncClient` (a sync and an async endpoint in one FastAPI app)
+  keeps one connection pool per event loop. Before, every switch between them dropped the other loop's HTTP client,
+  so 20 alternating decisions opened 20 connections; now they open 2.
 
 ## 0.1.0a7 (2026-11-25)
 
