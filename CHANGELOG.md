@@ -36,10 +36,18 @@
 
 ### Fixed
 
+- The `s1flow.decide` OpenTelemetry span opens before the model call and closes after it, so its length is the
+  decision's and the provider's HTTP span (when the app instruments httpx) sits under it. A failed call sets its
+  status to `ERROR` and records the exception. Before, the span was made after the call (about 0 ms) and a failure
+  left its status unset. Its name and attributes are unchanged; its start time, which `s1flow feedback measure`
+  reads as the record's `at`, is now when the call began.
 - A policy's `decide` no longer loses the decision when its `log=` file can't be written (a full disk, a missing
   permission). It returns the decision, or raises the call's own error such as `ProviderError`, and logs the lost
   record as an error on the `s1flow` logger. Before, the write's `OSError` replaced both, after the model call was
   paid for.
+- An app that decides with both `Client` and `AsyncClient` (a sync and an async endpoint in one FastAPI app)
+  keeps one connection pool per event loop. Before, every switch between them dropped the other loop's HTTP client,
+  so 20 alternating decisions opened 20 connections; now they open 2.
 
 ## 0.1.0a7 (2026-11-25)
 

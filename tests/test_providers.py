@@ -54,6 +54,29 @@ def test_classify(status, text, kind):
     assert type(e) is kind and e.status == status
 
 
+def test_each_live_event_loop_keeps_its_own_client():
+    """An app deciding with Client (the background loop) and AsyncClient (its server's loop) alternately keeps one
+    connection pool on each loop, instead of a new client on every switch; a loop that has stopped, closed or not,
+    is let go."""
+    import threading
+    from s1flow.client import loop as background
+    from s1flow.client.providers import http
+
+    async def current():
+        return http.client()
+
+    server = asyncio.new_event_loop()
+    threading.Thread(target=server.run_forever, daemon=True).start()
+    on_server = lambda: asyncio.run_coroutine_threadsafe(current(), server).result()  # noqa: E731
+    pairs = [(background.run(current()), on_server()) for _ in range(10)]
+    assert len({id(b) for b, _ in pairs}) == 1 and len({id(s) for _, s in pairs}) == 1 and pairs[0][0] is not pairs[0][1]
+    server.call_soon_threadsafe(server.stop)
+    while server.is_running():
+        pass
+    asyncio.run(current())  # a new loop asks: the stopped one's client goes, and with it the last reference to it
+    assert server not in http._clients and background._background_loop() in http._clients
+
+
 @respx.mock
 def test_post_json_retries_then_fails_with_the_status():
     route = respx.post(URL).mock(side_effect=[httpx.Response(503), httpx.Response(503), httpx.Response(503)])
