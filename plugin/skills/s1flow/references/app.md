@@ -172,8 +172,15 @@ jobs:
 ```
 
 The `needs-triage` branch is one app's choice for low-probability answers; ask what yours should do. Recording
-the label later is in `learn.md`. If the label arrives in a separate event, look up the saved `decision_id`; never
-substitute an issue number for it.
+the label later is in `learn.md`. If the label arrives in a separate event, look up the saved `decision_id` and
+`policy`; never substitute an issue number for it, and never ask the model again to get one (another paid call, and a
+new decision rather than the one acted on).
+[s1flow-decide-issues.yml](https://github.com/gotalab/s1flow/blob/main/examples/s1flow-decide-issues.yml) saves both
+in a comment on the issue and reads them back when a person labels it.
+
+Before the repository has a project, the Action also runs one hand-written policy file: `path` names the file and
+`policy` its `TASK@vN`, next to a connection file listing only its model
+([CLI, agents and CI](https://gotalab.github.io/s1flow/cli-and-ci/#start-from-one-policy-file)).
 
 ## Another repository or language: export
 
