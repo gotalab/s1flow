@@ -16,6 +16,9 @@
   On 3.11 the `eval` extra takes numpy 2.4 and scipy 1.17, the newest releases that support it.
   A policy reads an answer the same on every supported Python: choice and score probabilities are added with
   `math.fsum`, since `sum()` of floats rounds differently before 3.12 and moved a level or the min probability at an edge.
+- Run decisions in your app, CLI, agents and CI and the Skill's `references/app.md` say to use the same s1flow
+  version where policies are adopted, in the app and in the CI that runs `feedback measure`: policy files and log
+  lines reject fields an older s1flow doesn't know.
 - `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
   writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
   label against that decision: no second paid call, and the label joins the decision the workflow acted on.

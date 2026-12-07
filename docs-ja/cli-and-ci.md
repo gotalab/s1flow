@@ -1,5 +1,5 @@
 ---
-translated_from: 2998ce7591eb
+translated_from: 0742c0ef945c
 ---
 
 # CLI、エージェント、CI
@@ -115,4 +115,4 @@ Skill は[はじめる](get-started.md#add-the-skill-to-your-coding-agent)のと
 
 `log` を渡すと答えが 1 件ずつ残ります。そのファイルを artifact としてアップロードしておくと、`s1flow feedback measure` で測れます。人の答えは、手で付けたラベルのように、あとの別のイベントで届くことがよくあります。そのイベントから読める場所に `decision_id` と `policy` を残しておき、`s1flow feedback record` でラベルをそれに対して記録します。モデルにもう一度聞くと、呼び出しが 1 回増えるうえ、ワークフローが動いたときの判断ではなく、新しい判断にラベルが付いてしまいます。[examples/s1flow-decide-issues.yml](https://github.com/gotalab/s1flow/blob/main/examples/s1flow-decide-issues.yml) は、それを issue のコメントに書き、人が `area:` のラベルを付けたときに読み戻します。プロジェクトがないときは、`feedback record` もポリシーをファイルから読みます（`--path gh-myrepo-bug.json`）。`feedback measure` はタスクに照らして測るので、プロジェクトが要ります。
 
-入力はファイルと環境変数で渡し、シェルのコマンドに貼り込むことはありません。ワークフローは選んだパッケージを最初に入れます。実行時にポリシーを読み込んでも、何かがインストールされることはありません。本番のワークフローでは、Action をリリースのタグかコミットの SHA に、パッケージをバージョンに固定してください。decide の Action を呼ぶワークフローの例は [examples/](https://github.com/gotalab/s1flow/tree/main/examples) にあります。
+入力はファイルと環境変数で渡し、シェルのコマンドに貼り込むことはありません。ワークフローは選んだパッケージを最初に入れます。実行時にポリシーを読み込んでも、何かがインストールされることはありません。本番のワークフローでは、Action をリリースのタグかコミットの SHA に、パッケージをバージョンに固定してください。パッケージのバージョンは、ポリシーを動かすアプリと揃えます。古い s1flow は、ポリシーのファイルやログにある知らないフィールドを受け付けないからです（[実行用のパッケージを入れる](app.md#install-the-runtime)）。decide の Action を呼ぶワークフローの例は [examples/](https://github.com/gotalab/s1flow/tree/main/examples) にあります。
