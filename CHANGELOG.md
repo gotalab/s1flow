@@ -2,9 +2,20 @@
 
 ## Unreleased
 
+### Added
+
+- Feedback and improvement says how an app that runs on many instances is measured from OpenTelemetry instead of
+  one log file per instance: s1flow's `s1flow.decide` and `s1flow.feedback` spans, read by `s1flow feedback
+  measure` from OTLP JSON (a Collector `file` exporter's default format), and what the join needs from the app's own
+  OpenTelemetry setup (no sampling of s1flow spans, `keep_state` logs for new cases). The Skill's
+  `references/learn.md` points apps on several instances to it.
+
 ### Changed
 
 - The CLI no longer accepts a prefix of an option (`--fres` for `--fresh`): give each option's full name.
+- Run decisions in your app, CLI, agents and CI and the Skill's `references/app.md` say to use the same s1flow
+  version where policies are adopted, in the app and in the CI that runs `feedback measure`: policy files and log
+  lines reject fields an older s1flow doesn't know.
 - `examples/s1flow-decide-issues.yml` no longer asks the model again when a person labels an issue. The decide job
   writes the decision's id and policy in a comment on the issue, and the feedback job records the person's `area:`
   label against that decision: no second paid call, and the label joins the decision the workflow acted on.
@@ -18,6 +29,13 @@
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
   since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
   successor). Their last numbers stay in the reports as of commit `ae48f1a`.
+
+### Fixed
+
+- A policy's `decide` no longer loses the decision when its `log=` file can't be written (a full disk, a missing
+  permission). It returns the decision, or raises the call's own error such as `ProviderError`, and logs the lost
+  record as an error on the `s1flow` logger. Before, the write's `OSError` replaced both, after the model call was
+  paid for.
 
 ## 0.1.0a7 (2026-11-25)
 

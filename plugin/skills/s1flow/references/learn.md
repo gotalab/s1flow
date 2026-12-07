@@ -45,6 +45,17 @@ It needs an s1flow project with the task (`s1flow init --task <task>`; a policy 
 has none yet). It reads decision and feedback logs (or OpenTelemetry JSON exports) and measures each policy version on the
 decisions that got a label. Exit 1 when production is shown below. Any other line stops it with the file and line.
 
+An app on several instances (processes, machines, pods) should not split its record across one `log=` file each:
+its decision and its label land in different files. If it sends traces with OpenTelemetry, it loads the policy
+without `log=`; s1flow adds a `s1flow.decide` span per decision and a `s1flow.feedback` span per label, and `measure`
+reads them from OTLP JSON, one export request per line (a Collector `file` exporter's default). Getting the spans
+there is the person's own OpenTelemetry setup: don't write exporter, Collector or sampler config for s1flow, and
+don't build a store. Check three things with them instead
+([docs](https://gotalab.github.io/s1flow/feedback/#measure-an-app-that-runs-on-many-instances)): `s1flow.*` spans
+are never sampled out (a decision and its label sit in different traces); decisions meant to become cases are also
+logged with `log=` and `keep_state=True`, passed with the spans; labels from `feedback record` / `import` (a JSONL
+`--log`) are passed too.
+
 `--add` adds only decisions whose state was kept (`keep_state=True`, `decide --keep-state`, the Action's
 `keep-state`) and whose label is valid. Adding production cases changes what every later run measures, so ask
 the person first, or follow `criteria.md` if it says when to add them. Say how many cases it would add and from

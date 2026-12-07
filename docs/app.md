@@ -13,6 +13,11 @@ and it neither installs nor imports the evaluation tools.
 uv add s1flow   # or: pip install s1flow
 ```
 
+Use the same s1flow version everywhere a policy or a log is written and read: where policies are adopted, in the app
+that runs them, and in the CI or script that runs `feedback measure`. Policy files and log lines reject fields they
+don't know, so an app on an older s1flow may refuse a policy that a newer one wrote, and `feedback measure` on an older
+s1flow stops at a log line from a newer app. Pin the version (`s1flow==0.1.0a7`) and upgrade them together.
+
 ## Your first decision
 
 Your app decides which model connections it allows. For example, `connections.toml`:
@@ -79,6 +84,8 @@ policy.feedback(decision.decision_id, True)  # the correct answer, once you know
 
 `log=` is where decisions and right answers are kept, so they can be measured and become new cases. Without it
 (and without an OpenTelemetry tracer provider) nothing is recorded: the first `decide` warns, and `feedback` raises.
+An app that runs on many instances can send both through OpenTelemetry instead
+([Measure an app that runs on many instances](feedback.md#measure-an-app-that-runs-on-many-instances)).
 
 ## The policy API
 
@@ -123,6 +130,9 @@ s1flow has no server of its own; to serve decisions over HTTP, wrap `policy.deci
 If a provider returns an invalid response, s1flow raises `ProviderError` instead of returning a decision. A
 refused question comes back as `Refusal` from the Client and as `Rejected` when a policy runs. Configuration
 errors, bad input and unsupported features each raise their own subclass of `S1flowError`.
+
+A log file that can't be written (a full disk, a missing permission) doesn't cost the decision: `decide` still returns
+it, or raises the call's own error, and logs the lost record as an error on the `s1flow` logger.
 
 ## Time limit
 

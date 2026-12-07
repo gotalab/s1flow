@@ -1,5 +1,5 @@
 ---
-translated_from: ccab62baf30c
+translated_from: 53a690e906f9
 ---
 
 # アプリで判断を動かす
@@ -13,6 +13,8 @@ Python 3.13 以降が要ります。アプリに本体のパッケージを追�
 ```bash
 uv add s1flow   # or: pip install s1flow
 ```
+
+ポリシーやログを書く場所と読む場所では、s1flow のバージョンを揃えてください。ポリシーを採用する場所、それを動かすアプリ、`feedback measure` を動かす CI やスクリプトのすべてです。ポリシーのファイルとログの行は、知らないフィールドを受け付けません。そのため、古い s1flow のアプリは新しい s1flow が書いたポリシーを拒むことがあり、古い s1flow の `feedback measure` は新しいアプリが書いたログの行で止まります。バージョンを固定し（`s1flow==0.1.0a7`）、まとめて上げてください。
 
 ## 最初の判断 { #your-first-decision }
 
@@ -70,7 +72,7 @@ print(decision.value, decision.probability, decision.decision_id)
 policy.feedback(decision.decision_id, True)  # the correct answer, once you know it
 ```
 
-`log=` は、判断と正解を残しておく場所です。ここに残した判断を測ったり、新しいケースにしたりできます。`log=` が無く、OpenTelemetry のトレーサープロバイダーも無いと、何も記録されません。最初の `decide` が警告を出し、`feedback` はエラーになります。
+`log=` は、判断と正解を残しておく場所です。ここに残した判断を測ったり、新しいケースにしたりできます。`log=` が無く、OpenTelemetry のトレーサープロバイダーも無いと、何も記録されません。最初の `decide` が警告を出し、`feedback` はエラーになります。多くのインスタンスで動くアプリは、代わりに OpenTelemetry で両方を送れます（[多くのインスタンスで動くアプリを測る](feedback.md#measure-an-app-that-runs-on-many-instances)）。
 
 ## ポリシーの API { #the-policy-api }
 
@@ -96,6 +98,8 @@ s1flow の動かし方は 2 つあります。一つは Python アプリの中�
 ## エラー { #errors }
 
 プロバイダーが不正な応答を返すと、s1flow は判断を返さずに `ProviderError` を出します。モデルが問いへの回答を拒否したときは、Client からは `Refusal`、ポリシーの実行では `Rejected` が返ります。設定の誤り、不正な入力、対応していない機能は、それぞれ `S1flowError` の別のサブクラスになります。
+
+ログファイルに書けなくても（ディスクがいっぱい、権限が無いなど）、判断は失われません。`decide` は判断を返すか、呼び出しそのもののエラーを出し、残せなかった記録を `s1flow` ロガーにエラーとして出します。
 
 ## タイムアウト { #time-limit }
 
