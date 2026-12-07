@@ -38,7 +38,7 @@ from .evaluation import (
 )
 from .objectives import measure
 from .objectives.declare import BUILT_IN, Accuracy, Coverage, ExpectedLoss
-from .objectives.measure import BOOTSTRAP, HEAVY, Bound, Constraint, Pairs, bound, cp_lower, finite
+from .objectives.measure import BOOTSTRAP, Bound, Constraint, Pairs, bound, cp_lower, finite
 from .records import PredictionRecord
 from .policy import TestVerdict
 from .run import prompt_hash, run_path
@@ -324,13 +324,13 @@ def _resamples(dev: np.ndarray, seed: int) -> list[np.ndarray]:
 
 
 def _intervals(bounds: Sequence[Bound], p: Pairs, resamples: list[np.ndarray]) -> list[tuple[float, float] | None]:
-    """Each measure's 95% interval over these resamples of the cases `p` (a heavy one's over the first HEAVY);
-    the measures read on the same cases share each resample."""
+    """Each measure's 95% interval over these resamples of the cases `p`; the measures read on the same cases share
+    each resample."""
     draws: list[list[float]] = [[] for _ in bounds]
-    for i, idx in enumerate(resamples):
+    for idx in resamples:
         q = p[idx]
         for b, d in zip(bounds, draws):
-            if (not b.heavy or i < HEAVY) and (v := b.value(q)) is not None:
+            if (v := b.value(q)) is not None:
                 d.append(v)
     return [measure.interval(d) for d in draws]
 

@@ -188,16 +188,13 @@ Params = dict[str, Any]
 class Measure:
     value: Callable[[Pairs, Params], float | None]
     constraint: Callable[[Params], Constraint] | None = None
-    heavy: bool = False  # slow (many options): an interval takes the first HEAVY draws only
     # what it is on, as the comparison defines its metric ({reading}: the plain reading it reads the answers at);
     # None: shown only as an objective
     basis: str | None = None
 
 
-# One bootstrap draws BOOTSTRAP resamples of the cases (the evaluation's intervals);
-# a heavy measure is read on the first HEAVY of them.
+# One bootstrap draws BOOTSTRAP resamples of the cases (the evaluation's intervals).
 BOOTSTRAP = 1000
-HEAVY = 200
 
 
 def interval(draws: Sequence[float]) -> tuple[float, float] | None:
@@ -656,10 +653,6 @@ class Bound:
 
     def value(self, p: Pairs) -> float | None:
         return self.measure.value(p, self.objective.params)
-
-    @property
-    def heavy(self) -> bool:
-        return self.measure.heavy
 
 
 def bound(o: Objective, kind: Kind, custom: dict[str, Measure] | None = None) -> Bound:

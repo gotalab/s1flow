@@ -226,7 +226,7 @@ def _objective_estimate(b: measure.Bound, pairs: measure.Pairs, show_interval: b
     draws: list[float] = []
     if show_interval and value is not None:
         rng = np.random.default_rng(seed)
-        for _ in range(measure.HEAVY if b.heavy else measure.BOOTSTRAP):
+        for _ in range(measure.BOOTSTRAP):
             v = b.value(pairs[rng.integers(0, len(pairs), len(pairs))])
             if v is not None and np.isfinite(v):
                 draws.append(v)
