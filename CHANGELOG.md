@@ -12,6 +12,10 @@
 
 ### Changed
 
+- s1flow runs on Python 3.11 and later, not only 3.13: an app on 3.11 or 3.12 can install it and call its policy.
+  On 3.11 the `eval` extra takes numpy 2.4 and scipy 1.17, the newest releases that support it.
+  A policy reads an answer the same on every supported Python: choice and score probabilities are added with
+  `math.fsum`, since `sum()` of floats rounds differently before 3.12 and moved a level or the min probability at an edge.
 - A policy's `decide` and `adecide` (and so `s1flow decide --policy` and the decide Action) give up after 30
   seconds by default, retries included, and raise `TimedOut`. Before, without `timeout=`, a provider that accepted
   the connection and never answered held a decision for about four minutes (four 60-second attempts). Pass

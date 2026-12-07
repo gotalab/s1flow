@@ -9,10 +9,12 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [
     { name = "Gota", email = "75576618+gotalab@users.noreply.github.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
@@ -31,9 +33,9 @@ s1flow = "s1flow.cli:main"
 
 [project.optional-dependencies]
 eval = [  # evaluation commands; runtime CLI commands use the base dependencies
-    "numpy>=2.5.3",
+    "numpy>=2.4.6",
     "scikit-learn>=1.9.1",
-    "scipy>=1.18.1",
+    "scipy>=1.17.1",
 ]
 llm = [  # the `llm` provider
     "litellm>=1.103.2,!=1.107.0",  # 1.107.0 was a malicious release (2026-10-21), pulled from PyPI
@@ -111,7 +113,7 @@ select = ["F", "TID251"]
 "__future__.annotations".msg = "Not needed: quote a forward reference instead (Python 3.13 evaluates annotations eagerly)."
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.11"
 files = ["src/s1flow"]
 plugins = ["pydantic.mypy"]
 check_untyped_defs = true

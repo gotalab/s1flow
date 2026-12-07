@@ -33,7 +33,7 @@ which is exactly why you measure them.
 
 ## Quick start
 
-**1. Install the CLI.** You need Python 3.13 or later.
+**1. Install the CLI.** You need Python 3.11 or later.
 
 ```bash
 uv tool install "s1flow[eval]"

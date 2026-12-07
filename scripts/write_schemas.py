@@ -7,6 +7,7 @@ A format change edits the type, its schema (this script) and its fixtures (schem
 """
 
 import argparse
+import inspect
 import json
 import sys
 from collections.abc import Callable
@@ -40,7 +41,7 @@ def case() -> dict[str, Any]:
     corrections.jsonl lines, which s1flow writes, are in $defs."""
     return {
         "title": "Case",
-        "description": case.__doc__.replace("\n    ", " ") if case.__doc__ else "",
+        "description": " ".join(inspect.cleandoc(case.__doc__ or "").splitlines()),
         "type": "object",
         "properties": {
             "id": {"type": ["string", "integer"], "description": "the case's id, unique in the task"},
