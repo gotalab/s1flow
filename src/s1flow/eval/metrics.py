@@ -121,11 +121,6 @@ def load(task: Task, variant: str, model: str, *, include_test: bool = False, sc
     expected_concurrency = effective.concurrency
     if requested.get("model_digest") in (model_digest(effective), model_digest(effective, released=True)) and requested.get("declared_concurrency") == effective.concurrency:
         expected_concurrency = requested.get("concurrency")
-    # Reuse a genuine raw answer while refusing to carry its timing into a
-    # different measurement configuration. Only --fresh can measure that width.
-    if expected_concurrency is not None:
-        lines = [r if r.concurrency == expected_concurrency else r.model_copy(update={"latency_ms": None, "concurrency": None})
-                 for r in lines]
     selected = records.select(lines, prompt)
     recs, chosen, versions = selected.records, selected.answered_by, selected.versions
     asked = {r.id for r in lines if r.prompt == prompt} - set(selected.earlier)  # an earlier model's answer is not this one's
@@ -557,16 +552,18 @@ def _p90s(ms: np.ndarray, resamples: list[np.ndarray]) -> list[float]:
 def latency(pr: Preds) -> Latency | None:
     """Per answered call: the answering attempt alone (retries left out). The tail (p99, max) and the
     spread are what decide whether a model fits a time budget."""
-    ms = pr.latency_ms
-    if not ms.size or not np.isfinite(ms).all():
+    timed = np.isfinite(pr.latency_ms)  # the latency sample's calls (eval/run.py): the others record none
+    if not timed.any():
         return None
+    ms = pr.latency_ms[timed]
     q = {k: float(np.percentile(ms, k)) for k in (50, 90, 95, 99)}
-    known = [c for c in pr.concurrency if c is not None]
+    concurrency = [c for c, t in zip(pr.concurrency, timed) if t]
+    known = [c for c in concurrency if c is not None]
     return Latency(
         n=int(ms.size), p50_ms=q[50], p90_ms=q[90], p95_ms=q[95], p99_ms=q[99], max_ms=float(ms.max()),
-        spread=q[99] / q[50] if q[50] > 0 else None, retried=sum(1 for r in pr.retries if r),
+        spread=q[99] / q[50] if q[50] > 0 else None, retried=sum(1 for r, t in zip(pr.retries, timed) if t and r),
         concurrency=sorted(set(known)),
-        concurrency_unknown=len(pr.concurrency) - len(known),
+        concurrency_unknown=len(concurrency) - len(known),
     )
 
 
@@ -576,14 +573,15 @@ def _throughput(pr: Preds) -> Throughput | None:
     if pr.measured and pr.measured.get("seconds"):
         mm = pr.measured
         return Throughput(per_min=mm["calls"] / max(mm["seconds"], 1) * 60, seconds=mm["seconds"], calls=mm["calls"], concurrency=mm["concurrency"], measured=True)
-    if not pr.latency_ms.size or not np.isfinite(pr.latency_ms).all():
+    timed = np.isfinite(pr.latency_ms)
+    if not timed.any():
         return None
-    known = [c for c in pr.concurrency if c is not None]
+    known = [c for c, t in zip(pr.concurrency, timed) if t and c is not None]
     if not known:  # calls saved before the concurrency was recorded: no basis for an estimate
         return None
     c = max(set(known), key=known.count)
-    seconds = float(pr.latency_ms.sum()) / 1000 / c
-    return Throughput(per_min=pr.latency_ms.size / max(seconds, 1e-9) * 60, seconds=seconds, calls=int(pr.latency_ms.size), concurrency=c, measured=False)
+    seconds = float(pr.latency_ms[timed].sum()) / 1000 / c
+    return Throughput(per_min=int(timed.sum()) / max(seconds, 1e-9) * 60, seconds=seconds, calls=int(timed.sum()), concurrency=c, measured=False)
 
 
 def chart_data(task: Task, pr: Preds, evaluation: Evaluation) -> ChartData:

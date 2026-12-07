@@ -424,9 +424,10 @@ def calls_table(task: Task, evs: list[Evaluation], ranked: list[Ranked]) -> list
           "objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of "
           "the primary objective, API cost per 10k and p99.",
           "Latency is the time from sending to receiving one call that answered (the round trip from here included), without "
-          "retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's "
-          "connections: to compare models, measure every candidate again at the same concurrency "
-          "(`s1flow run <task> --fresh --concurrency N`, the same N for all)."]
+          "retries or the wait before them, timed on a sample of the dev cases asked one call at a time, model after model "
+          "(`s1flow run`), since many calls at once read slower. The other answers were collected side by side and carry "
+          "no latency. Timings recorded at another concurrency are not compared: time them again with "
+          "`s1flow run <task> --fresh`."]
     if "few" in caveats:
         L.append("Under 100 calls, a model's p99 means little more than its max.")
     if "mixed" in caveats:
