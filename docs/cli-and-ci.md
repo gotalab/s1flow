@@ -130,6 +130,8 @@ can read them, and record the label against them with `s1flow feedback record`: 
 another call and give a new decision, not the one the workflow acted on.
 [examples/s1flow-decide-issues.yml](https://github.com/gotalab/s1flow/blob/main/examples/s1flow-decide-issues.yml)
 writes them in a comment on the issue and reads them back when a person adds an `area:` label.
+Without a project, `feedback record` reads the policy from the file too (`--path gh-myrepo-bug.json`);
+`feedback measure` needs the project, since it measures against the task.
 
 Input is passed through files and environment variables, never pasted into shell commands. The workflow installs
 the package you choose up front; loading a policy at runtime never installs anything. In production workflows,
