@@ -56,7 +56,8 @@ def test_classify(status, text, kind):
 
 def test_each_live_event_loop_keeps_its_own_client():
     """An app deciding with Client (the background loop) and AsyncClient (its server's loop) alternately keeps one
-    connection pool on each loop, instead of a new client on every switch; a closed loop's client is dropped."""
+    connection pool on each loop, instead of a new client on every switch; a loop that has stopped, closed or not,
+    is let go."""
     import threading
     from s1flow.client import loop as background
     from s1flow.client.providers import http
@@ -72,8 +73,7 @@ def test_each_live_event_loop_keeps_its_own_client():
     server.call_soon_threadsafe(server.stop)
     while server.is_running():
         pass
-    server.close()
-    asyncio.run(current())  # a new loop asks: the closed one's client goes
+    asyncio.run(current())  # a new loop asks: the stopped one's client goes, and with it the last reference to it
     assert server not in http._clients and background._background_loop() in http._clients
 
 

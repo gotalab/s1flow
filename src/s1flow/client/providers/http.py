@@ -44,14 +44,15 @@ _clients_lock = threading.Lock()
 
 
 def client() -> httpx.AsyncClient:
-    """One client, and so one connection pool, per live event loop. An app that decides on two loops at once (the
-    blocking calls' background loop and its own server's, for `Client` and `AsyncClient`) keeps both pools; a
-    loop that has closed (each asyncio.run: a command, a test) drops its client when a new loop asks."""
+    """One client, and so one connection pool, per running event loop. An app that decides on two loops at once (the
+    blocking calls' background loop and its own server's, for `Client` and `AsyncClient`) keeps both pools. When a
+    new loop asks, the clients of loops no longer running (each finished asyncio.run: a command, a test) are let go,
+    so neither they nor their loops are kept alive."""
     loop = asyncio.get_running_loop()
     with _clients_lock:
         if loop not in _clients:
-            for closed in [other for other in _clients if other.is_closed()]:
-                del _clients[closed]
+            for idle in [other for other in _clients if not other.is_running()]:
+                del _clients[idle]
             _clients[loop] = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
         return _clients[loop]
 
