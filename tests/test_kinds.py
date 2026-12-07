@@ -79,6 +79,17 @@ def test_a_score_reads_the_rounded_expected_level():
     assert s.correct(2, r) and not s.correct(1, r)
 
 
+
+def test_a_reading_is_the_same_on_every_python():
+    """Normalizing and averaging add floats; plain sum() rounds them differently before 3.12 (it is compensated
+    from 3.12), so a distribution summing to a level's edge, or to the min probability, read differently on 3.11."""
+    four = kind_of(Score(instructions="?", criteria=["a", "b", "c", "d"]))
+    r = four.read([ScoreAnswer(score=1.5, probabilities={"0": 0.01, "1": 0.16, "2": 0.16, "3": 0.01})], DecisionRule())
+    assert (r.expected, r.value) == (1.5, 2)
+    abc = kind_of(Choice(instructions="?", criteria={"a": None, "b": None, "c": None}))
+    r = abc.read([ChoiceAnswer(choice="c", probabilities={"a": 0.1, "b": 0.2, "c": 0.3})], DecisionRule(min_probability=0.5))
+    assert (r.value, r.probability, r.below_min_probability) == ("c", 0.5, False)
+
 def test_a_box_reads_the_first_box_and_its_confidence():
     x = kind_of(Box(instructions="?"))
     off = BoxEdges(top=0.6, bottom=0.9, left=0.6, right=0.9)

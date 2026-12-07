@@ -234,7 +234,7 @@ class PositiveChoiceKind(_Binary):
         probs = a.probabilities
         if not probs:
             return (1.0 if a.choice == self.positive else 0.0), False
-        total = sum(v for k, v in probs.items() if k in self.keys)
+        total = math.fsum(v for k, v in probs.items() if k in self.keys)
         if total <= 0:
             return (1.0 if a.choice == self.positive else 0.0), True
         return probs.get(self.positive, 0.0) / total, True
@@ -258,7 +258,7 @@ class ChoiceKind(_Kind):
         v = [0.0] * len(self.keys)
         if probs:
             v = [max(0.0, probs.get(c, 0.0)) for c in self.keys]
-            s = sum(v)
+            s = math.fsum(v)
             if s > 0:
                 return [x / s for x in v], True
         if a.choice in self.keys:
@@ -335,10 +335,10 @@ class ScoreKind(_Kind):
         probs = a.probabilities
         if probs:
             v = [max(0.0, probs.get(str(j), 0.0)) for j in range(self.levels)]
-            s = sum(v)
+            s = math.fsum(v)
             if s > 0:
                 dist = [x / s for x in v]
-                return dist, sum(j * p for j, p in enumerate(dist)), True
+                return dist, math.fsum(j * p for j, p in enumerate(dist)), True
         dist = [0.0] * self.levels
         dist[self._level(a.score)] = 1.0
         return dist, float(a.score), False

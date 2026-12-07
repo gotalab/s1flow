@@ -18,6 +18,7 @@ base install.
 
 import asyncio
 import json
+import math
 import os
 import statistics
 import time
@@ -157,7 +158,7 @@ def to_answers(
             out[qid] = ChoiceAnswer(choice=top, probabilities=probs if distribution else None)
         else:
             out[qid] = ScoreAnswer(
-                score=sum(int(k) * p for k, p in probs.items()),
+                score=math.fsum(int(k) * p for k, p in probs.items()),
                 probabilities=probs if distribution else None,
             )
     return out
