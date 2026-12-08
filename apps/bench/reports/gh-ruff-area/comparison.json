@@ -1,9 +1,9 @@
 {
  "schema": "s1flow/comparison@2",
- "id": "6a2cafd665dc4cf162b595e78120a64e863e6d4f59d74405a8cd39bc8663cc0c",
+ "id": "6fe1b15ddf66a41d496eeecaeb6200a05aa694f0017adb06b458f1264876ccee",
  "task": "gh-ruff-area",
  "source": "GitHub issues of astral-sh/ruff (labels applied by maintainers)",
- "at": "2026-12-07T03:50:35Z",
+ "at": "2026-12-08T00:17:38Z",
  "scope": "dev",
  "question_type": "choice",
  "kind_params": {},
@@ -26,7 +26,7 @@
   "min_recall": null
  },
  "data_digest": "1e8600db174d91adbee77c01f9622fe02a1f7c86764fce5310bad1fd768dcd37",
- "evaluation_contract_digest": "861d7b69b270f92e9d63fd69c200df678032b6e8ed4f03805f201f280334d3d0",
+ "evaluation_contract_digest": "da4bfb7fa8d08f4421b0742580b176a906af6ef823388fa4f727be72bfcf4c95",
  "input_adapter_digest": "09d37363edc69f72e972abcaf1da27a622d78368f8b709faad34b39741229115",
  "binding_digests": {
   "bison@openrouter": "ef3208b021aa69cca9b0d115b4b81cf4a8860fb093b4110ad3afacbfeb69f346",
@@ -60,7 +60,8 @@
   "mammoth@openrouter": "29a83d7a0d080b75242448c38c9ade0d1b9555e9f7095a76d61313f9eb2393cb",
   "mo@vercel": "0632614e7097a191407d919a0c6df4ee44fde613911686d3243bc2a5f3de7e8c",
   "reflex@openrouter": "7df522bbb5e30703b84ea84947444b3e1da725977744a1a757c229272d930856",
-  "span@openrouter": "974544a706ddd435fd51b18ce49c8117e68aea8dea339daecd089394983c61e5"
+  "span@openrouter": "974544a706ddd435fd51b18ce49c8117e68aea8dea339daecd089394983c61e5",
+  "subq-snap-1.2@vercel": "c675f2fe6db8b9e8f1cf067c3b387d0c6329d2f8c9d33804c83f44931d078776"
  },
  "run_digests": {
   "bison@openrouter": "be5cad652557175ff2c3672c08e0f8425e9f07237391af41aea4d0cf8f3b29c5",
@@ -94,7 +95,8 @@
   "mammoth@openrouter": "39ba82ecbe30fbbd8e3b29373e067c39538ec3023b3ff5f183b2460b39052082",
   "mo@vercel": "d2347b8a7de55630e412ab889147590eda955610acf9d67c0a111b3ea052aad3",
   "reflex@openrouter": "15b1ccfe2f806c064c5249d68422d80a61b29fcd4a57b15081acb7cef50772e2",
-  "span@openrouter": "399a1dba877018a98c11213667dbd83ac7b1c94d144813cfd0176f962c1dbf85"
+  "span@openrouter": "399a1dba877018a98c11213667dbd83ac7b1c94d144813cfd0176f962c1dbf85",
+  "subq-snap-1.2@vercel": "dc808746979ab8620d078513a0de71dfd6d63f579e53d6d67826298cdd389ff4"
  },
  "n": 361,
  "metric_definitions": [
@@ -27023,6 +27025,955 @@
       "sure_accuracy": 0.99,
       "accepted": 200,
       "correct": 198,
+      "total": 361
+     },
+     {
+      "min_probability": 1.0,
+      "coverage": 0.0,
+      "sure_accuracy": null,
+      "accepted": 0,
+      "correct": 0,
+      "total": 361
+     }
+    ],
+    "selection_basis": "selected-answer probability",
+    "selection_unavailable": null,
+    "unavailable": null
+   }
+  },
+  {
+   "candidate": "subq-snap-1.2@vercel",
+   "model": "subq-snap-1.2@vercel",
+   "variant": "base",
+   "n": 361,
+   "value": 0.8365650969529086,
+   "interval": [
+    0.7950138504155124,
+    0.8725761772853186
+   ],
+   "rule": {
+    "threshold": null,
+    "min_probability": 0.8617988048103528
+   },
+   "metrics": {
+    "accuracy": {
+     "value": 0.8919667590027701,
+     "interval": [
+      0.8559556786703602,
+      0.9224376731301939
+     ]
+    },
+    "macro_f1": {
+     "value": 0.8885311880301909,
+     "interval": null
+    },
+    "auroc": {
+     "value": 0.9851620498151668,
+     "interval": [
+      0.9765136885208229,
+      0.991268086422534
+     ]
+    },
+    "brier": {
+     "value": 0.15468365505328513,
+     "interval": null
+    },
+    "ece": {
+     "value": 0.04344158195341018,
+     "interval": null
+    },
+    "coverage:0.95": {
+     "value": 0.8365650969529086,
+     "interval": [
+      0.7950138504155124,
+      0.8725761772853186
+     ]
+    },
+    "accepted_accuracy:0.95": {
+     "value": 0.9403973509933775,
+     "interval": null
+    }
+   },
+   "excluded": [],
+   "adoption_blocked": [],
+   "probabilities": true,
+   "failures": {
+    "calls": 361,
+    "failed": 0,
+    "unsupported": 0,
+    "data_errors": 0,
+    "unlabeled": 0,
+    "never_asked": 0,
+    "failed_cases": 0,
+    "refused_cases": 0
+   },
+   "calls": {
+    "latency": {
+     "n": 361,
+     "p50_ms": 198.4,
+     "p90_ms": 258.8,
+     "p95_ms": 273.6,
+     "p99_ms": 340.3799999999994,
+     "max_ms": 426.2,
+     "spread": 1.715624999999997,
+     "retried": 0,
+     "concurrency": [
+      4
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 258.8,
+     "interval": [
+      246.3,
+      269.7
+     ]
+    },
+    "throughput": {
+     "per_min": 1142.4818915828994,
+     "seconds": 18.958724999999998,
+     "calls": 361,
+     "concurrency": 4,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.18486204986149585,
+    "cost_total_usd": 0.0066735200000000005,
+    "cost_source": "billed",
+    "cost_unknown": 0,
+    "price": null
+   },
+   "measurement": {
+    "provider": "gateway",
+    "model_id": "subquadratic/subq-snap-1.2",
+    "distribution": "native",
+    "declared_concurrency": null
+   },
+   "question": {
+    "type": "choice",
+    "instructions": "Which part of Ruff (a Python linter and formatter) does this issue concern?",
+    "criteria": {
+     "linter": "Lint rules, their fixes, suppression comments (noqa), import sorting, docstring checks, diagnostics or preview rules.",
+     "formatter": "The code formatter: how formatted code looks.",
+     "server": "The language server (LSP) and editor integration.",
+     "configuration": "Settings, the command-line interface, or selecting which rules are enabled."
+    }
+   },
+   "charts": {
+    "scope": "dev",
+    "rule": "out-of-fold",
+    "n": 361,
+    "raw_value": 1.0,
+    "cv_value": 0.8365650969529086,
+    "threshold_sweep": [],
+    "distribution": [],
+    "calibration": [],
+    "selection_sweep": [
+     {
+      "min_probability": 0.0,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.01,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.02,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.03,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.04,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.05,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.06,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.07,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.08,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.09,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.1,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.11,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.12,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.13,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.14,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.15,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.16,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.17,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.18,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.19,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.2,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.21,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.22,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.23,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.24,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.25,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.26,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.27,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.28,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.29,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.3,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.31,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.32,
+      "coverage": 1.0,
+      "sure_accuracy": 0.8919667590027701,
+      "accepted": 361,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.33,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.34,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.35000000000000003,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.36,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.37,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.38,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.39,
+      "coverage": 0.997229916897507,
+      "sure_accuracy": 0.8944444444444445,
+      "accepted": 360,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.4,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.41000000000000003,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.42,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.43,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.44,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.45,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.46,
+      "coverage": 0.9944598337950139,
+      "sure_accuracy": 0.8969359331476323,
+      "accepted": 359,
+      "correct": 322,
+      "total": 361
+     },
+     {
+      "min_probability": 0.47000000000000003,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.8966480446927374,
+      "accepted": 358,
+      "correct": 321,
+      "total": 361
+     },
+     {
+      "min_probability": 0.48,
+      "coverage": 0.9916897506925207,
+      "sure_accuracy": 0.8966480446927374,
+      "accepted": 358,
+      "correct": 321,
+      "total": 361
+     },
+     {
+      "min_probability": 0.49,
+      "coverage": 0.9889196675900277,
+      "sure_accuracy": 0.8991596638655462,
+      "accepted": 357,
+      "correct": 321,
+      "total": 361
+     },
+     {
+      "min_probability": 0.5,
+      "coverage": 0.9889196675900277,
+      "sure_accuracy": 0.8991596638655462,
+      "accepted": 357,
+      "correct": 321,
+      "total": 361
+     },
+     {
+      "min_probability": 0.51,
+      "coverage": 0.9889196675900277,
+      "sure_accuracy": 0.8991596638655462,
+      "accepted": 357,
+      "correct": 321,
+      "total": 361
+     },
+     {
+      "min_probability": 0.52,
+      "coverage": 0.9778393351800554,
+      "sure_accuracy": 0.9065155807365439,
+      "accepted": 353,
+      "correct": 320,
+      "total": 361
+     },
+     {
+      "min_probability": 0.53,
+      "coverage": 0.9722991689750693,
+      "sure_accuracy": 0.9088319088319088,
+      "accepted": 351,
+      "correct": 319,
+      "total": 361
+     },
+     {
+      "min_probability": 0.54,
+      "coverage": 0.9722991689750693,
+      "sure_accuracy": 0.9088319088319088,
+      "accepted": 351,
+      "correct": 319,
+      "total": 361
+     },
+     {
+      "min_probability": 0.55,
+      "coverage": 0.9667590027700831,
+      "sure_accuracy": 0.9140401146131805,
+      "accepted": 349,
+      "correct": 319,
+      "total": 361
+     },
+     {
+      "min_probability": 0.56,
+      "coverage": 0.96398891966759,
+      "sure_accuracy": 0.9166666666666666,
+      "accepted": 348,
+      "correct": 319,
+      "total": 361
+     },
+     {
+      "min_probability": 0.5700000000000001,
+      "coverage": 0.961218836565097,
+      "sure_accuracy": 0.9164265129682997,
+      "accepted": 347,
+      "correct": 318,
+      "total": 361
+     },
+     {
+      "min_probability": 0.58,
+      "coverage": 0.9584487534626038,
+      "sure_accuracy": 0.9190751445086706,
+      "accepted": 346,
+      "correct": 318,
+      "total": 361
+     },
+     {
+      "min_probability": 0.59,
+      "coverage": 0.9501385041551247,
+      "sure_accuracy": 0.9183673469387755,
+      "accepted": 343,
+      "correct": 315,
+      "total": 361
+     },
+     {
+      "min_probability": 0.6,
+      "coverage": 0.9445983379501385,
+      "sure_accuracy": 0.9208211143695014,
+      "accepted": 341,
+      "correct": 314,
+      "total": 361
+     },
+     {
+      "min_probability": 0.61,
+      "coverage": 0.9418282548476454,
+      "sure_accuracy": 0.9205882352941176,
+      "accepted": 340,
+      "correct": 313,
+      "total": 361
+     },
+     {
+      "min_probability": 0.62,
+      "coverage": 0.9418282548476454,
+      "sure_accuracy": 0.9205882352941176,
+      "accepted": 340,
+      "correct": 313,
+      "total": 361
+     },
+     {
+      "min_probability": 0.63,
+      "coverage": 0.9418282548476454,
+      "sure_accuracy": 0.9205882352941176,
+      "accepted": 340,
+      "correct": 313,
+      "total": 361
+     },
+     {
+      "min_probability": 0.64,
+      "coverage": 0.9362880886426593,
+      "sure_accuracy": 0.9201183431952663,
+      "accepted": 338,
+      "correct": 311,
+      "total": 361
+     },
+     {
+      "min_probability": 0.65,
+      "coverage": 0.9335180055401662,
+      "sure_accuracy": 0.9228486646884273,
+      "accepted": 337,
+      "correct": 311,
+      "total": 361
+     },
+     {
+      "min_probability": 0.66,
+      "coverage": 0.9335180055401662,
+      "sure_accuracy": 0.9228486646884273,
+      "accepted": 337,
+      "correct": 311,
+      "total": 361
+     },
+     {
+      "min_probability": 0.67,
+      "coverage": 0.9279778393351801,
+      "sure_accuracy": 0.9223880597014925,
+      "accepted": 335,
+      "correct": 309,
+      "total": 361
+     },
+     {
+      "min_probability": 0.68,
+      "coverage": 0.925207756232687,
+      "sure_accuracy": 0.9251497005988024,
+      "accepted": 334,
+      "correct": 309,
+      "total": 361
+     },
+     {
+      "min_probability": 0.6900000000000001,
+      "coverage": 0.925207756232687,
+      "sure_accuracy": 0.9251497005988024,
+      "accepted": 334,
+      "correct": 309,
+      "total": 361
+     },
+     {
+      "min_probability": 0.7000000000000001,
+      "coverage": 0.925207756232687,
+      "sure_accuracy": 0.9251497005988024,
+      "accepted": 334,
+      "correct": 309,
+      "total": 361
+     },
+     {
+      "min_probability": 0.71,
+      "coverage": 0.9141274238227147,
+      "sure_accuracy": 0.9303030303030303,
+      "accepted": 330,
+      "correct": 307,
+      "total": 361
+     },
+     {
+      "min_probability": 0.72,
+      "coverage": 0.9002770083102493,
+      "sure_accuracy": 0.9353846153846154,
+      "accepted": 325,
+      "correct": 304,
+      "total": 361
+     },
+     {
+      "min_probability": 0.73,
+      "coverage": 0.8947368421052632,
+      "sure_accuracy": 0.9380804953560371,
+      "accepted": 323,
+      "correct": 303,
+      "total": 361
+     },
+     {
+      "min_probability": 0.74,
+      "coverage": 0.8919667590027701,
+      "sure_accuracy": 0.937888198757764,
+      "accepted": 322,
+      "correct": 302,
+      "total": 361
+     },
+     {
+      "min_probability": 0.75,
+      "coverage": 0.889196675900277,
+      "sure_accuracy": 0.9376947040498442,
+      "accepted": 321,
+      "correct": 301,
+      "total": 361
+     },
+     {
+      "min_probability": 0.76,
+      "coverage": 0.8864265927977839,
+      "sure_accuracy": 0.9375,
+      "accepted": 320,
+      "correct": 300,
+      "total": 361
+     },
+     {
+      "min_probability": 0.77,
+      "coverage": 0.8864265927977839,
+      "sure_accuracy": 0.9375,
+      "accepted": 320,
+      "correct": 300,
+      "total": 361
+     },
+     {
+      "min_probability": 0.78,
+      "coverage": 0.8808864265927978,
+      "sure_accuracy": 0.9371069182389937,
+      "accepted": 318,
+      "correct": 298,
+      "total": 361
+     },
+     {
+      "min_probability": 0.79,
+      "coverage": 0.8753462603878116,
+      "sure_accuracy": 0.9367088607594937,
+      "accepted": 316,
+      "correct": 296,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8,
+      "coverage": 0.8725761772853186,
+      "sure_accuracy": 0.9365079365079365,
+      "accepted": 315,
+      "correct": 295,
+      "total": 361
+     },
+     {
+      "min_probability": 0.81,
+      "coverage": 0.8698060941828255,
+      "sure_accuracy": 0.9363057324840764,
+      "accepted": 314,
+      "correct": 294,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8200000000000001,
+      "coverage": 0.8614958448753463,
+      "sure_accuracy": 0.9421221864951769,
+      "accepted": 311,
+      "correct": 293,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8300000000000001,
+      "coverage": 0.8476454293628809,
+      "sure_accuracy": 0.9411764705882353,
+      "accepted": 306,
+      "correct": 288,
+      "total": 361
+     },
+     {
+      "min_probability": 0.84,
+      "coverage": 0.8421052631578947,
+      "sure_accuracy": 0.9407894736842105,
+      "accepted": 304,
+      "correct": 286,
+      "total": 361
+     },
+     {
+      "min_probability": 0.85,
+      "coverage": 0.8393351800554016,
+      "sure_accuracy": 0.9438943894389439,
+      "accepted": 303,
+      "correct": 286,
+      "total": 361
+     },
+     {
+      "min_probability": 0.86,
+      "coverage": 0.8310249307479224,
+      "sure_accuracy": 0.95,
+      "accepted": 300,
+      "correct": 285,
+      "total": 361
+     },
+     {
+      "min_probability": 0.8617988048103528,
+      "coverage": 0.8310249307479224,
+      "sure_accuracy": 0.95,
+      "accepted": 300,
+      "correct": 285,
+      "total": 361
+     },
+     {
+      "min_probability": 0.87,
+      "coverage": 0.817174515235457,
+      "sure_accuracy": 0.9491525423728814,
+      "accepted": 295,
+      "correct": 280,
+      "total": 361
+     },
+     {
+      "min_probability": 0.88,
+      "coverage": 0.8116343490304709,
+      "sure_accuracy": 0.9522184300341296,
+      "accepted": 293,
+      "correct": 279,
+      "total": 361
+     },
+     {
+      "min_probability": 0.89,
+      "coverage": 0.8005540166204986,
+      "sure_accuracy": 0.9584775086505191,
+      "accepted": 289,
+      "correct": 277,
+      "total": 361
+     },
+     {
+      "min_probability": 0.9,
+      "coverage": 0.7894736842105263,
+      "sure_accuracy": 0.9578947368421052,
+      "accepted": 285,
+      "correct": 273,
+      "total": 361
+     },
+     {
+      "min_probability": 0.91,
+      "coverage": 0.778393351800554,
+      "sure_accuracy": 0.9572953736654805,
+      "accepted": 281,
+      "correct": 269,
+      "total": 361
+     },
+     {
+      "min_probability": 0.92,
+      "coverage": 0.7562326869806094,
+      "sure_accuracy": 0.967032967032967,
+      "accepted": 273,
+      "correct": 264,
+      "total": 361
+     },
+     {
+      "min_probability": 0.93,
+      "coverage": 0.7479224376731302,
+      "sure_accuracy": 0.9703703703703703,
+      "accepted": 270,
+      "correct": 262,
+      "total": 361
+     },
+     {
+      "min_probability": 0.9400000000000001,
+      "coverage": 0.7451523545706371,
+      "sure_accuracy": 0.9702602230483272,
+      "accepted": 269,
+      "correct": 261,
+      "total": 361
+     },
+     {
+      "min_probability": 0.9500000000000001,
+      "coverage": 0.7451523545706371,
+      "sure_accuracy": 0.9702602230483272,
+      "accepted": 269,
+      "correct": 261,
+      "total": 361
+     },
+     {
+      "min_probability": 0.96,
+      "coverage": 0.7091412742382271,
+      "sure_accuracy": 0.98046875,
+      "accepted": 256,
+      "correct": 251,
+      "total": 361
+     },
+     {
+      "min_probability": 0.97,
+      "coverage": 0.6925207756232687,
+      "sure_accuracy": 0.98,
+      "accepted": 250,
+      "correct": 245,
+      "total": 361
+     },
+     {
+      "min_probability": 0.98,
+      "coverage": 0.6565096952908587,
+      "sure_accuracy": 0.9831223628691983,
+      "accepted": 237,
+      "correct": 233,
+      "total": 361
+     },
+     {
+      "min_probability": 0.99,
+      "coverage": 0.6066481994459834,
+      "sure_accuracy": 0.9863013698630136,
+      "accepted": 219,
+      "correct": 216,
       "total": 361
      },
      {
