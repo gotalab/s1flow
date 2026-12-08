@@ -1,8 +1,8 @@
 # visa-defect
 
-2026-12-07 · 168 labelled dev cases (True 84, False 84) · split: stratified k-fold (no test case among these: CV numbers only) · source: VisA (Amazon, CC BY 4.0), test split: 10 defective and 10 good photos per item, 12 items
+2026-12-08 · 168 labelled dev cases (True 84, False 84) · split: stratified k-fold (no test case among these: CV numbers only) · source: VisA (Amazon, CC BY 4.0), test split: 10 defective and 10 good photos per item, 12 items
 
-gemini-decision@google has the highest recall at 10% false alarms or fewer, 69% [59, 78] (false alarms 9.5%) (API cost $1.25 per 10k, p99 1465ms). Its interval overlaps with joey@openrouter, decision-1.1@openrouter, span@openrouter, bison@openrouter, d1-ultra@openrouter, d1.3-ultra, elephant@openrouter, mo@vercel, reflex@openrouter, groundhog@openrouter, jev:1.14, clef@openrouter, jev, d1.2, d1.2-ultra, decider-1.3@vercel, decider-flash@openrouter, luna@decisions: the objective cannot tell them apart; interval overlap does not establish equivalence. The highest raw accuracy (dev) is gemini-decision@google's, 76% [70, 82].
+gemini-decision@google has the highest recall at 10% false alarms or fewer, 69% [59, 78] (false alarms 9.5%) (API cost $1.25 per 10k, p99 1465ms). Its interval overlaps with joey@openrouter, subq-snap-1.2@vercel, decision-1.1@openrouter, span@openrouter, bison@openrouter, d1-ultra@openrouter, d1.3-ultra, elephant@openrouter, mo@vercel, reflex@openrouter, groundhog@openrouter, jev:1.14, clef@openrouter, jev, d1.2, d1.2-ultra, decider-1.3@vercel, decider-flash@openrouter, luna@decisions: the objective cannot tell them apart; interval overlap does not establish equivalence. The highest raw accuracy (dev) is gemini-decision@google's, 76% [70, 82].
 
 ## Comparison
 
@@ -34,8 +34,9 @@ gemini-decision@google has the highest recall at 10% false alarms or fewer, 69% 
 | mo@vercel | 168 | 67.9% [61, 74] | 0.53 | 0.82 | 0.13 | 0.0% (0/168) | 0/168 |
 | reflex@openrouter | 168 | 63.7% [57, 71] | 0.43 | 0.80 | 0.21 | 0.0% (0/168) | 0/168 |
 | span@openrouter | 168 | 61.9% [55, 69] | 0.42 | 0.83 | 0.28 | 0.0% (0/168) | 0/168 |
+| subq-snap-1.2@vercel | 168 | 63.7% [57, 71] | 0.44 | 0.86 | 0.18 | 0.0% (0/168) | 0/168 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev = jev-1.14.0; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev = jev-1.14.0; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015; subq-snap-1.2@vercel = subquadratic/subq-snap-1.2. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -43,6 +44,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 |---|---|---|---|---|
 | gemini-decision@google = | 69% [59, 78] (false alarms 9.5%) | 80% [74, 85] | 0.41 | met |
 | joey@openrouter = | 68% [57, 78] (false alarms 10.7%) | 79% [72, 85] | 0.24 | met |
+| subq-snap-1.2@vercel = | 64% [53, 74] (false alarms 8.3%) | 78% [72, 84] | 0.23 | met |
 | decision-1.1@openrouter = | 64% [53, 74] (false alarms 9.5%) | 77% [70, 83] | 0.31 | met |
 | span@openrouter = | 64% [53, 74] (false alarms 9.5%) | 77% [71, 83] | 0.09 | met |
 | bison@openrouter = | 58% [47, 68] (false alarms 3.6%) | 77% [71, 83] | 0.32 | met |
@@ -100,10 +102,11 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | mo@vercel | 168 | 639 ms | 1041 ms | 1843 ms | 2008 ms | 2.9 | 0 | 4 | $0.24 | billed |  |
 | reflex@openrouter | 168 | 689 ms | 877 ms | 951 ms | 1159 ms | 1.4 | 0 | 4 | $0.25 | billed |  |
 | span@openrouter | 168 | 650 ms | 879 ms | 1086 ms | 1140 ms | 1.7 | 0 | 4 | $0.04 | billed | ○ |
+| subq-snap-1.2@vercel | 168 | 408 ms | 733 ms | 959 ms | 1045 ms | 2.4 | 0 | 4 | $0.23 | billed |  |
 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev (list price of 2026-10-03), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter, subq-snap-1.2@vercel; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev (list price of 2026-10-03), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
@@ -135,6 +138,7 @@ Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, 
 | mo@vercel | $0.0040 | 31 s (estimated, 168 calls) | 30 min | 4 |
 | reflex@openrouter | $0.0042 | 29 s (estimated, 168 calls) | 29 min | 4 |
 | span@openrouter | $0.0007 | 28 s (estimated, 168 calls) | 28 min | 4 |
+| subq-snap-1.2@vercel | $0.0039 | 19 s (estimated, 168 calls) | 19 min | 4 |
 
 Measured: the wall time of a run that called every case. When every answer came from the cache, estimated as the calls' time summed and divided by the concurrency. The time depends more on the concurrency and the provider's rate limit than on the model.
 
@@ -173,6 +177,7 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | mo@vercel | 67.9% | 76.2% | 35 | 5 | 0.30 | 0.30 |
 | reflex@openrouter | 63.7% | 75.6% | 25 | 16 | 0.15 | 0.15 |
 | span@openrouter | 61.9% | 78.6% | 31 | 5 | 0.10 | 0.10 |
+| subq-snap-1.2@vercel | 63.7% | 78.6% | 32 | 4 | 0.25 | 0.25 |
 
 ## Misses and false alarms by threshold (bison@openrouter)
 
@@ -554,6 +559,21 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | 0.80 | 76 (90%) | 2 (2%) |
 | 0.90 | 79 (94%) | 0 (0%) |
 
+## Misses and false alarms by threshold (subq-snap-1.2@vercel)
+
+| threshold | misses | false alarms |
+|---|---|---|
+| 0.10 | 9 (11%) | 38 (45%) |
+| 0.20 | 27 (32%) | 11 (13%) |
+| 0.25 | 32 (38%) | 4 (5%) |
+| 0.30 | 39 (46%) | 2 (2%) |
+| 0.40 | 50 (60%) | 1 (1%) |
+| 0.50 | 60 (71%) | 1 (1%) |
+| 0.60 | 66 (79%) | 0 (0%) |
+| 0.70 | 69 (82%) | 0 (0%) |
+| 0.80 | 77 (92%) | 0 (0%) |
+| 0.90 | 83 (99%) | 0 (0%) |
+
 ## Wrong at a high probability (0.9 or more)
 
 **bison@openrouter** (3)
@@ -798,6 +818,19 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | macaroni1-anomaly-090 | True | False | 0.97 | macaroni1-anomaly-090 |
 | pcb1-anomaly-072 | True | False | 0.97 | pcb1-anomaly-072 |
 
+**subq-snap-1.2@vercel** (9)
+
+| id | label | answer | probability | case |
+|---|---|---|---|---|
+| capsules-anomaly-075 | True | False | 0.97 | capsules-anomaly-075 |
+| capsules-anomaly-092 | True | False | 0.95 | capsules-anomaly-092 |
+| capsules-anomaly-034 | True | False | 0.94 | capsules-anomaly-034 |
+| pcb3-anomaly-079 | True | False | 0.93 | pcb3-anomaly-079 |
+| capsules-anomaly-089 | True | False | 0.93 | capsules-anomaly-089 |
+| pcb1-anomaly-061 | True | False | 0.92 | pcb1-anomaly-061 |
+| capsules-anomaly-003 | True | False | 0.92 | capsules-anomaly-003 |
+| cashew-anomaly-067 | True | False | 0.92 | cashew-anomaly-067 |
+
 
 ## Wrong, or right under 0.9
 
@@ -827,22 +860,23 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 - mo@vercel: 54 wrong, 69 right under 0.9, of 168
 - reflex@openrouter: 61 wrong, 46 right under 0.9, of 168
 - span@openrouter: 64 wrong, 20 right under 0.9, of 168
+- subq-snap-1.2@vercel: 61 wrong, 60 right under 0.9, of 168
 
 Each one, with the label, the answer, its probability and the three likeliest answers: `unsure_or_wrong` in the JSON beside this file; `cases` there holds each case's state and its rationale.
 
 ## Cases the models disagree on (12 of 102)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev | jev:1.14 | joey@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| pcb1-normal-0730 | False | False (0.88) | False (0.91) | False (0.92) | False (0.85) | False (0.87) | False (0.84) | False (0.90) | False (0.86) | False (0.94) | False (0.89) | False (0.90) | False (0.91) | False (0.92) | False (0.94) | False (0.87) | False (0.71) | False (0.89) | False (0.91) | True (0.56) | True (0.55) | False (0.86) | False (0.90) | False (0.94) | False (0.93) | False (0.96) | False (0.99) | pcb1-normal-0730 |
-| pcb4-normal-0400 | False | False (0.75) | False (0.91) | False (0.88) | False (0.90) | False (0.84) | False (0.70) | False (0.82) | False (0.79) | False (0.87) | False (0.84) | False (0.83) | False (0.77) | False (0.90) | False (0.94) | False (0.86) | False (0.63) | False (0.80) | False (0.89) | True (0.57) | True (0.52) | False (0.87) | False (0.92) | False (0.94) | False (0.91) | False (0.92) | False (0.99) | pcb4-normal-0400 |
-| candle-normal-0552 | False | False (0.90) | False (0.90) | False (0.92) | False (0.93) | False (0.86) | False (0.89) | False (0.91) | False (0.87) | False (0.94) | False (0.89) | False (0.90) | False (0.92) | False (0.92) | False (0.96) | False (0.79) | False (0.73) | False (0.92) | False (0.88) | True (0.53) | False (0.52) | False (0.88) | False (0.92) | False (0.86) | False (0.95) | False (0.95) | False (0.98) | candle-normal-0552 |
-| candle-normal-0985 | False | False (0.91) | False (0.91) | False (0.89) | False (0.93) | False (0.89) | False (0.92) | False (0.95) | False (0.84) | False (0.96) | False (0.91) | False (0.93) | False (0.91) | False (0.94) | False (0.97) | False (0.85) | False (0.79) | False (0.92) | False (0.89) | True (0.51) | True (0.50) | False (0.88) | False (0.89) | False (0.94) | False (0.94) | False (0.96) | False (0.98) | candle-normal-0985 |
-| macaroni2-anomaly-045 | True | False (0.75) | True (0.51) | True (0.82) | True (0.71) | True (0.71) | True (0.59) | False (0.73) | False (0.55) | False (0.80) | False (0.82) | False (0.52) | False (0.78) | True (0.55) | True (0.58) | True (0.69) | False (0.69) | False (0.73) | False (0.88) | True (0.58) | True (0.57) | False (0.72) | True (0.98) | True (0.57) | False (0.59) | False (0.72) | True (0.55) | macaroni2-anomaly-045 |
-| pcb1-anomaly-046 | True | False (0.85) | False (0.91) | False (0.93) | False (0.83) | False (0.76) | False (0.82) | False (0.81) | False (0.75) | False (0.72) | False (0.88) | False (0.74) | False (0.90) | False (0.77) | False (0.91) | False (0.90) | True (0.69) | False (0.87) | False (0.85) | True (0.58) | True (0.62) | False (0.91) | False (0.85) | False (0.92) | False (0.87) | False (0.95) | False (0.98) | pcb1-anomaly-046 |
-| cashew-normal-384 | False | False (0.90) | False (0.92) | False (0.91) | False (0.72) | False (0.87) | False (0.95) | False (0.93) | False (0.96) | False (0.96) | False (0.86) | False (0.93) | False (0.92) | False (0.92) | False (0.90) | False (0.83) | False (0.76) | False (0.92) | False (0.92) | True (0.65) | False (0.54) | False (0.89) | False (0.93) | False (0.91) | False (0.91) | False (0.98) | False (0.97) | cashew-normal-384 |
-| pcb1-anomaly-026 | True | False (0.71) | False (0.94) | False (0.95) | False (0.90) | False (0.77) | False (0.80) | False (0.91) | False (0.78) | False (0.90) | False (0.91) | False (0.87) | False (0.80) | False (0.88) | False (0.93) | False (0.90) | True (0.60) | False (0.88) | False (0.82) | True (0.64) | True (0.58) | False (0.91) | False (0.89) | False (0.92) | False (0.91) | False (0.96) | False (0.98) | pcb1-anomaly-026 |
-| pcb4-normal-0784 | False | False (0.75) | False (0.89) | False (0.90) | False (0.89) | False (0.82) | False (0.74) | False (0.86) | False (0.78) | False (0.91) | False (0.81) | False (0.87) | False (0.82) | False (0.90) | False (0.95) | False (0.79) | False (0.67) | False (0.78) | False (0.82) | True (0.57) | True (0.57) | False (0.87) | False (0.84) | False (0.94) | False (0.93) | False (0.96) | False (0.98) | pcb4-normal-0784 |
-| pcb3-normal-0237 | False | False (0.91) | False (0.89) | False (0.90) | False (0.87) | False (0.76) | False (0.82) | False (0.87) | False (0.79) | False (0.93) | False (0.83) | False (0.88) | False (0.88) | False (0.88) | False (0.97) | False (0.87) | False (0.60) | False (0.87) | False (0.75) | True (0.54) | True (0.52) | False (0.85) | False (0.80) | False (0.93) | False (0.95) | False (0.97) | False (0.98) | pcb3-normal-0237 |
-| pcb1-normal-0725 | False | False (0.88) | False (0.95) | False (0.96) | False (0.90) | False (0.81) | False (0.84) | False (0.89) | False (0.78) | False (0.92) | False (0.90) | False (0.91) | False (0.90) | False (0.88) | False (0.94) | False (0.93) | False (0.68) | False (0.90) | False (0.92) | True (0.65) | True (0.60) | False (0.92) | False (0.92) | False (0.90) | False (0.91) | False (0.97) | False (0.98) | pcb1-normal-0725 |
-| candle-anomaly-083 | True | True (0.78) | True (0.58) | False (0.56) | True (0.82) | True (0.88) | True (0.66) | True (0.69) | True (0.88) | True (0.78) | True (0.64) | True (0.61) | True (0.70) | True (0.71) | True (0.65) | True (0.79) | True (0.94) | True (0.68) | True (0.62) | True (0.93) | True (0.93) | True (0.97) | False (0.59) | True (0.79) | True (0.74) | True (0.76) | True (0.87) | candle-anomaly-083 |
+| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev | jev:1.14 | joey@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | subq-snap-1.2@vercel | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pcb1-normal-0730 | False | False (0.88) | False (0.91) | False (0.92) | False (0.85) | False (0.87) | False (0.84) | False (0.90) | False (0.86) | False (0.94) | False (0.89) | False (0.90) | False (0.91) | False (0.92) | False (0.94) | False (0.87) | False (0.71) | False (0.89) | False (0.91) | True (0.56) | True (0.55) | False (0.86) | False (0.90) | False (0.94) | False (0.93) | False (0.96) | False (0.99) | False (0.92) | pcb1-normal-0730 |
+| pcb4-normal-0400 | False | False (0.75) | False (0.91) | False (0.88) | False (0.90) | False (0.84) | False (0.70) | False (0.82) | False (0.79) | False (0.87) | False (0.84) | False (0.83) | False (0.77) | False (0.90) | False (0.94) | False (0.86) | False (0.63) | False (0.80) | False (0.89) | True (0.57) | True (0.52) | False (0.87) | False (0.92) | False (0.94) | False (0.91) | False (0.92) | False (0.99) | False (0.81) | pcb4-normal-0400 |
+| candle-normal-0552 | False | False (0.90) | False (0.90) | False (0.92) | False (0.93) | False (0.86) | False (0.89) | False (0.91) | False (0.87) | False (0.94) | False (0.89) | False (0.90) | False (0.92) | False (0.92) | False (0.96) | False (0.79) | False (0.73) | False (0.92) | False (0.88) | True (0.53) | False (0.52) | False (0.88) | False (0.92) | False (0.86) | False (0.95) | False (0.95) | False (0.98) | False (0.93) | candle-normal-0552 |
+| candle-normal-0985 | False | False (0.91) | False (0.91) | False (0.89) | False (0.93) | False (0.89) | False (0.92) | False (0.95) | False (0.84) | False (0.96) | False (0.91) | False (0.93) | False (0.91) | False (0.94) | False (0.97) | False (0.85) | False (0.79) | False (0.92) | False (0.89) | True (0.51) | True (0.50) | False (0.88) | False (0.89) | False (0.94) | False (0.94) | False (0.96) | False (0.98) | False (0.95) | candle-normal-0985 |
+| macaroni2-anomaly-045 | True | False (0.75) | True (0.51) | True (0.82) | True (0.71) | True (0.71) | True (0.59) | False (0.73) | False (0.55) | False (0.80) | False (0.82) | False (0.52) | False (0.78) | True (0.55) | True (0.58) | True (0.69) | False (0.69) | False (0.73) | False (0.88) | True (0.58) | True (0.57) | False (0.72) | True (0.98) | True (0.57) | False (0.59) | False (0.72) | True (0.55) | False (0.52) | macaroni2-anomaly-045 |
+| pcb1-anomaly-046 | True | False (0.85) | False (0.91) | False (0.93) | False (0.83) | False (0.76) | False (0.82) | False (0.81) | False (0.75) | False (0.72) | False (0.88) | False (0.74) | False (0.90) | False (0.77) | False (0.91) | False (0.90) | True (0.69) | False (0.87) | False (0.85) | True (0.58) | True (0.62) | False (0.91) | False (0.85) | False (0.92) | False (0.87) | False (0.95) | False (0.98) | False (0.84) | pcb1-anomaly-046 |
+| cashew-normal-384 | False | False (0.90) | False (0.92) | False (0.91) | False (0.72) | False (0.87) | False (0.95) | False (0.93) | False (0.96) | False (0.96) | False (0.86) | False (0.93) | False (0.92) | False (0.92) | False (0.90) | False (0.83) | False (0.76) | False (0.92) | False (0.92) | True (0.65) | False (0.54) | False (0.89) | False (0.93) | False (0.91) | False (0.91) | False (0.98) | False (0.97) | False (0.96) | cashew-normal-384 |
+| pcb1-anomaly-026 | True | False (0.71) | False (0.94) | False (0.95) | False (0.90) | False (0.77) | False (0.80) | False (0.91) | False (0.78) | False (0.90) | False (0.91) | False (0.87) | False (0.80) | False (0.88) | False (0.93) | False (0.90) | True (0.60) | False (0.88) | False (0.82) | True (0.64) | True (0.58) | False (0.91) | False (0.89) | False (0.92) | False (0.91) | False (0.96) | False (0.98) | False (0.91) | pcb1-anomaly-026 |
+| pcb4-normal-0784 | False | False (0.75) | False (0.89) | False (0.90) | False (0.89) | False (0.82) | False (0.74) | False (0.86) | False (0.78) | False (0.91) | False (0.81) | False (0.87) | False (0.82) | False (0.90) | False (0.95) | False (0.79) | False (0.67) | False (0.78) | False (0.82) | True (0.57) | True (0.57) | False (0.87) | False (0.84) | False (0.94) | False (0.93) | False (0.96) | False (0.98) | False (0.91) | pcb4-normal-0784 |
+| pcb3-normal-0237 | False | False (0.91) | False (0.89) | False (0.90) | False (0.87) | False (0.76) | False (0.82) | False (0.87) | False (0.79) | False (0.93) | False (0.83) | False (0.88) | False (0.88) | False (0.88) | False (0.97) | False (0.87) | False (0.60) | False (0.87) | False (0.75) | True (0.54) | True (0.52) | False (0.85) | False (0.80) | False (0.93) | False (0.95) | False (0.97) | False (0.98) | False (0.93) | pcb3-normal-0237 |
+| pcb1-normal-0725 | False | False (0.88) | False (0.95) | False (0.96) | False (0.90) | False (0.81) | False (0.84) | False (0.89) | False (0.78) | False (0.92) | False (0.90) | False (0.91) | False (0.90) | False (0.88) | False (0.94) | False (0.93) | False (0.68) | False (0.90) | False (0.92) | True (0.65) | True (0.60) | False (0.92) | False (0.92) | False (0.90) | False (0.91) | False (0.97) | False (0.98) | False (0.91) | pcb1-normal-0725 |
+| candle-anomaly-083 | True | True (0.78) | True (0.58) | False (0.56) | True (0.82) | True (0.88) | True (0.66) | True (0.69) | True (0.88) | True (0.78) | True (0.64) | True (0.61) | True (0.70) | True (0.71) | True (0.65) | True (0.79) | True (0.94) | True (0.68) | True (0.62) | True (0.93) | True (0.93) | True (0.97) | False (0.59) | True (0.79) | True (0.74) | True (0.76) | True (0.87) | True (0.82) | candle-anomaly-083 |
