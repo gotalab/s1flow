@@ -3,24 +3,24 @@
 import pytest
 from conftest import attach, make_project
 
-from s1flow.client import Boolean
+from s1flow.client import Boolean, Choice
 from s1flow.client.identity import state_digest
 from s1flow.core.errors import DataError
 from s1flow.eval import Task, feedback
 from s1flow.eval.candidate import Candidate
 from s1flow.eval.evaluation import Evaluation, Failures, ObjectiveScore
-from s1flow.eval.objectives.declare import Accuracy, ExpectedLoss
+from s1flow.eval.objectives.declare import AUROC, Accuracy, ExpectedLoss
 from s1flow.eval.policy import EvaluatedPolicy, Evidence, Selection
 from s1flow.policies import DecisionRule, PolicySpec
 from s1flow.policies.file import asked
 from s1flow.policies.log import AnsweredLog, Decision, FeedbackLog
 
 
-def task_at(tmp_path):
+def task_at(tmp_path, question=Boolean(instructions="Yes?")):
     project = make_project(tmp_path)
     (tmp_path / "cases.json").write_text("[]")
     return attach(Task(id="toy", cases="cases.json", state=lambda row: row, label=lambda row: row.get("label"),
-                       question=Boolean(instructions="Yes?"), objective=Accuracy(), dir=tmp_path), project)
+                       question=question, objective=Accuracy(), dir=tmp_path), project)
 
 
 def answer(id, *, at="2026-10-24T00:00:00Z", state=None, state_hash=None, policy_digest="policy", execution="exec"):
@@ -72,8 +72,8 @@ def test_wrong_retained_input_is_never_added(tmp_path):
     assert feedback.cases(task, logs) == [] and logs.issues.invalid_state == 1
 
 
-def adopted(task, objective):
-    spec = PolicySpec(task="toy", version=1, connection="m", model_id="model", questions={"q": asked(task.question, DecisionRule(threshold=0.5))})
+def adopted(task, objective, rule=DecisionRule(threshold=0.5)):
+    spec = PolicySpec(task="toy", version=1, connection="m", model_id="model", questions={"q": asked(task.question, rule)})
     evaluation = Evaluation(candidate=Candidate(model="m"), answered_by="model", answered_by_all=["model"], answered_ids=[str(i) for i in range(20)], n=20,
                             probabilities=True, failures=Failures(calls=20, failed=0, unsupported=0, data_errors=0, unlabeled=0, never_asked=0, failed_cases=0, refused_cases=0),
                             objective=ObjectiveScore(objective=objective, value=0, interval=(0, 1)))
@@ -121,6 +121,17 @@ def test_custom_objective_hash_change_does_not_reuse_old_measure(tmp_path):
                          feedback=[label("one", policy_digest=policy.spec.digest)])
     prod = feedback.production(task, feedback.cases(task, logs), [])[0]
     assert prod.objective.value is None and prod.below is None and "custom objective code" in prod.comparison_reason
+
+
+def test_a_choice_adopted_under_auroc_is_shown_without_a_comparison(tmp_path):
+    # A choice is measured by AURC now; a policy adopted under AUROC before that is reported, not compared.
+    task = task_at(tmp_path, Choice(instructions="Which?", criteria={"a": None, "b": None}))
+    policy = adopted(task, AUROC(), DecisionRule())
+    logs = feedback.Logs(answered=[answer("one", policy_digest=policy.spec.digest)],
+                         feedback=[label("one", "a", policy_digest=policy.spec.digest)])
+    prod = feedback.production(task, feedback.cases(task, logs), [])[0]
+    assert prod.primary == AUROC() and prod.objective.value is None and prod.below is None
+    assert prod.comparison_reason == "adopted objective auroc is no longer measured on a choice question"
 
 
 def test_new_cases_use_decision_id_and_exact_events_deduplicate(tmp_path):
