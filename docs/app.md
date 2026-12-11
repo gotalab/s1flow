@@ -16,7 +16,7 @@ uv add s1flow   # or: pip install s1flow
 Use the same s1flow version everywhere a policy or a log is written and read: where policies are adopted, in the app
 that runs them, and in the CI or script that runs `feedback measure`. Policy files and log lines reject fields they
 don't know, so an app on an older s1flow may refuse a policy that a newer one wrote, and `feedback measure` on an older
-s1flow stops at a log line from a newer app. Pin the version (`s1flow==0.1.0a7`) and upgrade them together.
+s1flow stops at a log line from a newer app. Pin the version (`s1flow==0.1.0a8`) and upgrade them together.
 
 ## Your first decision
 

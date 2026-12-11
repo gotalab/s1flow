@@ -108,7 +108,7 @@ answers, refuses or fails.
 
 ## GitHub Actions
 
-`gotalab/s1flow/decide@v0.1.0a7` answers one case. Required inputs: `policy`, `state`, `connections`. Optional:
+`gotalab/s1flow/decide@v0.1.0a8` answers one case. Required inputs: `policy`, `state`, `connections`. Optional:
 `case-id`, `timeout`, `log`, `keep-state`, `path`, `working-directory`, `package`. Outputs: `answer`, `probability`,
 `below_min_probability`, `decision_id`, `policy`. It installs s1flow in the workflow when the repository does not
 list it. Keys stay in repository secrets. A failed step has no decision to record, so `continue-on-error` leaves
@@ -140,7 +140,7 @@ jobs:
             echo 'S1FLOW_EOF'
           } >> "$GITHUB_OUTPUT"
       - id: s1
-        uses: gotalab/s1flow/decide@v0.1.0a7
+        uses: gotalab/s1flow/decide@v0.1.0a8
         continue-on-error: true
         with:
           working-directory: s1flow

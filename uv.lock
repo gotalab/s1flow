@@ -2776,7 +2776,7 @@ wheels = [
 
 [[package]]
 name = "s1flow"
-version = "0.1.0a7"
+version = "0.1.0a8"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },

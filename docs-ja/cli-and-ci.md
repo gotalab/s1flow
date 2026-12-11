@@ -77,7 +77,7 @@ Skill は[はじめる](get-started.md#add-the-skill-to-your-coding-agent)のと
                 echo 'S1FLOW_EOF'
               } >> "$GITHUB_OUTPUT"
           - id: s1
-            uses: gotalab/s1flow/decide@v0.1.0a7
+            uses: gotalab/s1flow/decide@v0.1.0a8
             with:
               working-directory: s1flow
               policy: gh-myrepo-bug@v1      # the task and version the file holds
@@ -101,7 +101,7 @@ Skill は[はじめる](get-started.md#add-the-skill-to-your-coding-agent)のと
 
 ```yaml
       - id: s1
-        uses: gotalab/s1flow/decide@v0.1.0a7
+        uses: gotalab/s1flow/decide@v0.1.0a8
         with:
           working-directory: s1flow
           policy: gh-myrepo-bug                   # the task's current version
