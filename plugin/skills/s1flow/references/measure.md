@@ -7,13 +7,15 @@ or ships anything.
 
 ```bash
 s1flow run <task> --models <model[:version][/variant]>,...   # runs/<task>/<variant>/<model[:version]>.jsonl
-s1flow run <task> --models a,b --fresh --concurrency N       # call again, to measure latency alike
+s1flow run <task> --models a,b --fresh                       # call again: time the latency sample again
 ```
 
 The first `run` on a task writes `tasks/<task>/split.json` (the held-out test share); it is the only command that
 writes it. Commit it with `task.py`. A candidate is `model[:version][/variant]` (`base` is omitted). A candidate
 not asked every case is left out of the ranking. Answers are cached; `--fresh` asks every candidate again, so
-say what it will spend before suggesting it.
+say what it will spend before suggesting it. `run` first times a latency sample (30 labelled dev cases, one call at
+a time, candidate after candidate), then asks the rest with every candidate side by side at its own concurrency
+(`--concurrency N` for all); latency in reports comes from the sample alone.
 
 ## Report
 
@@ -41,8 +43,8 @@ held-out test share and never marks a pick. Text, JSON and the chart page read t
   name, unordered.
 - Scores use every labelled case the model answered or refused. A refused or unsupported case counts as no answer:
   wrong for accuracy, not accepted for coverage. `refused` beside `n` is the share of the scored cases it refused.
-- Latency compares only between candidates run at one concurrency; otherwise `report` says
-  so and how to run them again.
+- Latency compares only between candidates timed alike (the latency sample, one call at a time); a latency not
+  timed alone is not read, and the next `run` times that sample case again (one call each, not a full `--fresh`).
 
 ### Showing tied candidates
 
@@ -88,8 +90,8 @@ adopted in a merged pull request. Who starts this loop (a schedule, the person) 
    id = "typesafe/jev-1.15"
    ```
 
-4. **Run** `s1flow run <task> --models <model>:<version>` on every case. To compare latency with current, run
-   both with `--fresh --concurrency N` (current's calls add to the cost).
+4. **Run** `s1flow run <task> --models <model>:<version>` on every case. To compare latency with current timed
+   at the same time, run both with `--fresh` (current's calls add to the cost).
 5. **Read `s1flow report <task>`** and show it as above. If the person picks it, go to `ship.md`.
 
 Keep a version that loses or ties in `versions`, with a comment on how it did, so the next loop sees it was tried.

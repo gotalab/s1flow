@@ -12,6 +12,15 @@
 
 ### Changed
 
+- `s1flow run` times a latency sample first, 30 labelled development cases asked one call at a time and one
+  candidate after another, then collects the other answers with every candidate side by side, each at its model's
+  concurrency (`--concurrency N` for all). Only the sample's calls record a latency, and reports read latency from
+  them alone, so every candidate is timed alike and collecting faster doesn't change it. Before, `--concurrency` ran
+  the candidates one after another to keep latency comparable, so re-asking many models took as long as asking each
+  in turn. Changing a model's concurrency no longer drops its timings. Candidates that call the same model share its
+  concurrency. The report's time estimate is the sample's mean latency times the calls, over the concurrency the
+  answers were collected at. Latency in run files written before this change was not timed alone, so reports show
+  none until the next `s1flow run` times the sample again: about 30 calls per candidate, the rest from the cache.
 - s1flow runs on Python 3.11 and later, not only 3.13: an app on 3.11 or 3.12 can install it and call its policy.
   On 3.11 the `eval` extra takes numpy 2.4 and scipy 1.17, the newest releases that support it.
   A policy reads an answer the same on every supported Python: choice and score probabilities are added with
