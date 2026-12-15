@@ -12,6 +12,10 @@
 
 ### Changed
 
+- s1flow runs on Python 3.11 and later, not only 3.13: an app on 3.11 or 3.12 can install it and call its policy.
+  On 3.11 the `eval` extra takes numpy 2.4 and scipy 1.17, the newest releases that support it.
+  A policy reads an answer the same on every supported Python: choice and score probabilities are added with
+  `math.fsum`, since `sum()` of floats rounds differently before 3.12 and moved a level or the min probability at an edge.
 - A policy's `decide` and `adecide` (and so `s1flow decide --policy` and the decide Action) give up after 30
   seconds by default, retries included, and raise `TimedOut`. Before, without `timeout=`, a provider that accepted
   the connection and never answered held a decision for about four minutes (four 60-second attempts). Pass
@@ -27,7 +31,7 @@
   API key as a secret, and a workflow that writes the case as JSON and calls the decide Action with `path`.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
-- `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
+- `s1flow init`'s line-up has Liquid's `d1.3-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
   Vercel AI Gateway no longer serves; OpenRouter lists both at the same price. The bench's `default` runs `d1.2` in place of `d1.1@openrouter`,
   which OpenRouter no longer serves (every call answered 404).
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
@@ -36,6 +40,9 @@
 
 ### Fixed
 
+- A policy decision's time limit holds even when httpx swallows the cancellation (it can when the limit lands while
+  it releases a connection): `decide` raises `TimedOut` at the limit instead of returning the answer whenever it
+  arrives. With a 1 ms limit against Google's API, 6 of 36 calls answered past it before; none do now.
 - The `s1flow.decide` OpenTelemetry span opens before the model call and closes after it, so its length is the
   decision's and the provider's HTTP span (when the app instruments httpx) sits under it. A failed call sets its
   status to `ERROR` and records the exception. Before, the span was made after the call (about 0 ms) and a failure

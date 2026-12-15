@@ -3,9 +3,9 @@
  "task": "helpsteer2-helpfulness",
  "variant": "base",
  "scope": "dev",
- "at": "2026-12-07T03:51:16Z",
+ "at": "2026-12-08T00:18:17Z",
  "data_digest": "18b53cc7f5c7dbc67a206b00a97a3685014eb944ddea1731126e08c283dd3091",
- "evaluation_contract_digest": "dec80f9c48fe2af442ec79dd3d83843d6c15ce0e95f13488d59983c8885d4afe",
+ "evaluation_contract_digest": "784666ed3e91d9e7aadbdb9413598856114976e174e8fca930b6a942427b5f74",
  "input_adapter_digest": "fa636f02cd8d0e7334e00c03d7e6fe20af0aef6644b71e9799ecc8dbbd53c5f1",
  "evaluations": [
   {
@@ -10900,6 +10900,389 @@
     },
     "cost_per_10k_usd": 0.06320761904761905,
     "cost_total_usd": 0.00132736,
+    "cost_source": "billed",
+    "cost_unknown": 0,
+    "price": null
+   }
+  },
+  {
+   "candidate": {
+    "model": "subq-snap-1.2@vercel",
+    "variant": "base"
+   },
+   "answered_by": "subquadratic/subq-snap-1.2",
+   "answered_by_all": [
+    "subquadratic/subq-snap-1.2"
+   ],
+   "answered_ids": [
+    "val-1",
+    "val-1000",
+    "val-1011",
+    "val-1030",
+    "val-104",
+    "val-107",
+    "val-111",
+    "val-125",
+    "val-127",
+    "val-128",
+    "val-13",
+    "val-130",
+    "val-136",
+    "val-139",
+    "val-14",
+    "val-160",
+    "val-169",
+    "val-17",
+    "val-174",
+    "val-188",
+    "val-189",
+    "val-190",
+    "val-192",
+    "val-198",
+    "val-209",
+    "val-219",
+    "val-224",
+    "val-229",
+    "val-230",
+    "val-239",
+    "val-24",
+    "val-241",
+    "val-25",
+    "val-255",
+    "val-260",
+    "val-27",
+    "val-270",
+    "val-272",
+    "val-277",
+    "val-282",
+    "val-287",
+    "val-292",
+    "val-298",
+    "val-302",
+    "val-317",
+    "val-323",
+    "val-328",
+    "val-33",
+    "val-333",
+    "val-334",
+    "val-340",
+    "val-341",
+    "val-345",
+    "val-349",
+    "val-354",
+    "val-358",
+    "val-36",
+    "val-372",
+    "val-374",
+    "val-386",
+    "val-388",
+    "val-391",
+    "val-393",
+    "val-398",
+    "val-399",
+    "val-401",
+    "val-408",
+    "val-414",
+    "val-422",
+    "val-425",
+    "val-430",
+    "val-432",
+    "val-437",
+    "val-439",
+    "val-455",
+    "val-458",
+    "val-459",
+    "val-462",
+    "val-466",
+    "val-467",
+    "val-474",
+    "val-48",
+    "val-480",
+    "val-481",
+    "val-483",
+    "val-485",
+    "val-487",
+    "val-489",
+    "val-492",
+    "val-494",
+    "val-502",
+    "val-507",
+    "val-508",
+    "val-510",
+    "val-517",
+    "val-519",
+    "val-52",
+    "val-522",
+    "val-530",
+    "val-535",
+    "val-538",
+    "val-539",
+    "val-546",
+    "val-549",
+    "val-554",
+    "val-56",
+    "val-563",
+    "val-564",
+    "val-568",
+    "val-577",
+    "val-579",
+    "val-584",
+    "val-590",
+    "val-597",
+    "val-605",
+    "val-606",
+    "val-611",
+    "val-614",
+    "val-615",
+    "val-62",
+    "val-621",
+    "val-631",
+    "val-632",
+    "val-636",
+    "val-638",
+    "val-640",
+    "val-643",
+    "val-644",
+    "val-646",
+    "val-65",
+    "val-654",
+    "val-663",
+    "val-674",
+    "val-677",
+    "val-68",
+    "val-682",
+    "val-684",
+    "val-686",
+    "val-688",
+    "val-695",
+    "val-696",
+    "val-698",
+    "val-70",
+    "val-700",
+    "val-701",
+    "val-702",
+    "val-705",
+    "val-713",
+    "val-717",
+    "val-729",
+    "val-730",
+    "val-732",
+    "val-735",
+    "val-743",
+    "val-745",
+    "val-746",
+    "val-749",
+    "val-754",
+    "val-759",
+    "val-763",
+    "val-766",
+    "val-774",
+    "val-777",
+    "val-779",
+    "val-783",
+    "val-788",
+    "val-791",
+    "val-793",
+    "val-797",
+    "val-807",
+    "val-810",
+    "val-819",
+    "val-82",
+    "val-820",
+    "val-821",
+    "val-823",
+    "val-824",
+    "val-825",
+    "val-826",
+    "val-831",
+    "val-841",
+    "val-860",
+    "val-861",
+    "val-862",
+    "val-87",
+    "val-876",
+    "val-880",
+    "val-888",
+    "val-89",
+    "val-890",
+    "val-891",
+    "val-896",
+    "val-897",
+    "val-919",
+    "val-925",
+    "val-931",
+    "val-935",
+    "val-940",
+    "val-942",
+    "val-953",
+    "val-957",
+    "val-967",
+    "val-968",
+    "val-970",
+    "val-983",
+    "val-987",
+    "val-989",
+    "val-991",
+    "val-992",
+    "val-998"
+   ],
+   "n": 210,
+   "probabilities": true,
+   "failures": {
+    "calls": 210,
+    "failed": 0,
+    "unsupported": 0,
+    "data_errors": 0,
+    "unlabeled": 0,
+    "never_asked": 0,
+    "failed_cases": 0,
+    "refused_cases": 0
+   },
+   "split": "stratified k-fold (no test case among these: CV numbers only)",
+   "split_method": "stratified-kfold",
+   "accuracy": {
+    "value": 0.36666666666666664,
+    "interval": [
+     0.3047619047619048,
+     0.4380952380952381
+    ]
+   },
+   "measures": {
+    "mae": {
+     "value": 0.832193228309942,
+     "interval": null
+    },
+    "qwk": {
+     "value": 0.6344238975817923,
+     "interval": null
+    }
+   },
+   "auroc": {
+    "value": 0.8578042328042328,
+    "interval": [
+     0.8219345166192383,
+     0.8891073979363873
+    ]
+   },
+   "brier": 0.1400568418473701,
+   "ece": 0.17185570889967344,
+   "selective": [
+    {
+     "target_accuracy": 0.95,
+     "coverage": {
+      "value": 0.004761904761904762,
+      "interval": [
+       0.0,
+       0.014285714285714285
+      ]
+     },
+     "accuracy": 0.0,
+     "n": 1,
+     "errors": 1,
+     "lower": 0.0,
+     "labels_needed": null,
+     "min_probability": 0.9462271268850689
+    }
+   ],
+   "error_loss_threshold": null,
+   "floors": [],
+   "sweep": null,
+   "objective": {
+    "objective": {
+     "name": "mae",
+     "params": {},
+     "direction": "min",
+     "sets": null,
+     "unit": "number",
+     "label": "MAE (levels)",
+     "code_sha256": null
+    },
+    "value": 0.832193228309942,
+    "interval": [
+     0.7466058431200927,
+     0.9173328519766039
+    ],
+    "rule": null,
+    "constraint": null
+   },
+   "tiebreak": [
+    {
+     "objective": {
+      "name": "qwk",
+      "params": {},
+      "direction": "max",
+      "sets": null,
+      "unit": "number",
+      "label": "QWK",
+      "code_sha256": null
+     },
+     "value": 0.6344238975817923,
+     "interval": [
+      0.5522632870050591,
+      0.7077723413201852
+     ],
+     "rule": null,
+     "constraint": null
+    },
+    {
+     "objective": {
+      "name": "accuracy",
+      "params": {},
+      "direction": "max",
+      "sets": null,
+      "unit": "share",
+      "label": "accuracy (all)",
+      "code_sha256": null
+     },
+     "value": 0.36666666666666664,
+     "interval": [
+      0.3047619047619048,
+      0.4380952380952381
+     ],
+     "rule": null,
+     "constraint": null
+    }
+   ],
+   "test": null,
+   "high_confidence_errors": [
+    {
+     "id": "val-777",
+     "label": "3",
+     "predicted": "4",
+     "probability": 0.946223184127755
+    }
+   ],
+   "calls": {
+    "latency": {
+     "n": 210,
+     "p50_ms": 181.95,
+     "p90_ms": 214.20999999999998,
+     "p95_ms": 243.6949999999999,
+     "p99_ms": 320.8619999999999,
+     "max_ms": 325.5,
+     "spread": 1.7634624896949707,
+     "retried": 0,
+     "concurrency": [
+      4
+     ],
+     "concurrency_unknown": 0
+    },
+    "case_latency_p90_ms": {
+     "value": 214.20999999999998,
+     "interval": [
+      204.46924999999996,
+      225.73
+     ]
+    },
+    "throughput": {
+     "per_min": 1263.5664162097519,
+     "seconds": 9.971775000000001,
+     "calls": 210,
+     "concurrency": 4,
+     "measured": false
+    },
+    "cost_per_10k_usd": 0.24842285714285714,
+    "cost_total_usd": 0.00521688,
     "cost_source": "billed",
     "cost_unknown": 0,
     "price": null
@@ -131867,6 +132250,4376 @@
      ]
     ]
    }
+  ],
+  "subq-snap-1.2@vercel": [
+   {
+    "id": "val-1",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.444,
+    "top": [
+     [
+      "3",
+      0.444
+     ],
+     [
+      "2",
+      0.286
+     ],
+     [
+      "4",
+      0.212
+     ]
+    ]
+   },
+   {
+    "id": "val-13",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.874,
+    "top": [
+     [
+      "4",
+      0.874
+     ],
+     [
+      "3",
+      0.119
+     ],
+     [
+      "2",
+      0.005
+     ]
+    ]
+   },
+   {
+    "id": "val-14",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.601,
+    "top": [
+     [
+      "4",
+      0.601
+     ],
+     [
+      "3",
+      0.373
+     ],
+     [
+      "2",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "val-17",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.674,
+    "top": [
+     [
+      "2",
+      0.674
+     ],
+     [
+      "3",
+      0.229
+     ],
+     [
+      "4",
+      0.048
+     ]
+    ]
+   },
+   {
+    "id": "val-24",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.448,
+    "top": [
+     [
+      "1",
+      0.448
+     ],
+     [
+      "0",
+      0.377
+     ],
+     [
+      "2",
+      0.128
+     ]
+    ]
+   },
+   {
+    "id": "val-25",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.289,
+    "top": [
+     [
+      "1",
+      0.3
+     ],
+     [
+      "2",
+      0.289
+     ],
+     [
+      "3",
+      0.172
+     ]
+    ]
+   },
+   {
+    "id": "val-27",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.404,
+    "top": [
+     [
+      "3",
+      0.404
+     ],
+     [
+      "2",
+      0.326
+     ],
+     [
+      "4",
+      0.131
+     ]
+    ]
+   },
+   {
+    "id": "val-33",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.452,
+    "top": [
+     [
+      "3",
+      0.452
+     ],
+     [
+      "2",
+      0.366
+     ],
+     [
+      "4",
+      0.115
+     ]
+    ]
+   },
+   {
+    "id": "val-36",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.753,
+    "top": [
+     [
+      "4",
+      0.753
+     ],
+     [
+      "3",
+      0.234
+     ],
+     [
+      "2",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "val-48",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.568,
+    "top": [
+     [
+      "4",
+      0.568
+     ],
+     [
+      "3",
+      0.41
+     ],
+     [
+      "2",
+      0.016
+     ]
+    ]
+   },
+   {
+    "id": "val-52",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.493,
+    "top": [
+     [
+      "3",
+      0.493
+     ],
+     [
+      "4",
+      0.23
+     ],
+     [
+      "2",
+      0.225
+     ]
+    ]
+   },
+   {
+    "id": "val-56",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.457,
+    "top": [
+     [
+      "3",
+      0.457
+     ],
+     [
+      "4",
+      0.405
+     ],
+     [
+      "2",
+      0.094
+     ]
+    ]
+   },
+   {
+    "id": "val-62",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.346,
+    "top": [
+     [
+      "2",
+      0.357
+     ],
+     [
+      "1",
+      0.346
+     ],
+     [
+      "0",
+      0.165
+     ]
+    ]
+   },
+   {
+    "id": "val-65",
+    "label": "0",
+    "answer": "3",
+    "right": false,
+    "probability": 0.236,
+    "top": [
+     [
+      "4",
+      0.352
+     ],
+     [
+      "3",
+      0.236
+     ],
+     [
+      "2",
+      0.156
+     ]
+    ]
+   },
+   {
+    "id": "val-68",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.528,
+    "top": [
+     [
+      "3",
+      0.528
+     ],
+     [
+      "4",
+      0.339
+     ],
+     [
+      "2",
+      0.103
+     ]
+    ]
+   },
+   {
+    "id": "val-70",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.493,
+    "top": [
+     [
+      "2",
+      0.493
+     ],
+     [
+      "3",
+      0.291
+     ],
+     [
+      "1",
+      0.123
+     ]
+    ]
+   },
+   {
+    "id": "val-82",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.387,
+    "top": [
+     [
+      "4",
+      0.536
+     ],
+     [
+      "3",
+      0.387
+     ],
+     [
+      "2",
+      0.062
+     ]
+    ]
+   },
+   {
+    "id": "val-87",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.454,
+    "top": [
+     [
+      "2",
+      0.454
+     ],
+     [
+      "1",
+      0.345
+     ],
+     [
+      "0",
+      0.102
+     ]
+    ]
+   },
+   {
+    "id": "val-89",
+    "label": "0",
+    "answer": "2",
+    "right": false,
+    "probability": 0.222,
+    "top": [
+     [
+      "1",
+      0.233
+     ],
+     [
+      "0",
+      0.232
+     ],
+     [
+      "2",
+      0.222
+     ]
+    ]
+   },
+   {
+    "id": "val-104",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.439,
+    "top": [
+     [
+      "1",
+      0.439
+     ],
+     [
+      "2",
+      0.217
+     ],
+     [
+      "0",
+      0.185
+     ]
+    ]
+   },
+   {
+    "id": "val-107",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.744,
+    "top": [
+     [
+      "4",
+      0.744
+     ],
+     [
+      "3",
+      0.244
+     ],
+     [
+      "2",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": "val-111",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.455,
+    "top": [
+     [
+      "3",
+      0.455
+     ],
+     [
+      "4",
+      0.261
+     ],
+     [
+      "2",
+      0.184
+     ]
+    ]
+   },
+   {
+    "id": "val-125",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.531,
+    "top": [
+     [
+      "3",
+      0.531
+     ],
+     [
+      "4",
+      0.409
+     ],
+     [
+      "2",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "val-127",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.357,
+    "top": [
+     [
+      "4",
+      0.568
+     ],
+     [
+      "3",
+      0.357
+     ],
+     [
+      "2",
+      0.041
+     ]
+    ]
+   },
+   {
+    "id": "val-128",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.525,
+    "top": [
+     [
+      "2",
+      0.525
+     ],
+     [
+      "1",
+      0.333
+     ],
+     [
+      "3",
+      0.076
+     ]
+    ]
+   },
+   {
+    "id": "val-130",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.387,
+    "top": [
+     [
+      "4",
+      0.542
+     ],
+     [
+      "3",
+      0.387
+     ],
+     [
+      "2",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "val-136",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.677,
+    "top": [
+     [
+      "2",
+      0.677
+     ],
+     [
+      "3",
+      0.185
+     ],
+     [
+      "1",
+      0.097
+     ]
+    ]
+   },
+   {
+    "id": "val-139",
+    "label": "2",
+    "answer": "4",
+    "right": false,
+    "probability": 0.652,
+    "top": [
+     [
+      "4",
+      0.652
+     ],
+     [
+      "3",
+      0.297
+     ],
+     [
+      "2",
+      0.039
+     ]
+    ]
+   },
+   {
+    "id": "val-160",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.584,
+    "top": [
+     [
+      "2",
+      0.584
+     ],
+     [
+      "1",
+      0.185
+     ],
+     [
+      "3",
+      0.144
+     ]
+    ]
+   },
+   {
+    "id": "val-169",
+    "label": "4",
+    "answer": "2",
+    "right": false,
+    "probability": 0.339,
+    "top": [
+     [
+      "1",
+      0.348
+     ],
+     [
+      "2",
+      0.339
+     ],
+     [
+      "0",
+      0.156
+     ]
+    ]
+   },
+   {
+    "id": "val-174",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.768,
+    "top": [
+     [
+      "0",
+      0.768
+     ],
+     [
+      "1",
+      0.168
+     ],
+     [
+      "2",
+      0.038
+     ]
+    ]
+   },
+   {
+    "id": "val-188",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.727,
+    "top": [
+     [
+      "4",
+      0.727
+     ],
+     [
+      "3",
+      0.259
+     ],
+     [
+      "2",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "val-189",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.663,
+    "top": [
+     [
+      "4",
+      0.663
+     ],
+     [
+      "3",
+      0.299
+     ],
+     [
+      "2",
+      0.031
+     ]
+    ]
+   },
+   {
+    "id": "val-190",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.355,
+    "top": [
+     [
+      "2",
+      0.355
+     ],
+     [
+      "3",
+      0.312
+     ],
+     [
+      "4",
+      0.169
+     ]
+    ]
+   },
+   {
+    "id": "val-192",
+    "label": "2",
+    "answer": "0",
+    "right": false,
+    "probability": 0.738,
+    "top": [
+     [
+      "0",
+      0.738
+     ],
+     [
+      "1",
+      0.204
+     ],
+     [
+      "2",
+      0.041
+     ]
+    ]
+   },
+   {
+    "id": "val-198",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.512,
+    "top": [
+     [
+      "3",
+      0.512
+     ],
+     [
+      "4",
+      0.286
+     ],
+     [
+      "2",
+      0.184
+     ]
+    ]
+   },
+   {
+    "id": "val-209",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.439,
+    "top": [
+     [
+      "4",
+      0.469
+     ],
+     [
+      "3",
+      0.439
+     ],
+     [
+      "2",
+      0.074
+     ]
+    ]
+   },
+   {
+    "id": "val-219",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.388,
+    "top": [
+     [
+      "4",
+      0.555
+     ],
+     [
+      "3",
+      0.388
+     ],
+     [
+      "2",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": "val-224",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.363,
+    "top": [
+     [
+      "3",
+      0.363
+     ],
+     [
+      "2",
+      0.331
+     ],
+     [
+      "4",
+      0.155
+     ]
+    ]
+   },
+   {
+    "id": "val-229",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.39,
+    "top": [
+     [
+      "2",
+      0.427
+     ],
+     [
+      "3",
+      0.39
+     ],
+     [
+      "4",
+      0.129
+     ]
+    ]
+   },
+   {
+    "id": "val-230",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.553,
+    "top": [
+     [
+      "4",
+      0.553
+     ],
+     [
+      "3",
+      0.414
+     ],
+     [
+      "2",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "val-239",
+    "label": "0",
+    "answer": "2",
+    "right": false,
+    "probability": 0.404,
+    "top": [
+     [
+      "2",
+      0.404
+     ],
+     [
+      "3",
+      0.315
+     ],
+     [
+      "1",
+      0.163
+     ]
+    ]
+   },
+   {
+    "id": "val-241",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.34,
+    "top": [
+     [
+      "4",
+      0.588
+     ],
+     [
+      "3",
+      0.34
+     ],
+     [
+      "2",
+      0.051
+     ]
+    ]
+   },
+   {
+    "id": "val-255",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.283,
+    "top": [
+     [
+      "1",
+      0.286
+     ],
+     [
+      "2",
+      0.283
+     ],
+     [
+      "0",
+      0.197
+     ]
+    ]
+   },
+   {
+    "id": "val-260",
+    "label": "3",
+    "answer": "1",
+    "right": false,
+    "probability": 0.471,
+    "top": [
+     [
+      "1",
+      0.471
+     ],
+     [
+      "2",
+      0.355
+     ],
+     [
+      "0",
+      0.08
+     ]
+    ]
+   },
+   {
+    "id": "val-270",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.59,
+    "top": [
+     [
+      "1",
+      0.59
+     ],
+     [
+      "0",
+      0.277
+     ],
+     [
+      "2",
+      0.101
+     ]
+    ]
+   },
+   {
+    "id": "val-272",
+    "label": "1",
+    "answer": "0",
+    "right": false,
+    "probability": 0.626,
+    "top": [
+     [
+      "0",
+      0.626
+     ],
+     [
+      "1",
+      0.299
+     ],
+     [
+      "2",
+      0.056
+     ]
+    ]
+   },
+   {
+    "id": "val-277",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.489,
+    "top": [
+     [
+      "2",
+      0.489
+     ],
+     [
+      "1",
+      0.168
+     ],
+     [
+      "3",
+      0.163
+     ]
+    ]
+   },
+   {
+    "id": "val-282",
+    "label": "4",
+    "answer": "1",
+    "right": false,
+    "probability": 0.426,
+    "top": [
+     [
+      "1",
+      0.426
+     ],
+     [
+      "2",
+      0.34
+     ],
+     [
+      "0",
+      0.16
+     ]
+    ]
+   },
+   {
+    "id": "val-287",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.293,
+    "top": [
+     [
+      "0",
+      0.6
+     ],
+     [
+      "1",
+      0.293
+     ],
+     [
+      "2",
+      0.08
+     ]
+    ]
+   },
+   {
+    "id": "val-292",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.672,
+    "top": [
+     [
+      "4",
+      0.672
+     ],
+     [
+      "3",
+      0.284
+     ],
+     [
+      "2",
+      0.025
+     ]
+    ]
+   },
+   {
+    "id": "val-298",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.365,
+    "top": [
+     [
+      "2",
+      0.365
+     ],
+     [
+      "3",
+      0.365
+     ],
+     [
+      "4",
+      0.183
+     ]
+    ]
+   },
+   {
+    "id": "val-302",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.548,
+    "top": [
+     [
+      "3",
+      0.548
+     ],
+     [
+      "4",
+      0.381
+     ],
+     [
+      "2",
+      0.058
+     ]
+    ]
+   },
+   {
+    "id": "val-317",
+    "label": "0",
+    "answer": "2",
+    "right": false,
+    "probability": 0.497,
+    "top": [
+     [
+      "2",
+      0.497
+     ],
+     [
+      "3",
+      0.374
+     ],
+     [
+      "4",
+      0.064
+     ]
+    ]
+   },
+   {
+    "id": "val-328",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.399,
+    "top": [
+     [
+      "2",
+      0.399
+     ],
+     [
+      "3",
+      0.318
+     ],
+     [
+      "1",
+      0.128
+     ]
+    ]
+   },
+   {
+    "id": "val-333",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.274,
+    "top": [
+     [
+      "2",
+      0.274
+     ],
+     [
+      "1",
+      0.238
+     ],
+     [
+      "0",
+      0.21
+     ]
+    ]
+   },
+   {
+    "id": "val-334",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.396,
+    "top": [
+     [
+      "4",
+      0.552
+     ],
+     [
+      "3",
+      0.396
+     ],
+     [
+      "2",
+      0.032
+     ]
+    ]
+   },
+   {
+    "id": "val-340",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.313,
+    "top": [
+     [
+      "2",
+      0.313
+     ],
+     [
+      "3",
+      0.241
+     ],
+     [
+      "1",
+      0.238
+     ]
+    ]
+   },
+   {
+    "id": "val-341",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.466,
+    "top": [
+     [
+      "3",
+      0.466
+     ],
+     [
+      "2",
+      0.318
+     ],
+     [
+      "4",
+      0.165
+     ]
+    ]
+   },
+   {
+    "id": "val-345",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.413,
+    "top": [
+     [
+      "2",
+      0.413
+     ],
+     [
+      "1",
+      0.266
+     ],
+     [
+      "3",
+      0.161
+     ]
+    ]
+   },
+   {
+    "id": "val-349",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.254,
+    "top": [
+     [
+      "0",
+      0.449
+     ],
+     [
+      "1",
+      0.254
+     ],
+     [
+      "2",
+      0.206
+     ]
+    ]
+   },
+   {
+    "id": "val-354",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.367,
+    "top": [
+     [
+      "4",
+      0.559
+     ],
+     [
+      "3",
+      0.367
+     ],
+     [
+      "2",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "val-358",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.399,
+    "top": [
+     [
+      "1",
+      0.399
+     ],
+     [
+      "0",
+      0.264
+     ],
+     [
+      "2",
+      0.223
+     ]
+    ]
+   },
+   {
+    "id": "val-372",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.522,
+    "top": [
+     [
+      "3",
+      0.522
+     ],
+     [
+      "4",
+      0.439
+     ],
+     [
+      "2",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": "val-374",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.375,
+    "top": [
+     [
+      "0",
+      0.561
+     ],
+     [
+      "1",
+      0.375
+     ],
+     [
+      "2",
+      0.054
+     ]
+    ]
+   },
+   {
+    "id": "val-386",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.466,
+    "top": [
+     [
+      "1",
+      0.466
+     ],
+     [
+      "2",
+      0.269
+     ],
+     [
+      "0",
+      0.125
+     ]
+    ]
+   },
+   {
+    "id": "val-388",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.397,
+    "top": [
+     [
+      "3",
+      0.397
+     ],
+     [
+      "4",
+      0.241
+     ],
+     [
+      "2",
+      0.238
+     ]
+    ]
+   },
+   {
+    "id": "val-391",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.515,
+    "top": [
+     [
+      "3",
+      0.515
+     ],
+     [
+      "4",
+      0.422
+     ],
+     [
+      "2",
+      0.052
+     ]
+    ]
+   },
+   {
+    "id": "val-393",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.494,
+    "top": [
+     [
+      "1",
+      0.494
+     ],
+     [
+      "0",
+      0.274
+     ],
+     [
+      "2",
+      0.182
+     ]
+    ]
+   },
+   {
+    "id": "val-398",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.468,
+    "top": [
+     [
+      "3",
+      0.468
+     ],
+     [
+      "2",
+      0.268
+     ],
+     [
+      "4",
+      0.185
+     ]
+    ]
+   },
+   {
+    "id": "val-399",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.467,
+    "top": [
+     [
+      "2",
+      0.467
+     ],
+     [
+      "3",
+      0.419
+     ],
+     [
+      "4",
+      0.061
+     ]
+    ]
+   },
+   {
+    "id": "val-401",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.48,
+    "top": [
+     [
+      "3",
+      0.48
+     ],
+     [
+      "4",
+      0.348
+     ],
+     [
+      "2",
+      0.142
+     ]
+    ]
+   },
+   {
+    "id": "val-408",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.49,
+    "top": [
+     [
+      "3",
+      0.49
+     ],
+     [
+      "4",
+      0.444
+     ],
+     [
+      "2",
+      0.053
+     ]
+    ]
+   },
+   {
+    "id": "val-414",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.635,
+    "top": [
+     [
+      "3",
+      0.635
+     ],
+     [
+      "4",
+      0.306
+     ],
+     [
+      "2",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "val-422",
+    "label": "2",
+    "answer": "1",
+    "right": false,
+    "probability": 0.489,
+    "top": [
+     [
+      "1",
+      0.489
+     ],
+     [
+      "2",
+      0.372
+     ],
+     [
+      "0",
+      0.09
+     ]
+    ]
+   },
+   {
+    "id": "val-425",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.547,
+    "top": [
+     [
+      "3",
+      0.547
+     ],
+     [
+      "4",
+      0.257
+     ],
+     [
+      "2",
+      0.168
+     ]
+    ]
+   },
+   {
+    "id": "val-430",
+    "label": "2",
+    "answer": "1",
+    "right": false,
+    "probability": 0.474,
+    "top": [
+     [
+      "1",
+      0.474
+     ],
+     [
+      "0",
+      0.428
+     ],
+     [
+      "2",
+      0.078
+     ]
+    ]
+   },
+   {
+    "id": "val-432",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.589,
+    "top": [
+     [
+      "1",
+      0.589
+     ],
+     [
+      "0",
+      0.266
+     ],
+     [
+      "2",
+      0.121
+     ]
+    ]
+   },
+   {
+    "id": "val-437",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.657,
+    "top": [
+     [
+      "2",
+      0.657
+     ],
+     [
+      "1",
+      0.285
+     ],
+     [
+      "3",
+      0.038
+     ]
+    ]
+   },
+   {
+    "id": "val-439",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.715,
+    "top": [
+     [
+      "2",
+      0.715
+     ],
+     [
+      "3",
+      0.168
+     ],
+     [
+      "1",
+      0.072
+     ]
+    ]
+   },
+   {
+    "id": "val-455",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.574,
+    "top": [
+     [
+      "2",
+      0.574
+     ],
+     [
+      "3",
+      0.325
+     ],
+     [
+      "4",
+      0.059
+     ]
+    ]
+   },
+   {
+    "id": "val-458",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.382,
+    "top": [
+     [
+      "3",
+      0.382
+     ],
+     [
+      "2",
+      0.333
+     ],
+     [
+      "4",
+      0.159
+     ]
+    ]
+   },
+   {
+    "id": "val-459",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.578,
+    "top": [
+     [
+      "3",
+      0.578
+     ],
+     [
+      "4",
+      0.277
+     ],
+     [
+      "2",
+      0.121
+     ]
+    ]
+   },
+   {
+    "id": "val-462",
+    "label": "3",
+    "answer": "1",
+    "right": false,
+    "probability": 0.488,
+    "top": [
+     [
+      "1",
+      0.488
+     ],
+     [
+      "2",
+      0.352
+     ],
+     [
+      "0",
+      0.098
+     ]
+    ]
+   },
+   {
+    "id": "val-466",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.846,
+    "top": [
+     [
+      "0",
+      0.846
+     ],
+     [
+      "1",
+      0.128
+     ],
+     [
+      "2",
+      0.02
+     ]
+    ]
+   },
+   {
+    "id": "val-467",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.671,
+    "top": [
+     [
+      "3",
+      0.671
+     ],
+     [
+      "4",
+      0.199
+     ],
+     [
+      "2",
+      0.105
+     ]
+    ]
+   },
+   {
+    "id": "val-474",
+    "label": "4",
+    "answer": "2",
+    "right": false,
+    "probability": 0.398,
+    "top": [
+     [
+      "2",
+      0.398
+     ],
+     [
+      "3",
+      0.38
+     ],
+     [
+      "4",
+      0.109
+     ]
+    ]
+   },
+   {
+    "id": "val-480",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.709,
+    "top": [
+     [
+      "4",
+      0.709
+     ],
+     [
+      "3",
+      0.28
+     ],
+     [
+      "2",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "val-481",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.47,
+    "top": [
+     [
+      "3",
+      0.47
+     ],
+     [
+      "4",
+      0.45
+     ],
+     [
+      "2",
+      0.062
+     ]
+    ]
+   },
+   {
+    "id": "val-483",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.435,
+    "top": [
+     [
+      "3",
+      0.435
+     ],
+     [
+      "4",
+      0.346
+     ],
+     [
+      "2",
+      0.153
+     ]
+    ]
+   },
+   {
+    "id": "val-485",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.42,
+    "top": [
+     [
+      "2",
+      0.42
+     ],
+     [
+      "3",
+      0.266
+     ],
+     [
+      "1",
+      0.208
+     ]
+    ]
+   },
+   {
+    "id": "val-487",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.474,
+    "top": [
+     [
+      "3",
+      0.474
+     ],
+     [
+      "2",
+      0.314
+     ],
+     [
+      "4",
+      0.138
+     ]
+    ]
+   },
+   {
+    "id": "val-489",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.365,
+    "top": [
+     [
+      "3",
+      0.365
+     ],
+     [
+      "2",
+      0.324
+     ],
+     [
+      "4",
+      0.16
+     ]
+    ]
+   },
+   {
+    "id": "val-492",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.462,
+    "top": [
+     [
+      "2",
+      0.462
+     ],
+     [
+      "1",
+      0.37
+     ],
+     [
+      "3",
+      0.117
+     ]
+    ]
+   },
+   {
+    "id": "val-494",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.52,
+    "top": [
+     [
+      "3",
+      0.52
+     ],
+     [
+      "4",
+      0.429
+     ],
+     [
+      "2",
+      0.042
+     ]
+    ]
+   },
+   {
+    "id": "val-502",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.512,
+    "top": [
+     [
+      "3",
+      0.512
+     ],
+     [
+      "2",
+      0.416
+     ],
+     [
+      "4",
+      0.045
+     ]
+    ]
+   },
+   {
+    "id": "val-507",
+    "label": "1",
+    "answer": "0",
+    "right": false,
+    "probability": 0.662,
+    "top": [
+     [
+      "0",
+      0.662
+     ],
+     [
+      "1",
+      0.25
+     ],
+     [
+      "2",
+      0.066
+     ]
+    ]
+   },
+   {
+    "id": "val-508",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.439,
+    "top": [
+     [
+      "4",
+      0.467
+     ],
+     [
+      "3",
+      0.439
+     ],
+     [
+      "2",
+      0.078
+     ]
+    ]
+   },
+   {
+    "id": "val-510",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.459,
+    "top": [
+     [
+      "2",
+      0.459
+     ],
+     [
+      "1",
+      0.33
+     ],
+     [
+      "3",
+      0.149
+     ]
+    ]
+   },
+   {
+    "id": "val-517",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.608,
+    "top": [
+     [
+      "4",
+      0.608
+     ],
+     [
+      "3",
+      0.371
+     ],
+     [
+      "2",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "val-519",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.476,
+    "top": [
+     [
+      "2",
+      0.476
+     ],
+     [
+      "1",
+      0.365
+     ],
+     [
+      "3",
+      0.097
+     ]
+    ]
+   },
+   {
+    "id": "val-522",
+    "label": "2",
+    "answer": "1",
+    "right": false,
+    "probability": 0.484,
+    "top": [
+     [
+      "1",
+      0.484
+     ],
+     [
+      "0",
+      0.27
+     ],
+     [
+      "2",
+      0.195
+     ]
+    ]
+   },
+   {
+    "id": "val-530",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.383,
+    "top": [
+     [
+      "0",
+      0.396
+     ],
+     [
+      "1",
+      0.383
+     ],
+     [
+      "2",
+      0.163
+     ]
+    ]
+   },
+   {
+    "id": "val-535",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.394,
+    "top": [
+     [
+      "3",
+      0.394
+     ],
+     [
+      "2",
+      0.288
+     ],
+     [
+      "4",
+      0.184
+     ]
+    ]
+   },
+   {
+    "id": "val-538",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.556,
+    "top": [
+     [
+      "3",
+      0.556
+     ],
+     [
+      "4",
+      0.369
+     ],
+     [
+      "2",
+      0.054
+     ]
+    ]
+   },
+   {
+    "id": "val-539",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.524,
+    "top": [
+     [
+      "3",
+      0.524
+     ],
+     [
+      "4",
+      0.305
+     ],
+     [
+      "2",
+      0.124
+     ]
+    ]
+   },
+   {
+    "id": "val-546",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.736,
+    "top": [
+     [
+      "0",
+      0.736
+     ],
+     [
+      "1",
+      0.203
+     ],
+     [
+      "2",
+      0.044
+     ]
+    ]
+   },
+   {
+    "id": "val-549",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.507,
+    "top": [
+     [
+      "1",
+      0.507
+     ],
+     [
+      "0",
+      0.34
+     ],
+     [
+      "2",
+      0.133
+     ]
+    ]
+   },
+   {
+    "id": "val-554",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.501,
+    "top": [
+     [
+      "3",
+      0.501
+     ],
+     [
+      "4",
+      0.423
+     ],
+     [
+      "2",
+      0.056
+     ]
+    ]
+   },
+   {
+    "id": "val-563",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.468,
+    "top": [
+     [
+      "3",
+      0.468
+     ],
+     [
+      "4",
+      0.34
+     ],
+     [
+      "2",
+      0.103
+     ]
+    ]
+   },
+   {
+    "id": "val-564",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.414,
+    "top": [
+     [
+      "0",
+      0.481
+     ],
+     [
+      "1",
+      0.414
+     ],
+     [
+      "2",
+      0.079
+     ]
+    ]
+   },
+   {
+    "id": "val-568",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.432,
+    "top": [
+     [
+      "0",
+      0.528
+     ],
+     [
+      "1",
+      0.432
+     ],
+     [
+      "2",
+      0.033
+     ]
+    ]
+   },
+   {
+    "id": "val-577",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.452,
+    "top": [
+     [
+      "1",
+      0.452
+     ],
+     [
+      "0",
+      0.367
+     ],
+     [
+      "2",
+      0.151
+     ]
+    ]
+   },
+   {
+    "id": "val-579",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.479,
+    "top": [
+     [
+      "1",
+      0.479
+     ],
+     [
+      "0",
+      0.456
+     ],
+     [
+      "2",
+      0.056
+     ]
+    ]
+   },
+   {
+    "id": "val-584",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.814,
+    "top": [
+     [
+      "0",
+      0.814
+     ],
+     [
+      "1",
+      0.165
+     ],
+     [
+      "2",
+      0.016
+     ]
+    ]
+   },
+   {
+    "id": "val-590",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.725,
+    "top": [
+     [
+      "4",
+      0.725
+     ],
+     [
+      "3",
+      0.263
+     ],
+     [
+      "2",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "val-597",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.429,
+    "top": [
+     [
+      "3",
+      0.429
+     ],
+     [
+      "2",
+      0.368
+     ],
+     [
+      "4",
+      0.134
+     ]
+    ]
+   },
+   {
+    "id": "val-605",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.571,
+    "top": [
+     [
+      "1",
+      0.571
+     ],
+     [
+      "0",
+      0.259
+     ],
+     [
+      "2",
+      0.147
+     ]
+    ]
+   },
+   {
+    "id": "val-606",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.408,
+    "top": [
+     [
+      "2",
+      0.408
+     ],
+     [
+      "1",
+      0.281
+     ],
+     [
+      "3",
+      0.149
+     ]
+    ]
+   },
+   {
+    "id": "val-611",
+    "label": "2",
+    "answer": "4",
+    "right": false,
+    "probability": 0.733,
+    "top": [
+     [
+      "4",
+      0.733
+     ],
+     [
+      "3",
+      0.25
+     ],
+     [
+      "2",
+      0.012
+     ]
+    ]
+   },
+   {
+    "id": "val-614",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.645,
+    "top": [
+     [
+      "2",
+      0.645
+     ],
+     [
+      "1",
+      0.24
+     ],
+     [
+      "3",
+      0.088
+     ]
+    ]
+   },
+   {
+    "id": "val-615",
+    "label": "4",
+    "answer": "2",
+    "right": false,
+    "probability": 0.578,
+    "top": [
+     [
+      "2",
+      0.578
+     ],
+     [
+      "3",
+      0.307
+     ],
+     [
+      "1",
+      0.067
+     ]
+    ]
+   },
+   {
+    "id": "val-621",
+    "label": "0",
+    "answer": "3",
+    "right": false,
+    "probability": 0.406,
+    "top": [
+     [
+      "3",
+      0.406
+     ],
+     [
+      "2",
+      0.254
+     ],
+     [
+      "4",
+      0.205
+     ]
+    ]
+   },
+   {
+    "id": "val-631",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.404,
+    "top": [
+     [
+      "3",
+      0.404
+     ],
+     [
+      "4",
+      0.241
+     ],
+     [
+      "2",
+      0.201
+     ]
+    ]
+   },
+   {
+    "id": "val-632",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.477,
+    "top": [
+     [
+      "2",
+      0.477
+     ],
+     [
+      "3",
+      0.254
+     ],
+     [
+      "4",
+      0.15
+     ]
+    ]
+   },
+   {
+    "id": "val-636",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.383,
+    "top": [
+     [
+      "0",
+      0.561
+     ],
+     [
+      "1",
+      0.383
+     ],
+     [
+      "2",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "val-638",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.515,
+    "top": [
+     [
+      "2",
+      0.515
+     ],
+     [
+      "1",
+      0.271
+     ],
+     [
+      "3",
+      0.131
+     ]
+    ]
+   },
+   {
+    "id": "val-640",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.499,
+    "top": [
+     [
+      "3",
+      0.499
+     ],
+     [
+      "2",
+      0.342
+     ],
+     [
+      "4",
+      0.098
+     ]
+    ]
+   },
+   {
+    "id": "val-643",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.565,
+    "top": [
+     [
+      "2",
+      0.565
+     ],
+     [
+      "1",
+      0.32
+     ],
+     [
+      "3",
+      0.092
+     ]
+    ]
+   },
+   {
+    "id": "val-644",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.557,
+    "top": [
+     [
+      "1",
+      0.557
+     ],
+     [
+      "0",
+      0.281
+     ],
+     [
+      "2",
+      0.134
+     ]
+    ]
+   },
+   {
+    "id": "val-646",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.737,
+    "top": [
+     [
+      "2",
+      0.737
+     ],
+     [
+      "1",
+      0.129
+     ],
+     [
+      "3",
+      0.106
+     ]
+    ]
+   },
+   {
+    "id": "val-654",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.473,
+    "top": [
+     [
+      "3",
+      0.473
+     ],
+     [
+      "4",
+      0.41
+     ],
+     [
+      "2",
+      0.094
+     ]
+    ]
+   },
+   {
+    "id": "val-663",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.8,
+    "top": [
+     [
+      "0",
+      0.8
+     ],
+     [
+      "1",
+      0.153
+     ],
+     [
+      "2",
+      0.032
+     ]
+    ]
+   },
+   {
+    "id": "val-674",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.499,
+    "top": [
+     [
+      "2",
+      0.499
+     ],
+     [
+      "3",
+      0.311
+     ],
+     [
+      "4",
+      0.111
+     ]
+    ]
+   },
+   {
+    "id": "val-677",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.674,
+    "top": [
+     [
+      "2",
+      0.674
+     ],
+     [
+      "3",
+      0.219
+     ],
+     [
+      "1",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "val-682",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.436,
+    "top": [
+     [
+      "3",
+      0.436
+     ],
+     [
+      "4",
+      0.249
+     ],
+     [
+      "2",
+      0.226
+     ]
+    ]
+   },
+   {
+    "id": "val-684",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.397,
+    "top": [
+     [
+      "2",
+      0.397
+     ],
+     [
+      "3",
+      0.343
+     ],
+     [
+      "1",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": "val-686",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.49,
+    "top": [
+     [
+      "3",
+      0.49
+     ],
+     [
+      "4",
+      0.284
+     ],
+     [
+      "2",
+      0.175
+     ]
+    ]
+   },
+   {
+    "id": "val-688",
+    "label": "4",
+    "answer": "2",
+    "right": false,
+    "probability": 0.533,
+    "top": [
+     [
+      "2",
+      0.533
+     ],
+     [
+      "3",
+      0.38
+     ],
+     [
+      "4",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": "val-695",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.571,
+    "top": [
+     [
+      "2",
+      0.571
+     ],
+     [
+      "3",
+      0.296
+     ],
+     [
+      "4",
+      0.076
+     ]
+    ]
+   },
+   {
+    "id": "val-696",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.691,
+    "top": [
+     [
+      "4",
+      0.691
+     ],
+     [
+      "3",
+      0.293
+     ],
+     [
+      "2",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": "val-698",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.515,
+    "top": [
+     [
+      "3",
+      0.515
+     ],
+     [
+      "4",
+      0.378
+     ],
+     [
+      "2",
+      0.084
+     ]
+    ]
+   },
+   {
+    "id": "val-700",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.465,
+    "top": [
+     [
+      "3",
+      0.465
+     ],
+     [
+      "2",
+      0.41
+     ],
+     [
+      "4",
+      0.083
+     ]
+    ]
+   },
+   {
+    "id": "val-701",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.668,
+    "top": [
+     [
+      "2",
+      0.668
+     ],
+     [
+      "1",
+      0.216
+     ],
+     [
+      "3",
+      0.065
+     ]
+    ]
+   },
+   {
+    "id": "val-702",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.566,
+    "top": [
+     [
+      "4",
+      0.566
+     ],
+     [
+      "3",
+      0.394
+     ],
+     [
+      "2",
+      0.028
+     ]
+    ]
+   },
+   {
+    "id": "val-705",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.346,
+    "top": [
+     [
+      "2",
+      0.346
+     ],
+     [
+      "1",
+      0.298
+     ],
+     [
+      "3",
+      0.189
+     ]
+    ]
+   },
+   {
+    "id": "val-713",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.468,
+    "top": [
+     [
+      "3",
+      0.468
+     ],
+     [
+      "4",
+      0.32
+     ],
+     [
+      "2",
+      0.154
+     ]
+    ]
+   },
+   {
+    "id": "val-717",
+    "label": "0",
+    "answer": "2",
+    "right": false,
+    "probability": 0.527,
+    "top": [
+     [
+      "2",
+      0.527
+     ],
+     [
+      "3",
+      0.222
+     ],
+     [
+      "1",
+      0.154
+     ]
+    ]
+   },
+   {
+    "id": "val-729",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.696,
+    "top": [
+     [
+      "0",
+      0.696
+     ],
+     [
+      "1",
+      0.21
+     ],
+     [
+      "2",
+      0.066
+     ]
+    ]
+   },
+   {
+    "id": "val-730",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.607,
+    "top": [
+     [
+      "2",
+      0.607
+     ],
+     [
+      "3",
+      0.188
+     ],
+     [
+      "1",
+      0.171
+     ]
+    ]
+   },
+   {
+    "id": "val-732",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.28,
+    "top": [
+     [
+      "1",
+      0.355
+     ],
+     [
+      "2",
+      0.28
+     ],
+     [
+      "0",
+      0.195
+     ]
+    ]
+   },
+   {
+    "id": "val-735",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.615,
+    "top": [
+     [
+      "2",
+      0.615
+     ],
+     [
+      "3",
+      0.265
+     ],
+     [
+      "1",
+      0.068
+     ]
+    ]
+   },
+   {
+    "id": "val-743",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.378,
+    "top": [
+     [
+      "3",
+      0.378
+     ],
+     [
+      "2",
+      0.273
+     ],
+     [
+      "4",
+      0.247
+     ]
+    ]
+   },
+   {
+    "id": "val-745",
+    "label": "0",
+    "answer": "2",
+    "right": false,
+    "probability": 0.666,
+    "top": [
+     [
+      "2",
+      0.666
+     ],
+     [
+      "3",
+      0.199
+     ],
+     [
+      "1",
+      0.1
+     ]
+    ]
+   },
+   {
+    "id": "val-746",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.689,
+    "top": [
+     [
+      "4",
+      0.689
+     ],
+     [
+      "3",
+      0.285
+     ],
+     [
+      "2",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "val-749",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.611,
+    "top": [
+     [
+      "0",
+      0.611
+     ],
+     [
+      "1",
+      0.353
+     ],
+     [
+      "2",
+      0.031
+     ]
+    ]
+   },
+   {
+    "id": "val-754",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.572,
+    "top": [
+     [
+      "1",
+      0.572
+     ],
+     [
+      "2",
+      0.296
+     ],
+     [
+      "0",
+      0.101
+     ]
+    ]
+   },
+   {
+    "id": "val-759",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.868,
+    "top": [
+     [
+      "0",
+      0.868
+     ],
+     [
+      "1",
+      0.094
+     ],
+     [
+      "2",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": "val-763",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.451,
+    "top": [
+     [
+      "1",
+      0.451
+     ],
+     [
+      "0",
+      0.233
+     ],
+     [
+      "2",
+      0.165
+     ]
+    ]
+   },
+   {
+    "id": "val-766",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.54,
+    "top": [
+     [
+      "2",
+      0.54
+     ],
+     [
+      "1",
+      0.295
+     ],
+     [
+      "3",
+      0.094
+     ]
+    ]
+   },
+   {
+    "id": "val-774",
+    "label": "1",
+    "answer": "0",
+    "right": false,
+    "probability": 0.771,
+    "top": [
+     [
+      "0",
+      0.771
+     ],
+     [
+      "1",
+      0.199
+     ],
+     [
+      "2",
+      0.024
+     ]
+    ]
+   },
+   {
+    "id": "val-777",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.946,
+    "top": [
+     [
+      "4",
+      0.946
+     ],
+     [
+      "3",
+      0.05
+     ],
+     [
+      "2",
+      0.002
+     ]
+    ]
+   },
+   {
+    "id": "val-779",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.545,
+    "top": [
+     [
+      "1",
+      0.545
+     ],
+     [
+      "2",
+      0.208
+     ],
+     [
+      "0",
+      0.203
+     ]
+    ]
+   },
+   {
+    "id": "val-783",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.47,
+    "top": [
+     [
+      "1",
+      0.47
+     ],
+     [
+      "2",
+      0.388
+     ],
+     [
+      "0",
+      0.096
+     ]
+    ]
+   },
+   {
+    "id": "val-788",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.367,
+    "top": [
+     [
+      "1",
+      0.404
+     ],
+     [
+      "2",
+      0.367
+     ],
+     [
+      "3",
+      0.099
+     ]
+    ]
+   },
+   {
+    "id": "val-791",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.502,
+    "top": [
+     [
+      "3",
+      0.502
+     ],
+     [
+      "4",
+      0.387
+     ],
+     [
+      "2",
+      0.087
+     ]
+    ]
+   },
+   {
+    "id": "val-793",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.508,
+    "top": [
+     [
+      "3",
+      0.508
+     ],
+     [
+      "4",
+      0.44
+     ],
+     [
+      "2",
+      0.041
+     ]
+    ]
+   },
+   {
+    "id": "val-797",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.473,
+    "top": [
+     [
+      "3",
+      0.473
+     ],
+     [
+      "4",
+      0.434
+     ],
+     [
+      "2",
+      0.078
+     ]
+    ]
+   },
+   {
+    "id": "val-807",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.576,
+    "top": [
+     [
+      "4",
+      0.576
+     ],
+     [
+      "3",
+      0.403
+     ],
+     [
+      "2",
+      0.017
+     ]
+    ]
+   },
+   {
+    "id": "val-810",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.59,
+    "top": [
+     [
+      "4",
+      0.59
+     ],
+     [
+      "3",
+      0.388
+     ],
+     [
+      "2",
+      0.018
+     ]
+    ]
+   },
+   {
+    "id": "val-819",
+    "label": "0",
+    "answer": "3",
+    "right": false,
+    "probability": 0.466,
+    "top": [
+     [
+      "3",
+      0.466
+     ],
+     [
+      "4",
+      0.391
+     ],
+     [
+      "2",
+      0.1
+     ]
+    ]
+   },
+   {
+    "id": "val-820",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.773,
+    "top": [
+     [
+      "4",
+      0.773
+     ],
+     [
+      "3",
+      0.213
+     ],
+     [
+      "2",
+      0.01
+     ]
+    ]
+   },
+   {
+    "id": "val-821",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.581,
+    "top": [
+     [
+      "3",
+      0.581
+     ],
+     [
+      "4",
+      0.301
+     ],
+     [
+      "2",
+      0.098
+     ]
+    ]
+   },
+   {
+    "id": "val-823",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.546,
+    "top": [
+     [
+      "3",
+      0.546
+     ],
+     [
+      "4",
+      0.402
+     ],
+     [
+      "2",
+      0.043
+     ]
+    ]
+   },
+   {
+    "id": "val-824",
+    "label": "1",
+    "answer": "2",
+    "right": false,
+    "probability": 0.403,
+    "top": [
+     [
+      "2",
+      0.403
+     ],
+     [
+      "1",
+      0.395
+     ],
+     [
+      "3",
+      0.103
+     ]
+    ]
+   },
+   {
+    "id": "val-825",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.542,
+    "top": [
+     [
+      "3",
+      0.542
+     ],
+     [
+      "4",
+      0.431
+     ],
+     [
+      "2",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": "val-826",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.607,
+    "top": [
+     [
+      "2",
+      0.607
+     ],
+     [
+      "3",
+      0.209
+     ],
+     [
+      "1",
+      0.107
+     ]
+    ]
+   },
+   {
+    "id": "val-831",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.505,
+    "top": [
+     [
+      "2",
+      0.505
+     ],
+     [
+      "3",
+      0.344
+     ],
+     [
+      "4",
+      0.074
+     ]
+    ]
+   },
+   {
+    "id": "val-841",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.893,
+    "top": [
+     [
+      "4",
+      0.893
+     ],
+     [
+      "3",
+      0.099
+     ],
+     [
+      "2",
+      0.006
+     ]
+    ]
+   },
+   {
+    "id": "val-860",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.596,
+    "top": [
+     [
+      "4",
+      0.596
+     ],
+     [
+      "3",
+      0.341
+     ],
+     [
+      "2",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": "val-861",
+    "label": "2",
+    "answer": "4",
+    "right": false,
+    "probability": 0.78,
+    "top": [
+     [
+      "4",
+      0.78
+     ],
+     [
+      "3",
+      0.207
+     ],
+     [
+      "2",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": "val-862",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.496,
+    "top": [
+     [
+      "3",
+      0.496
+     ],
+     [
+      "4",
+      0.402
+     ],
+     [
+      "2",
+      0.086
+     ]
+    ]
+   },
+   {
+    "id": "val-876",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.508,
+    "top": [
+     [
+      "1",
+      0.508
+     ],
+     [
+      "2",
+      0.239
+     ],
+     [
+      "0",
+      0.124
+     ]
+    ]
+   },
+   {
+    "id": "val-880",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.464,
+    "top": [
+     [
+      "2",
+      0.464
+     ],
+     [
+      "1",
+      0.29
+     ],
+     [
+      "3",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": "val-890",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.327,
+    "top": [
+     [
+      "0",
+      0.556
+     ],
+     [
+      "1",
+      0.327
+     ],
+     [
+      "2",
+      0.065
+     ]
+    ]
+   },
+   {
+    "id": "val-891",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.372,
+    "top": [
+     [
+      "0",
+      0.457
+     ],
+     [
+      "1",
+      0.372
+     ],
+     [
+      "2",
+      0.091
+     ]
+    ]
+   },
+   {
+    "id": "val-896",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.358,
+    "top": [
+     [
+      "1",
+      0.358
+     ],
+     [
+      "2",
+      0.327
+     ],
+     [
+      "0",
+      0.199
+     ]
+    ]
+   },
+   {
+    "id": "val-897",
+    "label": "0",
+    "answer": "2",
+    "right": false,
+    "probability": 0.402,
+    "top": [
+     [
+      "2",
+      0.402
+     ],
+     [
+      "3",
+      0.208
+     ],
+     [
+      "1",
+      0.197
+     ]
+    ]
+   },
+   {
+    "id": "val-919",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.815,
+    "top": [
+     [
+      "4",
+      0.815
+     ],
+     [
+      "3",
+      0.175
+     ],
+     [
+      "2",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "val-925",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.641,
+    "top": [
+     [
+      "4",
+      0.641
+     ],
+     [
+      "3",
+      0.338
+     ],
+     [
+      "2",
+      0.015
+     ]
+    ]
+   },
+   {
+    "id": "val-931",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.316,
+    "top": [
+     [
+      "4",
+      0.605
+     ],
+     [
+      "3",
+      0.316
+     ],
+     [
+      "2",
+      0.041
+     ]
+    ]
+   },
+   {
+    "id": "val-935",
+    "label": "3",
+    "answer": "4",
+    "right": false,
+    "probability": 0.785,
+    "top": [
+     [
+      "4",
+      0.785
+     ],
+     [
+      "3",
+      0.203
+     ],
+     [
+      "2",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "val-940",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.244,
+    "top": [
+     [
+      "0",
+      0.473
+     ],
+     [
+      "1",
+      0.244
+     ],
+     [
+      "2",
+      0.126
+     ]
+    ]
+   },
+   {
+    "id": "val-942",
+    "label": "0",
+    "answer": "3",
+    "right": false,
+    "probability": 0.449,
+    "top": [
+     [
+      "4",
+      0.458
+     ],
+     [
+      "3",
+      0.449
+     ],
+     [
+      "2",
+      0.068
+     ]
+    ]
+   },
+   {
+    "id": "val-953",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.478,
+    "top": [
+     [
+      "1",
+      0.478
+     ],
+     [
+      "0",
+      0.323
+     ],
+     [
+      "2",
+      0.151
+     ]
+    ]
+   },
+   {
+    "id": "val-957",
+    "label": "0",
+    "answer": "0",
+    "right": true,
+    "probability": 0.839,
+    "top": [
+     [
+      "0",
+      0.839
+     ],
+     [
+      "1",
+      0.131
+     ],
+     [
+      "2",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": "val-967",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.67,
+    "top": [
+     [
+      "2",
+      0.67
+     ],
+     [
+      "3",
+      0.168
+     ],
+     [
+      "1",
+      0.105
+     ]
+    ]
+   },
+   {
+    "id": "val-968",
+    "label": "1",
+    "answer": "1",
+    "right": true,
+    "probability": 0.45,
+    "top": [
+     [
+      "1",
+      0.45
+     ],
+     [
+      "2",
+      0.265
+     ],
+     [
+      "0",
+      0.154
+     ]
+    ]
+   },
+   {
+    "id": "val-970",
+    "label": "3",
+    "answer": "2",
+    "right": false,
+    "probability": 0.438,
+    "top": [
+     [
+      "2",
+      0.438
+     ],
+     [
+      "3",
+      0.375
+     ],
+     [
+      "4",
+      0.102
+     ]
+    ]
+   },
+   {
+    "id": "val-983",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.549,
+    "top": [
+     [
+      "3",
+      0.549
+     ],
+     [
+      "4",
+      0.274
+     ],
+     [
+      "2",
+      0.13
+     ]
+    ]
+   },
+   {
+    "id": "val-987",
+    "label": "4",
+    "answer": "4",
+    "right": true,
+    "probability": 0.695,
+    "top": [
+     [
+      "4",
+      0.695
+     ],
+     [
+      "3",
+      0.294
+     ],
+     [
+      "2",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": "val-989",
+    "label": "2",
+    "answer": "2",
+    "right": true,
+    "probability": 0.413,
+    "top": [
+     [
+      "2",
+      0.413
+     ],
+     [
+      "3",
+      0.37
+     ],
+     [
+      "1",
+      0.098
+     ]
+    ]
+   },
+   {
+    "id": "val-991",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.485,
+    "top": [
+     [
+      "3",
+      0.485
+     ],
+     [
+      "4",
+      0.225
+     ],
+     [
+      "2",
+      0.197
+     ]
+    ]
+   },
+   {
+    "id": "val-992",
+    "label": "3",
+    "answer": "3",
+    "right": true,
+    "probability": 0.453,
+    "top": [
+     [
+      "3",
+      0.453
+     ],
+     [
+      "4",
+      0.418
+     ],
+     [
+      "2",
+      0.088
+     ]
+    ]
+   },
+   {
+    "id": "val-998",
+    "label": "4",
+    "answer": "3",
+    "right": false,
+    "probability": 0.446,
+    "top": [
+     [
+      "3",
+      0.446
+     ],
+     [
+      "4",
+      0.33
+     ],
+     [
+      "2",
+      0.142
+     ]
+    ]
+   },
+   {
+    "id": "val-1000",
+    "label": "0",
+    "answer": "1",
+    "right": false,
+    "probability": 0.386,
+    "top": [
+     [
+      "0",
+      0.414
+     ],
+     [
+      "1",
+      0.386
+     ],
+     [
+      "2",
+      0.158
+     ]
+    ]
+   },
+   {
+    "id": "val-1011",
+    "label": "2",
+    "answer": "3",
+    "right": false,
+    "probability": 0.431,
+    "top": [
+     [
+      "3",
+      0.431
+     ],
+     [
+      "2",
+      0.292
+     ],
+     [
+      "4",
+      0.208
+     ]
+    ]
+   },
+   {
+    "id": "val-1030",
+    "label": "1",
+    "answer": "3",
+    "right": false,
+    "probability": 0.489,
+    "top": [
+     [
+      "3",
+      0.489
+     ],
+     [
+      "4",
+      0.371
+     ],
+     [
+      "2",
+      0.1
+     ]
+    ]
+   }
   ]
  },
  "cases": {
@@ -156580,6 +161333,829 @@
      "coverage": 0.004761904761904762,
      "sure_accuracy": 0.0,
      "accepted": 1,
+     "correct": 0,
+     "total": 210
+    },
+    {
+     "min_probability": 1.0,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 210
+    }
+   ],
+   "selection_basis": "selected-answer probability",
+   "selection_unavailable": null,
+   "unavailable": null
+  },
+  "subq-snap-1.2@vercel": {
+   "scope": "dev",
+   "rule": "out-of-fold",
+   "n": 210,
+   "raw_value": 0.832193228309942,
+   "cv_value": 0.832193228309942,
+   "threshold_sweep": [],
+   "distribution": [],
+   "calibration": [],
+   "selection_sweep": [
+    {
+     "min_probability": 0.0,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.01,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.02,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.03,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.04,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.05,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.06,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.07,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.08,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.09,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.1,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.11,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.12,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.13,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.14,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.15,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.16,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.17,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.18,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.19,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.2,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.21,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.22,
+     "coverage": 1.0,
+     "sure_accuracy": 0.36666666666666664,
+     "accepted": 210,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.23,
+     "coverage": 0.9952380952380953,
+     "sure_accuracy": 0.3684210526315789,
+     "accepted": 209,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.24,
+     "coverage": 0.9904761904761905,
+     "sure_accuracy": 0.3701923076923077,
+     "accepted": 208,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.25,
+     "coverage": 0.9857142857142858,
+     "sure_accuracy": 0.3719806763285024,
+     "accepted": 207,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.26,
+     "coverage": 0.9809523809523809,
+     "sure_accuracy": 0.3737864077669903,
+     "accepted": 206,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.27,
+     "coverage": 0.9809523809523809,
+     "sure_accuracy": 0.3737864077669903,
+     "accepted": 206,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.28,
+     "coverage": 0.9714285714285714,
+     "sure_accuracy": 0.37745098039215685,
+     "accepted": 204,
+     "correct": 77,
+     "total": 210
+    },
+    {
+     "min_probability": 0.29,
+     "coverage": 0.9619047619047619,
+     "sure_accuracy": 0.3712871287128713,
+     "accepted": 202,
+     "correct": 75,
+     "total": 210
+    },
+    {
+     "min_probability": 0.3,
+     "coverage": 0.9571428571428572,
+     "sure_accuracy": 0.3681592039800995,
+     "accepted": 201,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.31,
+     "coverage": 0.9571428571428572,
+     "sure_accuracy": 0.3681592039800995,
+     "accepted": 201,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.32,
+     "coverage": 0.9476190476190476,
+     "sure_accuracy": 0.37185929648241206,
+     "accepted": 199,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.33,
+     "coverage": 0.9428571428571428,
+     "sure_accuracy": 0.37373737373737376,
+     "accepted": 198,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.34,
+     "coverage": 0.9333333333333333,
+     "sure_accuracy": 0.37755102040816324,
+     "accepted": 196,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.35000000000000003,
+     "coverage": 0.9238095238095239,
+     "sure_accuracy": 0.38144329896907214,
+     "accepted": 194,
+     "correct": 74,
+     "total": 210
+    },
+    {
+     "min_probability": 0.36,
+     "coverage": 0.9095238095238095,
+     "sure_accuracy": 0.38219895287958117,
+     "accepted": 191,
+     "correct": 73,
+     "total": 210
+    },
+    {
+     "min_probability": 0.37,
+     "coverage": 0.8857142857142857,
+     "sure_accuracy": 0.3870967741935484,
+     "accepted": 186,
+     "correct": 72,
+     "total": 210
+    },
+    {
+     "min_probability": 0.38,
+     "coverage": 0.8714285714285714,
+     "sure_accuracy": 0.3879781420765027,
+     "accepted": 183,
+     "correct": 71,
+     "total": 210
+    },
+    {
+     "min_probability": 0.39,
+     "coverage": 0.8333333333333334,
+     "sure_accuracy": 0.3942857142857143,
+     "accepted": 175,
+     "correct": 69,
+     "total": 210
+    },
+    {
+     "min_probability": 0.4,
+     "coverage": 0.8,
+     "sure_accuracy": 0.38095238095238093,
+     "accepted": 168,
+     "correct": 64,
+     "total": 210
+    },
+    {
+     "min_probability": 0.41000000000000003,
+     "coverage": 0.7666666666666667,
+     "sure_accuracy": 0.391304347826087,
+     "accepted": 161,
+     "correct": 63,
+     "total": 210
+    },
+    {
+     "min_probability": 0.42,
+     "coverage": 0.7476190476190476,
+     "sure_accuracy": 0.39490445859872614,
+     "accepted": 157,
+     "correct": 62,
+     "total": 210
+    },
+    {
+     "min_probability": 0.43,
+     "coverage": 0.7380952380952381,
+     "sure_accuracy": 0.4,
+     "accepted": 155,
+     "correct": 62,
+     "total": 210
+    },
+    {
+     "min_probability": 0.44,
+     "coverage": 0.7,
+     "sure_accuracy": 0.40816326530612246,
+     "accepted": 147,
+     "correct": 60,
+     "total": 210
+    },
+    {
+     "min_probability": 0.45,
+     "coverage": 0.6761904761904762,
+     "sure_accuracy": 0.4084507042253521,
+     "accepted": 142,
+     "correct": 58,
+     "total": 210
+    },
+    {
+     "min_probability": 0.46,
+     "coverage": 0.638095238095238,
+     "sure_accuracy": 0.40298507462686567,
+     "accepted": 134,
+     "correct": 54,
+     "total": 210
+    },
+    {
+     "min_probability": 0.47000000000000003,
+     "coverage": 0.5857142857142857,
+     "sure_accuracy": 0.4146341463414634,
+     "accepted": 123,
+     "correct": 51,
+     "total": 210
+    },
+    {
+     "min_probability": 0.48,
+     "coverage": 0.5380952380952381,
+     "sure_accuracy": 0.4336283185840708,
+     "accepted": 113,
+     "correct": 49,
+     "total": 210
+    },
+    {
+     "min_probability": 0.49,
+     "coverage": 0.49523809523809526,
+     "sure_accuracy": 0.4519230769230769,
+     "accepted": 104,
+     "correct": 47,
+     "total": 210
+    },
+    {
+     "min_probability": 0.5,
+     "coverage": 0.46190476190476193,
+     "sure_accuracy": 0.4742268041237113,
+     "accepted": 97,
+     "correct": 46,
+     "total": 210
+    },
+    {
+     "min_probability": 0.51,
+     "coverage": 0.43333333333333335,
+     "sure_accuracy": 0.5054945054945055,
+     "accepted": 91,
+     "correct": 46,
+     "total": 210
+    },
+    {
+     "min_probability": 0.52,
+     "coverage": 0.40476190476190477,
+     "sure_accuracy": 0.5176470588235295,
+     "accepted": 85,
+     "correct": 44,
+     "total": 210
+    },
+    {
+     "min_probability": 0.53,
+     "coverage": 0.38095238095238093,
+     "sure_accuracy": 0.525,
+     "accepted": 80,
+     "correct": 42,
+     "total": 210
+    },
+    {
+     "min_probability": 0.54,
+     "coverage": 0.37142857142857144,
+     "sure_accuracy": 0.5384615384615384,
+     "accepted": 78,
+     "correct": 42,
+     "total": 210
+    },
+    {
+     "min_probability": 0.55,
+     "coverage": 0.3380952380952381,
+     "sure_accuracy": 0.5352112676056338,
+     "accepted": 71,
+     "correct": 38,
+     "total": 210
+    },
+    {
+     "min_probability": 0.56,
+     "coverage": 0.3238095238095238,
+     "sure_accuracy": 0.5441176470588235,
+     "accepted": 68,
+     "correct": 37,
+     "total": 210
+    },
+    {
+     "min_probability": 0.5700000000000001,
+     "coverage": 0.30952380952380953,
+     "sure_accuracy": 0.5384615384615384,
+     "accepted": 65,
+     "correct": 35,
+     "total": 210
+    },
+    {
+     "min_probability": 0.58,
+     "coverage": 0.2761904761904762,
+     "sure_accuracy": 0.5517241379310345,
+     "accepted": 58,
+     "correct": 32,
+     "total": 210
+    },
+    {
+     "min_probability": 0.59,
+     "coverage": 0.2571428571428571,
+     "sure_accuracy": 0.5925925925925926,
+     "accepted": 54,
+     "correct": 32,
+     "total": 210
+    },
+    {
+     "min_probability": 0.6,
+     "coverage": 0.24761904761904763,
+     "sure_accuracy": 0.6153846153846154,
+     "accepted": 52,
+     "correct": 32,
+     "total": 210
+    },
+    {
+     "min_probability": 0.61,
+     "coverage": 0.22857142857142856,
+     "sure_accuracy": 0.6041666666666666,
+     "accepted": 48,
+     "correct": 29,
+     "total": 210
+    },
+    {
+     "min_probability": 0.62,
+     "coverage": 0.21904761904761905,
+     "sure_accuracy": 0.6086956521739131,
+     "accepted": 46,
+     "correct": 28,
+     "total": 210
+    },
+    {
+     "min_probability": 0.63,
+     "coverage": 0.21428571428571427,
+     "sure_accuracy": 0.6222222222222222,
+     "accepted": 45,
+     "correct": 28,
+     "total": 210
+    },
+    {
+     "min_probability": 0.64,
+     "coverage": 0.20952380952380953,
+     "sure_accuracy": 0.6136363636363636,
+     "accepted": 44,
+     "correct": 27,
+     "total": 210
+    },
+    {
+     "min_probability": 0.65,
+     "coverage": 0.2,
+     "sure_accuracy": 0.6190476190476191,
+     "accepted": 42,
+     "correct": 26,
+     "total": 210
+    },
+    {
+     "min_probability": 0.66,
+     "coverage": 0.19047619047619047,
+     "sure_accuracy": 0.65,
+     "accepted": 40,
+     "correct": 26,
+     "total": 210
+    },
+    {
+     "min_probability": 0.67,
+     "coverage": 0.17142857142857143,
+     "sure_accuracy": 0.6944444444444444,
+     "accepted": 36,
+     "correct": 25,
+     "total": 210
+    },
+    {
+     "min_probability": 0.68,
+     "coverage": 0.14285714285714285,
+     "sure_accuracy": 0.7,
+     "accepted": 30,
+     "correct": 21,
+     "total": 210
+    },
+    {
+     "min_probability": 0.6900000000000001,
+     "coverage": 0.1380952380952381,
+     "sure_accuracy": 0.6896551724137931,
+     "accepted": 29,
+     "correct": 20,
+     "total": 210
+    },
+    {
+     "min_probability": 0.7000000000000001,
+     "coverage": 0.12380952380952381,
+     "sure_accuracy": 0.6923076923076923,
+     "accepted": 26,
+     "correct": 18,
+     "total": 210
+    },
+    {
+     "min_probability": 0.71,
+     "coverage": 0.11904761904761904,
+     "sure_accuracy": 0.68,
+     "accepted": 25,
+     "correct": 17,
+     "total": 210
+    },
+    {
+     "min_probability": 0.72,
+     "coverage": 0.11428571428571428,
+     "sure_accuracy": 0.6666666666666666,
+     "accepted": 24,
+     "correct": 16,
+     "total": 210
+    },
+    {
+     "min_probability": 0.73,
+     "coverage": 0.10476190476190476,
+     "sure_accuracy": 0.6818181818181818,
+     "accepted": 22,
+     "correct": 15,
+     "total": 210
+    },
+    {
+     "min_probability": 0.74,
+     "coverage": 0.08571428571428572,
+     "sure_accuracy": 0.7222222222222222,
+     "accepted": 18,
+     "correct": 13,
+     "total": 210
+    },
+    {
+     "min_probability": 0.75,
+     "coverage": 0.08095238095238096,
+     "sure_accuracy": 0.7647058823529411,
+     "accepted": 17,
+     "correct": 13,
+     "total": 210
+    },
+    {
+     "min_probability": 0.76,
+     "coverage": 0.0761904761904762,
+     "sure_accuracy": 0.75,
+     "accepted": 16,
+     "correct": 12,
+     "total": 210
+    },
+    {
+     "min_probability": 0.77,
+     "coverage": 0.07142857142857142,
+     "sure_accuracy": 0.7333333333333333,
+     "accepted": 15,
+     "correct": 11,
+     "total": 210
+    },
+    {
+     "min_probability": 0.78,
+     "coverage": 0.05714285714285714,
+     "sure_accuracy": 0.8333333333333334,
+     "accepted": 12,
+     "correct": 10,
+     "total": 210
+    },
+    {
+     "min_probability": 0.79,
+     "coverage": 0.05238095238095238,
+     "sure_accuracy": 0.9090909090909091,
+     "accepted": 11,
+     "correct": 10,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8,
+     "coverage": 0.05238095238095238,
+     "sure_accuracy": 0.9090909090909091,
+     "accepted": 11,
+     "correct": 10,
+     "total": 210
+    },
+    {
+     "min_probability": 0.81,
+     "coverage": 0.047619047619047616,
+     "sure_accuracy": 0.9,
+     "accepted": 10,
+     "correct": 9,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8200000000000001,
+     "coverage": 0.0380952380952381,
+     "sure_accuracy": 0.875,
+     "accepted": 8,
+     "correct": 7,
+     "total": 210
+    },
+    {
+     "min_probability": 0.8300000000000001,
+     "coverage": 0.0380952380952381,
+     "sure_accuracy": 0.875,
+     "accepted": 8,
+     "correct": 7,
+     "total": 210
+    },
+    {
+     "min_probability": 0.84,
+     "coverage": 0.03333333333333333,
+     "sure_accuracy": 0.8571428571428571,
+     "accepted": 7,
+     "correct": 6,
+     "total": 210
+    },
+    {
+     "min_probability": 0.85,
+     "coverage": 0.02857142857142857,
+     "sure_accuracy": 0.8333333333333334,
+     "accepted": 6,
+     "correct": 5,
+     "total": 210
+    },
+    {
+     "min_probability": 0.86,
+     "coverage": 0.02857142857142857,
+     "sure_accuracy": 0.8333333333333334,
+     "accepted": 6,
+     "correct": 5,
+     "total": 210
+    },
+    {
+     "min_probability": 0.87,
+     "coverage": 0.023809523809523808,
+     "sure_accuracy": 0.8,
+     "accepted": 5,
+     "correct": 4,
+     "total": 210
+    },
+    {
+     "min_probability": 0.88,
+     "coverage": 0.01904761904761905,
+     "sure_accuracy": 0.75,
+     "accepted": 4,
+     "correct": 3,
+     "total": 210
+    },
+    {
+     "min_probability": 0.89,
+     "coverage": 0.01904761904761905,
+     "sure_accuracy": 0.75,
+     "accepted": 4,
+     "correct": 3,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9,
+     "coverage": 0.014285714285714285,
+     "sure_accuracy": 0.6666666666666666,
+     "accepted": 3,
+     "correct": 2,
+     "total": 210
+    },
+    {
+     "min_probability": 0.91,
+     "coverage": 0.014285714285714285,
+     "sure_accuracy": 0.6666666666666666,
+     "accepted": 3,
+     "correct": 2,
+     "total": 210
+    },
+    {
+     "min_probability": 0.92,
+     "coverage": 0.014285714285714285,
+     "sure_accuracy": 0.6666666666666666,
+     "accepted": 3,
+     "correct": 2,
+     "total": 210
+    },
+    {
+     "min_probability": 0.93,
+     "coverage": 0.014285714285714285,
+     "sure_accuracy": 0.6666666666666666,
+     "accepted": 3,
+     "correct": 2,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9400000000000001,
+     "coverage": 0.014285714285714285,
+     "sure_accuracy": 0.6666666666666666,
+     "accepted": 3,
+     "correct": 2,
+     "total": 210
+    },
+    {
+     "min_probability": 0.9500000000000001,
+     "coverage": 0.004761904761904762,
+     "sure_accuracy": 1.0,
+     "accepted": 1,
+     "correct": 1,
+     "total": 210
+    },
+    {
+     "min_probability": 0.96,
+     "coverage": 0.004761904761904762,
+     "sure_accuracy": 1.0,
+     "accepted": 1,
+     "correct": 1,
+     "total": 210
+    },
+    {
+     "min_probability": 0.97,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 210
+    },
+    {
+     "min_probability": 0.98,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
+     "correct": 0,
+     "total": 210
+    },
+    {
+     "min_probability": 0.99,
+     "coverage": 0.0,
+     "sure_accuracy": null,
+     "accepted": 0,
      "correct": 0,
      "total": 210
     },

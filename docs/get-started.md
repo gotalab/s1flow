@@ -16,7 +16,7 @@ it. Before the first ask, your agent needs the CLI and the s1flow Skill.
 
 ## Install the CLI
 
-You need Python 3.13 or later.
+You need Python 3.11 or later.
 
 ```bash
 uv tool install "s1flow[eval]"

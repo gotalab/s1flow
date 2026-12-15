@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/gotalab/s1flow/blob/main/schema/case-1.json",
  "title": "Case",
- "description": "A row of a task's data (data.jsonl, or a .json array): the task's own fields. s1flow itself reads only\n`id` (the row's index when absent) and `rationale`; task.py reads the rest. feedback.jsonl and\ncorrections.jsonl lines, which s1flow writes, are in $defs.",
+ "description": "A row of a task's data (data.jsonl, or a .json array): the task's own fields. s1flow itself reads only `id` (the row's index when absent) and `rationale`; task.py reads the rest. feedback.jsonl and corrections.jsonl lines, which s1flow writes, are in $defs.",
  "type": "object",
  "properties": {
   "id": {

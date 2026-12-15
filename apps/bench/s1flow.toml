@@ -271,3 +271,12 @@ provider = "openrouter"
 id = "antdigital/lingdt-decision-fast-1.0:free"
 capabilities.context_tokens = 32768
 note = "Ant Digital LingDT Decision Fast 1.0 (2026-11-26), text only. OpenRouter serves it only as `:free`."
+
+# Added 2026-12-08 from the weekly survey (2026-12-07 week). Subquadratic serves SubQ Snap on Vercel; s1flow has no
+# provider for any own API of theirs.
+[models."subq-snap-1.2@vercel"]
+provider = "gateway"
+id = "subquadratic/subq-snap-1.2"
+capabilities.context_tokens = 393216
+capabilities.image = true
+note = "Subquadratic SubQ Snap 1.2 (2026-12-02 on Vercel). Box questions are not supported."

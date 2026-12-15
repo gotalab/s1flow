@@ -1188,6 +1188,72 @@
      "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Respan does not accept box questions; question \\\"disc\\\" is a box\",\"code\":400}}"
     }
    }
+  },
+  "subq-snap-1.2@vercel": {
+   "at": "2026-12-08T00:06:48Z",
+   "answered_by": "subquadratic/subq-snap-1.2",
+   "checks": {
+    "boolean": {
+     "ok": true,
+     "detail": "P(true) 1.00 / 0.00"
+    },
+    "choice": {
+     "ok": true,
+     "detail": "blue 1.00 / red 1.00"
+    },
+    "score": {
+     "ok": true,
+     "detail": "3.00 / 1.00 (want 3 / 1)"
+    },
+    "image": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "audio": {
+     "ok": false,
+     "detail": "Unsupported: gateway:subquadratic/subq-snap-1.2 cannot send audio"
+    },
+    "video": {
+     "ok": false,
+     "detail": "Unsupported: gateway:subquadratic/subq-snap-1.2 cannot send video"
+    },
+    "pdf": {
+     "ok": false,
+     "detail": "Unsupported: gateway:subquadratic/subq-snap-1.2 cannot send pdf"
+    },
+    "text": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no text questions (order_number)"
+    },
+    "number": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no number questions (boxes)"
+    },
+    "date": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no date questions (shipped)"
+    },
+    "estimate": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no estimate questions (apples)"
+    },
+    "multichoice": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no multichoice questions (has)"
+    },
+    "images": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "box": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"'SubQ decision Box questions' functionality not supported.\",\"type\":\"AI_UnsupportedFunctionalityError\",\"param\":{\"error\":\"'SubQ decision"
+    },
+    "boxes": {
+     "ok": false,
+     "detail": "Unsupported: the Decisions API has no boxes questions (discs)"
+    }
+   }
   }
  }
 }

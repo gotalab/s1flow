@@ -8,7 +8,7 @@ import time
 import warnings
 from collections.abc import Coroutine, Iterable
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 from uuid import uuid4
 
 from ..client import AsyncClient, Client, loop
@@ -30,6 +30,7 @@ try:
 except ImportError:  # pragma: no cover
     _tracer = None
 
+T = TypeVar('T')
 _logger = logging.getLogger('s1flow')
 # Seconds a policy decision may take when its caller gives no timeout, retries and their waits included. The slowest
 # single answer across the bench's models and tasks took 10 s (apps/bench/reports, 2026-12-07); without a limit a
@@ -115,12 +116,9 @@ class DecisionPolicy:
                 if spec.state_schema is not None and (wrong := mismatch(spec.state_schema, state)):
                     raise DataError(f'{spec.ref}: input shape mismatch: {"; ".join(wrong[:3])}')
                 try:
-                    async with asyncio.timeout(timeout) as limit:
-                        result = await self._aio.responses.create(model=self.model_spec, state=state,
-                                                                   questions={spec.question_id: spec.question})
-                except TimeoutError:
-                    if not limit.expired():
-                        raise
+                    result = await _within(self._aio.responses.create(model=self.model_spec, state=state,
+                                                                      questions={spec.question_id: spec.question}), timeout)
+                except _Late:
                     raise TimedOut(f'{spec.ref}: no answer within the {timeout:g}s timeout') from None
                 answer = result.answers[spec.question_id]
                 if isinstance(answer, Refusal):
@@ -154,6 +152,30 @@ class DecisionPolicy:
         except OSError as e:
             what = f'decision {rec.decision.decision_id}' if isinstance(rec, AnsweredLog) else 'failed call'
             _logger.error('%s: %s not recorded: could not write the log %s: %s', self.spec.ref, what, self.log, e)
+
+
+class _Late(Exception):
+    """The call passed its time limit."""
+
+
+async def _within(call: Coroutine[Any, Any, T], timeout: float | None) -> T:
+    """Await the call, but give control back at `timeout` seconds whatever the call does with its cancellation.
+    httpx can swallow a cancellation that lands while it releases a connection (1 of 180 calls with a 1 ms limit,
+    2026-12-07), and asyncio.timeout alone would then wait for the answer. The call is cancelled at the limit and
+    left to end on its own."""
+    if timeout is None:
+        return await call
+    task = asyncio.ensure_future(call)  # in a copy of this context: an OTel parent span stays the parent
+    try:
+        done, _ = await asyncio.wait({task}, timeout=timeout)
+    except BaseException:  # the caller was cancelled: so is the call
+        task.cancel()
+        raise
+    if not done:
+        task.cancel()
+        task.add_done_callback(lambda t: t.cancelled() or t.exception())  # its late error is nobody's to raise
+        raise _Late
+    return task.result()
 
 
 def recorded(log: Path | str | None) -> bool:
