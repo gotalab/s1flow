@@ -31,7 +31,7 @@
   API key as a secret, and a workflow that writes the case as JSON and calls the decide Action with `path`.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
-- `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
+- `s1flow init`'s line-up has Liquid's `d1.3-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
   Vercel AI Gateway no longer serves; OpenRouter lists both at the same price. The bench's `default` runs `d1.2` in place of `d1.1@openrouter`,
   which OpenRouter no longer serves (every call answered 404).
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
