@@ -73,6 +73,72 @@
     }
    }
   },
+  "clef-2@openrouter": {
+   "at": "2026-12-15T00:06:20Z",
+   "answered_by": "cloudflare/clef-2-20261211",
+   "checks": {
+    "boolean": {
+     "ok": true,
+     "detail": "P(true) 0.99 / 0.01"
+    },
+    "choice": {
+     "ok": true,
+     "detail": "blue 0.99 / red 1.00"
+    },
+    "score": {
+     "ok": true,
+     "detail": "3.00 / 1.00 (want 3 / 1)"
+    },
+    "image": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "audio": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"Only clef-omni accepts audio or video, got \\\"clef-2\\\". cloudflare/clef-2 accepts text and image_url parts in `state` and noul, choice "
+    },
+    "video": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"Only clef-omni accepts audio or video, got \\\"clef-2\\\". cloudflare/clef-2 accepts text and image_url parts in `state` and noul, choice "
+    },
+    "pdf": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Cloudflare does not accept \\\"file\\\" parts in state. cloudflare/clef-2 accepts text and image_url parts in `"
+    },
+    "text": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"cloudflare/clef-2 is not served on the /api/alpha/extractions endpoint. Use the /api/alpha/decisions endpoint instead.\",\"code\":400},\"u"
+    },
+    "number": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"cloudflare/clef-2 is not served on the /api/alpha/extractions endpoint. Use the /api/alpha/decisions endpoint instead.\",\"code\":400},\"u"
+    },
+    "date": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"cloudflare/clef-2 is not served on the /api/alpha/extractions endpoint. Use the /api/alpha/decisions endpoint instead.\",\"code\":400},\"u"
+    },
+    "estimate": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"cloudflare/clef-2 is not served on the /api/alpha/extractions endpoint. Use the /api/alpha/decisions endpoint instead.\",\"code\":400},\"u"
+    },
+    "multichoice": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no multichoice questions: has"
+    },
+    "images": {
+     "ok": true,
+     "detail": "red 1.00 / blue 0.99"
+    },
+    "box": {
+     "ok": false,
+     "detail": "Rejected: rejected by the provider (400): {\"error\":{\"message\":\"Cloudflare does not accept box questions; question 1 is a box. On Cloudflare, cloudflare/clef-2 accepts nou"
+    },
+    "boxes": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no boxes questions: discs"
+    }
+   }
+  },
   "clef-flash": {
    "at": "2026-10-15T19:58:24Z",
    "answered_by": "clef-flash",
