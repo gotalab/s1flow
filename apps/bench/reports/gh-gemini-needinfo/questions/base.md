@@ -1,14 +1,15 @@
 # gh-gemini-needinfo
 
-2026-12-08 · 210 labelled dev cases (False 165, True 45) · split: stratified k-fold (no test case among these: CV numbers only) · source: GitHub issues of google-gemini/gemini-cli (labels applied by the repository's Gemini triage bot; see gh-audit)
+2026-12-15 · 210 labelled dev cases (False 165, True 45) · split: stratified k-fold (no test case among these: CV numbers only) · source: GitHub issues of google-gemini/gemini-cli (labels applied by the repository's Gemini triage bot; see gh-audit)
 
-heygen-decision@openrouter has the highest recall at 5% false alarms or fewer, 27% [14, 40] (false alarms 4.8%) (API cost $0.64 per 10k, p99 885ms). Its interval overlaps with decider-flash@openrouter, clef@openrouter, joey@openrouter, decision-1@openrouter, decision-1.1@openrouter, span@openrouter, d1.2-ultra, clef-flash@openrouter, decider-1.3@vercel, clef-omni@openrouter, d1.2, groundhog@openrouter, luna@decisions, d1.3-ultra, gemini-decision@google, decider@openrouter, drex-max-1.2@vercel, reflex@openrouter, d1-ultra@openrouter, elephant@openrouter, jev:1.14, subq-snap-1.2@vercel, drex-max@openrouter, kev@openrouter, mo@vercel, mammoth@openrouter, bison@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. Ordered by task.py's tiebreak (accuracy (all)), decider-flash@openrouter comes first (API cost $0.06 per 10k, p99 203ms). The highest raw accuracy (dev) is joey@openrouter's, 80% [74, 85].
+heygen-decision@openrouter has the highest recall at 5% false alarms or fewer, 27% [14, 40] (false alarms 4.8%) (API cost $0.64 per 10k, p99 885ms). Its interval overlaps with decider-flash@openrouter, clef@openrouter, joey@openrouter, clef-2@openrouter, decision-1@openrouter, decision-1.1@openrouter, span@openrouter, d1.2-ultra, clef-flash@openrouter, decider-1.3@vercel, clef-omni@openrouter, d1.2, groundhog@openrouter, luna@decisions, d1.3-ultra, gemini-decision@google, decider@openrouter, drex-max-1.2@vercel, reflex@openrouter, d1-ultra@openrouter, elephant@openrouter, jev:1.14, subq-snap-1.2@vercel, drex-max@openrouter, kev@openrouter, mo@vercel, mammoth@openrouter, bison@openrouter: the objective cannot tell them apart; interval overlap does not establish equivalence. Ordered by task.py's tiebreak (accuracy (all)), decider-flash@openrouter comes first (API cost $0.06 per 10k, p99 203ms). The highest raw accuracy (dev) is joey@openrouter's, 80% [74, 85].
 
 ## Comparison
 
 | model | scored | accuracy (all) | F1 | AUROC | ECE | refused | failed |
 |---|---|---|---|---|---|---|---|
 | bison@openrouter | 210 | 75.2% [69, 81] | 0.38 | 0.61 | 0.16 | 0.0% (0/210) | 0/210 |
+| clef-2@openrouter | 210 | 79.5% [74, 85] | 0.38 | 0.59 | 0.14 | 0.0% (0/210) | 0/210 |
 | clef-flash@openrouter | 210 | 77.1% [71, 83] | 0.38 | 0.63 | 0.11 | 0.0% (0/210) | 0/210 |
 | clef-omni@openrouter | 210 | 78.1% [72, 84] | 0.38 | 0.60 | 0.13 | 0.0% (0/210) | 0/210 |
 | clef@openrouter | 210 | 77.1% [71, 83] | 0.35 | 0.59 | 0.15 | 0.0% (0/210) | 0/210 |
@@ -38,7 +39,7 @@ heygen-decision@openrouter has the highest recall at 5% false alarms or fewer, 2
 | span@openrouter | 210 | 76.7% [71, 82] | 0.38 | 0.63 | 0.17 | 0.0% (0/210) | 0/210 |
 | subq-snap-1.2@vercel | 210 | 77.6% [72, 83] | 0.39 | 0.60 | 0.20 | 0.0% (0/210) | 0/210 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015; subq-snap-1.2@vercel = subquadratic/subq-snap-1.2. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-2@openrouter = cloudflare/clef-2-20261211; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015; subq-snap-1.2@vercel = subquadratic/subq-snap-1.2. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -48,6 +49,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | heygen-decision@openrouter = | 27% [14, 40] (false alarms 4.8%) | 80% [75, 86] | 0.92 | met |
 | clef@openrouter = | 24% [11, 38] (false alarms 4.2%) | 80% [75, 86] | 0.81 | met |
 | joey@openrouter = | 24% [12, 38] (false alarms 4.2%) | 80% [75, 86] | 0.50 | met |
+| clef-2@openrouter = | 24% [12, 38] (false alarms 4.8%) | 80% [75, 86] | 0.71 | met |
 | decision-1@openrouter = | 24% [12, 38] (false alarms 4.8%) | 80% [74, 86] | 1.00 | met |
 | decision-1.1@openrouter = | 22% [11, 35] (false alarms 4.2%) | 80% [74, 86] | 1.00 | met |
 | span@openrouter = | 22% [10, 35] (false alarms 4.2%) | 80% [75, 85] | 0.92 | met |
@@ -81,6 +83,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | model | calls | p50 | p90 | p99 | max | spread (p99/p50) | retried | concurrency | API cost per 10k | source | frontier |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | bison@openrouter | 210 | 245 ms | 274 ms | 348 ms | 402 ms | 1.4 | 0 | 2 | $0.60 | billed |  |
+| clef-2@openrouter | 210 | 291 ms | 398 ms | 496 ms | 767 ms | 1.7 | 0 | 4 | $1.43 | billed |  |
 | clef-flash@openrouter | 210 | 260 ms | 335 ms | 687 ms | 755 ms | 2.6 | 0 | 4 | $0.15 | billed |  |
 | clef-omni@openrouter | 210 | 166 ms | 212 ms | 308 ms | 576 ms | 1.9 | 0 | 4 | $0.89 | billed |  |
 | clef@openrouter | 210 | 319 ms | 880 ms | 2452 ms | 5621 ms | 7.7 | 0 | 4 | $1.30 | billed |  |
@@ -112,13 +115,14 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter, subq-snap-1.2@vercel; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-2@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter, subq-snap-1.2@vercel; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
 | model | API cost, total | time | per 10k (estimate) | concurrency |
 |---|---|---|---|---|
 | bison@openrouter | $0.01 | 26 s (estimated, 210 calls) | 21 min | 2 |
+| clef-2@openrouter | $0.03 | 16 s (estimated, 210 calls) | 13 min | 4 |
 | clef-flash@openrouter | $0.0032 | 14 s (estimated, 210 calls) | 11 min | 4 |
 | clef-omni@openrouter | $0.02 | 9 s (estimated, 210 calls) | 7 min | 4 |
 | clef@openrouter | $0.03 | 25 s (estimated, 210 calls) | 20 min | 4 |
@@ -160,6 +164,7 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | model | accuracy at 0.5 | accuracy tuned | misses | false alarms | threshold chosen (median) | threshold chosen on dev |
 |---|---|---|---|---|---|---|
 | bison@openrouter | 75.2% | 75.7% | 35 | 16 | 0.70 | 0.70 |
+| clef-2@openrouter | 79.5% | 81.0% | 34 | 6 | 0.75 | 0.75 |
 | clef-flash@openrouter | 77.1% | 80.5% | 34 | 7 | 0.85 | 0.85 |
 | clef-omni@openrouter | 78.1% | 80.0% | 33 | 9 | 0.80 | 0.80 |
 | clef@openrouter | 77.1% | 78.6% | 39 | 6 | 0.85 | 0.85 |
@@ -202,6 +207,21 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | 0.70 | 32 (71%) | 14 (8%) |
 | 0.80 | 32 (71%) | 14 (8%) |
 | 0.90 | 36 (80%) | 12 (7%) |
+
+## Misses and false alarms by threshold (clef-2@openrouter)
+
+| threshold | misses | false alarms |
+|---|---|---|
+| 0.10 | 28 (62%) | 29 (18%) |
+| 0.20 | 30 (67%) | 17 (10%) |
+| 0.30 | 30 (67%) | 13 (8%) |
+| 0.40 | 31 (69%) | 12 (7%) |
+| 0.50 | 32 (71%) | 11 (7%) |
+| 0.60 | 33 (73%) | 11 (7%) |
+| 0.70 | 33 (73%) | 9 (5%) |
+| 0.75 | 34 (76%) | 6 (4%) |
+| 0.80 | 36 (80%) | 6 (4%) |
+| 0.90 | 40 (89%) | 2 (1%) |
 
 ## Misses and false alarms by threshold (clef-flash@openrouter)
 
@@ -626,6 +646,19 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | #29388 | False | True | 0.96 | GeminiCLI.com Feedback: [ISSUE] Post-analysis helper uses a stale imp… |
 | #29046 | True | False | 0.96 | bug(cli): impure state updater in useInputHistoryStore schedules nest… |
 
+**clef-2@openrouter** (30)
+
+| id | label | answer | probability | case |
+|---|---|---|---|---|
+| #29144 | True | False | 0.98 | sanitizeToolArgs redacts non-secret keys like max_tokens and author v… |
+| #28846 | True | False | 0.98 | OAuth personal on 0.46.0 fails with UNSUPPORTED_CLIENT and Antigravit… |
+| #29308 | True | False | 0.98 | bug(sdk): unguarded JSON.parse on tool-call args kills sendStream (se… |
+| #29424 | True | False | 0.98 | bug: Node process hangs on session exit, preventing terminal from ret… |
+| #29317 | True | False | 0.98 | bug(a2a-server): logger ignores LOG_LEVEL and logs request bodies wit… |
+| #29314 | True | False | 0.98 | bug(cli): ShellProcessor ignores abort signal, hung custom command bl… |
+| #29316 | True | False | 0.98 | bug(sdk): AgentShellOptions env/timeoutSeconds silently ignored (shel… |
+| #29207 | True | False | 0.98 | Corrupt agents.json (valid JSON, wrong shape) crashes acknowledgment |
+
 **clef-flash@openrouter** (20)
 
 | id | label | answer | probability | case |
@@ -986,6 +1019,7 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 ## Wrong, or right under 0.9
 
 - bison@openrouter: 52 wrong, 54 right under 0.9, of 210
+- clef-2@openrouter: 43 wrong, 26 right under 0.9, of 210
 - clef-flash@openrouter: 48 wrong, 94 right under 0.9, of 210
 - clef-omni@openrouter: 46 wrong, 49 right under 0.9, of 210
 - clef@openrouter: 48 wrong, 28 right under 0.9, of 210
@@ -1019,17 +1053,17 @@ Each one, with the label, the answer, its probability and the three likeliest an
 
 ## Cases the models disagree on (12 of 69)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | subq-snap-1.2@vercel | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| #28686 | False | False (0.87) | False (0.88) | False (0.83) | False (0.94) | False (0.88) | False (0.82) | True (0.58) | False (0.78) | False (1.00) | False (0.96) | False (0.93) | False (0.77) | False (0.68) | False (0.96) | False (0.96) | False (0.58) | False (0.67) | False (0.84) | False (0.93) | False (0.80) | False (0.76) | False (0.85) | False (0.86) | False (1.00) | False (0.88) | False (0.97) | False (0.99) | False (0.83) | False (0.96) | ## Code Review |
-| #29147 | False | True (0.92) | True (0.90) | True (0.93) | True (0.94) | True (0.98) | True (0.96) | True (0.97) | True (0.92) | True (0.99) | True (0.99) | True (0.98) | True (1.00) | True (1.00) | True (0.98) | True (0.99) | True (0.99) | True (0.98) | True (0.96) | True (0.96) | True (0.98) | True (0.57) | True (0.89) | False (0.85) | True (1.00) | True (0.96) | True (0.99) | True (1.00) | True (0.99) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
-| #29221 | False | True (0.93) | True (0.87) | True (0.79) | True (0.78) | True (0.91) | True (0.92) | True (0.95) | True (0.73) | True (0.96) | True (0.79) | True (0.96) | True (1.00) | True (1.00) | True (0.91) | True (0.98) | True (0.79) | True (0.97) | True (0.95) | True (0.91) | True (0.93) | False (0.56) | False (0.54) | False (0.99) | True (1.00) | True (0.96) | True (0.99) | True (0.98) | True (0.88) | True (0.98) | Leeres.blaat_A4-DIN |
-| #29245 | True | True (0.95) | True (0.90) | True (0.89) | True (0.95) | True (0.98) | True (0.97) | True (0.95) | True (0.97) | True (0.99) | True (0.86) | True (0.99) | True (1.00) | True (1.00) | True (0.98) | True (0.99) | True (0.99) | True (0.99) | True (0.98) | True (0.94) | True (0.98) | True (0.59) | True (0.74) | False (0.91) | True (1.00) | True (0.96) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
-| #29355 | False | True (0.95) | True (0.83) | True (0.91) | True (0.93) | True (0.91) | True (0.95) | True (0.91) | True (0.86) | True (0.99) | True (0.74) | True (0.99) | True (1.00) | True (1.00) | True (0.98) | True (0.99) | True (0.95) | True (0.98) | True (0.96) | True (0.92) | True (0.97) | True (0.50) | True (0.56) | False (0.88) | True (1.00) | True (0.97) | True (1.00) | True (1.00) | True (0.93) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
-| #29442 | False | False (0.90) | False (0.88) | False (0.87) | False (0.95) | False (0.94) | False (0.76) | False (0.79) | False (0.82) | False (0.98) | False (0.95) | False (0.94) | False (0.56) | True (0.80) | False (0.94) | False (0.84) | True (0.56) | False (0.91) | False (0.68) | False (0.85) | False (0.80) | False (0.74) | False (0.82) | False (0.99) | False (1.00) | False (0.90) | False (0.87) | False (0.98) | False (0.95) | False (0.98) | Create a kitten illustration with a lion-shaped shadow |
-| #29135 | True | True (0.89) | True (0.85) | True (0.60) | False (0.52) | True (0.77) | True (0.95) | True (0.93) | True (0.84) | True (0.97) | True (0.94) | True (0.96) | True (1.00) | True (1.00) | True (0.88) | True (0.92) | True (0.78) | True (0.90) | True (0.88) | True (0.93) | True (0.90) | True (0.58) | False (0.51) | False (1.00) | True (0.73) | True (0.95) | True (0.96) | True (0.93) | False (0.59) | True (0.96) | Features |
-| #29100 | False | True (0.98) | True (0.90) | True (0.95) | True (0.86) | True (0.99) | True (0.98) | True (0.97) | True (0.97) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (1.00) | True (0.97) | True (1.00) | True (0.97) | True (0.99) | True (0.98) | True (0.97) | True (0.97) | True (0.51) | True (0.73) | False (0.56) | True (0.97) | True (0.98) | True (0.99) | True (1.00) | True (0.95) | True (1.00) | Gemini lolo |
-| #28964 | True | True (0.99) | True (0.91) | True (0.96) | True (0.84) | True (0.99) | True (0.99) | True (0.99) | True (0.98) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (0.98) | True (0.98) | True (0.97) | True (0.98) | True (0.97) | True (0.60) | True (0.73) | False (0.70) | True (0.94) | True (0.98) | True (1.00) | True (1.00) | True (0.94) | True (1.00) | edge |
-| #28783 | False | True (0.96) | True (0.92) | True (0.95) | True (0.81) | True (0.99) | True (0.97) | True (0.98) | True (0.98) | True (0.93) | True (0.98) | True (0.98) | True (1.00) | True (1.00) | True (0.95) | True (0.99) | True (0.93) | True (0.98) | True (0.98) | True (0.98) | True (0.97) | False (0.56) | True (0.51) | False (0.65) | True (0.97) | True (0.97) | True (0.99) | True (0.99) | True (0.90) | True (1.00) | cutealexamartha |
-| #29220 | False | True (0.91) | True (0.92) | True (0.93) | True (0.92) | True (0.94) | True (0.92) | True (0.86) | True (0.89) | True (0.99) | True (0.61) | True (0.99) | True (1.00) | True (1.00) | True (0.96) | True (0.99) | True (0.92) | True (0.98) | True (0.95) | True (0.88) | True (0.97) | True (0.64) | True (0.68) | False (0.70) | True (0.99) | True (0.97) | True (0.99) | True (1.00) | True (0.96) | True (1.00) | 𓂀 = Wahrnehmung 👁️ ⌁ = Schwankung ⟁ = Spannung ☍ = Kontrast / Gegensp… |
-| #29136 | True | True (0.90) | True (0.88) | True (0.83) | True (0.89) | True (0.99) | True (0.95) | True (0.96) | True (0.91) | True (0.99) | True (0.92) | True (0.96) | True (1.00) | True (1.00) | True (0.92) | True (0.97) | True (0.93) | True (0.98) | True (0.98) | True (0.95) | True (0.98) | False (0.59) | True (0.52) | True (0.58) | True (0.98) | True (0.95) | True (0.98) | True (1.00) | True (0.99) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
+| id | label | bison@openrouter | clef-2@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | subq-snap-1.2@vercel | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| #28686 | False | False (0.87) | False (0.92) | False (0.88) | False (0.83) | False (0.94) | False (0.88) | False (0.82) | True (0.58) | False (0.78) | False (1.00) | False (0.96) | False (0.93) | False (0.77) | False (0.68) | False (0.96) | False (0.96) | False (0.58) | False (0.67) | False (0.84) | False (0.93) | False (0.80) | False (0.76) | False (0.85) | False (0.86) | False (1.00) | False (0.88) | False (0.97) | False (0.99) | False (0.83) | False (0.96) | ## Code Review |
+| #29147 | False | True (0.92) | True (0.90) | True (0.90) | True (0.93) | True (0.94) | True (0.98) | True (0.96) | True (0.97) | True (0.92) | True (0.99) | True (0.99) | True (0.98) | True (1.00) | True (1.00) | True (0.98) | True (0.99) | True (0.99) | True (0.98) | True (0.96) | True (0.96) | True (0.98) | True (0.57) | True (0.89) | False (0.85) | True (1.00) | True (0.96) | True (0.99) | True (1.00) | True (0.99) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
+| #29221 | False | True (0.93) | True (0.65) | True (0.87) | True (0.79) | True (0.78) | True (0.91) | True (0.92) | True (0.95) | True (0.73) | True (0.96) | True (0.79) | True (0.96) | True (1.00) | True (1.00) | True (0.91) | True (0.98) | True (0.79) | True (0.97) | True (0.95) | True (0.91) | True (0.93) | False (0.56) | False (0.54) | False (0.99) | True (1.00) | True (0.96) | True (0.99) | True (0.98) | True (0.88) | True (0.98) | Leeres.blaat_A4-DIN |
+| #29245 | True | True (0.95) | True (0.92) | True (0.90) | True (0.89) | True (0.95) | True (0.98) | True (0.97) | True (0.95) | True (0.97) | True (0.99) | True (0.86) | True (0.99) | True (1.00) | True (1.00) | True (0.98) | True (0.99) | True (0.99) | True (0.99) | True (0.98) | True (0.94) | True (0.98) | True (0.59) | True (0.74) | False (0.91) | True (1.00) | True (0.96) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
+| #29355 | False | True (0.95) | True (0.88) | True (0.83) | True (0.91) | True (0.93) | True (0.91) | True (0.95) | True (0.91) | True (0.86) | True (0.99) | True (0.74) | True (0.99) | True (1.00) | True (1.00) | True (0.98) | True (0.99) | True (0.95) | True (0.98) | True (0.96) | True (0.92) | True (0.97) | True (0.50) | True (0.56) | False (0.88) | True (1.00) | True (0.97) | True (1.00) | True (1.00) | True (0.93) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
+| #29442 | False | False (0.90) | False (0.90) | False (0.88) | False (0.87) | False (0.95) | False (0.94) | False (0.76) | False (0.79) | False (0.82) | False (0.98) | False (0.95) | False (0.94) | False (0.56) | True (0.80) | False (0.94) | False (0.84) | True (0.56) | False (0.91) | False (0.68) | False (0.85) | False (0.80) | False (0.74) | False (0.82) | False (0.99) | False (1.00) | False (0.90) | False (0.87) | False (0.98) | False (0.95) | False (0.98) | Create a kitten illustration with a lion-shaped shadow |
+| #29135 | True | True (0.89) | False (0.66) | True (0.85) | True (0.60) | False (0.52) | True (0.77) | True (0.95) | True (0.93) | True (0.84) | True (0.97) | True (0.94) | True (0.96) | True (1.00) | True (1.00) | True (0.88) | True (0.92) | True (0.78) | True (0.90) | True (0.88) | True (0.93) | True (0.90) | True (0.58) | False (0.51) | False (1.00) | True (0.73) | True (0.95) | True (0.96) | True (0.93) | False (0.59) | True (0.96) | Features |
+| #29100 | False | True (0.98) | True (0.94) | True (0.90) | True (0.95) | True (0.86) | True (0.99) | True (0.98) | True (0.97) | True (0.97) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (1.00) | True (0.97) | True (1.00) | True (0.97) | True (0.99) | True (0.98) | True (0.97) | True (0.97) | True (0.51) | True (0.73) | False (0.56) | True (0.97) | True (0.98) | True (0.99) | True (1.00) | True (0.95) | True (1.00) | Gemini lolo |
+| #28964 | True | True (0.99) | True (0.96) | True (0.91) | True (0.96) | True (0.84) | True (0.99) | True (0.99) | True (0.99) | True (0.98) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (0.98) | True (0.98) | True (0.97) | True (0.98) | True (0.97) | True (0.60) | True (0.73) | False (0.70) | True (0.94) | True (0.98) | True (1.00) | True (1.00) | True (0.94) | True (1.00) | edge |
+| #28783 | False | True (0.96) | True (0.93) | True (0.92) | True (0.95) | True (0.81) | True (0.99) | True (0.97) | True (0.98) | True (0.98) | True (0.93) | True (0.98) | True (0.98) | True (1.00) | True (1.00) | True (0.95) | True (0.99) | True (0.93) | True (0.98) | True (0.98) | True (0.98) | True (0.97) | False (0.56) | True (0.51) | False (0.65) | True (0.97) | True (0.97) | True (0.99) | True (0.99) | True (0.90) | True (1.00) | cutealexamartha |
+| #29220 | False | True (0.91) | True (0.81) | True (0.92) | True (0.93) | True (0.92) | True (0.94) | True (0.92) | True (0.86) | True (0.89) | True (0.99) | True (0.61) | True (0.99) | True (1.00) | True (1.00) | True (0.96) | True (0.99) | True (0.92) | True (0.98) | True (0.95) | True (0.88) | True (0.97) | True (0.64) | True (0.68) | False (0.70) | True (0.99) | True (0.97) | True (0.99) | True (1.00) | True (0.96) | True (1.00) | 𓂀 = Wahrnehmung 👁️ ⌁ = Schwankung ⟁ = Spannung ☍ = Kontrast / Gegensp… |
+| #29136 | True | True (0.90) | True (0.83) | True (0.88) | True (0.83) | True (0.89) | True (0.99) | True (0.95) | True (0.96) | True (0.91) | True (0.99) | True (0.92) | True (0.96) | True (1.00) | True (1.00) | True (0.92) | True (0.97) | True (0.93) | True (0.98) | True (0.98) | True (0.95) | True (0.98) | False (0.59) | True (0.52) | True (0.58) | True (0.98) | True (0.95) | True (0.98) | True (1.00) | True (0.99) | True (1.00) | GeminiCLI.com Feedback: [ISSUE] |
