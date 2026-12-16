@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The comparison page the Skill's `charts.py` draws has s1flow's look: white with ink and grey, and dark grey with
+  lime when the reader's system is dark (or the page's `<html>` has `data-theme="dark"`). A candidate's route
+  (`@openrouter`) is quieter than its name and a narrow screen breaks before it, each column keeps one number of
+  decimal places, the note on reading the table sits above it, and a saved SVG or PNG takes the colours on screen.
+  Open the page with `#embed` at the end of its address to frame it in another page (`#embed-dark` or
+  `#embed-light` to set the theme): it drops its own title and outer margins, and posts its height to the framing
+  page.
+
 ## 0.1.0a8 (2026-12-16)
 
 ### Added
