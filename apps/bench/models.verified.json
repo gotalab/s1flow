@@ -739,6 +739,72 @@
     }
    }
   },
+  "gemini-decision-2@google": {
+   "at": "2026-12-16T01:41:01Z",
+   "answered_by": "gemini-decision-2",
+   "checks": {
+    "boolean": {
+     "ok": true,
+     "detail": "P(true) 0.98 / 0.01"
+    },
+    "choice": {
+     "ok": true,
+     "detail": "blue 0.99 / red 0.99"
+    },
+    "score": {
+     "ok": true,
+     "detail": "2.98 / 1.01 (want 3 / 1)"
+    },
+    "image": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "audio": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "video": {
+     "ok": true,
+     "detail": "blue 1.00 / red 1.00"
+    },
+    "pdf": {
+     "ok": true,
+     "detail": "P(true) 0.98 / 0.00"
+    },
+    "text": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: text (order_number)"
+    },
+    "number": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: number (boxes)"
+    },
+    "date": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: date (shipped)"
+    },
+    "estimate": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: estimate (apples)"
+    },
+    "multichoice": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no multichoice questions: has"
+    },
+    "images": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "box": {
+     "ok": false,
+     "detail": "ProviderError: 400: {\"error\":{\"message\":\"The value 'box' is not supported for 'type' at 'questions.disc'. Supported values: 'choice', 'noul', 'score'.\",\"code\":\"invalid_request"
+    },
+    "boxes": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no boxes questions: discs"
+    }
+   }
+  },
   "gemini-decision@google": {
    "at": "2026-11-12T18:47:41Z",
    "answered_by": "gemini-decision-1",

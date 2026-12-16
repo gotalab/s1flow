@@ -289,3 +289,18 @@ id = "cloudflare/clef-2"
 capabilities.context_tokens = 65536
 capabilities.image = true
 note = "Cloudflare Clef 2 (2026-12-11 on OpenRouter)."
+
+# Added 2026-12-16: Google released Gemini Decision 2 on 2026-12-15 (Preview). Same Decisions API as Decision 1; its
+# yes / no probabilities now span 0-1 (Decision 1 stayed within 0.01-0.99).
+[models."gemini-decision-2@google"]
+provider = "gemini"
+id = "gemini-decision-2"
+capabilities.context_tokens = 262144
+capabilities.image = true
+capabilities.audio = true
+capabilities.video = true
+capabilities.pdf = true
+price.input_per_mtok = 0.10
+price.as_of = "2026-12-16"
+price.source = "https://aistudio.google.com/docs/pricing (paid tier; no output charge)"
+note = "Google Gemini Decision 2 on Google's own Decisions API (2026-12-15, Preview)."
