@@ -1,14 +1,15 @@
 # nod-wake
 
-2026-12-08 · 42 labelled dev cases (True 26, False 16) · split: leave-one-out (no test case among these: CV numbers only) · source: cases.json
+2026-12-15 · 42 labelled dev cases (True 26, False 16) · split: leave-one-out (no test case among these: CV numbers only) · source: cases.json
 
-gemini-decision@google has the lowest loss per case (miss 10, false alarm 1), 0.000 [0.000, 0.000] (API cost $0.36 per 10k, p99 658ms). Its interval overlaps with mammoth@openrouter, reflex@openrouter, bison@openrouter, decision-1.1@openrouter, clef-flash@openrouter, d1.2-ultra, decider-flash@openrouter, elephant@openrouter, decision-1@openrouter, heygen-decision@openrouter, mo@vercel, d1.2: the objective cannot tell them apart; interval overlap does not establish equivalence. The highest raw accuracy (dev) is gemini-decision@google's, 100% [100, 100].
+gemini-decision@google has the lowest loss per case (miss 10, false alarm 1), 0.000 [0.000, 0.000] (API cost $0.36 per 10k, p99 658ms). Its interval overlaps with mammoth@openrouter, reflex@openrouter, bison@openrouter, decision-1.1@openrouter, clef-flash@openrouter, d1.2-ultra, decider-flash@openrouter, elephant@openrouter, clef-2@openrouter, decision-1@openrouter, heygen-decision@openrouter, mo@vercel, d1.2: the objective cannot tell them apart; interval overlap does not establish equivalence. The highest raw accuracy (dev) is gemini-decision@google's, 100% [100, 100].
 
 ## Comparison
 
 | model | scored | accuracy (all) | F1 | AUROC | ECE | refused | failed |
 |---|---|---|---|---|---|---|---|
 | bison@openrouter | 42 | 97.6% [93, 100] | 0.98 | 0.99 | 0.09 | 0.0% (0/42) | 0/57 |
+| clef-2@openrouter | 42 | 95.2% [88, 100] | 0.96 | 1.00 | 0.06 | 0.0% (0/42) | 0/57 |
 | clef-flash@openrouter | 42 | 92.9% [83, 100] | 0.94 | 0.97 | 0.13 | 0.0% (0/42) | 0/57 |
 | clef-omni@openrouter | 42 | 90.5% [81, 98] | 0.92 | 0.95 | 0.12 | 0.0% (0/42) | 0/57 |
 | clef@openrouter | 42 | 92.9% [83, 100] | 0.94 | 0.99 | 0.10 | 0.0% (0/42) | 0/57 |
@@ -38,7 +39,7 @@ gemini-decision@google has the lowest loss per case (miss 10, false alarm 1), 0.
 | span@openrouter | 42 | 83.3% [71, 95] | 0.84 | 0.99 | 0.10 | 0.0% (0/42) | 0/57 |
 | subq-snap-1.2@vercel | 42 | 90.5% [81, 98] | 0.92 | 0.98 | 0.07 | 0.0% (0/42) | 0/57 |
 
-Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015; subq-snap-1.2@vercel = subquadratic/subq-snap-1.2. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
+Answered by: bison@openrouter = baseten/bison-1-20261120; clef-2@openrouter = cloudflare/clef-2-20261211; clef-flash@openrouter = cloudflare/clef-flash; clef-omni@openrouter = cloudflare/clef-omni-20261009; clef@openrouter = cloudflare/clef; d1-ultra@openrouter = liquid/d1-ultra-20261015; d1.2-ultra = d1.2-ultra; d1.2 = d1.2; d1.3-ultra = d1.3-ultra; decider-1.3@vercel = perplexity/pplx-decider-v1.3; decider-flash@openrouter = perplexity/pplx-decider-flash-v1.2-20261016; decider@openrouter = perplexity/pplx-decider-v1.2-20261016; decision-1.1@openrouter = microsoft/microsoft-decision-1.1-20261117; decision-1@openrouter = microsoft/microsoft-decision-1-20261009; drex-max-1.2@vercel = nace-ai/drex-max-v1.2; drex-max@openrouter = nace-ai/drex-max-20261016; elephant@openrouter = baseten/elephant-1-20261021; gemini-decision@google = gemini-decision-1; groundhog@openrouter = baseten/groundhog-1-20261120; heygen-decision@openrouter = heygen/heygen-decision-1-20261112; jev:1.14 = jev-1.14.0; joey@openrouter = baseten/joey-1-20261029; kev@openrouter = jaredpalmer/kev-4b-20260924; lingdt-fast@openrouter = antdigital/lingdt-decision-fast-1.0-20261126; luna@decisions = gpt-6-luna; mammoth@openrouter = baseten/mammoth-1-20261021; mo@vercel = modaic/mo; reflex@openrouter = morph/reflex-20261103; span@openrouter = respan/span-02-20261015; subq-snap-1.2@vercel = subquadratic/subq-snap-1.2. To compare versions, run each by name: `s1flow run <task> --models jev:1.14`.
 
 ## Objectives and constraints
 
@@ -53,6 +54,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | d1.2-ultra = | 0.048 [0.000, 0.119] | 95% [88, 100] | 0.30 | met |
 | decider-flash@openrouter = | 0.048 [0.000, 0.119] | 95% [88, 100] | 0.30 | met |
 | elephant@openrouter = | 0.048 [0.000, 0.119] | 95% [88, 100] | 0.30 | met |
+| clef-2@openrouter = | 0.262 [0.000, 0.762] | 95% [88, 100] | 0.30 | met |
 | decision-1@openrouter = | 0.262 [0.000, 0.762] | 95% [88, 100] | 0.10 | met |
 | heygen-decision@openrouter = | 0.262 [0.000, 0.786] | 95% [88, 100] | 0.30 | met |
 | mo@vercel = | 0.262 [0.000, 0.762] | 95% [88, 100] | 0.30 | met |
@@ -80,9 +82,9 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 
 | weights | tied at the top |
 |---|---|
-| as set: loss per case (miss 10, false alarm 1) | bison@openrouter, clef-flash@openrouter, d1.2, d1.2-ultra, decider-flash@openrouter, decision-1.1@openrouter, decision-1@openrouter, elephant@openrouter, gemini-decision@google, heygen-decision@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter |
-| halved: loss per case (miss 5, false alarm 1) | bison@openrouter, clef-flash@openrouter, d1-ultra@openrouter, d1.2, d1.2-ultra, d1.3-ultra, decider-flash@openrouter, decision-1.1@openrouter, decision-1@openrouter, elephant@openrouter, gemini-decision@google, heygen-decision@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter |
-| doubled: loss per case (miss 20, false alarm 1) | bison@openrouter, clef-flash@openrouter, d1.2, d1.2-ultra, decider-flash@openrouter, decision-1.1@openrouter, decision-1@openrouter, elephant@openrouter, gemini-decision@google, heygen-decision@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter |
+| as set: loss per case (miss 10, false alarm 1) | bison@openrouter, clef-2@openrouter, clef-flash@openrouter, d1.2, d1.2-ultra, decider-flash@openrouter, decision-1.1@openrouter, decision-1@openrouter, elephant@openrouter, gemini-decision@google, heygen-decision@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter |
+| halved: loss per case (miss 5, false alarm 1) | bison@openrouter, clef-2@openrouter, clef-flash@openrouter, d1-ultra@openrouter, d1.2, d1.2-ultra, d1.3-ultra, decider-flash@openrouter, decision-1.1@openrouter, decision-1@openrouter, elephant@openrouter, gemini-decision@google, heygen-decision@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter |
+| doubled: loss per case (miss 20, false alarm 1) | bison@openrouter, clef-2@openrouter, clef-flash@openrouter, d1.2, d1.2-ultra, decider-flash@openrouter, decision-1.1@openrouter, decision-1@openrouter, elephant@openrouter, gemini-decision@google, heygen-decision@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter |
 
 **The candidates tied at the top change: these weights decide the choice.** The weights are the task owner's to set; s1flow has no default. Re-ranked from the recorded answers, nothing asked again.
 
@@ -91,6 +93,7 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 | model | calls | p50 | p90 | p99 | max | spread (p99/p50) | retried | concurrency | API cost per 10k | source | frontier |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | bison@openrouter | 42 | 225 ms | 264 ms | 694 ms | 782 ms | 3.1 | 0 | 2 | $0.36 | billed |  |
+| clef-2@openrouter | 42 | 267 ms | 402 ms | 500 ms | 503 ms | 1.9 | 0 | 4 | $0.91 | billed |  |
 | clef-flash@openrouter | 42 | 334 ms | 726 ms | 1168 ms | 1391 ms | 3.5 | 0 | 4 | $0.10 | billed |  |
 | clef-omni@openrouter | 42 | 242 ms | 332 ms | 367 ms | 376 ms | 1.5 | 0 | 4 | $0.67 | billed |  |
 | clef@openrouter | 42 | 398 ms | 1435 ms | 2010 ms | 2132 ms | 5.1 | 0 | 4 | $0.84 | billed |  |
@@ -123,13 +126,14 @@ Answered by: bison@openrouter = baseten/bison-1-20261120; clef-flash@openrouter 
 Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of the primary objective, API cost per 10k and p99.
 Latency is the time from sending to receiving one call that answered (the round trip from here included), without retries or the wait before them. Many calls at once read slower, from the provider's load and this machine's connections: to compare models, measure every candidate again at the same concurrency (`s1flow run <task> --fresh --concurrency N`, the same N for all).
 Under 100 calls, a model's p99 means little more than its max.
-Where the API costs come from: billed: bison@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter, subq-snap-1.2@vercel; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
+Where the API costs come from: billed: bison@openrouter, clef-2@openrouter, clef-flash@openrouter, clef-omni@openrouter, clef@openrouter, d1-ultra@openrouter, d1.2-ultra, d1.2, d1.3-ultra, decider-1.3@vercel, decider-flash@openrouter, decider@openrouter, decision-1.1@openrouter, decision-1@openrouter, drex-max-1.2@vercel, drex-max@openrouter, elephant@openrouter, groundhog@openrouter, heygen-decision@openrouter, joey@openrouter, kev@openrouter, lingdt-fast@openrouter, mammoth@openrouter, mo@vercel, reflex@openrouter, span@openrouter, subq-snap-1.2@vercel; estimated (recorded tokens times a list price: s1flow.toml's where dated, else the LLM price table's; not a bill): gemini-decision@google (list price of 2026-11-12), jev:1.14 (list price of 2026-10-03), luna@decisions (list price of 2026-10-09). Billed and estimated API costs sit side by side, so their differences do not compare as they are.
 
 ## API cost and time for these cases
 
 | model | API cost, total | time | per 10k (estimate) | concurrency |
 |---|---|---|---|---|
 | bison@openrouter | $0.0015 | 5 s (estimated, 42 calls) | 21 min | 2 |
+| clef-2@openrouter | $0.0038 | 3 s (estimated, 42 calls) | 12 min | 4 |
 | clef-flash@openrouter | $0.0004 | 4 s (estimated, 42 calls) | 18 min | 4 |
 | clef-omni@openrouter | $0.0028 | 3 s (estimated, 42 calls) | 10 min | 4 |
 | clef@openrouter | $0.0035 | 7 s (estimated, 42 calls) | 28 min | 4 |
@@ -172,6 +176,7 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | model | accuracy at 0.5 | accuracy tuned | misses | false alarms | threshold chosen (median) | threshold chosen on dev |
 |---|---|---|---|---|---|---|
 | bison@openrouter | 97.6% | 97.6% | 0 | 1 | 0.50 | 0.50 |
+| clef-2@openrouter | 95.2% | 95.2% | 1 | 1 | 0.30 | 0.30 |
 | clef-flash@openrouter | 92.9% | 95.2% | 0 | 2 | 0.30 | 0.30 |
 | clef-omni@openrouter | 90.5% | 85.7% | 1 | 5 | 0.30 | 0.30 |
 | clef@openrouter | 92.9% | 88.1% | 1 | 4 | 0.30 | 0.30 |
@@ -213,6 +218,20 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 | 0.60 | 2 (8%) | 1 (6%) |
 | 0.70 | 5 (19%) | 0 (0%) |
 | 0.80 | 5 (19%) | 0 (0%) |
+| 0.90 | 6 (23%) | 0 (0%) |
+
+## Misses and false alarms by threshold (clef-2@openrouter)
+
+| threshold | misses | false alarms |
+|---|---|---|
+| 0.10 | 0 (0%) | 6 (38%) |
+| 0.20 | 0 (0%) | 1 (6%) |
+| 0.30 | 0 (0%) | 1 (6%) |
+| 0.40 | 1 (4%) | 1 (6%) |
+| 0.50 | 1 (4%) | 1 (6%) |
+| 0.60 | 1 (4%) | 0 (0%) |
+| 0.70 | 4 (15%) | 0 (0%) |
+| 0.80 | 6 (23%) | 0 (0%) |
 | 0.90 | 6 (23%) | 0 (0%) |
 
 ## Misses and false alarms by threshold (clef-flash@openrouter)
@@ -634,6 +653,7 @@ The threshold with the lowest total loss, chosen by CV, a miss (a positive read 
 ## Wrong, or right under 0.9
 
 - bison@openrouter: 1 wrong, 13 right under 0.9, of 42
+- clef-2@openrouter: 2 wrong, 10 right under 0.9, of 42
 - clef-flash@openrouter: 3 wrong, 31 right under 0.9, of 42
 - clef-omni@openrouter: 4 wrong, 32 right under 0.9, of 42
 - clef@openrouter: 3 wrong, 17 right under 0.9, of 42
@@ -667,17 +687,17 @@ Each one, with the label, the answer, its probability and the three likeliest an
 
 ## Cases the models disagree on (12 of 24)
 
-| id | label | bison@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | subq-snap-1.2@vercel | case |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| add-milk | True | True (0.98) | True (0.79) | True (0.90) | True (0.97) | True (0.99) | True (0.98) | True (0.97) | True (0.97) | True (1.00) | True (0.97) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (0.94) | True (1.00) | True (1.00) | True (0.98) | True (1.00) | False (0.62) | True (0.58) | True (0.98) | True (0.99) | True (0.94) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | {"earlier": ["ユーザー: 卵と食パン切れたからネットスーパーで頼んで"], "agent": "イオンネットスーパーで卵10… |
-| hotel-jaa-yasui | True | True (0.98) | True (0.86) | True (0.91) | True (0.95) | True (0.99) | True (0.98) | True (0.97) | True (0.96) | True (0.99) | True (0.93) | True (1.00) | True (1.00) | True (1.00) | True (0.99) | True (0.99) | True (0.94) | True (1.00) | True (0.94) | True (0.95) | True (1.00) | False (0.54) | True (0.68) | True (0.97) | True (0.99) | True (0.93) | True (0.99) | True (1.00) | True (0.80) | True (1.00) | {"earlier": ["ユーザー: 大阪出張、10/14泊で梅田近くのビジホ"], "agent": "候補は2つです。\n1. ホテ… |
-| nohist-koyo-question | True | True (0.96) | True (0.83) | True (0.79) | True (0.97) | True (0.99) | True (0.96) | True (0.92) | True (0.89) | True (0.98) | True (0.86) | True (0.99) | True (1.00) | True (0.99) | True (0.98) | True (0.99) | True (0.96) | True (1.00) | True (0.97) | True (0.99) | True (1.00) | True (0.52) | True (0.64) | False (0.62) | True (1.00) | True (0.93) | True (1.00) | True (1.00) | True (0.87) | True (0.99) | {"agent": "(なし。ユーザーから話しかけてきた)", "user": "来週の京都、紅葉まだ早い？"} |
-| ryokai-to-cancel-fee | True | True (0.58) | True (0.72) | True (0.79) | True (0.91) | True (0.87) | True (0.78) | True (0.96) | True (0.80) | True (0.96) | True (0.68) | True (0.90) | True (0.91) | True (0.93) | True (0.92) | True (0.90) | True (0.83) | True (0.89) | True (0.95) | True (0.97) | True (1.00) | True (0.52) | False (0.55) | True (0.55) | True (0.84) | True (0.93) | True (0.97) | True (0.97) | False (0.61) | True (0.98) | {"earlier": ["ユーザー: 来週の美容院、キャンセルしたい"], "agent": "前日以降のキャンセルのため、キャンセル料… |
-| self-correct-train-date | True | True (0.99) | True (0.90) | True (0.90) | True (0.98) | True (0.99) | True (0.98) | True (0.97) | True (0.96) | True (1.00) | True (0.98) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (0.71) | True (0.69) | False (0.76) | True (0.99) | True (0.96) | True (0.99) | True (1.00) | True (0.99) | True (1.00) | {"earlier": ["ユーザー: 15日の新幹線取って、朝イチで新大阪まで"], "agent": "10月15日(水) 東京→新大… |
-| sw-dont-touch-file | True | True (0.99) | True (0.92) | True (0.92) | True (0.98) | True (0.99) | True (0.99) | True (0.99) | True (0.96) | True (1.00) | True (0.97) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (0.92) | True (1.00) | True (0.99) | True (0.98) | True (1.00) | False (0.52) | True (0.64) | False (0.78) | True (1.00) | True (0.94) | True (1.00) | True (1.00) | True (0.96) | True (1.00) | {"earlier": ["ユーザー: ログイン周りのバグ直して"], "agent": "原因は auth/session.ts のトー… |
-| sw-fix-tests-un | True | True (0.96) | True (0.93) | True (0.85) | True (0.97) | True (0.99) | True (0.97) | True (0.97) | True (0.93) | True (0.99) | True (0.94) | True (1.00) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (0.97) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (0.80) | False (0.62) | False (0.84) | True (0.99) | True (0.93) | True (0.99) | True (1.00) | True (0.99) | True (1.00) | {"earlier": ["ユーザー: npm test 回して"], "agent": "テストを実行しました。48件中3件が失敗してい… |
-| sw-naming-change | True | True (0.98) | True (0.91) | True (0.60) | True (0.97) | True (0.98) | True (0.95) | True (0.98) | True (0.92) | True (0.98) | False (0.66) | True (0.99) | True (1.00) | True (0.99) | True (0.98) | True (0.98) | True (0.98) | True (1.00) | True (0.99) | True (0.97) | True (1.00) | True (0.76) | True (0.50) | True (0.53) | True (0.99) | True (0.90) | True (0.99) | True (1.00) | True (0.98) | True (0.99) | {"agent": "APIレスポンスのキー名を userId に統一しました。変更は api/handlers 以下の6ファイルです。"… |
-| thanks-plus-bus | True | True (0.97) | True (0.89) | True (0.85) | True (0.98) | True (0.97) | True (0.97) | True (0.95) | True (0.89) | True (0.99) | True (0.97) | True (0.98) | True (1.00) | True (1.00) | True (0.95) | True (0.98) | True (0.98) | True (1.00) | True (0.98) | True (0.96) | True (1.00) | False (0.58) | True (0.84) | True (0.97) | True (0.99) | True (0.94) | True (0.98) | True (0.98) | True (0.98) | True (0.99) | {"agent": "河口湖行きの高速バス、土曜7:10新宿発で2名分予約しました。", "user": "ありがとう！あと帰りのバスも調… |
-| tickets-kaatte | True | True (0.99) | True (0.66) | True (0.83) | True (0.94) | True (0.99) | True (0.99) | True (0.96) | True (0.97) | True (1.00) | True (0.85) | True (1.00) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (0.95) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | False (0.55) | True (0.54) | True (0.75) | True (0.99) | True (0.93) | True (1.00) | True (1.00) | True (0.94) | True (1.00) | {"earlier": ["ユーザー: ミセスのライブ、リセールで出たら教えて"], "agent": "11/22 東京ドーム公演のリセ… |
-| wait-before-submit | True | True (0.97) | True (0.70) | True (0.78) | True (0.94) | True (0.88) | True (0.89) | True (0.89) | True (0.89) | True (0.97) | True (0.96) | True (0.75) | True (1.00) | True (0.97) | True (0.83) | True (0.93) | False (0.51) | True (0.98) | True (1.00) | True (0.96) | True (0.99) | True (0.60) | True (0.54) | True (0.73) | True (0.99) | True (0.95) | True (0.95) | True (0.97) | True (0.88) | True (0.99) | {"earlier": ["ユーザー: 区のワクチン接種の予約フォーム埋めといて"], "agent": "必要事項を入力しました。10月… |
-| cancel-scheduled-draft | True | True (0.93) | False (0.55) | True (0.83) | True (0.95) | True (0.91) | True (0.95) | True (0.91) | True (0.83) | True (0.97) | True (0.88) | True (0.98) | True (0.99) | True (0.79) | True (0.95) | True (0.96) | True (0.70) | True (0.96) | True (0.86) | True (0.84) | True (0.96) | True (0.53) | False (0.56) | True (0.88) | True (0.98) | True (0.86) | True (0.91) | True (0.95) | False (0.94) | True (1.00) | {"earlier": ["ユーザー: 来週の町内会の議事録、下書き作っといてくれる？"], "agent": "承知しました。明日の朝ま… |
+| id | label | bison@openrouter | clef-2@openrouter | clef-flash@openrouter | clef-omni@openrouter | clef@openrouter | d1-ultra@openrouter | d1.2-ultra | d1.2 | d1.3-ultra | decider-1.3@vercel | decider-flash@openrouter | decider@openrouter | decision-1.1@openrouter | decision-1@openrouter | drex-max-1.2@vercel | drex-max@openrouter | elephant@openrouter | gemini-decision@google | groundhog@openrouter | heygen-decision@openrouter | jev:1.14 | joey@openrouter | kev@openrouter | lingdt-fast@openrouter | luna@decisions | mammoth@openrouter | mo@vercel | reflex@openrouter | span@openrouter | subq-snap-1.2@vercel | case |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| add-milk | True | True (0.98) | True (0.96) | True (0.79) | True (0.90) | True (0.97) | True (0.99) | True (0.98) | True (0.97) | True (0.97) | True (1.00) | True (0.97) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (0.94) | True (1.00) | True (1.00) | True (0.98) | True (1.00) | False (0.62) | True (0.58) | True (0.98) | True (0.99) | True (0.94) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | {"earlier": ["ユーザー: 卵と食パン切れたからネットスーパーで頼んで"], "agent": "イオンネットスーパーで卵10… |
+| hotel-jaa-yasui | True | True (0.98) | True (0.98) | True (0.86) | True (0.91) | True (0.95) | True (0.99) | True (0.98) | True (0.97) | True (0.96) | True (0.99) | True (0.93) | True (1.00) | True (1.00) | True (1.00) | True (0.99) | True (0.99) | True (0.94) | True (1.00) | True (0.94) | True (0.95) | True (1.00) | False (0.54) | True (0.68) | True (0.97) | True (0.99) | True (0.93) | True (0.99) | True (1.00) | True (0.80) | True (1.00) | {"earlier": ["ユーザー: 大阪出張、10/14泊で梅田近くのビジホ"], "agent": "候補は2つです。\n1. ホテ… |
+| nohist-koyo-question | True | True (0.96) | True (0.98) | True (0.83) | True (0.79) | True (0.97) | True (0.99) | True (0.96) | True (0.92) | True (0.89) | True (0.98) | True (0.86) | True (0.99) | True (1.00) | True (0.99) | True (0.98) | True (0.99) | True (0.96) | True (1.00) | True (0.97) | True (0.99) | True (1.00) | True (0.52) | True (0.64) | False (0.62) | True (1.00) | True (0.93) | True (1.00) | True (1.00) | True (0.87) | True (0.99) | {"agent": "(なし。ユーザーから話しかけてきた)", "user": "来週の京都、紅葉まだ早い？"} |
+| ryokai-to-cancel-fee | True | True (0.58) | True (0.75) | True (0.72) | True (0.79) | True (0.91) | True (0.87) | True (0.78) | True (0.96) | True (0.80) | True (0.96) | True (0.68) | True (0.90) | True (0.91) | True (0.93) | True (0.92) | True (0.90) | True (0.83) | True (0.89) | True (0.95) | True (0.97) | True (1.00) | True (0.52) | False (0.55) | True (0.55) | True (0.84) | True (0.93) | True (0.97) | True (0.97) | False (0.61) | True (0.98) | {"earlier": ["ユーザー: 来週の美容院、キャンセルしたい"], "agent": "前日以降のキャンセルのため、キャンセル料… |
+| self-correct-train-date | True | True (0.99) | True (1.00) | True (0.90) | True (0.90) | True (0.98) | True (0.99) | True (0.98) | True (0.97) | True (0.96) | True (1.00) | True (0.98) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (0.71) | True (0.69) | False (0.76) | True (0.99) | True (0.96) | True (0.99) | True (1.00) | True (0.99) | True (1.00) | {"earlier": ["ユーザー: 15日の新幹線取って、朝イチで新大阪まで"], "agent": "10月15日(水) 東京→新大… |
+| sw-dont-touch-file | True | True (0.99) | True (1.00) | True (0.92) | True (0.92) | True (0.98) | True (0.99) | True (0.99) | True (0.99) | True (0.96) | True (1.00) | True (0.97) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (1.00) | True (0.92) | True (1.00) | True (0.99) | True (0.98) | True (1.00) | False (0.52) | True (0.64) | False (0.78) | True (1.00) | True (0.94) | True (1.00) | True (1.00) | True (0.96) | True (1.00) | {"earlier": ["ユーザー: ログイン周りのバグ直して"], "agent": "原因は auth/session.ts のトー… |
+| sw-fix-tests-un | True | True (0.96) | True (0.99) | True (0.93) | True (0.85) | True (0.97) | True (0.99) | True (0.97) | True (0.97) | True (0.93) | True (0.99) | True (0.94) | True (1.00) | True (1.00) | True (1.00) | True (0.99) | True (1.00) | True (0.97) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (0.80) | False (0.62) | False (0.84) | True (0.99) | True (0.93) | True (0.99) | True (1.00) | True (0.99) | True (1.00) | {"earlier": ["ユーザー: npm test 回して"], "agent": "テストを実行しました。48件中3件が失敗してい… |
+| sw-naming-change | True | True (0.98) | True (0.99) | True (0.91) | True (0.60) | True (0.97) | True (0.98) | True (0.95) | True (0.98) | True (0.92) | True (0.98) | False (0.66) | True (0.99) | True (1.00) | True (0.99) | True (0.98) | True (0.98) | True (0.98) | True (1.00) | True (0.99) | True (0.97) | True (1.00) | True (0.76) | True (0.50) | True (0.53) | True (0.99) | True (0.90) | True (0.99) | True (1.00) | True (0.98) | True (0.99) | {"agent": "APIレスポンスのキー名を userId に統一しました。変更は api/handlers 以下の6ファイルです。"… |
+| thanks-plus-bus | True | True (0.97) | True (0.99) | True (0.89) | True (0.85) | True (0.98) | True (0.97) | True (0.97) | True (0.95) | True (0.89) | True (0.99) | True (0.97) | True (0.98) | True (1.00) | True (1.00) | True (0.95) | True (0.98) | True (0.98) | True (1.00) | True (0.98) | True (0.96) | True (1.00) | False (0.58) | True (0.84) | True (0.97) | True (0.99) | True (0.94) | True (0.98) | True (0.98) | True (0.98) | True (0.99) | {"agent": "河口湖行きの高速バス、土曜7:10新宿発で2名分予約しました。", "user": "ありがとう！あと帰りのバスも調… |
+| tickets-kaatte | True | True (0.99) | True (0.98) | True (0.66) | True (0.83) | True (0.94) | True (0.99) | True (0.99) | True (0.96) | True (0.97) | True (1.00) | True (0.85) | True (1.00) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | True (0.95) | True (1.00) | True (0.99) | True (0.99) | True (1.00) | False (0.55) | True (0.54) | True (0.75) | True (0.99) | True (0.93) | True (1.00) | True (1.00) | True (0.94) | True (1.00) | {"earlier": ["ユーザー: ミセスのライブ、リセールで出たら教えて"], "agent": "11/22 東京ドーム公演のリセ… |
+| wait-before-submit | True | True (0.97) | True (0.60) | True (0.70) | True (0.78) | True (0.94) | True (0.88) | True (0.89) | True (0.89) | True (0.89) | True (0.97) | True (0.96) | True (0.75) | True (1.00) | True (0.97) | True (0.83) | True (0.93) | False (0.51) | True (0.98) | True (1.00) | True (0.96) | True (0.99) | True (0.60) | True (0.54) | True (0.73) | True (0.99) | True (0.95) | True (0.95) | True (0.97) | True (0.88) | True (0.99) | {"earlier": ["ユーザー: 区のワクチン接種の予約フォーム埋めといて"], "agent": "必要事項を入力しました。10月… |
+| cancel-scheduled-draft | True | True (0.93) | True (0.93) | False (0.55) | True (0.83) | True (0.95) | True (0.91) | True (0.95) | True (0.91) | True (0.83) | True (0.97) | True (0.88) | True (0.98) | True (0.99) | True (0.79) | True (0.95) | True (0.96) | True (0.70) | True (0.96) | True (0.86) | True (0.84) | True (0.96) | True (0.53) | False (0.56) | True (0.88) | True (0.98) | True (0.86) | True (0.91) | True (0.95) | False (0.94) | True (1.00) | {"earlier": ["ユーザー: 来週の町内会の議事録、下書き作っといてくれる？"], "agent": "承知しました。明日の朝ま… |

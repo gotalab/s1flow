@@ -280,3 +280,12 @@ id = "subquadratic/subq-snap-1.2"
 capabilities.context_tokens = 393216
 capabilities.image = true
 note = "Subquadratic SubQ Snap 1.2 (2026-12-02 on Vercel). Box questions are not supported."
+
+# Added 2026-12-15 from the weekly survey (2026-12-14 week). Cloudflare serves Clef 2 on Workers AI too, which s1flow
+# reaches only through the local clef-proxy relay; the bench asks it through OpenRouter.
+[models."clef-2@openrouter"]
+provider = "openrouter"
+id = "cloudflare/clef-2"
+capabilities.context_tokens = 65536
+capabilities.image = true
+note = "Cloudflare Clef 2 (2026-12-11 on OpenRouter)."
