@@ -33,7 +33,7 @@ jobs:
             echo 'S1FLOW_EOF'
           } >> "$GITHUB_OUTPUT"
       - id: s1
-        uses: gotalab/s1flow/decide@v0.1.0a7
+        uses: gotalab/s1flow/decide@v0.1.0a8
         continue-on-error: true  # a failed call leaves the issue as it is
         with:
           working-directory: s1flow
@@ -114,7 +114,7 @@ jobs:
           DECISION_ID: ${{ steps.decision.outputs.decision_id }}
           POLICY: ${{ steps.decision.outputs.policy }}
         run: |
-          uvx --from "s1flow==0.1.0a7" s1flow feedback record "$POLICY" "$DECISION_ID" "${LABEL#area:}" \
+          uvx --from "s1flow==0.1.0a8" s1flow feedback record "$POLICY" "$DECISION_ID" "${LABEL#area:}" \
             --log "$RUNNER_TEMP/s1flow-log.jsonl"
           echo "$POLICY: decision $DECISION_ID labelled ${LABEL#area:}" >> "$GITHUB_STEP_SUMMARY"
       - if: steps.decision.outputs.decision_id != ''
