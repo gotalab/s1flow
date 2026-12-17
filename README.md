@@ -28,7 +28,7 @@ Routing Ruff's issues to the area they concern, these 11 models are within 2 poi
 accuracy, yet the share of issues each can route on its own at a 95% accuracy target ranges from 76% to 90%.
 That share needs a confidence with every answer, so the uncertain issues can go to a person while the rest are
 acted on. Latency and cost differ too, and do not follow the share. The numbers are a snapshot of the 11 that
-reach 90% accuracy among the 31 decision models in the [reports](apps/bench/reports), each task scored
+reach 90% accuracy among the 32 decision models in the [reports](apps/bench/reports), each task scored
 by its own objective, not a ranking of providers; latency depends on where you call from. Your own cases may tell
 a different story, which is exactly why you measure them.
 <!-- /readme_chart -->
