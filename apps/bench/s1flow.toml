@@ -31,8 +31,8 @@ default = ["jev", "d1.2", "luna@decisions"]
 [models.jev]
 provider = "typesafe"
 id = "jev-latest"
-# `jev-latest` follows the latest jev (1.14 on 2026-10-31), so it is an alias: it runs and compares, and a
-# policy names a version instead (`jev:1.14`).
+# `jev-latest` is an alias, so it runs and compares, and a policy names a version instead (`jev:1.16`). On
+# 2026-12-17 it still answered as 1.14, a day after 1.16 came out.
 capabilities.image = true
 price.input_per_mtok = 0.042
 price.as_of = "2026-10-03"
@@ -41,6 +41,12 @@ price.source = "TypeSafe's list price for jev (output free); the API returns no 
 [models.jev.versions."1.14"]
 id = "jev-1.14.0"
 capabilities.question_types = ["boolean", "choice", "score", "box"]  # box from 1.14 on: 1.13 answers a bare 400
+
+# Added 2026-12-17: TypeSafe released Jev 1.16 on 2026-12-16, its first long-term support version (served at least
+# until 2028-12-16). Until 2026-12-31 TypeSafe bills it at half the list price above; the estimate keeps the list price.
+[models.jev.versions."1.16"]
+id = "jev-1.16.0"
+capabilities.question_types = ["boolean", "choice", "score", "box"]
 
 [models."kev@openrouter"]
 provider = "openrouter"

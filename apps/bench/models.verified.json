@@ -1033,6 +1033,72 @@
     }
    }
   },
+  "jev:1.16": {
+   "at": "2026-12-17T07:37:51Z",
+   "answered_by": "jev-1.16.0",
+   "checks": {
+    "boolean": {
+     "ok": true,
+     "detail": "P(true) 0.99 / 0.01"
+    },
+    "choice": {
+     "ok": true,
+     "detail": "blue 1.00 / red 1.00"
+    },
+    "score": {
+     "ok": true,
+     "detail": "3.00 / 1.00 (want 3 / 1)"
+    },
+    "image": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "audio": {
+     "ok": false,
+     "detail": "Unsupported: typesafe:jev-1.16.0 cannot send audio"
+    },
+    "video": {
+     "ok": false,
+     "detail": "Unsupported: typesafe:jev-1.16.0 cannot send video"
+    },
+    "pdf": {
+     "ok": false,
+     "detail": "Unsupported: typesafe:jev-1.16.0 cannot send pdf"
+    },
+    "text": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: text (order_number)"
+    },
+    "number": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: number (boxes)"
+    },
+    "date": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: date (shipped)"
+    },
+    "estimate": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no date, estimate, number, text questions: estimate (apples)"
+    },
+    "multichoice": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no multichoice questions: has"
+    },
+    "images": {
+     "ok": true,
+     "detail": "red 1.00 / blue 1.00"
+    },
+    "box": {
+     "ok": true,
+     "detail": "IoU 0.95, confidence 0.96"
+    },
+    "boxes": {
+     "ok": false,
+     "detail": "Unsupported: the System One format has no boxes questions: discs"
+    }
+   }
+  },
   "joey@openrouter": {
    "at": "2026-10-31T05:07:06Z",
    "answered_by": "baseten/joey-1-20261029",
