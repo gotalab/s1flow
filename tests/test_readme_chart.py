@@ -32,7 +32,8 @@ def test_the_readme_chart_is_the_bench_report_as_it_is_now():
 def candidate(name: str, accuracy: float | None, share: float | None, *, p50: float = 200.0, at_once: list[int] | None = None,
               usd: float = 0.2, source: str = "billed") -> dict:
     asked = share is not None
-    return {"candidate": name, "variant": "base", "value": share, "metrics": {"accuracy": {"value": accuracy}},
+    return {"candidate": name, "variant": "base", "n": 200 if asked else 0, "excluded": [] if asked else ["missing run evidence"],
+            "value": share, "metrics": {"accuracy": {"value": accuracy}},
             "calls": {"latency": {"p50_ms": p50, "concurrency": at_once or [4]} if asked else None,
                       "cost_per_10k_usd": usd if asked else None, "cost_source": source if asked else None},
             "question": {"criteria": {"linter": "", "formatter": "", "server": ""}}}
@@ -85,7 +86,7 @@ def test_a_rebuilt_report_fails_the_check_until_the_script_runs(chart, monkeypat
     picture = (chart.IMAGES / "automation-share.svg").read_text()
     assert "Alpha (A Corp) 91% automatable, 93.0% accuracy, 120 ms, $1.20; Beta 2 (B Labs) 70% automatable" in picture
     assert "Ruff issues · 3 areas · English · 200 cases" in picture and "apps/bench reports, 2026-01-02" in picture
-    assert "gamma" not in picture.lower() and "No latency" not in picture
+    assert "gamma" not in picture.lower() and "No latency" not in picture and "list price" not in picture
     capsys.readouterr()
     run(chart, monkeypatch, "--check")  # and stays written
     assert capsys.readouterr().out == "up to date\n"
@@ -106,18 +107,69 @@ def test_a_model_that_reaches_the_floor_without_a_display_name_stops_the_script(
         chart.rows(report(*LINE_UP[:2], candidate("gamma@x", 0.90, 0.40)))
 
 
-@pytest.mark.parametrize("at_once", [[2, 4], [2], [1]])
-def test_latency_is_drawn_only_for_calls_all_made_four_at_once(chart, at_once):
-    data = report(candidate("alpha@x", 0.93, 0.91, at_once=at_once), *LINE_UP[1:])
+def test_each_row_draws_its_own_numbers(chart):
+    """The labels a reader sees and the bars beside them, not only the description: Alpha's row, the first."""
+    picture = chart.svg(report(*LINE_UP), dark=False)
+    for line in ['<text class="n" x="28" y="138">Alpha</text>',
+                 '<rect class="acc" x="184" y="120" width="266.0" height="4" rx="2"/>',  # accuracy 93% of 286
+                 '<text class="a" x="476" y="126">93.0%</text>',
+                 '<rect class="bar" x="184" y="128" width="260.3" height="16" rx="4"/>',  # share 91% of 286
+                 '<text class="v" x="476" y="143">91%</text>',
+                 '<rect class="acc" x="560" y="132" width="24.0" height="8" rx="3"/>',  # 120 ms of 400, past Beta's 310
+                 '<text class="m" x="648" y="141">120 ms</text>',
+                 '<rect class="acc" x="720" y="132" width="48.0" height="8" rx="3"/>',  # $1.20 of $1.50
+                 '<text class="m" x="788" y="141">$1.20</text>',
+                 '<text class="n" x="28" y="182">Beta 2</text>', '<text class="v" x="476" y="187">70%</text>']:
+        assert line in picture, line
+
+
+@pytest.mark.parametrize("timing", [{"p50_ms": 120.0, "concurrency": [2, 4]}, {"p50_ms": 120.0, "concurrency": [2]},
+                                    {"p50_ms": None, "concurrency": None}, None])
+def test_latency_is_drawn_only_when_the_report_holds_one_measured_four_at_once(chart, timing):
+    alpha = candidate("alpha@x", 0.93, 0.91)
+    alpha["calls"]["latency"] = timing
+    data = report(alpha, *LINE_UP[1:])
     assert [r["p50"] for r in chart.rows(data)] == [None, 310.0]
     picture = chart.svg(data, dark=False)
-    assert "No latency for Alpha: not every call was made 4 at once.</text>" in picture
-    assert picture.count('<rect class="track" x="560"') == 1 and "Alpha 91%, 93.0%, no latency, $0.20" in chart.readme_block(data)
+    assert "No latency for Alpha: the report holds none measured 4 calls at once.</text>" in picture
+    assert picture.count('<rect class="track" x="560"') == 1 and '<text class="m" x="648" y="141">—</text>' in picture
+    assert "Alpha 91%, 93.0%, no latency, $0.20" in chart.readme_block(data)
 
 
-def test_a_list_price_is_marked_as_an_estimate(chart):
+def test_a_list_price_is_marked_as_an_estimate_and_the_mark_explained(chart):
     data = report(candidate("alpha@x", 0.93, 0.91, usd=0.288, source="list"), *LINE_UP[1:])
     assert "Alpha 91%, 93.0%, 200 ms, ~$0.29" in chart.readme_block(data)
+    picture = chart.svg(data, dark=False)
+    assert '<text class="m" x="788" y="141">~$0.29</text>' in picture and "~ API cost estimated from a list price" in picture
+
+
+@pytest.mark.parametrize("missing", ["value", "cost"])
+def test_a_model_at_the_floor_the_chart_cannot_draw_stops_the_script(chart, missing):
+    alpha = candidate("alpha@x", 0.93, 0.91)
+    if missing == "value":
+        alpha["value"] = None  # asked, and no rule reaches the 95% target
+    else:
+        alpha["calls"]["cost_per_10k_usd"] = None
+    with pytest.raises(SystemExit, match="alpha@x reaches 90% accuracy, and the report has no share or no API cost"):
+        chart.rows(report(alpha, *LINE_UP[1:]))
+
+
+def test_a_model_asked_without_reaching_the_target_still_counts_as_measured(chart):
+    never_sure = candidate("gamma@x", 0.80, 0.40) | {"value": None}
+    assert "among the 3 decision models" in chart.readme_block(report(*LINE_UP[:2], never_sure, LINE_UP[3]))
+
+
+def test_a_name_is_written_as_text(chart, monkeypatch):
+    monkeypatch.setitem(chart.NAMES, "alpha@x", ("R&D <1>", "A & Co"))
+    data = report(*LINE_UP)
+    assert '<text class="n" x="28" y="138">R&amp;D &lt;1&gt;</text>' in chart.svg(data, dark=False)
+    assert "R&amp;D &lt;1&gt; (A &amp; Co) 91% automatable" in chart.svg(data, dark=False) and "R&amp;D &lt;1&gt; 91%" in chart.readme_block(data)
+
+
+@pytest.mark.parametrize("accuracies, said", [((0.93, 0.915), "2 points"), ((0.92, 0.90), "2 points"), ((0.9204, 0.90), "3 points"), ((0.91, 0.91), "1 point"), ((0.91, 0.905), "1 point")])
+def test_the_paragraph_never_understates_how_far_apart_the_accuracies_are(chart, accuracies, said):
+    data = report(candidate("alpha@x", accuracies[0], 0.91), candidate("beta@x", accuracies[1], 0.70))
+    assert f"within {said} of each other" in chart.readme_block(data)
 
 
 def test_a_bar_never_runs_past_its_track(chart):

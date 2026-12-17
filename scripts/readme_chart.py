@@ -5,13 +5,14 @@
 Reads apps/bench/reports/gh-ruff-area/comparison.json. Writes docs/images/automation-share.svg and
 automation-share-dark.svg, and the README's block between its two `readme_chart` comments (the picture with its
 alt text, and the paragraph that quotes the numbers). Change the wording here, not in the README. --check writes
-nothing and fails when a file is behind (tests/test_docs.py runs it), so a new bench report cannot leave the README
+nothing and fails when a file is behind (tests/test_readme_chart.py runs it), so a new bench report cannot leave the README
 on old numbers. Standard library only: no model calls, no rescoring.
 
 The chart shows every model at MIN_ACCURACY or more over all cases, so its point is models that answer about as
 many cases right. A model that reaches it needs its display name in NAMES.
 """
 import argparse
+from html import escape
 import json
 import math
 from pathlib import Path
@@ -24,6 +25,7 @@ REPORT = ROOT / "apps" / "bench" / "reports" / "gh-ruff-area" / "comparison.json
 README = ROOT / "README.md"
 IMAGES = ROOT / "docs" / "images"
 MIN_ACCURACY = 0.90
+BARS, FULL = 184, 286  # where the share bars start and how long a full one is; the longest name ends before them
 TIMED_AT = [4]  # latency is shown only when every call was timed with this many in flight
 BLOCK = re.compile(r"(?<=<!-- readme_chart: written by scripts/readme_chart\.py -->\n).*?(?=<!-- /readme_chart -->)", re.S)
 
@@ -33,7 +35,7 @@ NAMES = {  # line-up name: (display name, maker)
     "d1.3-ultra": ("d1.3-ultra", "Liquid"),
     "decider-1.3@vercel": ("Decider 1.3", "Perplexity"),
     "decider@openrouter": ("Decider 1.2", "Perplexity"),
-    "decision-1.1@openrouter": ("Decision 1.1", "Microsoft"),
+    "decision-1.1@openrouter": ("Microsoft Decision 1.1", "Microsoft"),
     "drex-max-1.2@vercel": ("Drex Max 1.2", "Nace AI"),
     "drex-max@openrouter": ("Drex Max", "Nace AI"),
     "mammoth@openrouter": ("mammoth-1", "Baseten"),
@@ -68,7 +70,7 @@ DARK = """\
     }
 """
 PARAGRAPH = """\
-Routing Ruff's issues to the area they concern, these {shown} models are within {spread} points of each other on
+Routing Ruff's issues to the area they concern, these {shown} models are within {spread} of each other on
 accuracy, yet the share of issues each can route on its own at a 95% accuracy target ranges from {low} to {high}.
 That share needs a confidence with every answer, so the uncertain issues can go to a person while the rest are
 acted on. Latency and cost differ too, and do not follow the share. The numbers are a snapshot of the {shown} that
@@ -83,22 +85,30 @@ def rows(data: dict[str, Any]) -> list[dict[str, Any]]:
     if data["objective"]["label"] != "coverage at 95% accuracy":
         sys.exit(f"the chart's words say coverage at 95% accuracy, and the report's objective is {data['objective']['label']}")
     out = []
-    for c in data["candidates"]:
-        if c["value"] is None or c["metrics"]["accuracy"]["value"] < MIN_ACCURACY:
+    for c in measured(data):
+        if c["metrics"]["accuracy"]["value"] < MIN_ACCURACY:
             continue
         if c["candidate"] not in NAMES:
             sys.exit(f"{c['candidate']} reaches {MIN_ACCURACY:.0%} accuracy: add its display name to NAMES in {Path(__file__).name}")
         name, maker = NAMES[c["candidate"]]
         calls, timing = c["calls"], c["calls"].get("latency") or {}
         usd = calls["cost_per_10k_usd"]
+        if c["value"] is None or usd is None:
+            sys.exit(f"{c['candidate']} reaches {MIN_ACCURACY:.0%} accuracy, and the report has no share or no API cost for it: the chart cannot draw it")
         out.append({
             "name": name, "maker": maker, "share": c["value"], "accuracy": c["metrics"]["accuracy"]["value"],
             "p50": timing.get("p50_ms") if timing.get("concurrency") == TIMED_AT else None,
-            "usd": usd, "cost": ("" if calls["cost_source"] == "billed" else "~") + f"${usd:.2f}",
+            "usd": usd, "billed": calls["cost_source"] == "billed",
+            "cost": ("" if calls["cost_source"] == "billed" else "~") + f"${usd:.2f}",
         })
     if len(out) < 2:
         sys.exit(f"{len(out)} model reaches {MIN_ACCURACY:.0%} accuracy: the chart compares at least two")
     return sorted(out, key=lambda r: (-r["share"], -r["accuracy"], r["name"]))
+
+
+def measured(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """The candidates the report scored: asked the cases, with nothing that rules their numbers out."""
+    return [c for c in data["candidates"] if c["n"] and not c["excluded"]]
 
 
 def nice_ceiling(value: float, step: float) -> float:
@@ -120,21 +130,23 @@ def svg(data: dict[str, Any], dark: bool) -> str:
     last = top + pitch * (len(shown) - 1)
     described = "; ".join(
         f"{r['name']} ({r['maker']}) {r['share']:.0%} automatable, {r['accuracy']:.1%} accuracy, {latency(r)}, {r['cost']}" for r in shown)
-    notes = [f"Latency: {TIMED_AT[0]} calls at once, from US East (Ashburn), each model on its own day up to {day}."]
+    notes = [f"Latency: {TIMED_AT[0]} calls at once, from US East (Ashburn), on the day each model was measured ({day} or earlier)."]
     if untimed:
-        notes.append(f"No latency for {' and '.join(untimed)}: not every call was made {TIMED_AT[0]} at once.")
+        notes.append(f"No latency for {' and '.join(untimed)}: the report holds none measured {TIMED_AT[0]} calls at once.")
+    if not all(r["billed"] for r in shown):
+        notes.append("~ API cost estimated from a list price; the others are what the provider billed.")
     height = last + 76 + 18 * len(notes)
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {height}" width="860" height="{height}" role="img" aria-labelledby="t d">',
         '  <title id="t">Similar accuracy, very different share you can automate</title>',
         '  <desc id="d">For each model: a thick bar for the share of cases it can handle automatically at a 95% accuracy '
         "target, a thin bar for accuracy over all cases, then median latency and API cost per 10,000 cases. "
-        f"Ruff issues ({areas} areas · English, {cases} cases), every model at {MIN_ACCURACY:.0%} accuracy or more: {described}. {' '.join(notes)}</desc>",
+        f"Ruff issues ({areas} areas · English, {cases} cases), every model at {MIN_ACCURACY:.0%} accuracy or more: {escape(described)}. {' '.join(notes)}</desc>",
         "  <style>", LIGHT + (DARK if dark else "") + "  </style>",
         f'  <rect class="bg" width="860" height="{height}" rx="16"/>',
         '  <text class="h" x="28" y="44">Similar accuracy. Very different automation.</text>',
         f'  <text class="ps" x="28" y="70">Ruff issues · {areas} areas · English · {cases} cases · every model at {MIN_ACCURACY:.0%} accuracy or more</text>',
-        '  <text class="lg" x="140" y="96">automatable at 95% · thin line: accuracy</text>',
+        f'  <text class="lg" x="{BARS}" y="96">automatable at 95% · thin line: accuracy</text>',
         '  <text class="lg" x="560" y="96">p50 latency</text>',
         '  <text class="lg" x="720" y="96">API cost per 10k</text>',
         f'  <line class="rule" x1="540" x2="540" y1="84" y2="{last + 42}"/>',
@@ -142,11 +154,11 @@ def svg(data: dict[str, Any], dark: bool) -> str:
     for i, r in enumerate(shown):
         y = top + pitch * i
         out += [
-            f'  <text class="n" x="28" y="{y + 18}">{r["name"]}</text>',
-            f'  <rect class="acc" x="140" y="{y}" width="{330 * r["accuracy"]:.1f}" height="4" rx="2"/>',
+            f'  <text class="n" x="28" y="{y + 18}">{escape(r["name"])}</text>',
+            f'  <rect class="acc" x="{BARS}" y="{y}" width="{FULL * r["accuracy"]:.1f}" height="4" rx="2"/>',
             f'  <text class="a" x="476" y="{y + 6}">{r["accuracy"]:.1%}</text>',
-            f'  <rect class="track" x="140" y="{y + 8}" width="330" height="16" rx="4"/>',
-            f'  <rect class="bar" x="140" y="{y + 8}" width="{330 * r["share"]:.1f}" height="16" rx="4"/>',
+            f'  <rect class="track" x="{BARS}" y="{y + 8}" width="{FULL}" height="16" rx="4"/>',
+            f'  <rect class="bar" x="{BARS}" y="{y + 8}" width="{FULL * r["share"]:.1f}" height="16" rx="4"/>',
             f'  <text class="v" x="476" y="{y + 23}">{r["share"]:.0%}</text>',
         ]
         if r["p50"] is None:
@@ -177,8 +189,9 @@ def areas_asked(data: dict[str, Any]) -> dict[str, str]:
 
 def readme_block(data: dict[str, Any]) -> str:
     shown = rows(data)
-    listed = "; ".join(f"{r['name']} {r['share']:.0%}, {r['accuracy']:.1%}, {latency(r)}, {r['cost']}" for r in shown)
+    listed = "; ".join(f"{escape(r['name'])} {r['share']:.0%}, {r['accuracy']:.1%}, {latency(r)}, {r['cost']}" for r in shown)
     accuracies = [r["accuracy"] for r in shown]
+    points = math.ceil((max(accuracies) - min(accuracies)) * 100 - 1e-9)  # rounded up: "within" must hold
     picture = (
         "<picture>\n"
         '  <source media="(prefers-color-scheme: dark)" srcset="docs/images/automation-share-dark.svg">\n'
@@ -187,8 +200,8 @@ def readme_block(data: dict[str, Any]) -> str:
         f'cases: {listed}." src="docs/images/automation-share.svg">\n'
         "</picture>\n\n")
     return picture + PARAGRAPH.format(
-        shown=len(shown), measured=sum(c["value"] is not None for c in data["candidates"]), floor=f"{MIN_ACCURACY:.0%}",
-        spread=math.ceil(round((max(accuracies) - min(accuracies)) * 100, 1)),
+        shown=len(shown), measured=len(measured(data)), floor=f"{MIN_ACCURACY:.0%}",
+        spread="1 point" if points <= 1 else f"{points} points",
         low=f"{min(r['share'] for r in shown):.0%}", high=f"{max(r['share'] for r in shown):.0%}")
 
 

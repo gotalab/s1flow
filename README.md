@@ -21,7 +21,7 @@
 <!-- readme_chart: written by scripts/readme_chart.py -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/automation-share-dark.svg">
-  <img alt="Ruff issues, 361 cases, every model at 90% accuracy or more. Share each model can route on its own at a 95% accuracy target, accuracy over all cases, median latency and API cost per 10,000 cases: Clef 2 90%, 92.0%, 230 ms, $1.23; d1.3-ultra 90%, 92.0%, 169 ms, $0.17; Decider 1.3 89%, 90.6%, 369 ms, $0.09; Drex Max 1.2 89%, 92.0%, 412 ms, $0.14; d1.2-ultra 89%, 91.1%, 122 ms, $0.17; Drex Max 88%, 90.6%, 230 ms, $0.28; mammoth-1 87%, 90.3%, 187 ms, $0.47; Decider 1.2 87%, 91.7%, no latency, $0.09; Mo 87%, 90.0%, 337 ms, $0.19; Reflex 82%, 91.1%, 249 ms, $0.20; Decision 1.1 76%, 90.6%, 223 ms, $0.18." src="docs/images/automation-share.svg">
+  <img alt="Ruff issues, 361 cases, every model at 90% accuracy or more. Share each model can route on its own at a 95% accuracy target, accuracy over all cases, median latency and API cost per 10,000 cases: Clef 2 90%, 92.0%, 230 ms, $1.23; d1.3-ultra 90%, 92.0%, 169 ms, $0.17; Decider 1.3 89%, 90.6%, 369 ms, $0.09; Drex Max 1.2 89%, 92.0%, 412 ms, $0.14; d1.2-ultra 89%, 91.1%, 122 ms, $0.17; Drex Max 88%, 90.6%, 230 ms, $0.28; mammoth-1 87%, 90.3%, 187 ms, $0.47; Decider 1.2 87%, 91.7%, no latency, $0.09; Mo 87%, 90.0%, 337 ms, $0.19; Reflex 82%, 91.1%, 249 ms, $0.20; Microsoft Decision 1.1 76%, 90.6%, 223 ms, $0.18." src="docs/images/automation-share.svg">
 </picture>
 
 Routing Ruff's issues to the area they concern, these 11 models are within 2 points of each other on
