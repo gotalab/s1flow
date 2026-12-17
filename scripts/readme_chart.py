@@ -125,7 +125,7 @@ def svg(data: dict[str, Any], dark: bool) -> str:
     areas, cases, day = len(areas_asked(data)), data["n"], data["at"][:10]
     ms_full = nice_ceiling(max(r["p50"] or 0 for r in shown), 100)
     usd_full = nice_ceiling(max(r["usd"] for r in shown), 0.5)
-    untimed = [r["name"] for r in shown if r["p50"] is None]
+    untimed = [escape(r["name"]) for r in shown if r["p50"] is None]
     pitch, top = 44, 120
     last = top + pitch * (len(shown) - 1)
     described = "; ".join(

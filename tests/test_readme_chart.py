@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from xml.etree import ElementTree
 
 import pytest
 
@@ -159,9 +160,12 @@ def test_a_model_asked_without_reaching_the_target_still_counts_as_measured(char
     assert "among the 3 decision models" in chart.readme_block(report(*LINE_UP[:2], never_sure, LINE_UP[3]))
 
 
-def test_a_name_is_written_as_text(chart, monkeypatch):
+@pytest.mark.parametrize("timed", [True, False])
+def test_a_name_is_written_as_text(chart, monkeypatch, timed):
     monkeypatch.setitem(chart.NAMES, "alpha@x", ("R&D <1>", "A & Co"))
-    data = report(*LINE_UP)
+    data = report(candidate("alpha@x", 0.93, 0.91, at_once=[4] if timed else [2]), *LINE_UP[1:])
+    ElementTree.fromstring(chart.svg(data, dark=False))  # still one well-formed picture
+    assert timed or "No latency for R&amp;D &lt;1&gt;:" in chart.svg(data, dark=False)
     assert '<text class="n" x="28" y="138">R&amp;D &lt;1&gt;</text>' in chart.svg(data, dark=False)
     assert "R&amp;D &lt;1&gt; (A &amp; Co) 91% automatable" in chart.svg(data, dark=False) and "R&amp;D &lt;1&gt; 91%" in chart.readme_block(data)
 
