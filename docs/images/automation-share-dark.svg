@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 514" width="860" height="514" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 532" width="860" height="532" role="img" aria-labelledby="t d">
   <title id="t">Similar accuracy, very different share you can automate</title>
-  <desc id="d">For each model: a thick bar for the share of cases it can handle automatically at a 95% accuracy target, a thin bar for accuracy over all cases, then median latency and API cost per 10,000 cases. Ruff issues (4 areas · English, 361 cases): Drex Max (Nace AI) 89% automatable, 90.6% accuracy, 230 ms, $0.28; d1.2-ultra (Liquid) 88% automatable, 91.1% accuracy, 145 ms, $0.17; mammoth-1 (Baseten) 87% automatable, 90.3% accuracy, 187 ms, $0.47; d1-ultra (Liquid) 85% automatable, 89.8% accuracy, 232 ms, $0.17; Span-02 (Respan) 82% automatable, 88.9% accuracy, 194 ms, $0.05; Jev 1.14 (TypeSafe) 76% automatable, 85.3% accuracy, 110 ms, $0.29; Clef (Cloudflare) 66% automatable, 86.4% accuracy, 298 ms, $1.10. Latency: 4 calls at once, from Claude's cloud environment (egress in US East, Ashburn); Jev 1.14 and Clef measured on 2026-11-15, the others on 2026-11-23.</desc>
+  <desc id="d">For each model: a thick bar for the share of cases it can handle automatically at a 95% accuracy target, a thin bar for accuracy over all cases, then median latency and API cost per 10,000 cases. Ruff issues (4 areas · English, 361 cases): Drex Max v1.2 (Nace AI) 89% automatable, 92.0% accuracy, 412 ms, $0.14; d1.2-ultra (Liquid) 89% automatable, 91.1% accuracy, 122 ms, $0.17; mammoth-1 (Baseten) 87% automatable, 90.3% accuracy, 187 ms, $0.47; d1-ultra (Liquid) 85% automatable, 89.8% accuracy, 232 ms, $0.17; Span-02 (Respan) 83% automatable, 88.9% accuracy, 194 ms, $0.05; Jev 1.14 (TypeSafe) 76% automatable, 85.3% accuracy, 110 ms, $0.29; Clef (Cloudflare) 69% automatable, 86.4% accuracy, 298 ms, $1.10. Latency: 4 calls at once, from Claude's cloud environment (egress in US East, Ashburn); Drex Max v1.2 and d1.2-ultra measured on 2026-12-01, Jev 1.14 and Clef on 2026-11-15, the others on 2026-11-23.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .bg { fill: #ffffff; }
@@ -26,34 +26,34 @@
       .rule { stroke: #30363d; }
     }
   </style>
-  <rect class="bg" width="860" height="514" rx="16"/>
+  <rect class="bg" width="860" height="532" rx="16"/>
   <text class="h" x="28" y="44">Similar accuracy. Very different automation.</text>
   <text class="lg" x="140" y="96">automatable at 95% · thin line: accuracy</text>
   <text class="lg" x="560" y="96">p50 latency</text>
   <text class="lg" x="720" y="96">API cost per 10k</text>
   <line class="rule" x1="540" x2="540" y1="84" y2="462"/>
   <text class="ps" x="28" y="70">Ruff issues · 4 areas · English · 361 cases</text>
-  <text class="n" x="28" y="138">Drex Max</text>
-  <rect class="acc" x="140" y="120" width="298.9" height="4" rx="2"/>
-  <text class="a" x="476" y="126">91%</text>
+  <text class="n" x="28" y="138">Drex Max v1.2</text>
+  <rect class="acc" x="140" y="120" width="303.5" height="4" rx="2"/>
+  <text class="a" x="476" y="126">92%</text>
   <rect class="track" x="140" y="128" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="128" width="293.4" height="16" rx="4"/>
+  <rect class="bar" x="140" y="128" width="292.5" height="16" rx="4"/>
   <text class="v" x="476" y="143">89%</text>
   <rect class="track" x="560" y="132" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="132" width="23.0" height="8" rx="3"/>
-  <text class="m" x="648" y="141">230 ms</text>
+  <rect class="acc" x="560" y="132" width="41.2" height="8" rx="3"/>
+  <text class="m" x="648" y="141">412 ms</text>
   <rect class="track" x="720" y="132" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="132" width="13.8" height="8" rx="3"/>
-  <text class="m" x="788" y="141">$0.28</text>
+  <rect class="acc" x="720" y="132" width="6.9" height="8" rx="3"/>
+  <text class="m" x="788" y="141">$0.14</text>
   <text class="n" x="28" y="188">d1.2-ultra</text>
   <rect class="acc" x="140" y="170" width="300.7" height="4" rx="2"/>
   <text class="a" x="476" y="176">91%</text>
   <rect class="track" x="140" y="178" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="178" width="291.6" height="16" rx="4"/>
-  <text class="v" x="476" y="193">88%</text>
+  <rect class="bar" x="140" y="178" width="292.5" height="16" rx="4"/>
+  <text class="v" x="476" y="193">89%</text>
   <rect class="track" x="560" y="182" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="182" width="14.5" height="8" rx="3"/>
-  <text class="m" x="648" y="191">145 ms</text>
+  <rect class="acc" x="560" y="182" width="12.2" height="8" rx="3"/>
+  <text class="m" x="648" y="191">122 ms</text>
   <rect class="track" x="720" y="182" width="60" height="8" rx="3"/>
   <rect class="acc" x="720" y="182" width="8.4" height="8" rx="3"/>
   <text class="m" x="788" y="191">$0.17</text>
@@ -61,7 +61,7 @@
   <rect class="acc" x="140" y="220" width="298.0" height="4" rx="2"/>
   <text class="a" x="476" y="226">90%</text>
   <rect class="track" x="140" y="228" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="228" width="286.1" height="16" rx="4"/>
+  <rect class="bar" x="140" y="228" width="287.0" height="16" rx="4"/>
   <text class="v" x="476" y="243">87%</text>
   <rect class="track" x="560" y="232" width="80" height="8" rx="3"/>
   <rect class="acc" x="560" y="232" width="18.7" height="8" rx="3"/>
@@ -85,8 +85,8 @@
   <rect class="acc" x="140" y="320" width="293.4" height="4" rx="2"/>
   <text class="a" x="476" y="326">89%</text>
   <rect class="track" x="140" y="328" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="328" width="271.5" height="16" rx="4"/>
-  <text class="v" x="476" y="343">82%</text>
+  <rect class="bar" x="140" y="328" width="273.3" height="16" rx="4"/>
+  <text class="v" x="476" y="343">83%</text>
   <rect class="track" x="560" y="332" width="80" height="8" rx="3"/>
   <rect class="acc" x="560" y="332" width="19.4" height="8" rx="3"/>
   <text class="m" x="648" y="341">194 ms</text>
@@ -97,7 +97,7 @@
   <rect class="acc" x="140" y="370" width="281.6" height="4" rx="2"/>
   <text class="a" x="476" y="376">85%</text>
   <rect class="track" x="140" y="378" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="378" width="251.4" height="16" rx="4"/>
+  <rect class="bar" x="140" y="378" width="252.3" height="16" rx="4"/>
   <text class="v" x="476" y="393">76%</text>
   <rect class="track" x="560" y="382" width="80" height="8" rx="3"/>
   <rect class="acc" x="560" y="382" width="11.0" height="8" rx="3"/>
@@ -109,14 +109,15 @@
   <rect class="acc" x="140" y="420" width="285.2" height="4" rx="2"/>
   <text class="a" x="476" y="426">86%</text>
   <rect class="track" x="140" y="428" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="428" width="216.6" height="16" rx="4"/>
-  <text class="v" x="476" y="443">66%</text>
+  <rect class="bar" x="140" y="428" width="227.6" height="16" rx="4"/>
+  <text class="v" x="476" y="443">69%</text>
   <rect class="track" x="560" y="432" width="80" height="8" rx="3"/>
   <rect class="acc" x="560" y="432" width="29.8" height="8" rx="3"/>
   <text class="m" x="648" y="441">298 ms</text>
   <rect class="track" x="720" y="432" width="60" height="8" rx="3"/>
   <rect class="acc" x="720" y="432" width="54.6" height="8" rx="3"/>
   <text class="m" x="788" y="441">$1.10</text>
-  <text class="f" x="28" y="478">apps/bench reports, 2026-11-23 · development cases · a dated snapshot, not a ranking of providers</text>
-  <text class="f" x="28" y="496">Latency: 4 calls at once, from US East (Ashburn). Jev 1.14 and Clef measured 2026-11-15, the others 2026-11-23.</text>
+  <text class="f" x="28" y="478">apps/bench reports, 2026-12-07 · development cases · a dated snapshot, not a ranking of providers</text>
+  <text class="f" x="28" y="496">Latency: 4 calls at once, from US East (Ashburn).</text>
+  <text class="f" x="28" y="514">Drex Max v1.2 and d1.2-ultra measured 2026-12-01; mammoth-1, d1-ultra and Span-02 2026-11-23; Jev 1.14 and Clef 2026-11-15.</text>
 </svg>
