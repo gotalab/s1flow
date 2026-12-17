@@ -18,18 +18,20 @@
 
 ## Accuracy hides what you can automate
 
+<!-- readme_chart: written by scripts/readme_chart.py -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/automation-share-dark.svg">
-  <img alt="Ruff issues, 361 cases. Share each model can route on its own while staying 95% accurate, accuracy over all cases, median latency and API cost per 10,000 cases: Drex Max 89%, 91%, 230 ms, $0.28; d1.2-ultra 88%, 91%, 145 ms, $0.17; mammoth-1 87%, 90%, 187 ms, $0.47; d1-ultra 85%, 90%, 232 ms, $0.17; Span-02 82%, 89%, 194 ms, $0.05; Jev 1.14 76%, 85%, 110 ms, $0.29; Clef 66%, 86%, 298 ms, $1.10." src="docs/images/automation-share.svg">
+  <img alt="Ruff issues, 361 cases, every model at 90% accuracy or more. Share each model can route on its own at a 95% accuracy target, accuracy over all cases, median latency and API cost per 10,000 cases: Clef 2 90%, 92.0%, 230 ms, $1.23; d1.3-ultra 90%, 92.0%, 169 ms, $0.17; Decider 1.3 89%, 90.6%, 369 ms, $0.09; Drex Max 1.2 89%, 92.0%, 412 ms, $0.14; d1.2-ultra 89%, 91.1%, 122 ms, $0.17; Drex Max 88%, 90.6%, 230 ms, $0.28; mammoth-1 87%, 90.3%, 187 ms, $0.47; Decider 1.2 87%, 91.7%, no latency, $0.09; Mo 87%, 90.0%, 337 ms, $0.19; Reflex 82%, 91.1%, 249 ms, $0.20; Decision 1.1 76%, 90.6%, 223 ms, $0.18." src="docs/images/automation-share.svg">
 </picture>
 
-Routing Ruff's issues to the area they concern, these seven models are within 6 points of each other on
-accuracy, yet the share of issues each can route on its own while staying 95% accurate ranges from 66% to 89%.
+Routing Ruff's issues to the area they concern, these 11 models are within 2 points of each other on
+accuracy, yet the share of issues each can route on its own at a 95% accuracy target ranges from 76% to 90%.
 That share needs a confidence with every answer, so the uncertain issues can go to a person while the rest are
-acted on. Latency and cost differ too, and do not follow the share. The numbers are a snapshot of seven of the 21
-decision models in the [reports](apps/bench/reports), each task scored by its own objective, not a ranking of
-providers; latency depends on where you call from. Your own cases may tell a different story,
-which is exactly why you measure them.
+acted on. Latency and cost differ too, and do not follow the share. The numbers are a snapshot of the 11 that
+reach 90% accuracy among the 31 decision models in the [reports](apps/bench/reports), each task scored
+by its own objective, not a ranking of providers; latency depends on where you call from. Your own cases may tell
+a different story, which is exactly why you measure them.
+<!-- /readme_chart -->
 
 ## Quick start
 
