@@ -46,7 +46,11 @@ class PredictionRecord(BaseModel):
     # it (`raw`). A list cost is worked out again from the tokens when a report reads it (metrics.load), so this one
     # is what the price gave that day.
     usage: Usage | None = None
-    latency_ms: float | None = None  # the answering attempt alone (Response.latency_ms)
+    # The answering attempt alone (Response.latency_ms), only on a call made in a run's latency sample, the one call in
+    # flight (eval/run.py), and marked `timed`: a call made beside others records none, so its time is never read as
+    # the model's speed. Reports read latency from `timed` records alone (metrics.load).
+    latency_ms: float | None = None
+    timed: bool | None = None
     retries: int | None = None  # attempts before the answering one (Response.retries); on every answered record
     concurrency: int | None = None  # calls in flight to the model when this one was made
     cached: bool | None = None
@@ -86,8 +90,11 @@ class PredictionRecord(BaseModel):
         return json.dumps(self.model_dump(mode="json", exclude_none=True), ensure_ascii=False)
 
 
-def from_response(base: dict[str, Any], d: Response, question_id: str, cached: bool, concurrency: int | None) -> PredictionRecord:
-    """The call's answer to the task's question; a `Refusal` is the model's limit (`rejected`), as a refused call is."""
+def from_response(
+    base: dict[str, Any], d: Response, question_id: str, cached: bool, concurrency: int | None, *, timed: bool,
+) -> PredictionRecord:
+    """The call's answer to the task's question; a `Refusal` is the model's limit (`rejected`), as a refused call is.
+    Its latency is kept only when the call was `timed` (made alone, in a latency sample)."""
     answer = d.answers[question_id]
     if isinstance(answer, Refusal):
         return from_exception(base, Rejected(f"the model refused to answer {question_id}" + (f": {answer.reason}" if answer.reason else "")))
@@ -96,7 +103,8 @@ def from_response(base: dict[str, Any], d: Response, question_id: str, cached: b
         "answer": answer,
         "answered_by": d.answered_by,
         "usage": d.usage,
-        "latency_ms": round(d.latency_ms, 1),
+        "latency_ms": round(d.latency_ms, 1) if timed else None,
+        "timed": timed or None,
         "retries": d.retries,
         "concurrency": concurrency,
         "cached": cached,

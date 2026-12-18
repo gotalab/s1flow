@@ -170,20 +170,21 @@ def test_cloudflare_relay_is_part_of_effective_identity(monkeypatch):
     assert CloudflareModel('clef').request({'text': 'a'}, {'q': Boolean(instructions='?')}).url.startswith('https://second-relay.test/')
 
 
-def test_concurrency_changes_invalidate_performance_without_rebuying_answers(task):
+def test_latency_is_measured_alone_whatever_width_the_answers_are_collected_at(task):
     spec = task.where.lineup().resolved('fake')
     first = execution_digest(spec, 'policy')
     assert asyncio.run(run.run_model(task, 'fake', limit=None, variant='base', concurrency=1))['calls'] == 12
-    assert metrics.evaluate(task, metrics.load(task, 'base', 'fake')).calls.latency is not None
+    assert metrics.evaluate(task, metrics.load(task, 'base', 'fake')).calls.latency.concurrency == [1]
     before = Parity.calls
     assert asyncio.run(run.run_model(task, 'fake', limit=None, variant='base', concurrency=8))['skipped'] == 12
     current = metrics.evaluate(task, metrics.load(task, 'base', 'fake'))  # a run that called nothing measured nothing
     assert current.n == 8 and current.calls.latency.concurrency == [1] and current.calls.case_latency_p90_ms is not None
     assert Parity.calls == before
+    # The latency sample is timed one call at a time whatever the model's concurrency, so changing it keeps the timings.
     task.where.lineup().models['fake'].concurrency = 8
-    assert metrics.evaluate(task, metrics.load(task, 'base', 'fake')).calls.latency is None
+    assert metrics.evaluate(task, metrics.load(task, 'base', 'fake')).calls.latency.concurrency == [1]
     assert asyncio.run(run.run_model(task, 'fake', limit=None, variant='base', concurrency=8, fresh=True))['calls'] == 12
-    assert metrics.evaluate(task, metrics.load(task, 'base', 'fake')).calls.latency.concurrency == [8]
+    assert metrics.evaluate(task, metrics.load(task, 'base', 'fake')).calls.latency.concurrency == [1]
     changed = spec.model_copy(update={'concurrency': 8})
     assert execution_digest(changed, 'policy') != first
     assert request_digest(spec.model_copy(update={'concurrency': 1}), {'i': 0}, task.questions()) == request_digest(changed, {'i': 0}, task.questions())

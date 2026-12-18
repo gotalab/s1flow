@@ -883,6 +883,18 @@
    "default": null,
    "title": "Latency Ms"
   },
+  "timed": {
+   "anyOf": [
+    {
+     "type": "boolean"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Timed"
+  },
   "retries": {
    "anyOf": [
     {

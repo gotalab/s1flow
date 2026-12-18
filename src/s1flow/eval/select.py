@@ -9,7 +9,7 @@ latency and API cost, and "latency" (p90 per case) and "cost" (API cost per 10,0
 last) where `tiebreak` names them (Task.ties). With no tiebreak, the candidates the objective cannot tell apart
 are listed by name: nothing orders them, and the list says so. Latency orders candidates only when they
 were all measured alike, at one concurrency. Otherwise it is skipped and `unlike` says why;
-`s1flow run --fresh --concurrency N` with one N for every candidate measures them again.
+`s1flow run --fresh` times every candidate again, one call at a time (eval/run.py).
 Candidates whose latency intervals overlap the fastest's are not told apart by it.
 """
 
@@ -79,8 +79,8 @@ class Unlike:
     def en(self, task: str) -> str:
         why = [f"concurrency {', '.join(map(str, self.concurrencies))}"] if len(self.concurrencies) > 1 else []
         why += [f"{len(self.unknown)} with no concurrency recorded"] if self.unknown else []
-        return (f"latency not compared ({'; '.join(why)}): measure every candidate again at one concurrency, "
-                f"s1flow run {task} --fresh --concurrency N (the same N for all)")
+        return (f"latency not compared ({'; '.join(why)}): time every candidate again, one call at a time, "
+                f"with s1flow run {task} --fresh")
 
 
 def unlike(evaluations: list[Evaluation]) -> Unlike | None:
