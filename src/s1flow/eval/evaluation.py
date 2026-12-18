@@ -194,7 +194,8 @@ class Evaluation(_Frozen):
     split_method: str | None = None
     accuracy: Estimate | None = None
     measures: dict[str, Estimate] = {}  # the kind's own numbers, by name (Kind.report): f1, macro_f1, mean_iou, mean_error
-    auroc: Estimate | None = None
+    auroc: Estimate | None = None  # every kind but a choice (Kind.separation)
+    aurc: Estimate | None = None  # a choice: lower is better
     brier: float | None = None
     ece: float | None = None
     selective: list[Selective] = []  # one per target accuracy, the report's first
