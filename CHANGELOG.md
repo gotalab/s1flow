@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Evaluate and compare says how a slow answer is scored: like any other. Scores read the answers alone, a late answer
+  is never counted as a case the model couldn't take, and a time limit is a limit on the calls
+  (`Constraints(latency_p90_ms=...)`), which excludes a candidate and leaves its scores as they are. The page gives
+  the measurement behind the rule: timed twice, a slow call was rarely slow again. Calling s1flow from your app
+  points to it from the time limit, and the Skill's `references/measure.md` carries the rule.
+
 ### Changed
 
 - A choice question's evaluation reports AURC in place of AUROC: the answers taken most probable first, the error

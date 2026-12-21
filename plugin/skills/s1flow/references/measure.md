@@ -44,6 +44,11 @@ held-out test share and never marks a pick. Text, JSON and the chart page read t
   name, unordered.
 - Scores use every labelled case the model answered or refused. A refused or unsupported case counts as no answer:
   wrong for accuracy, not accepted for coverage. `refused` beside `n` is the share of the scored cases it refused.
+- A slow answer is scored like any other: scores read the answers, never how long the calls took, so a late answer
+  is not a refused one. A time limit is `constraints=Constraints(latency_p90_ms=...)` in `task.py`: it excludes the
+  candidate and leaves its scores as they are. The latency is one attempt, read on
+  the latency sample and timed where `run` ran; the app's `timeout` also covers retries, and production's late calls
+  are `feedback measure`'s `failed` (`TimedOut` in the log).
 - Latency compares only between candidates timed alike (the latency sample, one call at a time); a latency not
   timed alone is not read, and the next `run` times that sample case again (one call each, not a full `--fresh`).
 
