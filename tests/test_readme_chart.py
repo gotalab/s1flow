@@ -35,7 +35,7 @@ def candidate(name: str, accuracy: float | None, share: float | None, *, p50: fl
     asked = share is not None
     return {"candidate": name, "variant": "base", "n": 200 if asked else 0, "excluded": [] if asked else ["missing run evidence"],
             "value": share, "metrics": {"accuracy": {"value": accuracy}},
-            "calls": {"latency": {"p50_ms": p50, "concurrency": at_once or [4]} if asked else None,
+            "calls": {"latency": {"p50_ms": p50, "concurrency": at_once or [1]} if asked else None,
                       "cost_per_10k_usd": usd if asked else None, "cost_source": source if asked else None},
             "question": {"criteria": {"linter": "", "formatter": "", "server": ""}}}
 
@@ -87,6 +87,7 @@ def test_a_rebuilt_report_fails_the_check_until_the_script_runs(chart, monkeypat
     picture = (chart.IMAGES / "automation-share.svg").read_text()
     assert "Alpha (A Corp) 91% automatable, 93.0% accuracy, 120 ms, $1.20; Beta 2 (B Labs) 70% automatable" in picture
     assert "Ruff issues · 3 areas · English · 200 cases" in picture and "apps/bench reports, 2026-01-02" in picture
+    assert "Latency: one call at a time, from US East (Ashburn), on the day each model was measured (2026-01-02 or earlier)." in picture
     assert "gamma" not in picture.lower() and "No latency" not in picture and "list price" not in picture
     capsys.readouterr()
     run(chart, monkeypatch, "--check")  # and stays written
@@ -124,15 +125,15 @@ def test_each_row_draws_its_own_numbers(chart):
         assert line in picture, line
 
 
-@pytest.mark.parametrize("timing", [{"p50_ms": 120.0, "concurrency": [2, 4]}, {"p50_ms": 120.0, "concurrency": [2]},
+@pytest.mark.parametrize("timing", [{"p50_ms": 120.0, "concurrency": [1, 4]}, {"p50_ms": 120.0, "concurrency": [4]},
                                     {"p50_ms": None, "concurrency": None}, None])
-def test_latency_is_drawn_only_when_the_report_holds_one_measured_four_at_once(chart, timing):
+def test_latency_is_drawn_only_when_the_report_holds_one_timed_one_call_at_a_time(chart, timing):
     alpha = candidate("alpha@x", 0.93, 0.91)
     alpha["calls"]["latency"] = timing
     data = report(alpha, *LINE_UP[1:])
     assert [r["p50"] for r in chart.rows(data)] == [None, 310.0]
     picture = chart.svg(data, dark=False)
-    assert "No latency for Alpha: the report holds none measured 4 calls at once.</text>" in picture
+    assert "No latency for Alpha: the report holds none timed one call at a time.</text>" in picture
     assert picture.count('<rect class="track" x="560"') == 1 and '<text class="m" x="648" y="141">—</text>' in picture
     assert "Alpha 91%, 93.0%, no latency, $0.20" in chart.readme_block(data)
 
@@ -163,7 +164,7 @@ def test_a_model_asked_without_reaching_the_target_still_counts_as_measured(char
 @pytest.mark.parametrize("timed", [True, False])
 def test_a_name_is_written_as_text(chart, monkeypatch, timed):
     monkeypatch.setitem(chart.NAMES, "alpha@x", ("R&D <1>", "A & Co"))
-    data = report(candidate("alpha@x", 0.93, 0.91, at_once=[4] if timed else [2]), *LINE_UP[1:])
+    data = report(candidate("alpha@x", 0.93, 0.91, at_once=[1] if timed else [4]), *LINE_UP[1:])
     ElementTree.fromstring(chart.svg(data, dark=False))  # still one well-formed picture
     assert timed or "No latency for R&amp;D &lt;1&gt;:" in chart.svg(data, dark=False)
     assert '<text class="n" x="28" y="138">R&amp;D &lt;1&gt;</text>' in chart.svg(data, dark=False)

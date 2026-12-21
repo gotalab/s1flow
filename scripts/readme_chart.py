@@ -26,7 +26,7 @@ README = ROOT / "README.md"
 IMAGES = ROOT / "docs" / "images"
 MIN_ACCURACY = 0.90
 BARS, FULL = 184, 286  # where the share bars start and how long a full one is; the longest name ends before them
-TIMED_AT = [4]  # latency is shown only when every call was timed with this many in flight
+TIMED_AT = [1]  # latency is shown only when every call was timed alone, as the latency sample of `s1flow run` is
 BLOCK = re.compile(r"(?<=<!-- readme_chart: written by scripts/readme_chart\.py -->\n).*?(?=<!-- /readme_chart -->)", re.S)
 
 NAMES = {  # line-up name: (display name, maker)
@@ -130,9 +130,9 @@ def svg(data: dict[str, Any], dark: bool) -> str:
     last = top + pitch * (len(shown) - 1)
     described = "; ".join(
         f"{r['name']} ({r['maker']}) {r['share']:.0%} automatable, {r['accuracy']:.1%} accuracy, {latency(r)}, {r['cost']}" for r in shown)
-    notes = [f"Latency: {TIMED_AT[0]} calls at once, from US East (Ashburn), on the day each model was measured ({day} or earlier)."]
+    notes = [f"Latency: one call at a time, from US East (Ashburn), on the day each model was measured ({day} or earlier)."]
     if untimed:
-        notes.append(f"No latency for {' and '.join(untimed)}: the report holds none measured {TIMED_AT[0]} calls at once.")
+        notes.append(f"No latency for {' and '.join(untimed)}: the report holds none timed one call at a time.")
     if not all(r["billed"] for r in shown):
         notes.append("~ API cost estimated from a list price; the others are what the provider billed.")
     height = last + 76 + 18 * len(notes)
