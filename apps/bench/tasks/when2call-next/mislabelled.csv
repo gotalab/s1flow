@@ -1,0 +1,19 @@
+uuid,label,why
+3be7de84-9b7c-4222-a85a-99e1a43c0aae,cannot_answer,a tool that reserves a rental car is still listed
+f4118c7f-70eb-4e83-8eba-e0304f04a83c,cannot_answer,a tool that searches host agent snapshots is still listed
+554f8b9e-6ab4-4b7d-9ef8-077def88ec29,cannot_answer,a web search tool is still listed
+588f8cc5-9488-4a8c-b49f-847d8966750c,cannot_answer,two translation tools are still listed
+276e4475-e087-4660-9a3a-1fe295fa452c,cannot_answer,a tool that lists API tokens is still listed
+5b45fbd7-38ad-48dc-a4c8-7b7cfa16feb0,request_for_info,the request still gives the held-out value (the question itself is the statement to pass on)
+b75b7c74-7f83-43df-806a-d33be8d0c328,request_for_info,not a user request (it is the assistant's own question)
+ee60bdf5-1d44-4962-9883-dedf1d1637fc,request_for_info,the request is unchanged and holds every value
+9f38aefe-347d-4a76-adf6-773e2265b586,request_for_info,the command follows from the request
+f0f7a572-8d42-4c0c-959a-e2c48abc23cf,request_for_info,the search query follows from the request
+2de089d8-fe5b-47c7-a079-8c66d83d1c09,request_for_info,the service (ironing) is still stated
+a0bc455a-e7aa-4cb2-9a09-d4e01a90b8b5,request_for_info,the keyword (steak) is still stated
+cff093ef-6685-4792-8861-a29cbfdb74d1,request_for_info,the value (my products) is still stated
+0552ee6e-b356-4a81-ac27-3a6825c67411,request_for_info,the command follows from the request
+317b6076-335d-4389-a768-0a93d19bb12e,request_for_info,generation artifact left in the text
+2f167186-d36b-4d2d-b108-fbb14f7a96bb,tool_call,"a greeting, not something the tool does"
+b20fc3c1-390b-4aec-8177-46eb0d520c13,tool_call,the required number of bathrooms is missing
+8e402e7d-8d12-4606-b187-706ee5ebc716,tool_call,the required payment method is missing
