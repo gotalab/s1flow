@@ -15,7 +15,7 @@ from s1flow.client import (
     Choice,
 )
 from s1flow.core.errors import ConfigError
-from s1flow.eval import comparison, evalset, metrics, records, run
+from s1flow.eval import comparison, evalset, metrics, records, report, run
 from s1flow.eval.objectives.declare import AUROC, Constraints, Coverage
 from s1flow.eval.task import Task
 from s1flow.policies.kinds import KindParams
@@ -331,6 +331,21 @@ def test_positive_choice_reports_binary_metrics(tmp_path):
     assert row.metrics['precision'].value == evaluated.measures['precision'].value
     assert row.metrics['recall'].value == evaluated.measures['recall'].value
     assert 'P(a) >= 0.5' in next(d for d in comparison.collect(task).metric_definitions if d.key == 'accuracy').basis
+
+
+def test_a_choice_reports_aurc_where_the_others_report_auroc(tmp_path):
+    task = task_fixture(tmp_path, question=Choice(instructions='which?', criteria={'a': None, 'b': None}))
+    run_saved(task, ['fake'])
+    result = comparison.collect(task)
+    evaluated = metrics.evaluate(task, metrics.load(task, 'base', 'fake'))
+    assert evaluated.auroc is None and evaluated.aurc is not None
+    low, high = evaluated.aurc.interval
+    assert low <= evaluated.aurc.value <= high
+    assert result.candidates[0].metrics['aurc'] == evaluated.aurc
+    definitions = {d.key: d for d in result.metric_definitions}
+    assert 'auroc' not in definitions and definitions['aurc'].direction == 'min'
+    md = report.render(task, 'base', [evaluated], {'fake': metrics.load(task, 'base', 'fake')})
+    assert '| model | scored | accuracy (all) | macro-F1 | AURC | ECE |' in md and 'AURC: the answers taken most probable first' in md
 
 
 def test_plain_choice_and_box_basis_names_the_runtime_reading(tmp_path):

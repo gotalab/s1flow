@@ -1,3 +1,5 @@
+import itertools
+
 import numpy as np
 import pytest
 from hypothesis import given
@@ -226,8 +228,6 @@ def choice_cases(draw):
 
 @given(choice_cases())
 def test_choice_measures_are_their_definitions(cases):
-    from sklearn.metrics import roc_auc_score
-
     from s1flow.client import Choice
     from s1flow.eval.kinds import kind_of
 
@@ -237,10 +237,49 @@ def test_choice_measures_are_their_definitions(cases):
     onehot = np.array([[label == k for k in keys] for label in y], dtype=float)
     said = np.array(keys)[[max(range(len(keys)), key=lambda j: d[j]) for d in dist]]  # the first of the most probable
     assert measure.measure("brier", pairs) == pytest.approx(np.mean(((dist - onehot) ** 2).sum(axis=1)))
-    aucs = [roc_auc_score(y == k, dist[:, j]) for j, k in enumerate(keys) if 0 < (y == k).sum() < len(y)]
-    assert measure.measure("auroc", pairs) == (pytest.approx(np.mean(aucs)) if aucs else None)
     assert measure.measure("accuracy", pairs) == pytest.approx(np.mean(said == y))
     assert measure.measure("ece", pairs) == pytest.approx(ece(dist.max(axis=1), said == y))
+
+
+def aurc(probability, correct):
+    """The area under the risk-coverage curve, by its definition: in an order that puts the more probable first, the
+    error rate of the first k, averaged over k = 1..n; averaged again over every such order (cases of the same
+    probability come in each of their orders alike)."""
+    n = len(probability)
+    orders = [o for o in itertools.permutations(range(n)) if all(probability[o[i]] >= probability[o[i + 1]] for i in range(n - 1))]
+    return np.mean([np.mean([1 - correct[list(o[:k])].mean() for k in range(1, n + 1)]) for o in orders])
+
+
+@given(choice_cases(), st.data())
+def test_a_choice_aurc_is_its_definition(cases, data):
+    """A failed call (no reading) is wrong and has probability 0: it comes last."""
+    from s1flow.client import Choice
+    from s1flow.eval.kinds import kind_of
+
+    keys, dist, y = cases
+    dist, y = dist[:6], y[:6]  # every order of the cases is enumerated
+    ok = np.array(data.draw(st.lists(st.booleans(), min_size=len(y), max_size=len(y))))
+    kind = kind_of(Choice(instructions="?", criteria={k: None for k in keys}))
+    pairs = measure.pairs(kind, list(y), [kind.reading(Average(distributed=True, distribution=list(d)), DecisionRule()) if answered else None
+                                          for d, answered in zip(dist, ok)])
+    said = np.array(keys)[[max(range(len(keys)), key=lambda j: d[j]) for d in dist]]
+    assert measure.measure("aurc", pairs) == pytest.approx(aurc(np.where(ok, dist.max(axis=1), 0.0), ok & (said == y)))
+
+
+def test_aurc_is_lower_when_the_probability_puts_the_wrong_answers_last():
+    from s1flow.client import Choice
+    from s1flow.eval.kinds import kind_of
+
+    kind = kind_of(Choice(instructions="?", criteria={"a": None, "b": None}))
+    read = lambda p: kind.reading(Average(distributed=True, distribution=[p, 1 - p]), DecisionRule())  # answers a, at p
+
+    def of(labels, ps):
+        return measure.measure("aurc", measure.pairs(kind, labels, [read(p) for p in ps]))
+
+    # one wrong answer in four, at the bottom, the top, and tied with the rest: the same accuracy each time
+    assert of(["a", "a", "a", "b"], [0.9, 0.8, 0.7, 0.6]) == pytest.approx((0 + 0 + 0 + 1 / 4) / 4)
+    assert of(["b", "a", "a", "a"], [0.9, 0.8, 0.7, 0.6]) == pytest.approx((1 + 1 / 2 + 1 / 3 + 1 / 4) / 4)
+    assert of(["a", "a", "a", "b"], [0.7, 0.7, 0.7, 0.7]) == pytest.approx(1 / 4)  # no order: the error rate
 
 
 @given(st.integers(2, 5).flatmap(lambda levels: st.tuples(
