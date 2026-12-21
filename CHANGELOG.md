@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a9 (2026-12-21)
+## Unreleased
 
 ### Added
 
@@ -9,6 +9,8 @@
   (`Constraints(latency_p99_ms=...)`), which excludes a candidate and leaves its scores as they are. The page gives
   the measurement behind the rule: timed twice, a slow call was rarely slow again. Calling s1flow from your app
   points to it from the time limit, and the Skill's `references/measure.md` carries the rule.
+
+## 0.1.0a9 (2026-12-21)
 
 ### Changed
 

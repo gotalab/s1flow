@@ -1,5 +1,5 @@
 ---
-translated_from: feb331c77742
+translated_from: 2a807a9fd3e9
 ---
 
 # 評価して比べる
