@@ -16,7 +16,7 @@
   "code_sha256": null
  },
  "constraints": {
-  "latency_p99_ms": null,
+  "latency_p90_ms": null,
   "cost_per_10k_usd": null,
   "min_labels": null,
   "min_precision": null,

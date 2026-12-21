@@ -42,7 +42,8 @@ timed. Then it asks the rest of the cases with every candidate side by side, eac
 `s1flow.toml` (or `--concurrency N` for all), and each call keeps its retries. Reports read latency from the sample
 alone: the answers collected side by side record none, so collecting faster doesn't change a model's latency, and
 every candidate's latency is measured the same way. A rerun reuses the timed answers in the cache; `--fresh` times
-the sample again.
+the sample again. Thirty calls give a steady p50 and p90 but not a p99, so the latency limit
+(`Constraints(latency_p90_ms=...)`) and the report's frontier read the p90, and the p99 shows only from 100 timed calls.
 
 `s1flow init` creates an `s1flow/` project and nothing else. With `--skill` it also writes the Agent Skill (or install it as a plugin, as
 [Get started](get-started.md#add-the-skill-to-your-coding-agent) shows). The project's line-up compares four decision models that all work with a single key, `OPENROUTER_API_KEY`

@@ -15,7 +15,8 @@ writes it. Commit it with `task.py`. A candidate is `model[:version][/variant]` 
 not asked every case is left out of the ranking. Answers are cached; `--fresh` asks every candidate again, so
 say what it will spend before suggesting it. `run` first times a latency sample (30 labelled dev cases, one call at
 a time, candidate after candidate), then asks the rest with every candidate side by side at its own concurrency
-(`--concurrency N` for all); latency in reports comes from the sample alone.
+(`--concurrency N` for all); latency in reports comes from the sample alone. The latency limit
+(`latency_p90_ms`) and the frontier read the p90; a p99 shows only from 100 timed calls.
 
 ## Report
 

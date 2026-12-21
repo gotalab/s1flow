@@ -33,6 +33,9 @@
   concurrency. The report's time estimate is the sample's mean latency times the calls, over the concurrency the
   answers were collected at. Latency in run files written before this change was not timed alone, so reports show
   none until the next `s1flow run` times the sample again: about 30 calls per candidate, the rest from the cache.
+- The latency limit is `Constraints(latency_p90_ms=...)`, in place of `latency_p99_ms`, and the report's frontier
+  reads the p90 too. A p99 and its spread show only from 100 timed calls: a 30-call sample reads the p99 low (on the
+  bench's saved timings, more than 20% low for 37% of the models), while its p50 and p90 stay within a few percent.
 - s1flow runs on Python 3.11 and later, not only 3.13: an app on 3.11 or 3.12 can install it and call its policy.
   On 3.11 the `eval` extra takes numpy 2.4 and scipy 1.17, the newest releases that support it.
   A policy reads an answer the same on every supported Python: choice and score probabilities are added with

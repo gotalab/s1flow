@@ -549,19 +549,25 @@ def _p90s(ms: np.ndarray, resamples: list[np.ndarray]) -> list[float]:
     return out
 
 
+# Timed calls a p99 needs: with fewer, at most one call lies above it, so it reads low. On the bench's saved timings, a
+# 30-call sample read p50 and p90 within a few percent of every call's, and p99 more than 20% low for 37% of the models.
+TAIL_CALLS = 100
+
+
 def latency(pr: Preds) -> Latency | None:
-    """Per answered call: the answering attempt alone (retries left out). The tail (p99, max) and the
-    spread are what decide whether a model fits a time budget."""
+    """Per answered call: the answering attempt alone (retries left out). The p90 is what limits and orders candidates
+    (select.violations, report.pareto); the p99 and the spread are read only from TAIL_CALLS timed calls or more."""
     timed = np.isfinite(pr.latency_ms)  # the latency sample's calls (eval/run.py): the others record none
     if not timed.any():
         return None
     ms = pr.latency_ms[timed]
     q = {k: float(np.percentile(ms, k)) for k in (50, 90, 95, 99)}
+    tail = ms.size >= TAIL_CALLS
     concurrency = [c for c, t in zip(pr.concurrency, timed) if t]
     known = [c for c in concurrency if c is not None]
     return Latency(
-        n=int(ms.size), p50_ms=q[50], p90_ms=q[90], p95_ms=q[95], p99_ms=q[99], max_ms=float(ms.max()),
-        spread=q[99] / q[50] if q[50] > 0 else None, retried=sum(1 for r, t in zip(pr.retries, timed) if t and r),
+        n=int(ms.size), p50_ms=q[50], p90_ms=q[90], p95_ms=q[95], p99_ms=q[99] if tail else None, max_ms=float(ms.max()),
+        spread=q[99] / q[50] if tail and q[50] > 0 else None, retried=sum(1 for r, t in zip(pr.retries, timed) if t and r),
         concurrency=sorted(set(known)),
         concurrency_unknown=len(concurrency) - len(known),
     )

@@ -44,9 +44,9 @@ def test_a_tie_on_the_primary_goes_to_the_next_objective_then_the_cheaper():
 
 
 def test_constraints_exclude_and_say_why():
-    ranked = rank(Coverage(), [], Constraints(latency_p99_ms=200, min_labels=50), [cov("fast", 0.6), cov("slow", 0.9, p99=900)])
+    ranked = rank(Coverage(), [], Constraints(latency_p90_ms=200, min_labels=50), [cov("fast", 0.6), cov("slow", 0.9, p90=900)])
     assert ranked[0].candidate == "fast"
-    assert {x.candidate: x.excluded for x in ranked[1:]} == {"slow": ["p99 900ms > 200ms"]}
+    assert {x.candidate: x.excluded for x in ranked[1:]} == {"slow": ["p90 900ms > 200ms"]}
     assert rank(Coverage(), [], Constraints(min_labels=50), [cov("few", 0.9, n=10)])[0].excluded == ["10 labels < 50"]
 
 

@@ -13,9 +13,9 @@ def scored(o, value, interval):
 
 
 def test_a_candidate_exactly_at_a_limit_is_kept():
-    at = ev("m", [scored(Coverage(), 0.8, (0.7, 0.9))], cost=1.5, p99=200.0, n=100)
-    assert violations(Constraints(latency_p99_ms=200, cost_per_10k_usd=1.5, min_labels=100), at) == []
-    assert violations(Constraints(latency_p99_ms=199.9), at) == ["p99 200ms > 200ms"]
+    at = ev("m", [scored(Coverage(), 0.8, (0.7, 0.9))], cost=1.5, p90=200.0, n=100)
+    assert violations(Constraints(latency_p90_ms=200, cost_per_10k_usd=1.5, min_labels=100), at) == []
+    assert violations(Constraints(latency_p90_ms=199.9), at) == ["p90 200ms > 200ms"]
     assert violations(Constraints(cost_per_10k_usd=1.49), at) == ["API cost $1.50 per 10k > $1.49"]
     assert violations(Constraints(min_labels=101), at) == ["100 labels < 101"]
 

@@ -102,7 +102,7 @@ def test_unknown_constraints_and_different_populations_refuse_recommendation(tas
     go(task)
     e = metrics.evaluate(task, metrics.load(task, 'base', 'fake'))
     unknown = e.model_copy(update={'calls': Calls()})
-    assert len(violations(Constraints(latency_p99_ms=100, cost_per_10k_usd=100), unknown)) == 2
+    assert len(violations(Constraints(latency_p90_ms=100, cost_per_10k_usd=100), unknown)) == 2
     second = e.model_copy(update={'candidate': e.candidate.model_copy(update={'model': 'second'}), 'answered_ids': e.answered_ids[:-1]})
     ranked = rank(task.primary, [], task.constraints, [e, second])
     assert all(any('different scored' in reason for reason in r.excluded) for r in ranked)
@@ -198,7 +198,7 @@ def test_comparison_identity_tracks_held_out_data_without_exposing_test_scores(t
     changed = comparison.collect(task, include_charts=True)
     assert changed.data_digest != original.data_digest and changed.id != original.id
     assert [r.value for r in changed.candidates] == [r.value for r in original.candidates]
-    task.constraints = Constraints(latency_p99_ms=5)
+    task.constraints = Constraints(latency_p90_ms=5)
     constrained = comparison.collect(task, include_charts=True)
     assert constrained.evaluation_contract_digest != changed.evaluation_contract_digest
     assert constrained.id != changed.id

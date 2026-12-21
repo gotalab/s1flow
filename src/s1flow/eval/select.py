@@ -32,12 +32,12 @@ class Ranked(BaseModel):
 
 def violations(c: Constraints, e: Evaluation) -> list[str]:
     out = []
-    p99, cost = (e.calls.latency.p99_ms if e.calls.latency else None), e.calls.cost_per_10k_usd
-    if c.latency_p99_ms is not None:
-        if p99 is None:
-            out.append("p99 latency unknown; constraint cannot be verified")
-        elif p99 > c.latency_p99_ms:
-            out.append(f"p99 {p99:.0f}ms > {c.latency_p99_ms:.0f}ms")
+    p90, cost = (e.calls.latency.p90_ms if e.calls.latency else None), e.calls.cost_per_10k_usd
+    if c.latency_p90_ms is not None:
+        if p90 is None:
+            out.append("p90 latency unknown; constraint cannot be verified")
+        elif p90 > c.latency_p90_ms:
+            out.append(f"p90 {p90:.0f}ms > {c.latency_p90_ms:.0f}ms")
     if c.cost_per_10k_usd is not None:
         if cost is None or e.calls.cost_unknown:
             out.append("API cost unknown for some calls; constraint cannot be verified")

@@ -554,7 +554,7 @@
    "additionalProperties": false,
    "description": "Limits a model must stay within to be chosen at all: two on its calls (latency, API cost per 10,000 cases,\nEvaluation.calls), one on its labels, and two floors on what a binary question reads positive. The P(positive)\nthreshold the objective sets is chosen among those that keep the floors; a model that no threshold lets keep them\non the dev cases is not chosen (a floor is never relaxed to find one).",
    "properties": {
-    "latency_p99_ms": {
+    "latency_p90_ms": {
      "anyOf": [
       {
        "exclusiveMinimum": 0,
@@ -565,7 +565,7 @@
       }
      ],
      "default": null,
-     "title": "Latency P99 Ms"
+     "title": "Latency P90 Ms"
     },
     "cost_per_10k_usd": {
      "anyOf": [
@@ -844,8 +844,15 @@
      "type": "number"
     },
     "p99_ms": {
-     "title": "P99 Ms",
-     "type": "number"
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "P99 Ms"
     },
     "max_ms": {
      "title": "Max Ms",

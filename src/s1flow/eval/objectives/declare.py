@@ -216,7 +216,7 @@ class Constraints(BaseModel):
     on the dev cases is not chosen (a floor is never relaxed to find one)."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
-    latency_p99_ms: float | None = Field(default=None, gt=0)
+    latency_p90_ms: float | None = Field(default=None, gt=0)  # read on the latency sample (eval/run.py)
     cost_per_10k_usd: float | None = Field(default=None, ge=0)
     min_labels: int | None = Field(default=None, gt=0)  # fewer labelled cases than this: not enough to decide
     min_precision: float | None = Field(default=None, gt=0, le=1)  # of the cases read positive, the share that are
@@ -286,7 +286,7 @@ def check(objective: Any, tiebreak: list[Any], kind: Kind, where: str, custom: f
     tiebreak = [x for x in tiebreak if not isinstance(x, str)]
     if bad := next((x for x in tiebreak if not isinstance(x, Objective)), None):
         raise ConfigError(f"{where}: tiebreak= lists objectives (Accuracy(), MacroF1(), ...) and \"latency\" / \"cost\", got {type(bad).__name__}; "
-                          "latency and API cost limit candidates as constraints= (latency_p99_ms, cost_per_10k_usd)")
+                          "latency and API cost limit candidates as constraints= (latency_p90_ms, cost_per_10k_usd)")
     seen: set[str] = set()
     if objective.sets != "min_probability" and (c := next((x for x in tiebreak if x.name == "coverage"), None)):
         raise ConfigError(f"{where}: {c.label} in tiebreak=: coverage decides min_probability, so it only ranks as the objective; "

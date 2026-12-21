@@ -959,8 +959,15 @@
      "type": "number"
     },
     "p99_ms": {
-     "title": "P99 Ms",
-     "type": "number"
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "P99 Ms"
     },
     "max_ms": {
      "title": "Max Ms",

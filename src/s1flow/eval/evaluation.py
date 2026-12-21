@@ -149,9 +149,9 @@ class Latency(_Frozen):
     p50_ms: float
     p90_ms: float
     p95_ms: float
-    p99_ms: float
+    p99_ms: float | None  # None under TAIL_CALLS timed calls (metrics.latency): too few to read the 99th percentile
     max_ms: float
-    spread: float | None  # p99 / p50: 1 is steady, 3 has a long tail
+    spread: float | None  # p99 / p50: 1 is steady, 3 has a long tail; None with p99
     retried: int  # calls that needed a retry before answering
     concurrency: list[int]
     concurrency_unknown: int

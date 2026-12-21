@@ -582,7 +582,7 @@ def text(comparison: Comparison, *, offset: int = 0, limit: int = 12, candidate:
         value = "—" if row.value is None else f"{row.value:.4g}"
         interval = "" if row.interval is None else f" [{row.interval[0]:.4g}, {row.interval[1]:.4g}]"
         p90 = "unknown" if row.calls.latency is None else f"{row.calls.latency.p90_ms:.4g}ms"
-        p99 = "unknown" if row.calls.latency is None else f"{row.calls.latency.p99_ms:.4g}ms"
+        p99 = "unknown" if row.calls.latency is None or row.calls.latency.p99_ms is None else f"{row.calls.latency.p99_ms:.4g}ms"
         cost = "unknown" if row.calls.cost_per_10k_usd is None or row.calls.cost_unknown else f"${row.calls.cost_per_10k_usd:.4g}/10k ({row.calls.cost_source or 'unknown'})"
         why = f" ({'; '.join(row.excluded)})" if row.excluded else ""
         blocked = f"; adoption blocked: {', '.join(row.adoption_blocked)}" if row.adoption_blocked else ""

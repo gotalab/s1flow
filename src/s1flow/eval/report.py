@@ -48,8 +48,8 @@ def fmt(kind: Kind, o: Objective, sc: ObjectiveScore, with_ci: bool = True) -> s
     return f"{sc.value:.3f}{within}"
 
 
-def _p99(e: Evaluation) -> float | None:
-    return e.calls.latency.p99_ms if e.calls.latency else None
+def _p90(e: Evaluation) -> float | None:
+    return e.calls.latency.p90_ms if e.calls.latency else None
 
 
 SOURCE = {"billed": "billed", "list": "estimated", "mixed": "billed and estimated", None: "unknown"}  # Calls.cost_source
@@ -93,10 +93,10 @@ def headline(task: Task, evs: list[Evaluation], scored: list[Evaluation], ranked
     def tail(x: Ranked) -> str:
         e = by[x.candidate]
         bits = [f"API cost {usd(e.calls.cost_per_10k_usd)} per 10k"] if e.calls.cost_per_10k_usd is not None else []
-        bits += [f"p99 {_p99(e):.0f}ms"] if _p99(e) else []
+        bits += [f"p90 {_p90(e):.0f}ms"] if _p90(e) else []
         return f" ({', '.join(bits)})" if bits else ""
 
-    limits = [k for k, v in (("p99", task.constraints.latency_p99_ms), ("API cost", task.constraints.cost_per_10k_usd), ("labels", task.constraints.min_labels)) if v is not None]
+    limits = [k for k, v in (("p90", task.constraints.latency_p90_ms), ("API cost", task.constraints.cost_per_10k_usd), ("labels", task.constraints.min_labels)) if v is not None]
     pre = f"Among the models within the constraints ({', '.join(limits)}), " if limits else ""
     parts = [f"{pre}{leader.candidate} has the {'highest' if o0.maximize else 'lowest'} {o0.label}, {fmt(task.kind, o0, leader.scores[0])}{tail(leader)}."]
     others = [x.candidate for x in tied if x is not leader]
@@ -171,14 +171,14 @@ def weights_table(task: Task, scored: list[Evaluation], ranked: list[Ranked], pr
 
 
 def pareto(o0: Objective, ranked: list[Ranked], by: dict[str, Evaluation]) -> set[str]:
-    """Candidates no other one beats on all of: the primary objective, API cost per 10k, p99."""
+    """Candidates no other one beats on all of: the primary objective, API cost per 10k, p90."""
     pts: dict[str, tuple[float, float, float]] = {}
     for x in ranked:
         v, e = x.scores[0].value, by[x.candidate]
         if v is None:
             continue
-        cost, p99 = e.calls.cost_per_10k_usd, _p99(e)
-        pts[x.candidate] = (-v if o0.maximize else v, float("inf") if cost is None else float(cost), float(p99 or float("inf")))
+        cost, p90 = e.calls.cost_per_10k_usd, _p90(e)
+        pts[x.candidate] = (-v if o0.maximize else v, float("inf") if cost is None else float(cost), float(p90 or float("inf")))
     beats = lambda b, a: all(x <= y for x, y in zip(b, a)) and any(x < y for x, y in zip(b, a))
     return {m for m, a in pts.items() if not any(beats(b, a) for b in pts.values())}
 
@@ -393,11 +393,11 @@ def calls_table(task: Task, evs: list[Evaluation], ranked: list[Ranked]) -> list
     rows = [e for e in evs if e.n]
     if not rows:
         return []
-    budget = task.constraints.latency_p99_ms
+    budget = task.constraints.latency_p90_ms
     frontier = pareto(task.primary, ranked, {e.candidate.name: e for e in rows})
     L = [
         "", "## Calls (latency and API cost)", "",
-        "| model | calls | p50 | p90 | p99 | max | spread (p99/p50) | retried | concurrency |" + (f" p99 ≤ {budget:.0f}ms |" if budget is not None else "")
+        "| model | calls | p50 | p90 | p99 | max | spread (p99/p50) | retried | concurrency |" + (f" p90 ≤ {budget:.0f}ms |" if budget is not None else "")
         + " API cost per 10k | source | frontier |",
         "|---|---|---|---|---|---|---|---|---|" + ("---|" if budget is not None else "") + "---|---|---|",
     ]
@@ -411,24 +411,26 @@ def calls_table(task: Task, evs: list[Evaluation], ranked: list[Ranked]) -> list
         conc = ", ".join(map(str, t.concurrency)) or "unknown"
         if t.concurrency_unknown and t.concurrency:
             conc += f" ({t.concurrency_unknown} unknown)"
-        if t.n < 100:
+        if t.p99_ms is None:
             caveats.add("few")
         if len(t.concurrency) > 1 or t.concurrency_unknown:
             caveats.add("mixed")
-        fit = "" if budget is None else " ✓ |" if t.p99_ms <= budget else " ✗ |"
+        fit = "" if budget is None else " ✓ |" if t.p90_ms <= budget else " ✗ |"
+        p99 = "—" if t.p99_ms is None else f"{t.p99_ms:.0f} ms"
         L.append(
-            f"| {e.candidate.name} | {t.n} | {t.p50_ms:.0f} ms | {t.p90_ms:.0f} ms | {t.p99_ms:.0f} ms | {t.max_ms:.0f} ms "
+            f"| {e.candidate.name} | {t.n} | {t.p50_ms:.0f} ms | {t.p90_ms:.0f} ms | {p99} | {t.max_ms:.0f} ms "
             f"| {num(t.spread, 1)} | {t.retried} | {conc} |{fit}{spent}"
         )
     L += ["", "Measured on the calls, not the answers: never an objective, only the constraints and the order of candidates the "
           "objectives tie (the p90 of each case's slowest call, then API cost). Frontier ○: no other model beats it on all three of "
-          "the primary objective, API cost per 10k and p99.",
+          "the primary objective, API cost per 10k and p90.",
           "Latency is the time from sending to receiving one call that answered (the round trip from here included), without "
           "retries or the wait before them, timed on a sample of the dev cases asked one call at a time, model after model "
           "(`s1flow run`), since many calls at once read slower. The other answers were collected side by side and carry "
           "no latency. A sample case whose answer was not timed alone shows none until `s1flow run <task>` times it again."]
     if "few" in caveats:
-        L.append("Under 100 calls, a model's p99 means little more than its max.")
+        L.append(f"p99 and spread show — under {metrics.TAIL_CALLS} timed calls: with fewer, at most one call lies above the p99, so it "
+                 "reads low. The latency limit and the frontier read the p90.")
     if "mixed" in caveats:
         L.append("Some calls were made at another concurrency, or at one not recorded.")
     if note := cost_note([(e.candidate.name, e.calls.cost_source, e.calls.price.as_of if e.calls.price else None, e.calls.cost_unknown) for e in rows]):

@@ -92,16 +92,22 @@ def test_latency_stats_show_the_tail_and_what_is_unknown():
     assert t.retried == 2 and t.concurrency == [8] and t.n == 100
 
 
+def test_under_a_hundred_timed_calls_there_is_no_p99_to_read():
+    # 99 calls: at most one lies above the 99th percentile, so it would read low; the p90 still stands.
+    t = metrics.latency(preds([100.0] * 89 + [500.0] * 10))
+    assert t and t.n == 99 and t.p90_ms > 100 and t.p99_ms is None and t.spread is None
+
+
 def test_a_time_budget_takes_slow_models_out_of_the_headline(tmp_path):
     from s1flow.client import Choice
     from s1flow.eval import Task
 
     t = Task(id="t", cases="x", state=lambda r: r, question=Choice(instructions="?", criteria={"a": None, "b": None}), label=lambda r: r, objective=Coverage())
     fast, slow = (e.model_copy(update={"answered_ids": [str(i) for i in range(e.n)]})
-                  for e in (cov("fast", 0.6, p99=150.0), cov("slow", 0.9, p99=900.0)))
-    budgeted = t.copy(constraints=Constraints(latency_p99_ms=200))
+                  for e in (cov("fast", 0.6, p90=150.0), cov("slow", 0.9, p90=900.0)))
+    budgeted = t.copy(constraints=Constraints(latency_p90_ms=200))
     text = headline(budgeted, [fast, slow])
-    assert "fast has the highest" in text and "slow breaks a constraint and is left out (p99 900ms > 200ms)" in text
+    assert "fast has the highest" in text and "slow breaks a constraint and is left out (p90 900ms > 200ms)" in text
     assert "slow has the highest" in headline(t, [fast, slow])
 
 
@@ -206,3 +212,14 @@ def test_a_task_with_no_cases_runs_as_a_no_op(tmp_path, monkeypatch):
     stats = asyncio.run(running.run(task, ["timed"]))["timed"]
     assert stats["calls"] == 0 and stats["timed"] == 0
     assert running.run_path(task, "base", "timed").with_suffix(".meta.json").exists()
+
+
+def test_the_frontier_reads_the_p90():
+    from s1flow.eval.report import pareto
+    from s1flow.eval.select import rank
+
+    # Same coverage and API cost: only the latency can put one off the frontier, and it is the p90 that does.
+    quick, slow = cov("quick", 0.8, p90=100.0), cov("slow", 0.8, p90=300.0)
+    quick = quick.model_copy(update={"calls": quick.calls.model_copy(update={"latency": quick.calls.latency.model_copy(update={"p99_ms": 5000.0})})})
+    ranked = rank(Coverage(), [], Constraints(), [quick, slow])
+    assert pareto(Coverage(), ranked, {"quick": quick, "slow": slow}) == {"quick"}
