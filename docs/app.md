@@ -156,6 +156,9 @@ The log records it as `failed` with the error `TimedOut: ...`, apart from other 
 `timeout`. `timeout=None` removes the limit: the decision then takes as long as its retries do. From the shell,
 `s1flow decide --policy ... --timeout SECONDS` sets the limit, and so does the decide Action's `timeout` input.
 
+Evaluation doesn't apply this limit: it scores every answer, however long its call took, and turns a model that is
+too slow away with a limit on its calls ([Slow answers and time limits](evaluate.md#slow-answers-and-time-limits)).
+
 ## Images, audio, video, PDFs and logged input
 
 Media must be passed as values your code prepares before the policy runs: `media.prepare("audio", data)` (or

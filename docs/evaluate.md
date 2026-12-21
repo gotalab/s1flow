@@ -115,6 +115,23 @@ in practice or statistically. An unknown measurement never counts as meeting a c
 The ranking only orders candidates with an answer to every case; the JSON `candidates` keep the ones whose
 evidence differs or is incomplete, and say where each falls short.
 
+## Slow answers and time limits
+
+A score reads the answers, never how long the calls took. An answer that came back slowly is scored like any other:
+it isn't counted as a case the model couldn't take, and no objective gets worse for it. How long a call takes
+belongs to the moment and the place it was made more than to the case. The bench's saved runs hold 60 pairs of a
+model and a task whose cases were timed twice. Of the calls in the slowest tenth the first time, 15% were in the
+slowest tenth again (10% would be chance), and in a third of the pairs the share of calls over 500 ms moved by more
+than 5 points between the two timings. Scores that counted late answers would move with the day and the place of
+the run.
+
+A time limit is a limit on the calls instead. `constraints=Constraints(latency_p99_ms=500)` in `task.py` excludes a
+candidate whose p99 latency is over 500 ms: `report` lists it as excluded with the reason and `adopt` refuses it,
+while its scores stay as they are. That latency is one answering attempt, timed where `s1flow run` ran and at the
+run's concurrency; the [time limit your app passes](app.md#time-limit) also covers retries and waits. So time the
+candidates from where the app runs. The answers that really came too late show up in production: the log records
+each one as `failed` with the error `TimedOut`, and `s1flow feedback measure` counts them in the policy's `failed`.
+
 ## When old results stop counting
 
 Before reusing a result, s1flow checks the exact input that was sent, the question, the connection actually
