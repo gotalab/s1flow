@@ -67,6 +67,9 @@ adoption. It opens on a table of every compared candidate across the task's obje
 API cost and p90 latency (other metrics one click away), with the best per column highlighted. A ◆ marks a candidate
 no other candidate matches or beats on every measure shown; the page itself marks this, the CLI does not. There is
 no pick, overall score or weighting. A trade-off chart plots any two measures. SVG and PNG buttons save it.
+The page follows the reader's light or dark setting. To frame it in another page, open it with `#embed` at the end
+of its address (`#embed-dark` or `#embed-light` to set the theme): it drops its own title and outer margins, and
+posts `{type: 's1flow:height', height}` to the framing page so the frame can take its height.
 Probability diagnostics (acceptance curve, precision/recall, calibration) appear only where real probabilities
 or box confidence exist. A provider's own confidence is not the selected answer's probability.
 
