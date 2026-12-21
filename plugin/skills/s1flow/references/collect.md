@@ -141,7 +141,7 @@ task = Task(
 - `objective=` is the one objective that sets how the policy reads its answers. `tiebreak=[...]` orders, in turn,
   the candidates it cannot tell apart: more objectives, `"latency"` (p90 per case) and `"cost"` (API cost per
   10,000 cases). One left out is not used; with no tiebreak, the tied are listed by name, unordered.
-- `constraints=Constraints(latency_p99_ms=..., cost_per_10k_usd=..., min_labels=...)` excludes candidates. On a
+- `constraints=Constraints(latency_p90_ms=..., cost_per_10k_usd=..., min_labels=...)` excludes candidates. On a
   binary task, `min_precision=` and `min_recall=` are floors: the threshold is chosen among those that keep both,
   and a model that cannot is excluded with the reason. Floors come from the person, like weights. They need an
   objective that sets the threshold (any binary objective but Coverage and AUROC).
