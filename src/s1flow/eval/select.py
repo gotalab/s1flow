@@ -9,7 +9,7 @@ latency and API cost, and "latency" (p90 per case) and "cost" (API cost per 10,0
 last) where `tiebreak` names them (Task.ties). With no tiebreak, the candidates the objective cannot tell apart
 are listed by name: nothing orders them, and the list says so. Latency orders candidates only when they
 were all measured alike, at one concurrency. Otherwise it is skipped and `unlike` says why;
-`s1flow run --fresh --concurrency N` with one N for every candidate measures them again.
+`s1flow run --fresh` times every candidate again, one call at a time (eval/run.py).
 Candidates whose latency intervals overlap the fastest's are not told apart by it.
 """
 
@@ -32,12 +32,12 @@ class Ranked(BaseModel):
 
 def violations(c: Constraints, e: Evaluation) -> list[str]:
     out = []
-    p99, cost = (e.calls.latency.p99_ms if e.calls.latency else None), e.calls.cost_per_10k_usd
-    if c.latency_p99_ms is not None:
-        if p99 is None:
-            out.append("p99 latency unknown; constraint cannot be verified")
-        elif p99 > c.latency_p99_ms:
-            out.append(f"p99 {p99:.0f}ms > {c.latency_p99_ms:.0f}ms")
+    p90, cost = (e.calls.latency.p90_ms if e.calls.latency else None), e.calls.cost_per_10k_usd
+    if c.latency_p90_ms is not None:
+        if p90 is None:
+            out.append("p90 latency unknown; constraint cannot be verified")
+        elif p90 > c.latency_p90_ms:
+            out.append(f"p90 {p90:.0f}ms > {c.latency_p90_ms:.0f}ms")
     if c.cost_per_10k_usd is not None:
         if cost is None or e.calls.cost_unknown:
             out.append("API cost unknown for some calls; constraint cannot be verified")
@@ -79,8 +79,8 @@ class Unlike:
     def en(self, task: str) -> str:
         why = [f"concurrency {', '.join(map(str, self.concurrencies))}"] if len(self.concurrencies) > 1 else []
         why += [f"{len(self.unknown)} with no concurrency recorded"] if self.unknown else []
-        return (f"latency not compared ({'; '.join(why)}): measure every candidate again at one concurrency, "
-                f"s1flow run {task} --fresh --concurrency N (the same N for all)")
+        return (f"latency not compared ({'; '.join(why)}): time every candidate again, one call at a time, "
+                f"with s1flow run {task} --fresh")
 
 
 def unlike(evaluations: list[Evaluation]) -> Unlike | None:

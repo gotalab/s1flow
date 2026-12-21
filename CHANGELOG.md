@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- A choice question's evaluation reports AURC in place of AUROC: the answers taken most probable first, the error
+  rate of the first k, averaged over every k (lower is better), with its interval. The AUROC it replaces was averaged
+  over the options and stayed high whatever the accuracy (0.95 for a model right 58% of the time), so it did not
+  tell models apart. `AURC()` is the objective, and a choice no longer takes `AUROC()`. The question report, the
+  comparison's metrics (`aurc`, in the evaluation's new `aurc` field) and the Skill's choice playbook name it;
+  yes/no, score and box questions keep AUROC. Evaluations saved before keep the AUROC they recorded.
+- `s1flow run` times a latency sample first, 30 labelled development cases asked one call at a time and one
+  candidate after another, then collects the other answers with every candidate side by side, each at its model's
+  concurrency (`--concurrency N` for all). Only the sample's calls record a latency, and reports read latency from
+  them alone, so every candidate is timed alike and collecting faster doesn't change it. Before, `--concurrency` ran
+  the candidates one after another to keep latency comparable, so re-asking many models took as long as asking each
+  in turn. Changing a model's concurrency no longer drops its timings. Candidates that call the same model share its
+  concurrency. The report's time estimate is the sample's mean latency times the calls, over the concurrency the
+  answers were collected at. Latency in run files written before this change was not timed alone, so reports show
+  none until the next `s1flow run` times the sample again: about 30 calls per candidate, the rest from the cache.
+- The latency limit is `Constraints(latency_p90_ms=...)`, in place of `latency_p99_ms`, and the report's frontier
+  reads the p90 too. A p99 and its spread show only from 100 timed calls: a 30-call sample reads the p99 low (on the
+  bench's saved timings, more than 20% low for 37% of the models), while its p50 and p90 stay within a few percent.
+
 ## 0.1.0a9 (2026-12-21)
 
 ### Changed
@@ -49,12 +72,6 @@
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404
   since 2026-12-01) and `drex-max-1.1@vercel` (Vercel AI Gateway, 404 by 2026-12-07; `drex-max-1.2@vercel` is its
   successor). Their last numbers stay in the reports as of commit `ae48f1a`.
-- A choice question's evaluation reports AURC in place of AUROC: the answers taken most probable first, the error
-  rate of the first k, averaged over every k (lower is better), with its interval. The AUROC it replaces was averaged
-  over the options and stayed high whatever the accuracy (0.95 for a model right 58% of the time), so it did not
-  tell models apart. `AURC()` is the objective, and a choice no longer takes `AUROC()`. The question report, the
-  comparison's metrics (`aurc`, in the evaluation's new `aurc` field) and the Skill's choice playbook name it;
-  yes/no, score and box questions keep AUROC. Evaluations saved before keep the AUROC they recorded.
 
 ### Fixed
 

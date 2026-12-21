@@ -54,8 +54,10 @@ def test_latency_is_each_cases_call_at_the_dev_p90(tmp_path):
     lines = [json.loads(x) for x in running.run_path(t, "base", "slow").read_text().splitlines()]
     slowest = {}
     for r in lines:
-        slowest[r["id"]] = max(slowest.get(r["id"], 0.0), r["latency_ms"])
-    assert list(pr.case_latency_ms) == [slowest[i] for i in pr.ids]
+        if "latency_ms" in r:  # only the latency sample's calls record one (eval/run.py)
+            slowest[r["id"]] = max(slowest.get(r["id"], 0.0), r["latency_ms"])
+    assert slowest
+    np.testing.assert_array_equal(pr.case_latency_ms, [slowest.get(i, np.nan) for i in pr.ids])
     e = metrics.evaluate(t, pr)
     lat = e.calls.case_latency_p90_ms
     assert lat is not None and lat.value is not None and lat.interval and lat.interval[0] <= lat.value <= lat.interval[1]
@@ -110,7 +112,7 @@ def test_the_list_says_what_ordered_the_tied_candidates():
     assert order([], alike).by == [] and order(["latency", "cost"], alike).by == ["latency", "cost"]
     unalike = [timed("a", 0.80, 300, concurrency=8), timed("b", 0.79, 100)]
     o = order(["latency", "cost"], unalike)
-    assert (o.by, o.skipped) == (["cost"], ["latency"]) and o.why and "--concurrency N" in o.why
+    assert (o.by, o.skipped) == (["cost"], ["latency"]) and o.why and "--fresh" in o.why
 
 
 def test_latency_measured_unalike_is_skipped_and_says_how_to_measure_again():
@@ -119,7 +121,7 @@ def test_latency_measured_unalike_is_skipped_and_says_how_to_measure_again():
     assert [x.candidate for x in ranked] == ["a", "b"]  # not by speed: by API cost
     why = unlike_among_tied(ranked, [a, b])
     assert why is not None and why.concurrencies == [1, 8]
-    assert "concurrency 1, 8" in why.en("t") and "--concurrency N" in why.en("t") and "same N for all" in why.en("t")
+    assert "concurrency 1, 8" in why.en("t") and "s1flow run t --fresh" in why.en("t") and "one call at a time" in why.en("t")
 
 
 def test_the_report_names_what_ordered_the_tie_and_what_was_skipped():
