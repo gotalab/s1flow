@@ -25,7 +25,7 @@ from .evaluation import Estimate
 from .kinds import kind_of
 from .objectives import measure
 from .objectives.declare import Objective
-from .objectives.measure import bound, cp_interval
+from .objectives.measure import bound, cp_interval, measured_as
 from .policy import EvaluatedPolicy
 from .shown import band, pct
 from .task import Task
@@ -226,7 +226,7 @@ def _objective_estimate(b: measure.Bound, pairs: measure.Pairs, show_interval: b
     draws: list[float] = []
     if show_interval and value is not None:
         rng = np.random.default_rng(seed)
-        for _ in range(measure.HEAVY if b.heavy else measure.BOOTSTRAP):
+        for _ in range(measure.BOOTSTRAP):
             v = b.value(pairs[rng.integers(0, len(pairs), len(pairs))])
             if v is not None and np.isfinite(v):
                 draws.append(v)
@@ -284,6 +284,8 @@ def production(task: Task, cs: list[Answered], failed: list[FailedLog]) -> list[
             elif primary.code_sha256 and (primary.key not in task.custom or
                                           task.custom[primary.key].objective.code_sha256 != primary.code_sha256):
                 reason = "adopted custom objective code differs or is unavailable; evidence cannot be reused"
+            elif not primary.code_sha256 and (primary.name, measured_as(kind)) not in measure.MEASURES:
+                reason = f"adopted objective {primary.name} is no longer measured on a {measured_as(kind)} question"
             else:
                 b = bound(primary, kind, task.custom_measures)
                 objective = _objective_estimate(b, p, show_interval, task.split.seed)
