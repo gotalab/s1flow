@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 514" width="860" height="514" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 672" width="860" height="672" role="img" aria-labelledby="t d">
   <title id="t">Similar accuracy, very different share you can automate</title>
-  <desc id="d">For each model: a thick bar for the share of cases it can handle automatically at a 95% accuracy target, a thin bar for accuracy over all cases, then median latency and API cost per 10,000 cases. Ruff issues (4 areas · English, 361 cases): Drex Max (Nace AI) 89% automatable, 90.6% accuracy, 230 ms, $0.28; d1.2-ultra (Liquid) 88% automatable, 91.1% accuracy, 145 ms, $0.17; mammoth-1 (Baseten) 87% automatable, 90.3% accuracy, 187 ms, $0.47; d1-ultra (Liquid) 85% automatable, 89.8% accuracy, 232 ms, $0.17; Span-02 (Respan) 82% automatable, 88.9% accuracy, 194 ms, $0.05; Jev 1.14 (TypeSafe) 76% automatable, 85.3% accuracy, 110 ms, $0.29; Clef (Cloudflare) 66% automatable, 86.4% accuracy, 298 ms, $1.10. Latency: 4 calls at once, from Claude's cloud environment (egress in US East, Ashburn); Jev 1.14 and Clef measured on 2026-11-15, the others on 2026-11-23.</desc>
+  <desc id="d">For each model: a thick bar for the share of cases it can handle automatically at a 95% accuracy target, a thin bar for accuracy over all cases, then median latency and API cost per 10,000 cases. Ruff issues (4 areas · English, 361 cases), every model at 90% accuracy or more: Clef 2 (Cloudflare) 90% automatable, 92.0% accuracy, 230 ms, $1.23; d1.3-ultra (Liquid) 90% automatable, 92.0% accuracy, 169 ms, $0.17; Decider 1.3 (Perplexity) 89% automatable, 90.6% accuracy, 369 ms, $0.09; Drex Max 1.2 (Nace AI) 89% automatable, 92.0% accuracy, 412 ms, $0.14; d1.2-ultra (Liquid) 89% automatable, 91.1% accuracy, 122 ms, $0.17; Drex Max (Nace AI) 88% automatable, 90.6% accuracy, 230 ms, $0.28; mammoth-1 (Baseten) 87% automatable, 90.3% accuracy, 187 ms, $0.47; Decider 1.2 (Perplexity) 87% automatable, 91.7% accuracy, no latency, $0.09; Mo (Modaic) 87% automatable, 90.0% accuracy, 337 ms, $0.19; Reflex (Morph) 82% automatable, 91.1% accuracy, 249 ms, $0.20; Microsoft Decision 1.1 (Microsoft) 76% automatable, 90.6% accuracy, 223 ms, $0.18. Latency: 4 calls at once, from US East (Ashburn), on the day each model was measured (2026-12-17 or earlier). No latency for Decider 1.2: the report holds none measured 4 calls at once.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .bg { fill: #ffffff; }
     .h { font-size: 20px; font-weight: 700; }
-    .p { font-size: 15px; font-weight: 700; }
     .ps { font-size: 13px; fill: #6e7781; }
     .n { font-size: 14px; font-weight: 600; }
     .v { font-size: 18px; font-weight: 700; }
@@ -26,97 +25,144 @@
       .rule { stroke: #30363d; }
     }
   </style>
-  <rect class="bg" width="860" height="514" rx="16"/>
+  <rect class="bg" width="860" height="672" rx="16"/>
   <text class="h" x="28" y="44">Similar accuracy. Very different automation.</text>
-  <text class="lg" x="140" y="96">automatable at 95% · thin line: accuracy</text>
+  <text class="ps" x="28" y="70">Ruff issues · 4 areas · English · 361 cases · every model at 90% accuracy or more</text>
+  <text class="lg" x="184" y="96">automatable at 95% · thin line: accuracy</text>
   <text class="lg" x="560" y="96">p50 latency</text>
   <text class="lg" x="720" y="96">API cost per 10k</text>
-  <line class="rule" x1="540" x2="540" y1="84" y2="462"/>
-  <text class="ps" x="28" y="70">Ruff issues · 4 areas · English · 361 cases</text>
-  <text class="n" x="28" y="138">Drex Max</text>
-  <rect class="acc" x="140" y="120" width="298.9" height="4" rx="2"/>
-  <text class="a" x="476" y="126">91%</text>
-  <rect class="track" x="140" y="128" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="128" width="293.4" height="16" rx="4"/>
-  <text class="v" x="476" y="143">89%</text>
+  <line class="rule" x1="540" x2="540" y1="84" y2="602"/>
+  <text class="n" x="28" y="138">Clef 2</text>
+  <rect class="acc" x="184" y="120" width="263.0" height="4" rx="2"/>
+  <text class="a" x="476" y="126">92.0%</text>
+  <rect class="track" x="184" y="128" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="128" width="258.3" height="16" rx="4"/>
+  <text class="v" x="476" y="143">90%</text>
   <rect class="track" x="560" y="132" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="132" width="23.0" height="8" rx="3"/>
+  <rect class="acc" x="560" y="132" width="36.8" height="8" rx="3"/>
   <text class="m" x="648" y="141">230 ms</text>
   <rect class="track" x="720" y="132" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="132" width="13.8" height="8" rx="3"/>
-  <text class="m" x="788" y="141">$0.28</text>
-  <text class="n" x="28" y="188">d1.2-ultra</text>
-  <rect class="acc" x="140" y="170" width="300.7" height="4" rx="2"/>
-  <text class="a" x="476" y="176">91%</text>
-  <rect class="track" x="140" y="178" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="178" width="291.6" height="16" rx="4"/>
-  <text class="v" x="476" y="193">88%</text>
-  <rect class="track" x="560" y="182" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="182" width="14.5" height="8" rx="3"/>
-  <text class="m" x="648" y="191">145 ms</text>
-  <rect class="track" x="720" y="182" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="182" width="8.4" height="8" rx="3"/>
-  <text class="m" x="788" y="191">$0.17</text>
-  <text class="n" x="28" y="238">mammoth-1</text>
-  <rect class="acc" x="140" y="220" width="298.0" height="4" rx="2"/>
-  <text class="a" x="476" y="226">90%</text>
-  <rect class="track" x="140" y="228" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="228" width="286.1" height="16" rx="4"/>
-  <text class="v" x="476" y="243">87%</text>
-  <rect class="track" x="560" y="232" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="232" width="18.7" height="8" rx="3"/>
-  <text class="m" x="648" y="241">187 ms</text>
-  <rect class="track" x="720" y="232" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="232" width="23.2" height="8" rx="3"/>
-  <text class="m" x="788" y="241">$0.47</text>
-  <text class="n" x="28" y="288">d1-ultra</text>
-  <rect class="acc" x="140" y="270" width="296.2" height="4" rx="2"/>
-  <text class="a" x="476" y="276">90%</text>
-  <rect class="track" x="140" y="278" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="278" width="281.6" height="16" rx="4"/>
-  <text class="v" x="476" y="293">85%</text>
-  <rect class="track" x="560" y="282" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="282" width="23.2" height="8" rx="3"/>
-  <text class="m" x="648" y="291">232 ms</text>
-  <rect class="track" x="720" y="282" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="282" width="8.4" height="8" rx="3"/>
-  <text class="m" x="788" y="291">$0.17</text>
-  <text class="n" x="28" y="338">Span-02</text>
-  <rect class="acc" x="140" y="320" width="293.4" height="4" rx="2"/>
-  <text class="a" x="476" y="326">89%</text>
-  <rect class="track" x="140" y="328" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="328" width="271.5" height="16" rx="4"/>
-  <text class="v" x="476" y="343">82%</text>
-  <rect class="track" x="560" y="332" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="332" width="19.4" height="8" rx="3"/>
-  <text class="m" x="648" y="341">194 ms</text>
-  <rect class="track" x="720" y="332" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="332" width="2.4" height="8" rx="3"/>
-  <text class="m" x="788" y="341">$0.05</text>
-  <text class="n" x="28" y="388">Jev 1.14</text>
-  <rect class="acc" x="140" y="370" width="281.6" height="4" rx="2"/>
-  <text class="a" x="476" y="376">85%</text>
-  <rect class="track" x="140" y="378" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="378" width="251.4" height="16" rx="4"/>
-  <text class="v" x="476" y="393">76%</text>
-  <rect class="track" x="560" y="382" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="382" width="11.0" height="8" rx="3"/>
-  <text class="m" x="648" y="391">110 ms</text>
-  <rect class="track" x="720" y="382" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="382" width="14.4" height="8" rx="3"/>
-  <text class="m" x="788" y="391">$0.29</text>
-  <text class="n" x="28" y="438">Clef</text>
-  <rect class="acc" x="140" y="420" width="285.2" height="4" rx="2"/>
-  <text class="a" x="476" y="426">86%</text>
-  <rect class="track" x="140" y="428" width="330" height="16" rx="4"/>
-  <rect class="bar" x="140" y="428" width="216.6" height="16" rx="4"/>
-  <text class="v" x="476" y="443">66%</text>
-  <rect class="track" x="560" y="432" width="80" height="8" rx="3"/>
-  <rect class="acc" x="560" y="432" width="29.8" height="8" rx="3"/>
-  <text class="m" x="648" y="441">298 ms</text>
-  <rect class="track" x="720" y="432" width="60" height="8" rx="3"/>
-  <rect class="acc" x="720" y="432" width="54.6" height="8" rx="3"/>
-  <text class="m" x="788" y="441">$1.10</text>
-  <text class="f" x="28" y="478">apps/bench reports, 2026-11-23 · development cases · a dated snapshot, not a ranking of providers</text>
-  <text class="f" x="28" y="496">Latency: 4 calls at once, from US East (Ashburn). Jev 1.14 and Clef measured 2026-11-15, the others 2026-11-23.</text>
+  <rect class="acc" x="720" y="132" width="49.2" height="8" rx="3"/>
+  <text class="m" x="788" y="141">$1.23</text>
+  <text class="n" x="28" y="182">d1.3-ultra</text>
+  <rect class="acc" x="184" y="164" width="263.0" height="4" rx="2"/>
+  <text class="a" x="476" y="170">92.0%</text>
+  <rect class="track" x="184" y="172" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="172" width="257.5" height="16" rx="4"/>
+  <text class="v" x="476" y="187">90%</text>
+  <rect class="track" x="560" y="176" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="176" width="27.0" height="8" rx="3"/>
+  <text class="m" x="648" y="185">169 ms</text>
+  <rect class="track" x="720" y="176" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="176" width="6.7" height="8" rx="3"/>
+  <text class="m" x="788" y="185">$0.17</text>
+  <text class="n" x="28" y="226">Decider 1.3</text>
+  <rect class="acc" x="184" y="208" width="259.1" height="4" rx="2"/>
+  <text class="a" x="476" y="214">90.6%</text>
+  <rect class="track" x="184" y="216" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="216" width="255.1" height="16" rx="4"/>
+  <text class="v" x="476" y="231">89%</text>
+  <rect class="track" x="560" y="220" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="220" width="59.1" height="8" rx="3"/>
+  <text class="m" x="648" y="229">369 ms</text>
+  <rect class="track" x="720" y="220" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="220" width="3.6" height="8" rx="3"/>
+  <text class="m" x="788" y="229">$0.09</text>
+  <text class="n" x="28" y="270">Drex Max 1.2</text>
+  <rect class="acc" x="184" y="252" width="263.0" height="4" rx="2"/>
+  <text class="a" x="476" y="258">92.0%</text>
+  <rect class="track" x="184" y="260" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="260" width="253.5" height="16" rx="4"/>
+  <text class="v" x="476" y="275">89%</text>
+  <rect class="track" x="560" y="264" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="264" width="65.9" height="8" rx="3"/>
+  <text class="m" x="648" y="273">412 ms</text>
+  <rect class="track" x="720" y="264" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="264" width="5.5" height="8" rx="3"/>
+  <text class="m" x="788" y="273">$0.14</text>
+  <text class="n" x="28" y="314">d1.2-ultra</text>
+  <rect class="acc" x="184" y="296" width="260.6" height="4" rx="2"/>
+  <text class="a" x="476" y="302">91.1%</text>
+  <rect class="track" x="184" y="304" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="304" width="253.5" height="16" rx="4"/>
+  <text class="v" x="476" y="319">89%</text>
+  <rect class="track" x="560" y="308" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="308" width="19.6" height="8" rx="3"/>
+  <text class="m" x="648" y="317">122 ms</text>
+  <rect class="track" x="720" y="308" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="308" width="6.7" height="8" rx="3"/>
+  <text class="m" x="788" y="317">$0.17</text>
+  <text class="n" x="28" y="358">Drex Max</text>
+  <rect class="acc" x="184" y="340" width="259.1" height="4" rx="2"/>
+  <text class="a" x="476" y="346">90.6%</text>
+  <rect class="track" x="184" y="348" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="348" width="251.1" height="16" rx="4"/>
+  <text class="v" x="476" y="363">88%</text>
+  <rect class="track" x="560" y="352" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="352" width="36.9" height="8" rx="3"/>
+  <text class="m" x="648" y="361">230 ms</text>
+  <rect class="track" x="720" y="352" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="352" width="11.0" height="8" rx="3"/>
+  <text class="m" x="788" y="361">$0.28</text>
+  <text class="n" x="28" y="402">mammoth-1</text>
+  <rect class="acc" x="184" y="384" width="258.3" height="4" rx="2"/>
+  <text class="a" x="476" y="390">90.3%</text>
+  <rect class="track" x="184" y="392" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="392" width="248.8" height="16" rx="4"/>
+  <text class="v" x="476" y="407">87%</text>
+  <rect class="track" x="560" y="396" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="396" width="30.0" height="8" rx="3"/>
+  <text class="m" x="648" y="405">187 ms</text>
+  <rect class="track" x="720" y="396" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="396" width="18.6" height="8" rx="3"/>
+  <text class="m" x="788" y="405">$0.47</text>
+  <text class="n" x="28" y="446">Decider 1.2</text>
+  <rect class="acc" x="184" y="428" width="262.2" height="4" rx="2"/>
+  <text class="a" x="476" y="434">91.7%</text>
+  <rect class="track" x="184" y="436" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="436" width="248.0" height="16" rx="4"/>
+  <text class="v" x="476" y="451">87%</text>
+  <text class="m" x="648" y="449">—</text>
+  <rect class="track" x="720" y="440" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="440" width="3.7" height="8" rx="3"/>
+  <text class="m" x="788" y="449">$0.09</text>
+  <text class="n" x="28" y="490">Mo</text>
+  <rect class="acc" x="184" y="472" width="257.5" height="4" rx="2"/>
+  <text class="a" x="476" y="478">90.0%</text>
+  <rect class="track" x="184" y="480" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="480" width="248.0" height="16" rx="4"/>
+  <text class="v" x="476" y="495">87%</text>
+  <rect class="track" x="560" y="484" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="484" width="53.9" height="8" rx="3"/>
+  <text class="m" x="648" y="493">337 ms</text>
+  <rect class="track" x="720" y="484" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="484" width="7.5" height="8" rx="3"/>
+  <text class="m" x="788" y="493">$0.19</text>
+  <text class="n" x="28" y="534">Reflex</text>
+  <rect class="acc" x="184" y="516" width="260.6" height="4" rx="2"/>
+  <text class="a" x="476" y="522">91.1%</text>
+  <rect class="track" x="184" y="524" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="524" width="234.5" height="16" rx="4"/>
+  <text class="v" x="476" y="539">82%</text>
+  <rect class="track" x="560" y="528" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="528" width="39.9" height="8" rx="3"/>
+  <text class="m" x="648" y="537">249 ms</text>
+  <rect class="track" x="720" y="528" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="528" width="7.8" height="8" rx="3"/>
+  <text class="m" x="788" y="537">$0.20</text>
+  <text class="n" x="28" y="578">Microsoft Decision 1.1</text>
+  <rect class="acc" x="184" y="560" width="259.1" height="4" rx="2"/>
+  <text class="a" x="476" y="566">90.6%</text>
+  <rect class="track" x="184" y="568" width="286" height="16" rx="4"/>
+  <rect class="bar" x="184" y="568" width="217.1" height="16" rx="4"/>
+  <text class="v" x="476" y="583">76%</text>
+  <rect class="track" x="560" y="572" width="80" height="8" rx="3"/>
+  <rect class="acc" x="560" y="572" width="35.7" height="8" rx="3"/>
+  <text class="m" x="648" y="581">223 ms</text>
+  <rect class="track" x="720" y="572" width="60" height="8" rx="3"/>
+  <rect class="acc" x="720" y="572" width="7.3" height="8" rx="3"/>
+  <text class="m" x="788" y="581">$0.18</text>
+  <text class="f" x="28" y="618">apps/bench reports, 2026-12-17 · development cases · a dated snapshot, not a ranking of providers</text>
+  <text class="f" x="28" y="636">Latency: 4 calls at once, from US East (Ashburn), on the day each model was measured (2026-12-17 or earlier).</text>
+  <text class="f" x="28" y="654">No latency for Decider 1.2: the report holds none measured 4 calls at once.</text>
 </svg>

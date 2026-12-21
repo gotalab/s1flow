@@ -31,8 +31,8 @@ default = ["jev", "d1.2", "luna@decisions"]
 [models.jev]
 provider = "typesafe"
 id = "jev-latest"
-# `jev-latest` follows the latest jev (1.14 on 2026-10-31), so it is an alias: it runs and compares, and a
-# policy names a version instead (`jev:1.14`).
+# `jev-latest` is an alias, so it runs and compares, and a policy names a version instead (`jev:1.16`). On
+# 2026-12-17 it still answered as 1.14, a day after 1.16 came out.
 capabilities.image = true
 price.input_per_mtok = 0.042
 price.as_of = "2026-10-03"
@@ -41,6 +41,12 @@ price.source = "TypeSafe's list price for jev (output free); the API returns no 
 [models.jev.versions."1.14"]
 id = "jev-1.14.0"
 capabilities.question_types = ["boolean", "choice", "score", "box"]  # box from 1.14 on: 1.13 answers a bare 400
+
+# Added 2026-12-17: TypeSafe released Jev 1.16 on 2026-12-16, its first long-term support version (served at least
+# until 2028-12-16). Until 2026-12-31 TypeSafe bills it at half the list price above; the estimate keeps the list price.
+[models.jev.versions."1.16"]
+id = "jev-1.16.0"
+capabilities.question_types = ["boolean", "choice", "score", "box"]
 
 [models."kev@openrouter"]
 provider = "openrouter"
@@ -271,3 +277,36 @@ provider = "openrouter"
 id = "antdigital/lingdt-decision-fast-1.0:free"
 capabilities.context_tokens = 32768
 note = "Ant Digital LingDT Decision Fast 1.0 (2026-11-26), text only. OpenRouter serves it only as `:free`."
+
+# Added 2026-12-08 from the weekly survey (2026-12-07 week). Subquadratic serves SubQ Snap on Vercel; s1flow has no
+# provider for any own API of theirs.
+[models."subq-snap-1.2@vercel"]
+provider = "gateway"
+id = "subquadratic/subq-snap-1.2"
+capabilities.context_tokens = 393216
+capabilities.image = true
+note = "Subquadratic SubQ Snap 1.2 (2026-12-02 on Vercel). Box questions are not supported."
+
+# Added 2026-12-15 from the weekly survey (2026-12-14 week). Cloudflare serves Clef 2 on Workers AI too, which s1flow
+# reaches only through the local clef-proxy relay; the bench asks it through OpenRouter.
+[models."clef-2@openrouter"]
+provider = "openrouter"
+id = "cloudflare/clef-2"
+capabilities.context_tokens = 65536
+capabilities.image = true
+note = "Cloudflare Clef 2 (2026-12-11 on OpenRouter)."
+
+# Added 2026-12-16: Google released Gemini Decision 2 on 2026-12-15 (Preview). Same Decisions API as Decision 1; its
+# yes / no probabilities now span 0-1 (Decision 1 stayed within 0.01-0.99).
+[models."gemini-decision-2@google"]
+provider = "gemini"
+id = "gemini-decision-2"
+capabilities.context_tokens = 262144
+capabilities.image = true
+capabilities.audio = true
+capabilities.video = true
+capabilities.pdf = true
+price.input_per_mtok = 0.10
+price.as_of = "2026-12-16"
+price.source = "https://aistudio.google.com/docs/pricing (paid tier; no output charge)"
+note = "Google Gemini Decision 2 on Google's own Decisions API (2026-12-15, Preview)."

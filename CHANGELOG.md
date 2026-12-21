@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Changed
+
+- The comparison page the Skill's `charts.py` draws has s1flow's look: white with ink and grey, and dark grey with
+  lime when the reader's system is dark (or the page's `<html>` has `data-theme="dark"`). A candidate's route
+  (`@openrouter`) is quieter than its name and a narrow screen breaks before it, each column keeps one number of
+  decimal places, the note on reading the table sits above it, and a saved SVG or PNG takes the colours on screen.
+  Open the page with `#embed` at the end of its address to frame it in another page (`#embed-dark` or
+  `#embed-light` to set the theme): it drops its own title and outer margins, and posts its height to the framing
+  page.
+
+## 0.1.0a8 (2026-12-16)
+
 ### Added
 
 - Feedback and improvement says how an app that runs on many instances is measured from OpenTelemetry instead of
@@ -31,7 +43,7 @@
   API key as a secret, and a workflow that writes the case as JSON and calls the decide Action with `path`.
 - The README and Get started install the Skill in Antigravity as a plugin: `agy plugin install
   https://github.com/gotalab/s1flow/tree/main/plugin`, instead of copying it with `s1flow init --skill`.
-- `s1flow init`'s line-up has Liquid's `d1.2-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
+- `s1flow init`'s line-up has Liquid's `d1.3-ultra@openrouter` in place of the older `d1-ultra@openrouter`, which
   Vercel AI Gateway no longer serves; OpenRouter lists both at the same price. The bench's `default` runs `d1.2` in place of `d1.1@openrouter`,
   which OpenRouter no longer serves (every call answered 404).
 - The bench's line-up and reports drop the two models that no longer answer: `d1.1@openrouter` (OpenRouter, 404

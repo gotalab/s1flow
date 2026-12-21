@@ -84,7 +84,7 @@ A repository needs four things, and no project, cases or evaluation:
                 echo 'S1FLOW_EOF'
               } >> "$GITHUB_OUTPUT"
           - id: s1
-            uses: gotalab/s1flow/decide@v0.1.0a7
+            uses: gotalab/s1flow/decide@v0.1.0a8
             with:
               working-directory: s1flow
               policy: gh-myrepo-bug@v1      # the task and version the file holds
@@ -112,7 +112,7 @@ version `channels.json` names as current, from the project's `policies/`. Here `
 
 ```yaml
       - id: s1
-        uses: gotalab/s1flow/decide@v0.1.0a7
+        uses: gotalab/s1flow/decide@v0.1.0a8
         with:
           working-directory: s1flow
           policy: gh-myrepo-bug                   # the task's current version
