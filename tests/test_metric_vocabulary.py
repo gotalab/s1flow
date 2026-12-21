@@ -11,7 +11,7 @@ from s1flow.eval import Task, comparison
 from s1flow.eval.candidate import Candidate
 from s1flow.eval.evaluation import Estimate, Evaluation, Failures, Selective
 from s1flow.eval.objectives.measure import MEASURES, measured_as
-from s1flow.objectives import AUROC, MAE, QWK, Accuracy, F1, MacroF1
+from s1flow.objectives import AUROC, AURC, MAE, QWK, Accuracy, F1, MacroF1
 from s1flow.policies.kinds import KindParams
 
 AB = {"a": None, "b": None}
@@ -58,12 +58,12 @@ KINDS: dict[str, tuple[Any, KindParams, tuple[str, ...], tuple[str, ...], list[s
         binary("plain binary reading: P(a) >= 0.5"),
     ),
     "choice": (
-        Choice(instructions="?", criteria=AB), KindParams(), ("accuracy", "coverage", "auroc", "macro_f1", "loss"), ("macro_f1",),
-        ["accuracy", "auroc", "brier", "coverage", "ece", "loss", "macro_f1"],
+        Choice(instructions="?", criteria=AB), KindParams(), ("accuracy", "coverage", "aurc", "macro_f1", "loss"), ("macro_f1",),
+        ["accuracy", "aurc", "brier", "coverage", "ece", "loss", "macro_f1"],
         [
             ("accuracy", "accuracy (all)", "share", "max", f"{CHOICE_READING}; correct / labelled dev cases"),
             ("macro_f1", "macro-F1", "number", "max", f"{CHOICE_READING}; mean of per-class F1 {PER_CASE}"),
-            ("auroc", "AUROC", "number", "max", f"{P}; macro one-v-rest AUROC over options and labelled dev cases"),
+            ("aurc", "AURC", "number", "min", f"{P} of the selected answers; mean over k of the error rate of the k most probable, {PER_CASE}"),
             ("brier", "Brier score", "number", "min", f"{P}; multiclass Brier score {PER_CASE}"),
             ("ece", "ECE", "number", "min", f"{P}; calibration of selected-answer correctness {PER_CASE}"),
             ("objective:accuracy{}", "accuracy (all)", "share", "max",
@@ -127,7 +127,7 @@ def test_each_kind_names_its_metrics_one_way(name):
 
 
 @pytest.mark.parametrize("make, label, unit, direction", [
-    (AUROC, "AUROC", "number", "max"), (Accuracy, "accuracy (all)", "share", "max"), (F1, "F1", "number", "max"),
+    (AUROC, "AUROC", "number", "max"), (AURC, "AURC", "number", "min"), (Accuracy, "accuracy (all)", "share", "max"), (F1, "F1", "number", "max"),
     (MacroF1, "macro-F1", "number", "max"), (MAE, "MAE (levels)", "number", "min"), (QWK, "QWK", "number", "max"),
 ])
 def test_each_objective_without_params_is_named_as_its_metric(make, label, unit, direction):
