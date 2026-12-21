@@ -10,6 +10,18 @@
   tell models apart. `AURC()` is the objective, and a choice no longer takes `AUROC()`. The question report, the
   comparison's metrics (`aurc`, in the evaluation's new `aurc` field) and the Skill's choice playbook name it;
   yes/no, score and box questions keep AUROC. Evaluations saved before keep the AUROC they recorded.
+- `s1flow run` times a latency sample first, 30 labelled development cases asked one call at a time and one
+  candidate after another, then collects the other answers with every candidate side by side, each at its model's
+  concurrency (`--concurrency N` for all). Only the sample's calls record a latency, and reports read latency from
+  them alone, so every candidate is timed alike and collecting faster doesn't change it. Before, `--concurrency` ran
+  the candidates one after another to keep latency comparable, so re-asking many models took as long as asking each
+  in turn. Changing a model's concurrency no longer drops its timings. Candidates that call the same model share its
+  concurrency. The report's time estimate is the sample's mean latency times the calls, over the concurrency the
+  answers were collected at. Latency in run files written before this change was not timed alone, so reports show
+  none until the next `s1flow run` times the sample again: about 30 calls per candidate, the rest from the cache.
+- The latency limit is `Constraints(latency_p90_ms=...)`, in place of `latency_p99_ms`, and the report's frontier
+  reads the p90 too. A p99 and its spread show only from 100 timed calls: a 30-call sample reads the p99 low (on the
+  bench's saved timings, more than 20% low for 37% of the models), while its p50 and p90 stay within a few percent.
 
 ## 0.1.0a9 (2026-12-21)
 

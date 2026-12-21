@@ -29,7 +29,7 @@ task = Task(
     # What orders the candidates the objective cannot tell apart, in order: more objectives (F1(), ...),
     # "latency" (p90 per case) and "cost" (API cost per 10,000 cases); one left out here is not used.
     tiebreak=["latency", "cost"],
-    # What a model may not exceed to be chosen at all: latency_p99_ms=, cost_per_10k_usd=, min_labels=, and on a
+    # What a model may not exceed to be chosen at all: latency_p90_ms=, cost_per_10k_usd=, min_labels=, and on a
     # binary question min_precision= and min_recall=.
     constraints=Constraints(),
 )

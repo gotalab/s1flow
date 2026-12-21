@@ -268,7 +268,7 @@ def test_evaluation_implementation_change_invalidates_shortlist_and_evidence(tmp
         adopt.validate_evidence(task, policy)
 
 
-def test_concurrency_change_invalidates_old_shortlist_but_reuses_raw_answers(tmp_path):
+def test_concurrency_change_invalidates_old_shortlist_but_reuses_raw_answers_and_timings(tmp_path):
     from s1flow.core.errors import ConfigError
     from s1flow.eval import adopt
     from s1flow.eval.objectives.declare import ExpectedLoss
@@ -283,7 +283,8 @@ def test_concurrency_change_invalidates_old_shortlist_but_reuses_raw_answers(tmp
         adopt.adopt(task, "m", "test", "stale concurrency", listed=listed)
     fresh = adopt.shortlist(task)
     assert fresh.evaluations["m"].n == listed.evaluations["m"].n
-    assert fresh.evaluations["m"].calls.latency is None
+    # The latency sample was timed one call at a time, whatever the concurrency: its timings still hold.
+    assert fresh.evaluations["m"].calls.latency == listed.evaluations["m"].calls.latency is not None
 
 
 def test_a_run_at_another_width_that_calls_nothing_refuses_the_list_and_keeps_the_latency(tmp_path, monkeypatch):
