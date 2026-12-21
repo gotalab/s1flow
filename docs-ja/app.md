@@ -116,7 +116,7 @@ except ProviderError:
 
 このタイムアウトはリトライと待ち時間を含めた呼び出し全体にかかります。時間を過ぎると、s1flow は呼び出しを取り消して `TimedOut`（`ProviderError` の一種）を出します。そのため、失敗した呼び出しでフォールバックするコードは、遅れた呼び出しでも同じようにフォールバックします。ログには、ほかの失敗と区別して、`TimedOut: ...` というエラー付きの `failed` として残ります。`adecide` も同じ `timeout` を取ります。`timeout=None` を渡すとタイムアウトが無くなり、判断にはリトライにかかるだけの時間がかかります。シェルからは `s1flow decide --policy ... --timeout SECONDS` で、decide の Action では入力の `timeout` でタイムアウトを指定します。
 
-評価はこのタイムアウトを使いません。呼び出しにかかった時間に関係なく、すべての答えを採点します。遅すぎるモデルは、呼び出しに対する制約で除外します（[遅い答えとタイムアウト](evaluate.md#slow-answers-and-time-limits)）。
+評価はこのタイムアウトを使いません。呼び出しにかかった時間に関係なく、すべての答えを採点します。遅すぎるモデルは、呼び出しに対する制約で除外します（[遅い答えと時間の上限](evaluate.md#slow-answers-and-time-limits)）。
 
 ## 画像、音声、動画、PDF と入力のログ { #images-audio-video-pdfs-and-logged-input }
 
