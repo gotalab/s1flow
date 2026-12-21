@@ -9,7 +9,7 @@ from conftest import CHOICE, binary_preds, cov, declared, ev, labelled, scored, 
 from s1flow.core.errors import ConfigError
 from s1flow.eval.candidate import Candidate
 from s1flow.eval.evaluation import Evaluation
-from s1flow.objectives import AUROC, Accuracy, Constraints, Coverage, ExpectedLoss, F1, Objective, Recall
+from s1flow.objectives import AUROC, AURC, Accuracy, Constraints, Coverage, ExpectedLoss, F1, Objective, Recall
 from s1flow.client import Boolean, Choice, Score
 from s1flow.eval import Task, evalset, metrics
 from s1flow.eval.objectives import measure
@@ -107,7 +107,12 @@ LATENCY_BY_HAND = Objective(name="latency", direction="min", sets=None, unit="nu
 # One case per error stopped when a task.py loads (ConfigError, naming the task).
 LOAD_ERRORS = {
     "objective the question type does not take": (lambda: declared([Recall(max_false_alarm=0.01)]), re.escape(
-        "gh-ruff-area: recall needs a binary question (boolean, or a choice with positive); a choice takes accuracy, coverage, auroc, macro_f1")),
+        "gh-ruff-area: recall needs a binary question (boolean, or a choice with positive); a choice takes accuracy, coverage, aurc, macro_f1")),
+    "AUROC on a choice": (lambda: declared([AUROC()]), re.escape(
+        "gh-ruff-area: auroc does not apply to a choice question, which is measured by AURC(); a choice takes accuracy, coverage, aurc,")),
+    "AURC on a choice with positive": (lambda: declared([AURC()], kind_params=KindParams(positive="a")), re.escape(
+        "gh-ruff-area: aurc does not apply to a binary question (boolean, or a choice with positive), which is measured by AUROC(); "
+        "a choice takes accuracy, coverage, recall, expected_loss, auroc,")),
     "latency as the objective": (lambda: declared([LATENCY_BY_HAND]), "no objective named 'latency'"),
     "the same objective twice": (lambda: declared([Coverage(), Coverage(target_accuracy=0.95)]), "listed twice"),
     "an objective with no such name": (lambda: declared([Accuracy(), LATENCY_BY_HAND]), "no objective named 'latency'"),
@@ -161,7 +166,7 @@ def test_every_objective_a_kind_takes_is_measured():
         for name in k.objectives:
             if name in BUILT_IN:
                 assert (name, measured_as(k)) in MEASURES, (name, k.type)
-        assert all((name, measured_as(k)) in MEASURES for name in (*k.report, "brier", "accuracy", "auroc"))
+        assert all((name, measured_as(k)) in MEASURES for name in (*k.report, "brier", "accuracy", k.separation))
 
 
 def test_f1_has_an_interval_and_chooses_the_threshold(tmp_path):
