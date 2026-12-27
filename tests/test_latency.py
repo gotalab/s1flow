@@ -130,6 +130,37 @@ def test_llm_retries_are_ours_and_left_out_of_the_latency(monkeypatch):
     assert calls == [0, 0]  # litellm does not retry on its own
 
 
+class Late(Timed):
+    """The same answers as `Timed`, each after 5 s."""
+
+    def __init__(self, b=None):
+        super().__init__(b)
+        self.ms = 5000
+
+
+def test_a_slow_answer_is_scored_like_a_fast_one_and_a_time_limit_takes_its_model_out_whole(tmp_path):
+    """Scores read the answers alone: how long a call took changes no score and makes no case unanswered. A limit on
+    the calls (`latency_p90_ms`) is the one place a slow model is turned away, with its scores as they were."""
+    from s1flow.eval import adopt
+
+    p = make_project(tmp_path, {"timed": Timed, "late": Late}, copy_tasks=("nod-wake",))
+    task = load(p, "nod-wake")
+    asyncio.run(running.run(task, ["timed", "late"]))
+
+    def rows(t):
+        return {r.candidate: r for r in adopt.shortlist(t).rows()}
+
+    free, limited = rows(task), rows(task.copy(constraints=Constraints(latency_p90_ms=200)))
+    assert free["late"].calls.latency.p90_ms == 5000 and free["timed"].calls.latency.p90_ms == 120
+    for scored_as in (free, limited):
+        fast, late = scored_as["timed"], scored_as["late"]
+        assert late.n == fast.n > 0 and late.refused == fast.refused == 0
+        assert [s.value for s in late.scores] == [s.value for s in fast.scores]
+        assert [s.interval for s in late.scores] == [s.interval for s in fast.scores]
+    assert not free["late"].excluded
+    assert limited["late"].excluded == ["p90 5000ms > 200ms"] and not limited["timed"].excluded
+
+
 def test_the_time_estimate_spreads_the_sample_latency_over_every_answer_at_the_collection_width():
     # 30 calls timed alone (concurrency 1) and 15 collected 8 at a time, which carry no latency.
     ms = [100.0] * 30 + [np.nan] * 15
